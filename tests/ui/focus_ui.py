@@ -46,7 +46,7 @@ with sync_playwright() as p:
         pg.evaluate(f"state.plan[today()]=5;state.notes.focus['{y}']=[{{s:Date.now()-864e5,m:25,f:1500,a:0,n:0,r:'done',t:Date.now()-864e5+1500000}}];persist()")
         pg.reload(); pg.wait_for_selector('.quest'); pg.wait_for_selector('#focusFab:not([hidden])')
         check(f"{E}: кружок виден, блок не идёт; на «Сегодня» — подсказка, без кнопки запуска",
-              'idle' in fab(pg) and 'кружок в правом нижнем углу' in pg.locator('.focus-row').inner_text() and pg.locator('[data-focus="start"], .focus-pill').count() == 0)
+              'idle' in fab(pg) and 'нажми на кружок с таймером' in pg.locator('.focus-row').inner_text() and pg.locator('[data-focus="start"], .focus-pill').count() == 0)
         seen = []
         for v in ('map', 'journal', 'rules', 'courses', 'today'):
             pg.evaluate(f"go('{v}')"); pg.wait_for_timeout(150); seen.append(pg.locator('#focusFab:not([hidden]) .focus-btn').count() == 1)
@@ -103,7 +103,7 @@ with sync_playwright() as p:
         pg.evaluate(f"STK.sel='{t}';openStreak()"); pg.wait_for_selector('#streakDialog[open]')
         check(f"{E}: в календаре серии — фокус-блоки дня", 'фокус-блоков 1 (25 мин), сорвано 1' in pg.locator('#streakDialog').inner_text())
         pg.evaluate("closeDlg('streakDialog');go('rules')"); pg.wait_for_selector('#view')
-        check(f"{E}: в правилах — кружок и время на сайте", 'кружок в правом нижнем углу' in pg.locator('#view').inner_text() and 'без двойного счёта' in pg.locator('#view').inner_text())
+        check(f"{E}: в правилах — кружок и время на сайте", 'кружок с таймером поверх любого экрана' in pg.locator('#view').inner_text() and 'без двойного счёта' in pg.locator('#view').inner_text())
         # a reload continues the block; two minutes with the page closed break it
         pg.evaluate("go('today')"); pg.wait_for_selector('.quest'); tap(pg, '.focus-btn'); pg.wait_for_selector('#focusFab.run')
         pg.clock.run_for('00:30'); pg.reload(); pg.wait_for_selector('.quest'); pg.wait_for_selector('#focusFab.run', timeout=8000)
