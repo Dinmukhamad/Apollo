@@ -490,7 +490,50 @@
        "v": "*can* [kən] и *can't* [kænt]"
       }
      ],
-     "ready": false
+     "ready": true,
+     "days": [
+      {
+       "id": "w7d1",
+       "kind": "lesson",
+       "title": "When Do I Start?"
+      },
+      {
+       "id": "w7d2",
+       "kind": "lesson",
+       "title": "What Can You Do?"
+      },
+      {
+       "id": "w7d3",
+       "kind": "lesson",
+       "title": "Can You Come to the Party?"
+      },
+      {
+       "id": "w7d4",
+       "kind": "review",
+       "title": "Живая речь"
+      },
+      {
+       "id": "w7d5",
+       "kind": "boss",
+       "title": "Босс: подработка и вечеринка"
+      },
+      {
+       "id": "w7d6",
+       "kind": "light",
+       "title": "Лёгкий день"
+      }
+     ],
+     "topics": [
+      "can / can't: что я умею",
+      "Что умеет VS Code",
+      "Can you…? Yes, I can · No, I can't",
+      "Файлы в Python: ошибки при открытии",
+      "Can I…? Could you…? · Would you like to…?",
+      "Модули и импорты",
+      "Повторение недели",
+      "Git: clone, remote, origin, fork"
+     ],
+     "sound": "can [kən] и can't [kænt]"
     },
     {
      "n": 8,
