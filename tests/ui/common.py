@@ -1,6 +1,6 @@
 """Shared parts of the browser tests (see tests/ui/README.md): the fake API, a signed-in page, checks, seeded records."""
 
-import json, re, secrets
+import json, re, secrets, sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
@@ -9,14 +9,16 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 PROT = ROOT / 'protected'
+sys.path.insert(0, str(ROOT))
+from server.focus import clean_days, merge_day  # the same checks and merge as the real /api/focus
 KEY = 'dinmukhamad_python_roadmap_44_v1'
 res = []
 def check(n, c, x=""):
     res.append(bool(c)); print(("PASS " if c else "FAIL ") + n + (f"  [{x}]" if x else ""))
 
 class FakeAPI:
-    """server/main.py + server/auth.py in memory, with /api/prefs"""
-    def __init__(s): s.sessions = {}; s.states = {}; s.prefs = {}; s.log = []
+    """server/main.py + server/auth.py in memory, with /api/prefs, /api/focus (server/focus.py) and the English records (/api/en/state)"""
+    def __init__(s): s.sessions = {}; s.states = {}; s.prefs = {}; s.focus = {}; s.en = {}; s.log = []
     def handle(s, route):
         rq = route.request; path = urlparse(rq.url).path; m = rq.method
         cors = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization,content-type', 'Access-Control-Allow-Methods': 'GET,PUT,POST,OPTIONS'}
@@ -35,6 +37,20 @@ class FakeAPI:
                 if not ok: return out(422, {'detail': 'Неверная настройка.'})
                 cur.update(p)
             return out(200, {'prefs': cur})
+        if path == '/api/focus':
+            cur = s.focus.setdefault(user, {})
+            if m == 'GET': return out(200, {'days': cur})
+            try: days = clean_days(body.get('days'))
+            except ValueError as e: return out(422, {'detail': str(e)})
+            for d, l in days.items(): cur[d] = merge_day(cur.get(d, []), l)
+            return out(200, {'days': {d: cur[d] for d in days}})
+        if path == '/api/en/state':  # the English page, when a test opens it signed in (server/english.py)
+            cur = s.en.get(user) or {'state': None, 'revision': 0}
+            if m == 'GET': return out(200, cur)
+            if body.get('base_revision') != cur['revision']: return out(409, {'detail': {'message': 'conflict', **cur}})
+            s.en[user] = {'state': body['state'], 'revision': cur['revision'] + 1}
+            return out(200, s.en[user])
+        if path == '/api/en/audio': return out(200, {'items': [], 'used': 0, 'quota': 1})
         if path == '/api/state':
             cur = s.states.get(user)
             if m == 'GET': return out(200, cur or {'state': None, 'revision': 0, 'saved_at': None, 'updated_at': None})

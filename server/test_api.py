@@ -340,3 +340,35 @@ def test_prefs_need_a_session_and_belong_to_the_account(anon):
     assert anon.put("/api/prefs", json={"prefs": {"theme": "dark"}}, headers=first).status_code == 200
     assert anon.get("/api/prefs", headers=second).json() == {"prefs": {}}
     assert anon.get("/api/prefs", headers=first).json() == {"prefs": {"theme": "dark"}}
+
+
+# ---- фокус-блоки (server/focus.py) ----
+def focus_block(s, **kw):
+    b = {"s": s, "m": 25, "f": 0, "a": 0, "n": 0, "r": "run", "t": s, "w": 0, "ok": 0}
+    b.update(kw)
+    return b
+
+
+def test_focus_starts_empty_and_merges_two_copies_of_a_block(client):
+    from datetime import date
+    assert client.get("/api/focus").json() == {"days": {}}
+    day, s = date.today().isoformat(), 1_765_500_000_000
+    r = client.put("/api/focus", json={"days": {day: [focus_block(s, f=300, t=s + 300_000, c={"py": 300}, k={"py": 5})]}})
+    assert r.status_code == 200 and r.json()["days"][day][0]["f"] == 300
+    # другая вкладка остановила блок, посчитав меньше: блок остановлен, секунды — большие, курсы — оба
+    r = client.put("/api/focus", json={"days": {day: [focus_block(s, f=200, r="stop", t=s + 200_000, c={"en": 200})]}})
+    got = r.json()["days"][day][0]
+    assert got["r"] == "stop" and got["f"] == 300 and got["c"] == {"py": 300, "en": 200} and got["k"] == {"py": 5}
+    assert client.get("/api/focus").json() == {"days": {day: [got]}}
+
+
+def test_focus_needs_a_session_refuses_bad_blocks_and_belongs_to_the_account(anon):
+    from datetime import date
+    assert anon.get("/api/focus").status_code == 401
+    first = {"Authorization": "Bearer " + register(anon, login="first").json()["token"]}
+    second = {"Authorization": "Bearer " + register(anon, login="second").json()["token"]}
+    day = date.today().isoformat()
+    assert anon.put("/api/focus", json={"days": {day: [{"s": 1}]}}, headers=first).status_code == 422
+    assert anon.put("/api/focus", json={"days": {day: [focus_block(1_765_500_000_000)]}}, headers=first).status_code == 200
+    assert anon.get("/api/focus", headers=second).json() == {"days": {}}
+    assert len(anon.get("/api/focus", headers=first).json()["days"][day]) == 1

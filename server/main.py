@@ -14,6 +14,8 @@
 Настройки аккаунта — тема, звуки, вид карты, скрытый баннер установки — общие для всех курсов и тоже лежат
 в базе (таблица user_prefs, GET/PUT /api/prefs); на устройстве остаётся только их копия.
 
+Фокус-блоки — тоже аккаунта, один блок на оба курса: таблица user_focus, GET/PUT /api/focus (см. server/focus.py).
+
 Переменные окружения:
     DATABASE_URL  строка подключения к PostgreSQL.
     INVITE_CODE   код приглашения для регистрации; без него регистрация закрыта.
@@ -36,6 +38,7 @@ from pydantic import BaseModel, Field
 from server.ai_check import make_router
 from server.auth import SCHEMA as AUTH_SCHEMA, make_auth
 from server.english import PgStore, make_english_router
+from server.focus import FOCUS_SCHEMA, make_focus_router
 
 MAX_BODY_BYTES = 3 * 1024 * 1024
 HISTORY_KEEP = 200  # сколько последних версий хранит история
@@ -98,7 +101,7 @@ async def lifespan(app: FastAPI):
     if url:
         pool = ConnectionPool(url, min_size=1, max_size=4, open=True)
         with db() as conn:
-            for statement in SCHEMA + AUTH_SCHEMA + PREFS_SCHEMA:
+            for statement in SCHEMA + AUTH_SCHEMA + PREFS_SCHEMA + FOCUS_SCHEMA:
                 conn.execute(statement)
     else:
         print("DATABASE_URL не задан: API отвечает 503, пока базу не подключат.", flush=True)
@@ -143,6 +146,7 @@ auth_router, require_user = make_auth(db)
 app.include_router(auth_router)
 app.include_router(make_router(reserve_ai_check, require_user))
 app.include_router(make_english_router(PgStore(db), require_user))  # свои таблицы — при первом обращении
+app.include_router(make_focus_router(lambda: db(), require_user))  # db — через имя модуля: тесты подменяют server.main.db
 
 
 @app.middleware("http")
