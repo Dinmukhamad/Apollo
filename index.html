@@ -2407,7 +2407,7 @@ function lsLessonHtml(L){
     <div><span class="eyebrow">${esc(L.section)} · урок ${esc(L.num)}</span><h1>${esc(L.title)}</h1></div>
     <nav class="ls-strip" aria-label="Шаги урока">${strip}</nav>
     <article class="panel stack ls-step">${lsStepHtml(L,s,step)}</article>
-    <div class="row"><button class="btn" type="button" data-ls-step="${step-1}" ${step?'':'disabled'}>${icon('left')} Назад</button><span class="small muted">Шаг ${step+1} из ${L.steps.length}</span><span class="spacer"></span>${step<L.steps.length-1?`<button class="btn btn-primary" type="button" data-ls-step="${step+1}">Дальше ${icon('right')}</button>`:lsAfter(L)}</div></section>`;
+    <div class="row ls-nav"><button class="btn" type="button" data-ls-step="${step-1}" ${step?'':'disabled'}>${icon('left')} Назад</button><span class="small muted">Шаг ${step+1} из ${L.steps.length}</span><span class="spacer"></span>${step<L.steps.length-1?`<button class="btn btn-primary" type="button" data-ls-step="${step+1}">Дальше ${icon('right')}</button>`:lsAfter(L)}</div></section>`;
 }
 /* after the last step: the next course lesson of the same day, then the day's Pulse Lite step while it is not done, then the day's journal */
 function lsAfter(L){
@@ -4050,13 +4050,22 @@ document.addEventListener('submit',e=>{
   }
 });
 for(const id of['weekDialog','roadmapDialog','gateDialog','celebrateDialog','streakDialog','accountDialog'])$('#'+id).addEventListener('click',e=>{if(e.target!==e.currentTarget)return;const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.currentTarget.close()});
-/* step squares: arrow keys move between steps; Enter sends a written answer; Escape closes the contents on phones */
+/* ← → turn the steps anywhere on a lesson page, like «Назад» and «Дальше» (after the last step — on to what the button offers);
+   not while typing (the arrows move the cursor), on a slider, or with a dialog open; ↑ ↓ still pick an answer option.
+   Enter sends a written answer; Escape closes the contents on phones */
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&document.body.classList.contains('toc-open')){tocToggle(false);$('#lessonPage .toc-btn')?.focus();return}
   if(e.key==='Enter'&&e.target.matches?.('input[data-rv-q]')){e.preventDefault();rvAction('check');return}
   if(e.key==='Enter'&&e.target.matches?.('input.qa-text')){e.preventDefault();e.target.closest('.qq')?.querySelector('[data-qcheck]')?.click();return}
-  if(!lesson||!e.target.closest?.('#lessonSteps'))return;
-  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();setStep(lesson.step+(e.key==='ArrowRight'?1:-1));$('#lessonSteps [aria-selected="true"]')?.focus()}
+  if((e.key!=='ArrowRight'&&e.key!=='ArrowLeft')||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented||e.isComposing)return;
+  const t=e.target,fwd=e.key==='ArrowRight';
+  if(t.closest?.('textarea,select,[contenteditable]:not([contenteditable="false"])')||t.matches?.('input:not([type=radio]):not([type=checkbox]):not([type=button])')||document.querySelector('dialog[open]'))return;
+  if(view==='lessons'&&RL.id&&$('.ls-nav')){const b=$(fwd?'.ls-nav .btn-primary':'.ls-nav [data-ls-step]:not(.btn-primary)');if(!b||b.disabled)return;e.preventDefault();b.click();return}
+  if(view!=='lesson'||!lesson||!$('#lessonPage'))return;
+  e.preventDefault();
+  /* on the squares themselves — the tabs pattern: stay inside the lesson and keep the focus on the current square */
+  if(t.closest?.('#lessonSteps')){setStep(lesson.step+(fwd?1:-1));$('#lessonSteps [aria-selected="true"]')?.focus();return}
+  stepBy(fwd?1:-1);
 });
 window.addEventListener('hashchange',route);
 /* the step bar sticks right under the header, whatever its height */
