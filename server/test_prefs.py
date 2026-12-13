@@ -10,12 +10,24 @@ import server.main as m
 
 
 def test_known_settings_pass_as_they_are():
-    prefs = {"theme": "dark", "sound": False, "map": "list", "install": True}
+    prefs = {"theme": "dark", "sound": False, "map": "list", "install": True, "fab": {"side": "left", "y": 0.42}}
     assert m.clean_prefs(prefs) == prefs
     assert m.clean_prefs({}) == {}
 
 
-@pytest.mark.parametrize("bad", [{"theme": "blue"}, {"sound": "yes"}, {"install": 1}, {"font": "big"}, {"map": ["list"]}])
+def test_the_focus_circle_place_is_kept_to_three_digits():
+    assert m.clean_prefs({"fab": {"side": "right", "y": 0.123456}}) == {"fab": {"side": "right", "y": 0.123}}
+    assert m.clean_prefs({"fab": {"side": "left", "y": 1}}) == {"fab": {"side": "left", "y": 1.0}}
+    assert m.clean_prefs({"fab": {"side": "left", "y": 0}}) == {"fab": {"side": "left", "y": 0.0}}
+
+
+@pytest.mark.parametrize("bad", [
+    {"theme": "blue"}, {"sound": "yes"}, {"install": 1}, {"font": "big"}, {"map": ["list"]},
+    {"fab": "left"}, {"fab": None}, {"fab": {"side": "top", "y": 0.5}}, {"fab": {"side": "left"}},
+    {"fab": {"side": "left", "y": 1.5}}, {"fab": {"side": "left", "y": -0.1}}, {"fab": {"side": "left", "y": True}},
+    {"fab": {"side": "left", "y": "0.5"}}, {"fab": {"side": "left", "y": float("nan")}},
+    {"fab": {"side": "left", "y": 0.5, "x": 1}},
+])
 def test_unknown_settings_and_values_are_refused(bad):
     with pytest.raises(HTTPException) as e:
         m.clean_prefs(bad)

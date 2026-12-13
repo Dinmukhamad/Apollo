@@ -16,6 +16,13 @@ res = []
 def check(n, c, x=""):
     res.append(bool(c)); print(("PASS " if c else "FAIL ") + n + (f"  [{x}]" if x else ""))
 
+def fake_fab(v):
+    """prefs.fab as server/main.py clean_fab takes it: {"side": "left" | "right", "y": 0..1}, y to 3 digits; else None"""
+    if not (isinstance(v, dict) and set(v) == {'side', 'y'} and v['side'] in ('left', 'right')): return None
+    y = v['y']
+    if isinstance(y, bool) or not isinstance(y, (int, float)) or not 0 <= y <= 1: return None
+    return {'side': v['side'], 'y': round(float(y), 3)}
+
 class FakeAPI:
     """server/main.py + server/auth.py in memory, with /api/prefs, /api/focus (server/focus.py) and the English records (/api/en/state)"""
     def __init__(s): s.sessions = {}; s.states = {}; s.prefs = {}; s.focus = {}; s.en = {}; s.log = []
@@ -33,9 +40,10 @@ class FakeAPI:
             cur = s.prefs.setdefault(user, {})
             if m == 'PUT':
                 p = body['prefs']
-                ok = all((k == 'theme' and v in ('system', 'light', 'dark')) or (k == 'map' and v in ('map', 'list')) or (k in ('sound', 'install') and isinstance(v, bool)) for k, v in p.items())
+                ok = all((k == 'theme' and v in ('system', 'light', 'dark')) or (k == 'map' and v in ('map', 'list')) or (k in ('sound', 'install') and isinstance(v, bool))
+                         or (k == 'fab' and fake_fab(v) is not None) for k, v in p.items())
                 if not ok: return out(422, {'detail': 'Неверная настройка.'})
-                cur.update(p)
+                cur.update({k: fake_fab(v) if k == 'fab' else v for k, v in p.items()})
             return out(200, {'prefs': cur})
         if path == '/api/focus':
             cur = s.focus.setdefault(user, {})

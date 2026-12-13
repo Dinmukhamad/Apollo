@@ -11,7 +11,7 @@
 не добавляет новую версию в историю, а обновляет последнюю. Прежние версии сайта
 не знают про notes и присылают записи без этого раздела — тогда notes в базе остаются как были.
 
-Настройки аккаунта — тема, звуки, вид карты, скрытый баннер установки — общие для всех курсов и тоже лежат
+Настройки аккаунта — тема, звуки, вид карты, скрытый баннер установки, место кружка фокус-блока — общие для всех курсов и тоже лежат
 в базе (таблица user_prefs, GET/PUT /api/prefs); на устройстве остаётся только их копия.
 
 Фокус-блоки — тоже аккаунта, один блок на оба курса: таблица user_focus, GET/PUT /api/focus (см. server/focus.py).
@@ -21,6 +21,7 @@
     INVITE_CODE   код приглашения для регистрации; без него регистрация закрыта.
     ИИ-проверка заданий (POST /api/ai/check): ANTHROPIC_API_KEY, AI_CHECK_KEY, AI_DAILY_LIMIT — см. server/ai_check.py.
 """
+import math
 import os
 import re
 from contextlib import asynccontextmanager
@@ -90,6 +91,7 @@ PREFS_SCHEMA = [
 ]
 PREFS_CHOICES = {"theme": ("system", "light", "dark"), "map": ("map", "list")}
 PREFS_FLAGS = ("sound", "install")
+FAB_SIDES = ("left", "right")  # fab — место кружка фокус-блока (public/focus.js): край экрана и доля высоты для его центра
 
 pool: ConnectionPool | None = None
 
@@ -313,14 +315,26 @@ class PrefsRequest(BaseModel):
     prefs: dict
 
 
+def clean_fab(value) -> dict | None:
+    """{"side": "left" | "right", "y": 0..1} — y округляется до 3 знаков; другого вида — None."""
+    if not (isinstance(value, dict) and set(value) == {"side", "y"} and value["side"] in FAB_SIDES):
+        return None
+    y = value["y"]
+    if isinstance(y, bool) or not isinstance(y, (int, float)) or not math.isfinite(y) or not 0 <= y <= 1:
+        return None
+    return {"side": value["side"], "y": round(float(y), 3)}
+
+
 def clean_prefs(raw: dict) -> dict:
     """Только известные настройки с допустимыми значениями; остальное — ошибка 422."""
     out = {}
     for key, value in raw.items():
-        if key in PREFS_CHOICES and value in PREFS_CHOICES[key]:
+        if key in PREFS_CHOICES and isinstance(value, str) and value in PREFS_CHOICES[key]:
             out[key] = value
         elif key in PREFS_FLAGS and isinstance(value, bool):
             out[key] = value
+        elif key == "fab" and (fab := clean_fab(value)) is not None:
+            out[key] = fab
         else:
             raise HTTPException(422, f"Неверная настройка: {key}.")
     return out

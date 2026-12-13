@@ -326,6 +326,15 @@ def test_prefs_start_empty_and_merge(client):
     assert client.get("/api/prefs").json()["prefs"] == {"theme": "light", "sound": True, "map": "list"}
 
 
+def test_prefs_keep_the_focus_circle_place(client):
+    r = client.put("/api/prefs", json={"prefs": {"fab": {"side": "left", "y": 0.33333}}})
+    assert r.status_code == 200 and r.json()["prefs"] == {"fab": {"side": "left", "y": 0.333}}
+    r = client.put("/api/prefs", json={"prefs": {"theme": "dark"}})
+    assert r.json()["prefs"] == {"fab": {"side": "left", "y": 0.333}, "theme": "dark"}
+    assert client.put("/api/prefs", json={"prefs": {"fab": {"side": "up", "y": 0.5}}}).status_code == 422
+    assert client.get("/api/prefs").json()["prefs"]["fab"] == {"side": "left", "y": 0.333}
+
+
 def test_prefs_reject_unknown_keys_and_values(client):
     for bad in ({"theme": "blue"}, {"sound": "yes"}, {"install": 1}, {"font": "big"}, {"map": ["list"]}):
         assert client.put("/api/prefs", json={"prefs": bad}).status_code == 422, bad
