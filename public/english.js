@@ -614,6 +614,7 @@ function answerFlash(id, knew) {
 let lastInput = Date.now();
 ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(ev => addEventListener(ev, () => { lastInput = Date.now(); }, { passive: true }));
 setInterval(() => {
+  if (window.StepFocus?.running()) { flushStats(); return; } // идёт фокус-блок: минуты считает он (focusCredit), без двойного счёта
   const playing = $$('video, audio').some(m => !m.paused) || !!recorder;
   if (document.visibilityState !== 'visible' || (!playing && Date.now() - lastInput > 180000)) return;
   const d = today();
@@ -626,6 +627,22 @@ setInterval(() => {
   paintStreak();
   flushStats();
 }, 60000);
+/* Фокус-блок (public/focus.js) — один на весь StepL: кружок в углу, переход на Python-курс его не прерывает.
+   Пока он идёт, минутный счётчик выше стоит, а минуты блока, прошедшие на этой странице, приходят сюда — в минуты дня. */
+function focusCredit(n, d) {
+  state.time[d] = (state.time[d] || 0) + n;
+  box.dirty = true; persist(); schedulePush();
+  const clock = byId('clock');
+  if (clock && d === today()) clock.textContent = state.time[d];
+  checkDayGoal();
+  paintStreak();
+}
+/* сайты из материалов курса: отлучка на них по ссылке страницы (до 10 минут) — учёба, а не уход */
+const FOCUS_HOSTS = ['stepik.org', 'learningenglish.voanews.com', 'learnenglish.britishcouncil.org', 'easy-languages.org',
+  'www.youtube.com', 'youtube.com',  // мир 5: живая речь — канал Corey Schafer
+  'writeandimprove.com', 'www.writeandimprove.com', 'efset.org', 'www.efset.org',  // замеры недель 0, 18, 24, 32
+  'docs.python.org', 'code.visualstudio.com', 'git-scm.com', 'docs.github.com', 'docs.docker.com', 'www.postgresql.org',
+  'docs.pytest.org', 'www.sqlite.org'];
 
 /* Счётчики: сколько слушал и сколько говорил. Слушание — видео и аудио уроков (не свои записи) и озвучка фраз и диалогов,
    речь — записи голосом. Секунды копятся в памяти и раз в минуту (и на паузе) уходят в state.stats[вид][дата]. */
@@ -2525,6 +2542,8 @@ function boot() {
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   getProgram().catch(() => {}); // «где я» для карточки на «Моих курсах» (summary) — не дожидаясь «Сегодня»
   render();
+  window.StepFocus?.init({ course: 'en', today, user: () => LOGIN, online: () => REMOTE && !!AUTH?.token,
+    api: (path, o) => api(path, o), credit: focusCredit, toast: text => toast(text), hosts: FOCUS_HOSTS });
   applyTheme(readUi().theme); // строка состояния телефона — в цвет темы, как на главной
   prefsSync();
   pull().then(flushAudio); // голосовые, которые не успели уйти на сервер, — после записей курса
