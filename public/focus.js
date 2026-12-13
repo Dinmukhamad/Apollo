@@ -1,6 +1,7 @@
 /* StepL · фокус-блоки: один блок на весь сайт — Python-курс (index.html) и английский (english.html).
 
-   Кружок в правом нижнем углу виден на всех экранах: нажал — пошёл блок на MIN минут, нажал во время блока — панель
+   Кружок (по умолчанию в правом нижнем углу, его можно перетащить — прилипает к левому или правому краю, место хранится в
+   настройках аккаунта, /api/prefs: fab) виден на всех экранах: нажал — пошёл блок на MIN минут, нажал во время блока — панель
    с остатком и «Остановить». Уход с сайта (страница скрыта или окно без фокуса) дольше GRACE секунд срывает блок;
    короткий уход только сдвигает конец. Ссылка сайта на Stepik или на материал даёт одну отлучку до ALLOW минут, она
    считается учёбой. Переход между страницами сайта (Python ↔ английский) блок не прерывает.
@@ -257,6 +258,7 @@
     user = cfg.user();
     key = 'stepl_focus_v1:' + (user || 'local');
     doc = read(); here = false; panel = false; asking = false;
+    readPos(); syncPos();  // место кружка: копия сразу, база — следом
     /* блоки, записанные до общего кружка (Python-курс хранил их в своих записях), — сюда */
     const old = cfg.legacy?.();
     if (obj(old)) for (const [d, l] of Object.entries(old)) {
@@ -276,43 +278,70 @@
 
   /* ---------- кружок и панель ---------- */
   const CSS = `
-.focus-fab{position:fixed;z-index:35;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column-reverse;align-items:flex-end;gap:12px;pointer-events:none}
+.focus-fab{position:fixed;z-index:35;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column-reverse;align-items:flex-end;gap:12px;pointer-events:none}
+.focus-fab.left{right:auto;left:calc(16px + env(safe-area-inset-left,0px));align-items:flex-start}
+.focus-fab.up{flex-direction:column}
 .focus-fab[hidden]{display:none}
-.focus-space{height:88px}
-html:not(.focus-on) .focus-space{display:none}
+.focus-space{height:96px}
+html:not(.focus-on) .focus-space,html.focus-up .focus-space{display:none}
 .focus-fab>*{pointer-events:auto}
-.focus-btn{position:relative;display:grid;place-items:center;width:56px;height:56px;padding:0;border:0;border-radius:50%;background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(0,0,0,.12),0 1px 3px rgba(0,0,0,.08);cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit}
-.focus-btn:hover{box-shadow:0 0 0 1px var(--line-2,var(--line)),0 10px 28px rgba(0,0,0,.16),0 1px 3px rgba(0,0,0,.08)}
+.focus-btn{--fc:var(--accent);position:relative;display:grid;place-items:center;width:64px;height:64px;padding:0;border:0;border-radius:50%;
+  background:color-mix(in srgb,var(--surface) 86%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);
+  color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent),0 10px 30px rgba(0,0,0,.16),0 2px 6px rgba(0,0,0,.08);
+  cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;font:inherit}
+.focus-fab.rest .focus-btn{--fc:var(--ok)}
+.focus-fab.away .focus-btn{--fc:var(--warn,var(--muted))}
+.focus-btn:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent),0 14px 36px rgba(0,0,0,.2),0 2px 6px rgba(0,0,0,.08)}
 .focus-btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.focus-fab.run .focus-btn,.focus-fab.rest .focus-btn{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fc) 30%,transparent),0 0 0 6px color-mix(in srgb,var(--fc) 10%,transparent),0 12px 32px rgba(0,0,0,.18)}
 .focus-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
-.focus-ring circle{fill:none;stroke-width:3.5}
-.focus-ring .tr{stroke:var(--track)}
-.focus-ring .arc{stroke:var(--accent);stroke-linecap:round}
-.focus-fab.rest .focus-ring .arc{stroke:var(--ok)}
+.focus-ring circle{fill:none;stroke-width:4.5}
+.focus-ring .tr{stroke:color-mix(in srgb,var(--fc) 16%,var(--track))}
+.focus-ring .arc{stroke:var(--fc);stroke-linecap:round;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--fc) 55%,transparent))}
 .focus-fab.idle .focus-ring{display:none}
-.focus-fab.away .focus-ring .arc{opacity:.45}
-.focus-num{position:relative;font-size:13px;font-weight:600;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.focus-ico{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.focus-fab:not(.idle) .focus-ico,.focus-fab.idle .focus-num{display:none}
-.focus-panel{width:min(300px,calc(100vw - 32px));box-sizing:border-box;padding:16px 18px 18px;border-radius:20px;background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 18px 50px rgba(0,0,0,.2);display:grid;gap:10px;text-align:left}
+.focus-fab.away .focus-ring .arc{animation:focusAway 1.6s ease-in-out infinite}
+@keyframes focusAway{50%{opacity:.35}}
+.focus-txt{position:relative;display:grid;justify-items:center;gap:2px;line-height:1}
+.focus-num{font-size:15px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.focus-sub{font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fc)}
+.focus-ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.focus-fab.idle .focus-txt{position:absolute;bottom:9px}
+.focus-fab.idle .focus-ico{margin-top:-10px}
+.focus-fab.idle .focus-num{display:none}
+.focus-fab.idle .focus-sub{color:var(--muted)}
+.focus-fab:not(.idle) .focus-ico{display:none}
+.focus-fab.drag .focus-btn{cursor:grabbing;transform:scale(1.08);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fc) 40%,transparent),0 22px 50px rgba(0,0,0,.28)}
+.focus-panel{width:min(300px,calc(100vw - 32px));box-sizing:border-box;padding:16px 18px 18px;border-radius:22px;
+  background:color-mix(in srgb,var(--surface) 94%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);
+  color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent),0 22px 60px rgba(0,0,0,.22);display:grid;gap:10px;text-align:left}
 .focus-panel[hidden]{display:none}
 .focus-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;font-weight:600}
+.focus-tag{display:inline-flex;align-items:center;gap:6px}
+.focus-tag i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.focus-fab.rest .focus-tag i{background:var(--ok)}
+.focus-fab.away .focus-tag i{background:var(--warn,var(--muted))}
 .focus-x{display:grid;place-items:center;width:30px;height:30px;margin:-4px -6px -4px 0;padding:0;border:0;border-radius:50%;background:var(--btn2);color:var(--ink);cursor:pointer;font:inherit}
 .focus-x svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-.focus-big{font-size:40px;font-weight:600;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.focus-big{font-size:44px;font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.focus-bar{height:6px;border-radius:99px;background:var(--track);overflow:hidden}
+.focus-bar span{display:block;height:100%;border-radius:inherit;background:var(--accent)}
+.focus-fab.rest .focus-bar span{background:var(--ok)}
 .focus-panel p{margin:0;font-size:13.5px;line-height:1.45;color:var(--muted)}
 .focus-panel p b{color:var(--ink);font-weight:600}
-.focus-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.focus-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:2px}
 .focus-acts button{min-height:38px;padding:0 16px;border:0;border-radius:980px;background:var(--btn2);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .focus-acts button.main{background:var(--accent);color:var(--on-accent)}
+.focus-acts button.link{min-height:30px;padding:0 4px;background:none;color:var(--muted);font-size:12.5px;font-weight:500}
 .focus-acts button:focus-visible,.focus-x:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-@media (hover:hover){.focus-acts button:hover{filter:brightness(.96)}}
-@media (prefers-reduced-motion:no-preference){.focus-btn{transition:transform .15s ease,box-shadow .2s ease}.focus-btn:active{transform:scale(.94)}.focus-ring .arc{transition:stroke-dashoffset .9s linear}.focus-panel{animation:focusIn .18s ease both}@keyframes focusIn{from{opacity:0;transform:translateY(6px) scale(.98)}}}
-@media (max-width:640px){html.focus-on .toasts{bottom:calc(var(--focus-top,140px) + 10px)}}
-html.focus-open .toasts{bottom:calc(var(--focus-top,140px) + 10px)}
+@media (hover:hover){.focus-acts button:hover{filter:brightness(.96)}.focus-acts button.link:hover{color:var(--ink)}}
+@media (prefers-reduced-motion:no-preference){.focus-btn{transition:transform .15s ease,box-shadow .2s ease}.focus-btn:active{transform:scale(.95)}.focus-ring .arc{transition:stroke-dashoffset .9s linear}.focus-bar span{transition:width .9s linear}
+  .focus-panel{animation:focusIn .18s ease both}@keyframes focusIn{from{opacity:0;transform:translateY(6px) scale(.98)}}}
+@media (max-width:640px){html.focus-on:not(.focus-up) .toasts{bottom:calc(var(--focus-top,140px) + 10px)}}
+html.focus-open:not(.focus-up) .toasts{bottom:calc(var(--focus-top,140px) + 10px)}
 @media print{.focus-fab{display:none}}`;
   const ICON = '<svg class="focus-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M10 2.5h4M18.5 6.5l1.5-1.5"/></svg>';
   const X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  const btnEl = () => el.querySelector('.focus-btn');
   function build() {
     const style = document.createElement('style');
     style.textContent = CSS;
@@ -320,29 +349,106 @@ html.focus-open .toasts{bottom:calc(var(--focus-top,140px) + 10px)}
     el = document.createElement('div');
     el.className = 'focus-fab idle'; el.id = 'focusFab'; el.hidden = true;
     el.innerHTML = `<button class="focus-btn" type="button" aria-controls="focusPanel" aria-expanded="false">
-        <svg class="focus-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="tr" cx="28" cy="28" r="25"/><circle class="arc" cx="28" cy="28" r="25" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
-        ${ICON}<span class="focus-num" aria-hidden="true"></span></button>
+        <svg class="focus-ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="tr" cx="32" cy="32" r="28"/><circle class="arc" cx="32" cy="32" r="28" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg>
+        ${ICON}<span class="focus-txt" aria-hidden="true"><span class="focus-num"></span><span class="focus-sub"></span></span></button>
       <div class="focus-panel" id="focusPanel" role="dialog" aria-label="Фокус-блок" hidden></div>`;
-    /* место в конце страницы: её последние кнопки прокручиваются выше кружка, он их не закрывает */
+    /* место в конце страницы: её последние кнопки прокручиваются выше кружка, он их не закрывает (кружок внизу) */
     const space = document.createElement('div');
     space.className = 'focus-space'; space.setAttribute('aria-hidden', 'true');
     document.body.append(space, el);
     /* нижняя панель разделов появилась или пропала (другой экран, поворот) — кружок сразу над ней */
     const dock = document.querySelector('.dock');
     if (dock && window.ResizeObserver) new ResizeObserver(() => paint()).observe(dock);
-    el.querySelector('.focus-btn').addEventListener('click', () => {
+    const btn = btnEl();
+    btn.addEventListener('click', () => {
+      if (dragged) { dragged = false; return; }  // это было перетаскивание, а не нажатие
       if (current() || restLeft(Date.now()) > 0) { panel = !panel; asking = false; paint(true); }
       else start();
     });
+    btn.addEventListener('pointerdown', dragStart);
+    btn.addEventListener('pointermove', dragMove);
+    btn.addEventListener('pointerup', dragEnd);
+    btn.addEventListener('pointercancel', dragEnd);
     el.querySelector('.focus-panel').addEventListener('click', e => {
       const a = e.target.closest('[data-focus]')?.dataset.focus;
-      if (a === 'close') { panel = false; asking = false; paint(true); el.querySelector('.focus-btn').focus(); }
+      if (a === 'close') { panel = false; asking = false; paint(true); btn.focus(); }
       else if (a === 'stop') { asking = true; paint(true); el.querySelector('[data-focus="keep"]')?.focus(); }
       else if (a === 'keep') { asking = false; paint(true); }
       else if (a === 'stop-yes') stop();
       else if (a === 'start') start();
+      else if (a === 'home') { movePos(HOME); paint(true); btn.focus(); }
     });
   }
+
+  /* ---------- место кружка: перетаскивается и прилипает к левому или правому краю ----------
+     Хранится в настройках аккаунта (/api/prefs, ключ fab: {side: 'left' | 'right', y: доля высоты окна для центра кружка}),
+     в localStorage — только копия для мгновенной отрисовки и пометка «ещё не отправлено». По умолчанию — справа внизу. */
+  const HOME = { side: 'right', y: 1 };
+  let pos = HOME, posDirty = false, drag = null, dragged = false;
+  const posKey = () => 'stepl_focus_ui:' + (user || 'local');
+  const cleanPos = v => (obj(v) && (v.side === 'left' || v.side === 'right') && typeof v.y === 'number' && v.y >= 0 && v.y <= 1
+    ? { side: v.side, y: Math.round(v.y * 1000) / 1000 } : null);
+  const samePos = (a, b) => a.side === b.side && a.y === b.y;
+  function readPos() {
+    let raw = null;
+    try { raw = JSON.parse(localStorage.getItem(posKey())); } catch (e) { /* копии нет — место по умолчанию */ }
+    pos = cleanPos(raw?.fab) || HOME; posDirty = !!(raw?.dirty && cleanPos(raw?.fab));
+  }
+  function writePos() { try { localStorage.setItem(posKey(), JSON.stringify({ fab: pos, dirty: posDirty })); } catch (e) { /* копия не записалась — место уйдёт в базу */ } }
+  function movePos(p) { pos = p; posDirty = true; writePos(); syncPos(); }
+  let posBusy = false;
+  async function syncPos() {
+    if (!cfg?.online() || posBusy) return;
+    posBusy = true;
+    try {
+      if (posDirty) {
+        const sent = pos, r = await cfg.api('/api/prefs', { method: 'PUT', body: { prefs: { fab: sent } } });
+        if (r?.status === 200 && samePos(pos, sent)) { posDirty = false; writePos(); }
+      } else {
+        const r = await cfg.api('/api/prefs'), got = r?.status === 200 ? cleanPos(r.data?.prefs?.fab) : null;
+        if (got && !posDirty && !samePos(got, pos)) { pos = got; writePos(); paint(); }
+      }
+    } catch (e) { /* нет связи — в следующий раз */ } finally { posBusy = false; }
+  }
+  function dragStart(e) {
+    if (e.button !== 0 || !e.isPrimary) return;
+    const b = btnEl().getBoundingClientRect();
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, l: b.left, t: b.top, on: false };
+  }
+  function dragMove(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.on) {
+      if (Math.hypot(dx, dy) < 6) return;  // меньше — это нажатие, а не перетаскивание
+      drag.on = true; panel = false; asking = false; paint(true);
+      try { btnEl().setPointerCapture(e.pointerId); } catch (err) { /* без захвата — по событиям на кнопке */ }
+      el.classList.add('drag');
+    }
+    e.preventDefault();
+    const size = btnEl().offsetWidth;
+    const l = Math.min(innerWidth - size - 4, Math.max(4, drag.l + dx)), t = Math.min(innerHeight - size - 4, Math.max(4, drag.t + dy));
+    Object.assign(el.style, { left: `${l}px`, top: `${t}px`, right: 'auto', bottom: 'auto' });
+  }
+  function dragEnd(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const on = drag.on;
+    drag = null;
+    if (!on) return;
+    dragged = true; setTimeout(() => { dragged = false; }, 400);  // после перетаскивания нажатие не считается
+    const before = btnEl().getBoundingClientRect(), cx = before.left + before.width / 2, cy = before.top + before.height / 2;
+    el.classList.remove('drag');
+    movePos({ side: cx < innerWidth / 2 ? 'left' : 'right', y: Math.round(Math.min(1, Math.max(0, cy / innerHeight)) * 1000) / 1000 });
+    paint();
+    /* к краю — плавно: кружок сдвигается с места, где его отпустили */
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const after = btnEl().getBoundingClientRect();
+      el.style.transition = 'none'; el.style.transform = `translate(${before.left - after.left}px,${before.top - after.top}px)`;
+      el.getBoundingClientRect();
+      el.style.transition = 'transform .3s cubic-bezier(.2,.8,.2,1)'; el.style.transform = '';
+      setTimeout(() => { el.style.transition = ''; }, 320);
+    }
+  }
+
   /* сегодня: блоки, минуты, сорванные */
   function stats(d) {
     const l = doc.days[d] || [], done = l.filter(b => b.r === 'done');
@@ -353,59 +459,74 @@ html.focus-open .toasts{bottom:calc(var(--focus-top,140px) + 10px)}
     if (!s.done && !s.broken) return '';
     return `<p>Сегодня ${s.done} ${plural(s.done, 'блок', 'блока', 'блоков')}${s.done ? ` · ${hm(s.minutes)}` : ''}${s.broken ? ` · сорвано ${s.broken}` : ''}</p>`;
   }
+  const homeBtn = () => (samePos(pos, HOME) ? '' : '<button class="link" type="button" data-focus="home">Кружок — в правый нижний угол</button>');
   function panelHtml(cur, rest, now) {
-    const head = t => `<div class="focus-head"><span>${t}</span><button class="focus-x" type="button" data-focus="close" aria-label="Закрыть">${X}</button></div>`;
+    const head = t => `<div class="focus-head"><span class="focus-tag"><i aria-hidden="true"></i>${t}</span><button class="focus-x" type="button" data-focus="close" aria-label="Закрыть">${X}</button></div>`;
     if (cur) {
       const b = cur[1], m = Math.round(studied(b, now) / 60);
       if (asking) return `${head('Остановить блок?')}<p>Блок не засчитается${m ? `, а изученные <b>${m} мин</b> останутся во времени на сайте` : ''}.</p>
         <div class="focus-acts"><button class="main" type="button" data-focus="keep">Продолжить</button><button type="button" data-focus="stop-yes">Остановить</button></div>`;
       return `${head('Фокус-блок')}<div class="focus-big" data-focus-left>${mmss(b.m * 60 - studied(b, now))}</div>
+        <div class="focus-bar" aria-hidden="true"><span data-focus-bar style="width:${(100 * studied(b, now) / (b.m * 60)).toFixed(1)}%"></span></div>
         <p>Осталось из ${b.m} мин. Уход с сайта больше чем на минуту сорвёт блок; Stepik и материалы по ссылкам сайта — можно.</p>${todayLine()}
-        <div class="focus-acts"><button type="button" data-focus="stop">Остановить</button></div>`;
+        <div class="focus-acts"><button type="button" data-focus="stop">Остановить</button>${homeBtn()}</div>`;
     }
-    if (rest) return `${head('Отдых')}<div class="focus-big" data-focus-left>${mmss(rest)}</div><p>Блок засчитан — отойди от экрана.</p>${todayLine()}
-      <div class="focus-acts"><button class="main" type="button" data-focus="start">Начать блок сейчас</button></div>`;
+    if (rest) return `${head('Отдых')}<div class="focus-big" data-focus-left>${mmss(rest)}</div>
+      <div class="focus-bar" aria-hidden="true"><span data-focus-bar style="width:${(100 * (1 - rest / (REST * 60))).toFixed(1)}%"></span></div>
+      <p>Блок засчитан — отойди от экрана.</p>${todayLine()}
+      <div class="focus-acts"><button class="main" type="button" data-focus="start">Начать блок сейчас</button>${homeBtn()}</div>`;
     return '';
   }
-  /* над нижней панелью разделов (телефон), если она видна; сообщения страницы — над кружком на узком экране
-     и над открытой панелью на любом (--focus-top: от низа окна до верха кружка с панелью) */
-  function lift() {
+  /* Где кружок: у своего края, на своей высоте, но не на шапке (.hud) и не на нижней панели разделов (.dock).
+     В верхней половине окна панель открывается под ним, а сообщения страницы не поднимаются (html.focus-up);
+     в нижней — над ним, и сообщения поднимаются над кружком (--focus-top: от низа окна до верха кружка с панелью). */
+  function place() {
+    const root = document.documentElement, btn = btnEl(), size = btn.offsetHeight || 64;
+    if (drag?.on) return;  // пока тянут — кружок там, где палец
     const dock = document.querySelector('.dock'), css = dock && getComputedStyle(dock);
-    const h = css && css.display !== 'none' && css.position === 'fixed' ? dock.getBoundingClientRect().height : 0;
-    const bottom = h ? `${Math.round(h + 14)}px` : '';
-    if (el.style.bottom !== bottom) el.style.bottom = bottom;
-    const top = `${Math.round(innerHeight - el.getBoundingClientRect().top)}px`;
-    const root = document.documentElement;
-    if (root.style.getPropertyValue('--focus-top') !== top) root.style.setProperty('--focus-top', top);
+    const dockH = css && css.display !== 'none' && css.position === 'fixed' ? dock.getBoundingClientRect().height : 0;
+    const hud = document.querySelector('.hud'), hudB = hud ? hud.getBoundingClientRect().bottom : 0;
+    const maxTop = innerHeight - (dockH ? dockH + 14 : 20) - size, minTop = Math.min(Math.max(12, hudB + 10), maxTop);
+    const top = Math.round(Math.min(maxTop, Math.max(minTop, pos.y * innerHeight - size / 2)));
+    const up = top + size / 2 < innerHeight / 2;
+    el.classList.toggle('left', pos.side === 'left');
+    el.classList.toggle('up', up);
+    el.style.left = ''; el.style.right = '';
+    if (up) { el.style.top = `${top}px`; el.style.bottom = 'auto'; } else { el.style.top = 'auto'; el.style.bottom = `${Math.round(innerHeight - top - size)}px`; }
+    if (root.classList.contains('focus-up') !== up) root.classList.toggle('focus-up', up);
+    const ftop = `${Math.round(innerHeight - el.getBoundingClientRect().top)}px`;
+    if (root.style.getPropertyValue('--focus-top') !== ftop) root.style.setProperty('--focus-top', ftop);
     if (root.classList.contains('focus-open') !== panel) root.classList.toggle('focus-open', panel);
   }
   function paint(full = false) {
     if (!el || !cfg) return;
     const on = !!cfg.active();
     if (el.hidden === on) { el.hidden = !on; document.documentElement.classList.toggle('focus-on', on); }
-    if (!on) { document.documentElement.classList.remove('focus-open'); return; }
+    if (!on) { document.documentElement.classList.remove('focus-open', 'focus-up'); return; }
     const now = Date.now(), cur = current(), rest = cur ? 0 : restLeft(now);
     if (!cur && !rest && panel) { panel = false; asking = false; full = true; }
-    const state = cur ? 'run' : rest ? 'rest' : 'idle';
+    const state = cur ? 'run' : rest ? 'rest' : 'idle', away = !!(cur && (cur[1].w || !here));
     const left = cur ? cur[1].m * 60 - studied(cur[1], now) : rest;
-    const share = cur ? studied(cur[1], now) / (cur[1].m * 60) : rest ? rest / (REST * 60) : 0;
-    const cls = `focus-fab ${state}${cur && (cur[1].w || !here) ? ' away' : ''}`;
+    const remain = cur ? left / (cur[1].m * 60) : rest ? rest / (REST * 60) : 0;  // кольцо — сколько осталось: тает к нулю
+    const cls = `focus-fab ${state}${away ? ' away' : ''}${pos.side === 'left' ? ' left' : ''}${el.classList.contains('up') ? ' up' : ''}${el.classList.contains('drag') ? ' drag' : ''}`;
     if (el.className !== cls) el.className = cls;
     el.querySelector('.focus-num').textContent = state === 'idle' ? '' : mmss(left);
-    el.querySelector('.arc').setAttribute('stroke-dashoffset', String(Math.round((1 - share) * 1000) / 10));
-    const btn = el.querySelector('.focus-btn');
+    el.querySelector('.focus-sub').textContent = state === 'idle' ? `${MIN} мин` : state === 'rest' ? 'отдых' : away ? 'пауза' : 'фокус';
+    el.querySelector('.arc').setAttribute('stroke-dashoffset', String(Math.round((1 - remain) * 1000) / 10));
+    const btn = btnEl();
     const label = cur ? `Фокус-блок: осталось ${mmss(left)}` : rest ? `Отдых: осталось ${mmss(rest)}` : `Начать фокус-блок на ${MIN} минут`;
-    if (btn.getAttribute('aria-label') !== label) { btn.setAttribute('aria-label', label); btn.title = cur || rest ? label : `Фокус-блок · ${MIN} мин`; }
+    if (btn.getAttribute('aria-label') !== label) { btn.setAttribute('aria-label', label); btn.title = `${cur || rest ? label : `Фокус-блок · ${MIN} мин`}. Кружок можно перетащить`; }
     btn.setAttribute('aria-expanded', String(panel));
-    const box = el.querySelector('.focus-panel'), key2 = `${panel}|${state}|${asking}|${cur?.[1].s || ''}|${stats(today()).done}|${stats(today()).broken}`;
+    const box = el.querySelector('.focus-panel'), key2 = `${panel}|${state}|${asking}|${cur?.[1].s || ''}|${stats(today()).done}|${stats(today()).broken}|${pos.side}${pos.y}`;
     if (full || key2 !== painted) {
       painted = key2; box.hidden = !panel;
       box.innerHTML = panel ? panelHtml(cur, rest, now) : '';
     } else if (panel) {
-      const big = box.querySelector('[data-focus-left]');
+      const big = box.querySelector('[data-focus-left]'), bar = box.querySelector('[data-focus-bar]');
       if (big) big.textContent = mmss(left);
+      if (bar) bar.style.width = `${(100 * (1 - remain)).toFixed(1)}%`;
     }
-    lift();
+    place();
   }
 
   /* ---------- события ---------- */
@@ -420,12 +541,12 @@ html.focus-open .toasts{bottom:calc(var(--focus-top,140px) + 10px)}
   function listen() {
     document.addEventListener('visibilitychange', () => {
       if (!cfg?.active()) return;
-      if (visible()) { if (document.hasFocus()) back(); pull(); } else leave();
+      if (visible()) { if (document.hasFocus()) back(); pull(); syncPos(); } else leave();
     });
     window.addEventListener('blur', () => { if (cfg?.active()) leave(); });
     window.addEventListener('focus', () => { if (cfg?.active() && visible()) back(); });
     window.addEventListener('pagehide', () => { if (cfg?.active()) leave(); });
-    window.addEventListener('online', () => push());
+    window.addEventListener('online', () => { push(); syncPos(); });
     window.addEventListener('storage', e => {
       if (e.key !== key || !cfg) return;
       const before = JSON.stringify(current()?.[1].r || '') + JSON.stringify(stats(today()));
