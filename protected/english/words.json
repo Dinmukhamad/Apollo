@@ -1071,6 +1071,2483 @@
         ["day off", "выходной (день)", "Saturday is my day off.", "Суббота — мой выходной."],
         ["half past", "половина (… часа)", "The meeting is at half past ten.", "Встреча в половине одиннадцатого."]
       ]
+    },
+    {
+      "id": "w8d1",
+      "day": "w8d1",
+      "title": "Урок 22 · летний отпуск",
+      "words": [
+        ["plan", "план; планировать", "So, Anna, what's the plan for the show?", "Итак, Анна, какой у передачи план?"],
+        [
+          "subject",
+          "тема",
+          "That will be a great subject for my new work assignment.",
+          "Это будет отличная тема для моего нового задания на работе."
+        ],
+        [
+          "assignment",
+          "задание",
+          "My new work assignment is a children's show.",
+          "Моё новое задание на работе — детская передача."
+        ],
+        [
+          "during",
+          "во время",
+          "I can teach what families in the U.S. do during summer vacation.",
+          "Я могу рассказать, что делают семьи в США во время летнего отпуска."
+        ],
+        ["for now", "пока, на данный момент", "For now, we'll call it “The Show.”", "Пока назовём её «Передача»."],
+        [
+          "introduce",
+          "представлять; знакомить",
+          "First, we're going to introduce the subject.",
+          "Сначала мы представим тему."
+        ],
+        [
+          "picture",
+          "картинка; фотография",
+          "Then we can show pictures and video.",
+          "Потом можно показать фотографии и видео."
+        ],
+        ["finally", "наконец; в конце", "Finally, we can read the questions.", "И в конце мы можем прочитать вопросы."],
+        [
+          "camping",
+          "поход с палатками; кемпинг",
+          "When you go camping, you cook, sleep and play outdoors!",
+          "В походе ты готовишь, спишь и играешь на природе!"
+        ],
+        [
+          "hiking",
+          "пеший поход, долгая прогулка на природе",
+          "When I go camping, I like to go hiking and fishing.",
+          "В походе я люблю долгие прогулки и рыбалку."
+        ],
+        ["fishing", "рыбалка", "We go fishing every summer.", "Каждое лето мы ездим на рыбалку."],
+        [
+          "amusement park",
+          "парк развлечений",
+          "At an amusement park, you go on rides and eat lots of fun food!",
+          "В парке развлечений катаешься на аттракционах и ешь много всякой вкуснятины!"
+        ],
+        [
+          "roller coaster",
+          "американские горки",
+          "I love cotton candy and roller coasters!",
+          "Обожаю сахарную вату и американские горки!"
+        ],
+        [
+          "leave",
+          "уезжать; уходить",
+          "I'm going to leave work early on Friday.",
+          "В пятницу я уйду с работы пораньше."
+        ],
+        [
+          "immediately",
+          "немедленно, сразу",
+          "I want to leave Washington, D.C. immediately and go to the beach!",
+          "Хочу немедленно уехать из Вашингтона на пляж!"
+        ]
+      ]
+    },
+    {
+      "id": "w8d2",
+      "day": "w8d2",
+      "title": "Урок 23 · обед у фудтраков",
+      "words": [
+        ["food truck", "фудтрак, кафе на колёсах", "We are eating at food trucks!", "Мы обедаем у фудтраков!"],
+        ["restaurant", "ресторан", "We're not eating at a restaurant.", "Мы едим не в ресторане."],
+        [
+          "noon",
+          "полдень",
+          "We are meeting Ms. Weaver for lunch at noon.",
+          "Мы встречаемся с Ms. Weaver за обедом в полдень."
+        ],
+        ["hour", "час", "I only have an hour for lunch.", "На обед у меня только час."],
+        ["only", "только", "I only have ten dollars.", "У меня только десять долларов."],
+        ["dish", "блюдо", "Jonathan, you will buy the first dish.", "Джонатан, ты купишь первое блюдо."],
+        ["pick", "выбирать", "Anna, you pick the second country.", "Анна, ты выбираешь вторую страну."],
+        ["chicken", "курица", "I want chicken.", "Я хочу курицу."],
+        [
+          "over there",
+          "вон там",
+          "The food truck over there has great chicken.",
+          "Вон в том фудтраке отличная курица."
+        ],
+        ["beef", "говядина", "Okay, I'll have the beef then.", "Ладно, тогда мне говядину."],
+        ["be out of", "закончиться (о еде, товаре)", "We're out of chicken.", "У нас закончилась курица."],
+        ["cost", "стоить", "The dish costs five dollars.", "Блюдо стоит пять долларов."],
+        ["delicious", "очень вкусный", "The Peruvian chicken is delicious!", "Перуанская курица очень вкусная!"],
+        ["dessert", "десерт", "We can buy dessert!", "Можно купить десерт!"],
+        ["be back", "вернуться", "I'll be back in 15 minutes.", "Я вернусь через 15 минут."]
+      ]
+    },
+    {
+      "id": "w8d3",
+      "day": "w8d3",
+      "title": "Урок 24 · день на фестивале",
+      "words": [
+        [
+          "amazing",
+          "потрясающий, удивительный",
+          "Yesterday was the most amazing day.",
+          "Вчера был самый потрясающий день."
+        ],
+        ["dear", "дорогой (в начале письма)", "Dear Penelope, how are you?", "Дорогая Пенелопа, как ты?"],
+        ["life", "жизнь", "I love my new life in Washington, D.C.", "Я люблю свою новую жизнь в Вашингтоне."],
+        ["interesting", "интересный", "Life in Washington, D.C. is interesting.", "Жизнь в Вашингтоне интересная."],
+        ["something", "что-то, кое-что", "I see something new every day.", "Я каждый день вижу что-то новое."],
+        [
+          "back home",
+          "дома, на родине (там, откуда ты родом)",
+          "I want to tell my friend back home about it.",
+          "Хочу рассказать об этом подруге — там, дома."
+        ],
+        ["festival", "фестиваль", "It was a festival — a big festival!", "Это был фестиваль — большой фестиваль!"],
+        [
+          "every year",
+          "каждый год",
+          "Every year the festival shows different cultures.",
+          "Каждый год фестиваль показывает разные культуры."
+        ],
+        [
+          "culture",
+          "культура",
+          "This year one of the cultures was the Basque culture.",
+          "В этом году одной из культур была баскская."
+        ],
+        [
+          "traditional",
+          "традиционный",
+          "At the festival, I danced a traditional Basque dance!",
+          "На фестивале я танцевала традиционный баскский танец!"
+        ],
+        ["a kind of", "что-то вроде; вид, разновидность", "It's a kind of handball.", "Это что-то вроде гандбола."],
+        ["whole", "весь, целый", "The whole day was a lot of fun!", "Весь день было очень весело!"],
+        ["saw", "увидел, видел (прошедшее от see)", "Then, I saw something!", "Потом я кое-что увидела!"],
+        [
+          "went",
+          "пошёл, поехал, ходил (прошедшее от go)",
+          "On Saturday we went to the beach.",
+          "В субботу мы ездили на пляж."
+        ],
+        [
+          "had",
+          "было (у меня), имел; ел (прошедшее от have)",
+          "I had a great weekend.",
+          "У меня были отличные выходные."
+        ]
+      ]
+    },
+    {
+      "id": "w8-plans",
+      "title": "Планы и отпуск",
+      "words": [
+        ["vacation", "отпуск; каникулы", "Are you going on vacation this summer?", "Ты едешь в отпуск этим летом?"],
+        [
+          "trip",
+          "поездка, путешествие",
+          "Ms. Weaver says we're going on a trip around the world.",
+          "Ms. Weaver говорит, что мы едем в кругосветное путешествие."
+        ],
+        [
+          "beach",
+          "пляж",
+          "One of the most popular vacations is going to the beach!",
+          "Один из самых популярных видов отдыха — поездка на пляж!"
+        ],
+        ["mountains", "горы", "We're going to go hiking in the mountains.", "Мы пойдём в поход в горы."],
+        [
+          "ocean",
+          "океан",
+          "When I see that blue ocean, I want to go to the beach!",
+          "Когда я вижу этот синий океан, мне хочется на пляж!"
+        ],
+        ["lake", "озеро", "We stayed in a small house by the lake.", "Мы жили в маленьком домике у озера."],
+        [
+          "pack",
+          "собирать вещи (в дорогу)",
+          "I need to pack my bag tonight.",
+          "Мне нужно сегодня вечером собрать сумку."
+        ],
+        [
+          "stay",
+          "остановиться, пожить (в отеле, у друзей); оставаться",
+          "We're going to stay at a hotel near the beach.",
+          "Мы остановимся в отеле у пляжа."
+        ],
+        [
+          "abroad",
+          "за границей; за границу",
+          "I want to travel abroad next year.",
+          "В следующем году я хочу поехать за границу."
+        ],
+        [
+          "travel",
+          "путешествовать, ездить",
+          "In Washington, D.C., you can travel around the world with food trucks!",
+          "В Вашингтоне можно объехать весь мир — у фудтраков!"
+        ],
+        ["sea", "море", "Next summer we're going to stay by the sea.", "Следующим летом мы будем жить у моря."],
+        [
+          "sightseeing",
+          "осмотр достопримечательностей",
+          "We want to go sightseeing in New York.",
+          "Мы хотим посмотреть достопримечательности Нью-Йорка."
+        ],
+        ["souvenir", "сувенир", "I want to buy a souvenir for my mom.", "Я хочу купить маме сувенир."],
+        ["suitcase", "чемодан", "My suitcase is too heavy.", "Мой чемодан слишком тяжёлый."],
+        ["swim", "плавать", "I want to swim in the ocean.", "Хочу поплавать в океане."]
+      ]
+    },
+    {
+      "id": "w9d1",
+      "day": "w9d1",
+      "title": "Урок 25 · осторожно!",
+      "words": [
+        ["watch out", "осторожно!; берегись!", "Hey! Watch out!", "Эй! Осторожно!"],
+        ["careful", "осторожный; внимательный", "You should be more careful.", "Тебе надо быть внимательнее."],
+        ["memorial", "мемориал", "This is the Jefferson Memorial.", "Это мемориал Джефферсона."],
+        ["got it", "понял; ясно", "Got it. Catch Americana.", "Понятно. Catch Americana."],
+        ["game", "игра", "But this game is really fun.", "Но эта игра правда классная."],
+        ["what kind of", "что за; какой (вид, тип)", "What kind of game?", "Что за игра?"],
+        [
+          "thing",
+          "вещь; штука",
+          "You have to find things that aren't really there.",
+          "Нужно находить вещи, которых на самом деле нет."
+        ],
+        [
+          "symbol",
+          "символ",
+          "When you find an American symbol, you win points.",
+          "Когда находишь американский символ, получаешь очки."
+        ],
+        ["points", "очки (в игре); баллы", "That is 100 points!", "Это целых 100 очков!"],
+        [
+          "lifetime",
+          "жизнь (вся); за всю жизнь",
+          "In his lifetime, Thomas Jefferson wrote about 19,000 letters!",
+          "За свою жизнь Томас Джефферсон написал около 19 000 писем!"
+        ],
+        ["catch", "ловить; поймать", "Here are the symbols that I caught.", "Вот символы, которые я поймал."],
+        [
+          "app",
+          "приложение (в телефоне)",
+          "You ought to buy the app right now.",
+          "Тебе стоит купить это приложение прямо сейчас."
+        ],
+        ["good luck", "удачи!", "Thanks! Good luck!", "Спасибо! Удачи!"],
+        ["flag", "флаг", "It's an American flag!", "Это американский флаг!"],
+        [
+          "sign",
+          "подписывать; подписать",
+          "Thomas Jefferson signed the Declaration of Independence.",
+          "Томас Джефферсон подписал Декларацию независимости."
+        ]
+      ]
+    },
+    {
+      "id": "w9d2",
+      "day": "w9d2",
+      "title": "Урок 26 · охота за символами",
+      "words": [
+        ["look out", "берегись!; осторожно!", "Hey! Look out!", "Эй! Берегись!"],
+        ["another", "ещё один; другой", "I won another 40 points!", "Я выиграла ещё 40 очков!"],
+        [
+          "fly",
+          "летать; лететь",
+          "Franklin Roosevelt was the first to fly in a plane as president!",
+          "Франклин Рузвельт первым из президентов летал на самолёте!"
+        ],
+        ["plane", "самолёт", "We went to Chicago by plane.", "Мы летали в Чикаго на самолёте."],
+        ["statue", "статуя", "I found it! The Statue of Liberty!", "Нашла! Статуя Свободы!"],
+        ["wrestler", "борец", "Abraham Lincoln was a great wrestler!", "Авраам Линкольн был отличным борцом!"],
+        ["freedom", "свобода", "Lincoln wanted freedom for all people.", "Линкольн хотел свободы для всех людей."],
+        [
+          "work well",
+          "хорошо подходить; хорошо работать",
+          "So, the Statue of Liberty works well.",
+          "Так что Статуя Свободы тут хорошо подходит."
+        ],
+        ["time to", "пора (что-то делать)", "Time to find the next symbol.", "Пора искать следующий символ."],
+        ["that's okay", "ничего страшного; всё нормально", "— Sorry. — That's okay.", "— Извини. — Ничего страшного."],
+        ["I guess so", "наверное; похоже, что так", "Yeah, I guess so.", "Ну да, наверное."],
+        ["me too", "я тоже", "Me too. But did you find the bald eagle?", "Я тоже. А белоголового орлана ты нашла?"],
+        ["tree", "дерево", "Anna, look out for that tree!", "Анна, осторожно, дерево!"],
+        ["give", "давать; дать", "Please give me my Fun Fact.", "Пожалуйста, дай мне мой интересный факт."],
+        ["ought to", "следует; стоит (= should)", "But I ought to be more careful.", "Но мне стоит быть осторожнее."]
+      ]
+    },
+    {
+      "id": "w9d3",
+      "day": "w9d3",
+      "title": "Урок 27 · не могу прийти",
+      "words": [
+        ["sick", "больной; заболевший", "I do not feel well. I think I'm sick.", "Мне нехорошо. Кажется, я заболела."],
+        ["what's wrong", "что случилось?; что не так?", "Why not? What is wrong?", "Почему? Что случилось?"],
+        ["fine", "хорошо; нормально", "Well, yesterday I felt fine.", "Ну, вчера я чувствовала себя нормально."],
+        [
+          "paint",
+          "рисовать (красками); красить",
+          "In the morning, I painted for hours.",
+          "Утром я несколько часов рисовала."
+        ],
+        ["wood", "дрова; древесина", "In the afternoon, I cut wood.", "Днём я колола дрова."],
+        [
+          "build",
+          "строить; (build a fire) развести огонь",
+          "They built a new school on our street.",
+          "На нашей улице построили новую школу."
+        ],
+        ["fire", "огонь; костёр", "Then, I built a fire.", "Потом я развела огонь."],
+        ["what do you mean", "что ты имеешь в виду?", "Anna, what do you mean?", "Анна, что ты имеешь в виду?"],
+        ["sorry to hear that", "жаль это слышать; сочувствую", "I'm sorry to hear that.", "Жаль это слышать."],
+        ["last week", "на прошлой неделе", "I was sick last week, too.", "Я тоже болела на прошлой неделе."],
+        ["drink", "пить", "I slept a lot and I drank a lot of water.", "Я много спала и пила много воды."],
+        ["water", "вода", "I want you to drink lots of water.", "Я хочу, чтобы ты пила много воды."],
+        ["call back", "перезвонить", "Call me back in a couple of days.", "Перезвони мне через пару дней."],
+        [
+          "anything",
+          "что-нибудь; (с not) ничего",
+          "The doctor didn't say anything about movies.",
+          "Врач ничего не говорил про фильмы."
+        ]
+      ]
+    },
+    {
+      "id": "w9-incidents",
+      "title": "Происшествия и оправдания",
+      "words": [
+        [
+          "accident",
+          "авария; несчастный случай",
+          "There was an accident on the highway, so I was late.",
+          "На шоссе была авария, поэтому я опоздал."
+        ],
+        ["fall down", "упасть", "I fell down on the stairs.", "Я упал на лестнице."],
+        ["slip", "поскользнуться", "I slipped on the ice.", "Я поскользнулся на льду."],
+        ["hurt", "ушибить; поранить; болеть", "I fell and hurt my hand.", "Я упал и ушиб руку."],
+        [
+          "emergency",
+          "срочный случай; ЧП",
+          "Sorry, I had a family emergency.",
+          "Извините, у меня были срочные семейные дела."
+        ],
+        ["ambulance", "скорая помощь (машина)", "Call an ambulance!", "Вызовите скорую!"],
+        ["miss", "пропустить; не успеть (на транспорт)", "I missed the bus.", "Я не успел на автобус."],
+        ["excuse", "оправдание; причина", "That's not a good excuse.", "Это не очень хорошее оправдание."],
+        [
+          "absent",
+          "отсутствующий",
+          "I was absent on Monday because I was sick.",
+          "В понедельник меня не было, потому что я болел."
+        ],
+        ["run late", "опаздывать", "Sorry, I'm running late.", "Извини, я опаздываю."],
+        [
+          "make up",
+          "наверстать; отработать (пропущенное)",
+          "Can I make up the work I missed?",
+          "Можно мне отработать то, что я пропустил?"
+        ],
+        [
+          "drop",
+          "уронить",
+          "I dropped my phone, and now it doesn't work.",
+          "Я уронил телефон, и теперь он не работает."
+        ],
+        [
+          "bump into",
+          "налететь на; столкнуться с",
+          "I was on my phone and bumped into a man.",
+          "Я смотрел в телефон и налетел на какого-то мужчину."
+        ],
+        [
+          "traffic jam",
+          "пробка (на дороге)",
+          "Sorry I'm late. I was stuck in a traffic jam.",
+          "Извините за опоздание. Я застрял в пробке."
+        ],
+        ["oversleep", "проспать", "I overslept and missed the first class.", "Я проспал и пропустил первое занятие."]
+      ]
+    },
+    {
+      "id": "w10d1",
+      "day": "w10d1",
+      "title": "Урок 28 · экзамен по вождению",
+      "words": [
+        ["driver's license", "водительские права", "This is my driver's license!", "Это мои водительские права!"],
+        ["driving test", "экзамен по вождению", "I passed my driving test!", "Я сдала экзамен по вождению!"],
+        ["rent", "арендовать; взять напрокат", "Today, I rented a car.", "Сегодня я взяла машину напрокат."],
+        [
+          "drive",
+          "водить (машину); ехать",
+          "I can drive farm equipment really well.",
+          "Я очень хорошо вожу сельхозтехнику."
+        ],
+        ["engine", "двигатель, мотор", "Listen to that engine!", "Послушайте, как работает мотор!"],
+        ["seatbelt", "ремень безопасности", "Is your seatbelt buckled?", "Ремень пристёгнут?"],
+        ["wheel", "руль; колесо", "Hands on the wheel, Anna.", "Руки на руль, Анна."],
+        ["brake", "тормоз; тормозить", "Look out for that car! Brake!", "Осторожно, машина! Тормозите!"],
+        ["almost", "почти; чуть не", "You almost hit that car!", "Вы чуть не врезались в ту машину!"],
+        ["honk", "сигналить, гудеть", "Why is everyone honking at us?", "Почему все нам сигналят?"],
+        ["afraid", "испуганный (be afraid — бояться)", "I'm sorry! I was afraid.", "Простите! Я испугался."],
+        ["police", "полиция", "That, Anna, is the police.", "Это, Анна, полиция."],
+        ["awful", "ужасный", "That sounds awful.", "Звучит ужасно."],
+        [
+          "practice",
+          "тренироваться; практика",
+          "I practiced and passed the second time!",
+          "Я потренировалась и сдала со второго раза!"
+        ],
+        [
+          "guess",
+          "угадать; думать, полагать (I guess…)",
+          "I guess we walk from here!",
+          "Похоже, отсюда пойдём пешком!"
+        ]
+      ]
+    },
+    {
+      "id": "w10d2",
+      "day": "w10d2",
+      "title": "Урок 29 · детские мечты",
+      "words": [
+        ["have a seat", "садись, присаживайся", "Hi, Anna! Have a seat.", "Привет, Анна! Присаживайся."],
+        ["outdoors", "на улице, на свежем воздухе", "Working outdoors is nice.", "Работать на свежем воздухе приятно."],
+        ["these days", "в последнее время; сейчас", "How are you these days?", "Как ты в последнее время?"],
+        ["believe", "верить", "Um-hum, I can believe that.", "Ага, охотно верю."],
+        [
+          "advertisement",
+          "реклама, рекламное объявление",
+          "That's an advertisement for Ford's Theatre.",
+          "Это реклама театра Форда."
+        ],
+        ["remind", "напоминать", "That advertisement reminds me of something.", "Эта реклама мне кое-что напоминает."],
+        ["serious", "серьёзный", "I was a tall, serious child.", "Я была высоким серьёзным ребёнком."],
+        [
+          "playground",
+          "детская площадка",
+          "At the playground the other children played silly games.",
+          "На детской площадке другие дети играли в глупые игры."
+        ],
+        ["silly", "глупый, дурацкий", "I know it's a silly childhood dream.", "Знаю, это глупая детская мечта."],
+        ["swing", "качели; качаться", "They played on the swings.", "Они качались на качелях."],
+        [
+          "president",
+          "президент",
+          "I loved to read books about U.S. presidents.",
+          "Я любила читать книги об американских президентах."
+        ],
+        ["dream", "мечта; мечтать", "Childhood dreams are really important.", "Детские мечты очень важны."],
+        ["astronaut", "астронавт, космонавт", "I wanted to be an astronaut.", "Я хотела стать космонавтом."],
+        ["outer space", "открытый космос", "I wanted to fly into outer space!", "Я хотела полететь в космос!"],
+        [
+          "come true",
+          "сбываться",
+          "Let's go make our childhood dreams come true.",
+          "Пойдём исполним наши детские мечты."
+        ]
+      ]
+    },
+    {
+      "id": "w10d3",
+      "day": "w10d3",
+      "title": "Урок 30 · рыбный рынок у реки",
+      "words": [
+        ["river", "река", "I work outside by the river.", "Я работаю на улице у реки."],
+        [
+          "market",
+          "рынок",
+          "Today, I am at an outdoor seafood market.",
+          "Сегодня я на рыбном рынке под открытым небом."
+        ],
+        [
+          "seafood",
+          "морепродукты",
+          "I can eat all the free seafood I want!",
+          "Я могу есть сколько угодно бесплатных морепродуктов!"
+        ],
+        [
+          "dinner party",
+          "званый ужин",
+          "I am here to buy some seafood for my dinner party.",
+          "Я пришла купить морепродукты для званого ужина."
+        ],
+        ["fresh", "свежий", "They have the freshest seafood in town.", "Здесь самые свежие морепродукты в городе."],
+        ["follow", "идти за; следовать", "Sure thing. Follow me.", "Конечно. Иди за мной."],
+        ["pound", "фунт (около 450 г)", "Give her a pound of shrimp!", "Дай ей фунт креветок!"],
+        ["crab", "краб", "Now I want to buy some crabs.", "Теперь я хочу купить крабов."],
+        ["dozen", "дюжина (12 штук)", "I want a dozen crabs.", "Мне дюжину крабов."],
+        [
+          "credit",
+          "кредитка; оплата картой",
+          "Cash or credit? — Credit, please.",
+          "Наличными или картой? — Картой, пожалуйста."
+        ],
+        ["grow up", "вырасти; расти", "Did you grow up on the water?", "Ты выросла у воды?"],
+        ["sail", "ходить под парусом", "You know how to sail?", "Ты умеешь ходить под парусом?"],
+        ["boat", "лодка; катер", "This afternoon I am going on a boat.", "Сегодня днём я иду кататься на лодке."],
+        ["full of surprises", "полон сюрпризов", "You are full of surprises.", "Ты полна сюрпризов."],
+        [
+          "who knew",
+          "кто бы мог подумать",
+          "Wow, Anna's a sailor! Who knew?",
+          "Ого, Анна — яхтсменка! Кто бы мог подумать?"
+        ]
+      ]
+    },
+    {
+      "id": "w10-school",
+      "title": "Школа и воспоминания",
+      "words": [
+        [
+          "childhood",
+          "детство",
+          "I had a happy childhood in a small town.",
+          "У меня было счастливое детство в маленьком городе."
+        ],
+        ["teenager", "подросток", "When I was a teenager, I played the guitar.", "Подростком я играл на гитаре."],
+        [
+          "grade",
+          "класс (год учёбы); оценка",
+          "In third grade, I had a great teacher.",
+          "В третьем классе у меня была отличная учительница."
+        ],
+        ["pass", "сдать (экзамен); пройти", "I passed the exam!", "Я сдал экзамен!"],
+        [
+          "fail",
+          "провалить, не сдать",
+          "I failed my driving test the first time.",
+          "С первого раза я провалил экзамен по вождению."
+        ],
+        ["exam", "экзамен", "We had a big math exam in May.", "В мае у нас был большой экзамен по математике."],
+        ["forget", "забывать", "I'll never forget that day.", "Я никогда не забуду тот день."],
+        [
+          "classmate",
+          "одноклассник; однокурсник",
+          "My classmate Oleg sat next to me.",
+          "Мой одноклассник Олег сидел рядом со мной."
+        ],
+        ["once", "однажды; один раз", "Once, we got lost in the forest.", "Однажды мы заблудились в лесу."],
+        [
+          "ago",
+          "назад (о времени)",
+          "About five years ago, I moved to a new city.",
+          "Примерно пять лет назад я переехал в другой город."
+        ],
+        ["congratulations", "поздравляю", "You passed? Congratulations!", "Ты сдал? Поздравляю!"],
+        ["enjoy", "получать удовольствие; нравиться", "Did you enjoy it?", "Тебе понравилось?"],
+        ["summer camp", "летний лагерь", "Every summer I went to summer camp.", "Каждое лето я ездил в летний лагерь."],
+        [
+          "memory",
+          "воспоминание; память",
+          "That trip is my best memory from school.",
+          "Та поездка — моё лучшее школьное воспоминание."
+        ],
+        [
+          "used to",
+          "раньше (делал, а теперь нет)",
+          "I used to play soccer every day.",
+          "Раньше я каждый день играл в футбол."
+        ]
+      ]
+    },
+    {
+      "id": "w11d1",
+      "day": "w11d1",
+      "title": "Урок 31 · на бейсбол",
+      "words": [
+        ["baseball", "бейсбол", "Baseball is America's sport.", "Бейсбол — главный спорт Америки."],
+        ["fan", "болельщик; фанат", "Look at all these fans!", "Посмотри, сколько болельщиков!"],
+        ["player", "игрок", "I wanted to be a baseball player.", "Я хотела стать бейсболисткой."],
+        ["faster than", "быстрее, чем", "A taxi is faster than a bus.", "На такси быстрее, чем на автобусе."],
+        ["bicycle", "велосипед (коротко — bike)", "You can use my bicycle.", "Можешь взять мой велосипед."],
+        [
+          "traffic",
+          "движение на дорогах; пробки",
+          "Right now, there is a lot of traffic.",
+          "Сейчас на дорогах пробки."
+        ],
+        ["crowd", "толпа; зрители", "The crowd cheers!", "Зрители ликуют!"],
+        [
+          "cheer",
+          "болеть за кого-то (кричать в поддержку); ликовать",
+          "We always cheer for our team.",
+          "Мы всегда болеем за нашу команду."
+        ],
+        ["hit", "удар; ударить, отбить (мяч)", "It's a hit!", "Мяч отбит!"],
+        ["home run", "хоум-ран: удар, после которого бэттер сам обегает все базы", "It's a home run!", "Это хоум-ран!"],
+        ["sold out", "распродано (о билетах)", "The tickets are sold out!", "Билеты распроданы!"],
+        ["extra", "лишний; дополнительный", "Does anyone have an extra ticket?", "Ни у кого нет лишнего билетика?"],
+        [
+          "have fun",
+          "хорошо провести время; повеселиться",
+          "Have fun at the game, Anna.",
+          "Хорошо тебе провести время на игре, Анна."
+        ],
+        [
+          "good point",
+          "верно подмечено; справедливо",
+          "Good point. But I don't have a bicycle.",
+          "Справедливо. Но у меня нет велосипеда."
+        ]
+      ]
+    },
+    {
+      "id": "w11d2",
+      "day": "w11d2",
+      "title": "Урок 32 · домик на дереве",
+      "words": [
+        ["big day", "важный день; знаменательный день", "Today is a big day.", "Сегодня важный день."],
+        [
+          "television",
+          "телевидение; телевизор (коротко — TV)",
+          "My first children's show is on television!",
+          "Моё первое детское шоу показывают по телевизору!"
+        ],
+        [
+          "treehouse",
+          "домик на дереве",
+          "Welcome to the Time Traveling Treehouse!",
+          "Добро пожаловать в домик на дереве, который путешествует во времени!"
+        ],
+        [
+          "time travel",
+          "путешествовать во времени; путешествие во времени",
+          "It can time travel!",
+          "Он умеет путешествовать во времени!"
+        ],
+        ["partner", "напарник; партнёр", "This is my partner, MINDY!", "Это моя напарница, MINDY!"],
+        ["conference room", "переговорная; конференц-зал", "They're in the conference room.", "Они в переговорной."],
+        [
+          "thanks for coming",
+          "спасибо, что пришли",
+          "Hello, everyone, and thanks for coming!",
+          "Всем привет, и спасибо, что пришли!"
+        ],
+        [
+          "all over the world",
+          "по всему миру; со всего мира",
+          "Kids from all over the world ask us questions.",
+          "Дети со всего мира задают нам вопросы."
+        ],
+        ["ski", "кататься на лыжах; лыжа", "I don't know how to ski!", "Я не умею кататься на лыжах!"],
+        ["surfing", "сёрфинг", "The ocean can teach us about surfing.", "Океан может научить нас сёрфингу."],
+        ["shark", "акула", "Will the shark eat her?", "Акула её съест?"],
+        ["yell", "кричать; орать", "Please don't yell, Anna.", "Пожалуйста, не кричи, Анна."],
+        ["forever", "навсегда", "Is Anna going to be lost forever?", "Анна что, потерялась навсегда?"],
+        [
+          "ending",
+          "концовка; конец (фильма, истории)",
+          "Please tell me the ending!",
+          "Ну расскажите, чем всё закончится!"
+        ],
+        ["oh well", "ну что ж; ну и ладно", "Oops! Oh well. I can fix that later.", "Ой! Ну ладно, поправлю потом."]
+      ]
+    },
+    {
+      "id": "w11d3",
+      "day": "w11d3",
+      "title": "Урок 33 · правила бейсбола",
+      "words": [
+        ["field", "поле (спортивное)", "This is a baseball field.", "Это бейсбольное поле."],
+        [
+          "bat",
+          "бита; отбивать мяч битой",
+          "To play baseball, you need a bat, a ball and a glove.",
+          "Для бейсбола нужны бита, мяч и перчатка."
+        ],
+        ["fielder", "полевой игрок — ловит мяч в поле", "Fielders field the ball.", "Полевые игроки ловят мяч в поле."],
+        ["glove", "перчатка", "Don't forget your glove!", "Не забудь перчатку!"],
+        [
+          "pitcher",
+          "питчер — подаёт мяч",
+          "First, the pitcher pitches the ball to the batter.",
+          "Сначала питчер подаёт мяч бэттеру."
+        ],
+        ["catcher", "кэтчер — ловит мяч за «домом»", "Catchers catch the ball.", "Кэтчеры ловят мяч."],
+        ["batter", "бэттер — отбивает мяч битой", "The batter bats the ball.", "Бэттер отбивает мяч."],
+        [
+          "runner",
+          "бегущий; игрок, который бежит по базам",
+          "Then, the runner runs to first base.",
+          "Потом бегущий бежит на первую базу."
+        ],
+        ["base", "база (в бейсболе)", "This is first base!", "Это первая база!"],
+        ["home plate", "«дом» — главная база в бейсболе", "This is home plate!", "А это «дом»!"],
+        ["inning", "иннинг — часть игры в бейсболе", "There are nine innings in a game.", "В игре девять иннингов."],
+        [
+          "each time",
+          "каждый раз (когда)",
+          "Each time a runner runs across home plate, they score a run!",
+          "Каждый раз, когда бегущий пересекает «дом», команда получает очко!"
+        ],
+        [
+          "try harder",
+          "постараться сильнее; поднажать",
+          "Please try harder, MINDY!",
+          "Пожалуйста, постарайся получше, MINDY!"
+        ],
+        ["good job", "молодец; отличная работа", "Good job! That was fast.", "Молодец! Быстро получилось."],
+        [
+          "give me a call",
+          "позвони мне; набери меня",
+          "Give me a call when you find the answer.",
+          "Позвони мне, когда найдёшь ответ."
+        ]
+      ]
+    },
+    {
+      "id": "w11-sports",
+      "title": "Спорт и игры",
+      "words": [
+        ["score", "счёт; забить (гол, очко)", "What's the score? — Three to two.", "Какой счёт? — Три — два."],
+        ["referee", "судья (в футболе, баскетболе)", "You have to listen to the referee.", "Судью нужно слушаться."],
+        ["cards", "игральные карты; карты", "Let's play cards after dinner!", "Давай сыграем в карты после ужина!"],
+        ["beat", "обыграть; победить (кого-то)", "We beat them three to two.", "Мы обыграли их со счётом 3:2."],
+        ["tie", "ничья; сыграть вничью", "The game ended in a tie, two to two.", "Игра закончилась вничью, 2:2."],
+        [
+          "winner",
+          "победитель",
+          "The player with the most points is the winner.",
+          "Побеждает игрок, у которого больше всего очков."
+        ],
+        ["first place", "первое место", "Our team finished in first place.", "Наша команда заняла первое место."],
+        ["percent", "процент", "We won 75 percent of our games.", "Мы выиграли 75 процентов игр."],
+        [
+          "coach",
+          "тренер",
+          "Our coach says we have to practice more.",
+          "Тренер говорит, что нам надо больше тренироваться."
+        ],
+        ["rules", "правила", "What are the rules of the game?", "Какие у этой игры правила?"],
+        [
+          "soccer",
+          "футбол (в США; football там — американский футбол)",
+          "Soccer is the most popular sport in the world.",
+          "Футбол — самый популярный вид спорта в мире."
+        ],
+        [
+          "chess",
+          "шахматы",
+          "Chess is slower than tennis, but it's more interesting.",
+          "Шахматы медленнее тенниса, зато интереснее."
+        ],
+        [
+          "video game",
+          "видеоигра; компьютерная игра",
+          "I play video games on weekends.",
+          "По выходным я играю в компьютерные игры."
+        ],
+        ["dice", "игральные кубики; кости", "You have to roll the dice first.", "Сначала нужно бросить кубики."],
+        ["hobby", "хобби; увлечение", "What are your hobbies?", "Какие у тебя увлечения?"]
+      ]
+    },
+    {
+      "id": "w12d1",
+      "day": "w12d1",
+      "title": "Урок 34 · Хэллоуин и предсказания",
+      "words": [
+        ["Halloween", "Хэллоуин", "Halloween is very popular in the United States.", "Хэллоуин очень популярен в США."],
+        [
+          "trick-or-treat",
+          "ходить по домам за сладостями (на Хэллоуин)",
+          "Children trick-or-treat.",
+          "Дети ходят по домам и выпрашивают сладости."
+        ],
+        ["candy", "конфеты; сладости", "They ask people for candy.", "Они просят у людей конфеты."],
+        ["costume", "костюм (маскарадный)", "I don't have a costume.", "У меня нет костюма."],
+        ["might", "может быть; возможно (сделаю)", "I might go. I might not go.", "Может, пойду. А может, и нет."],
+        ["go wrong", "пойти не так", "Things might go wrong.", "Что-то может пойти не так."],
+        ["read minds", "читать мысли", "Can you really read minds?", "Ты правда умеешь читать мысли?"],
+        ["college", "колледж; вуз (в США)", "I'm a junior in college.", "Я на третьем курсе."],
+        ["journalism", "журналистика", "I study journalism.", "Я изучаю журналистику."],
+        [
+          "graduate",
+          "окончить (вуз, школу)",
+          "You will graduate from college in about one year.",
+          "Ты окончишь колледж примерно через год."
+        ],
+        [
+          "marry",
+          "жениться; выйти замуж",
+          "I will ask my girlfriend to marry me.",
+          "Я попрошу свою девушку выйти за меня замуж."
+        ],
+        ["wedding", "свадьба", "You might have a wedding very soon!", "Может, у тебя скоро свадьба!"],
+        ["rock star", "рок-звезда", "I'm a rock star!", "Я рок-звезда!"],
+        ["happy to help", "рад помочь; всегда пожалуйста", "Bye. Happy to help!", "Пока. Рада помочь!"]
+      ]
+    },
+    {
+      "id": "w12d2",
+      "day": "w12d2",
+      "title": "Урок 35 · список покупок",
+      "words": [
+        ["shopping list", "список покупок", "Do you have the shopping list?", "Список покупок у тебя?"],
+        [
+          "ingredient",
+          "ингредиент; продукт (для блюда)",
+          "Please buy all the ingredients on the list.",
+          "Купи, пожалуйста, все продукты по списку."
+        ],
+        [
+          "too much",
+          "слишком много; слишком сильно",
+          "Sometimes, Marsha worries too much.",
+          "Иногда Марша слишком переживает."
+        ],
+        ["worry", "волноваться; переживать", "Don't worry, Marsha.", "Не волнуйся, Марша."],
+        ["guest", "гость", "Our guests will be here soon!", "Гости скоро придут!"],
+        [
+          "what took you so long",
+          "почему так долго?; где ты так долго был?",
+          "Anna, what took you so long?",
+          "Анна, почему так долго?"
+        ],
+        ["bunch", "связка; гроздь; пучок", "You bought a bunch of bananas.", "Ты купила связку бананов."],
+        ["banana", "банан", "We need two bananas for the pancakes.", "Для оладий нужно два банана."],
+        ["box", "коробка", "You bought a box of pancake mix.", "Ты купила коробку смеси для оладий."],
+        ["jar", "банка (стеклянная)", "I bought a jar of peanut butter.", "Я купила банку арахисовой пасты."],
+        [
+          "peanut butter",
+          "арахисовая паста",
+          "We have some peanut butter, but we don't have any bread.",
+          "Арахисовая паста у нас есть, а хлеба нет."
+        ],
+        ["loaf", "буханка; батон (мн. ч. loaves)", "I bought two loaves of bread.", "Я купила две буханки хлеба."],
+        [
+          "counter",
+          "кухонная столешница; прилавок",
+          "I took this list from the counter.",
+          "Я взяла этот список со столешницы."
+        ],
+        [
+          "refrigerator",
+          "холодильник (в разговоре — fridge)",
+          "The list is on the refrigerator.",
+          "Список — на холодильнике."
+        ]
+      ]
+    },
+    {
+      "id": "w12d3",
+      "day": "w12d3",
+      "title": "Урок 36 · ужин из того, что есть",
+      "words": [
+        [
+          "hand me",
+          "подай мне; передай мне",
+          "Marsha, please hand me the flour.",
+          "Марша, подай мне, пожалуйста, муку."
+        ],
+        ["flour", "мука", "Anna, where is the flour?", "Анна, где мука?"],
+        ["cabinet", "шкафчик (кухонный)", "It's not in the cabinets.", "В шкафчиках её нет."],
+        ["dry", "сухой", "It's cold and dry in the refrigerator.", "В холодильнике холодно и сухо."],
+        ["egg", "яйцо", "Anna, where are the eggs?", "Анна, где яйца?"],
+        [
+          "sink",
+          "раковина; мойка",
+          "The eggs are inside the cabinet under the sink.",
+          "Яйца в шкафчике под раковиной."
+        ],
+        ["recipe", "рецепт", "I made my favorite recipe.", "Я приготовила блюдо по своему любимому рецепту."],
+        [
+          "pancake",
+          "оладья; американский блинчик",
+          "I made peanut-butter-banana pancakes!",
+          "Я сделала оладьи с арахисовой пастой и бананом!"
+        ],
+        ["taste", "иметь вкус; пробовать на вкус", "Hey, this tastes good!", "Слушай, а вкусно!"],
+        ["make it work", "справиться; найти выход", "Anna, you made it work!", "Анна, у тебя получилось!"],
+        ["answer the door", "открыть дверь (на звонок или стук)", "I'll answer the door.", "Я открою."],
+        ["finish", "закончить; доделать", "I'll finish here.", "Я тут закончу."],
+        [
+          "I can fix this",
+          "я всё исправлю; я справлюсь",
+          "I can fix this. Do you trust me?",
+          "Я всё исправлю. Ты мне доверяешь?"
+        ],
+        [
+          "change the plan",
+          "поменять план",
+          "When something goes wrong, just change the plan!",
+          "Если что-то идёт не так, просто поменяй план!"
+        ]
+      ]
+    },
+    {
+      "id": "w12-food",
+      "title": "Еда и кухня",
+      "words": [
+        ["onion", "лук (луковица)", "We need some onions.", "Нам нужен лук."],
+        ["soup", "суп", "I'll have the soup, please.", "Мне суп, пожалуйста."],
+        ["rice", "рис", "How much rice do we need?", "Сколько нам нужно риса?"],
+        ["spicy", "острый (о еде)", "Is this soup spicy?", "Этот суп острый?"],
+        ["salt", "соль", "Could you pass the salt, please?", "Передай, пожалуйста, соль."],
+        ["menu", "меню", "Could we see the menu, please?", "Можно нам меню?"],
+        ["waiter", "официант", "The waiter brought the wrong soup.", "Официант принёс не тот суп."],
+        ["order", "заказывать; заказ", "This isn't what I ordered.", "Это не то, что я заказывал(а)."],
+        [
+          "bill",
+          "счёт (в ресторане; в США чаще the check)",
+          "Can we have the bill, please?",
+          "Можно нам счёт, пожалуйста?"
+        ],
+        ["tip", "чаевые", "We left a tip for the waiter.", "Мы оставили официанту чаевые."],
+        ["oven", "духовка", "Bake it in the oven for twenty minutes.", "Запекай в духовке двадцать минут."],
+        ["pan", "сковорода", "Put some oil in the pan.", "Налей в сковороду немного масла."],
+        ["boil", "варить; кипятить", "First, boil the water.", "Сначала вскипяти воду."],
+        ["fry", "жарить", "Then fry the onions for five minutes.", "Потом обжарь лук пять минут."],
+        ["chop", "нарезать; порубить", "I'll chop the onions.", "Я нарежу лук."]
+      ]
+    },
+    {
+      "id": "w13d1",
+      "day": "w13d1",
+      "title": "Урок 37 · город или деревня",
+      "words": [
+        ["yours", "твой; ваш (без существительного)", "Excuse me. Is this bag yours?", "Простите, это ваша сумка?"],
+        ["mine", "мой; моя (без существительного)", "No. It's not mine.", "Нет, она не моя."],
+        ["hers", "её (без существительного)", "It's not mine. It might be hers.", "Она не моя. Может, это её."],
+        ["seem", "казаться; выглядеть", "Are you okay? You seem nervous.", "Ты в порядке? Ты как будто нервничаешь."],
+        [
+          "the country",
+          "деревня; сельская местность (country без the — страна)",
+          "I'm from a small town in the country.",
+          "Я из маленького городка в сельской местности."
+        ],
+        ["exciting", "увлекательный; захватывающий", "The city is exciting!", "В городе так интересно!"],
+        ["air", "воздух", "The air is clean.", "Воздух чистый."],
+        ["nature", "природа", "But the country has more nature!", "Зато в деревне больше природы!"],
+        ["peaceful", "спокойный; мирный", "It's peaceful and beautiful.", "Там спокойно и красиво."],
+        ["noisy", "шумный", "Our street is very noisy at night.", "Ночью на нашей улице очень шумно."],
+        [
+          "dirty",
+          "грязный",
+          "The city is not beautiful. It's noisy and dirty.",
+          "Город некрасивый. Он шумный и грязный."
+        ],
+        ["rude", "грубый; невежливый", "I think city people are rude.", "По-моему, горожане грубые."],
+        ["friendly", "дружелюбный; приветливый", "People in the country are friendly.", "В деревне люди приветливые."],
+        [
+          "go hiking",
+          "ходить в поход (пеший)",
+          "You can go hiking and camping.",
+          "Можно ходить в походы и жить в палатках."
+        ],
+        ["glad", "рад", "I'm glad you found my bag.", "Я рад, что ты нашла мою сумку."]
+      ]
+    },
+    {
+      "id": "w13d2",
+      "day": "w13d2",
+      "title": "Урок 38 · лучшая подруга",
+      "words": [
+        [
+          "best friend",
+          "лучший друг; лучшая подруга",
+          "My best friend from my hometown is coming here!",
+          "Ко мне едет лучшая подруга из родного города!"
+        ],
+        ["hometown", "родной город", "Our hometown isn't the same now.", "Наш родной город теперь не тот."],
+        [
+          "can't wait",
+          "не терпится; очень жду",
+          "I can't wait to hear about everything!",
+          "Не терпится обо всём услышать!"
+        ],
+        [
+          "catch up",
+          "наговориться; рассказать друг другу новости",
+          "I can't wait to catch up with her!",
+          "Не терпится с ней наговориться!"
+        ],
+        [
+          "a friend of mine",
+          "мой друг (один из моих друзей)",
+          "Pete is a good friend of mine.",
+          "Пит — мой хороший друг."
+        ],
+        ["expensive", "дорогой (по цене)", "Is your rent expensive?", "У тебя дорогая аренда?"],
+        [
+          "split",
+          "делить (пополам)",
+          "I have a roommate. So, we split the rent.",
+          "У меня есть соседка, так что мы делим плату за квартиру."
+        ],
+        [
+          "messy",
+          "неаккуратный; в беспорядке",
+          "She says I'm the messiest cook she knows.",
+          "Она говорит, что я готовлю неаккуратнее всех, кого она знает."
+        ],
+        [
+          "make friends",
+          "заводить друзей",
+          "Is it hard to make friends in D.C.?",
+          "В Вашингтоне трудно заводить друзей?"
+        ],
+        [
+          "for hours",
+          "часами",
+          "We played in that old treehouse for hours!",
+          "Мы часами играли в том старом домике на дереве!"
+        ],
+        [
+          "be there for",
+          "быть рядом (когда нужен); поддерживать",
+          "She's always there for me.",
+          "Она всегда рядом, когда мне нужна."
+        ],
+        [
+          "famous",
+          "знаменитый; известный",
+          "Let's go eat dinner at one of D.C.'s most famous restaurants.",
+          "Пойдём поужинаем в одном из самых знаменитых ресторанов Вашингтона."
+        ],
+        ["little", "маленький (о детях)", "Do you remember when we were little?", "Помнишь, как мы были маленькими?"],
+        ["move", "переезжать", "Why don't you move here?", "Почему бы тебе не переехать сюда?"],
+        ["cry", "плакать", "No crying. No crying.", "Не плакать. Только не плакать."]
+      ]
+    },
+    {
+      "id": "w13d3",
+      "day": "w13d3",
+      "title": "Урок 39 · реклама и волосы",
+      "words": [
+        ["unbelievable", "невероятный", "It's unbelievable!", "Это невероятно!"],
+        [
+          "untidy",
+          "растрёпанный; неопрятный",
+          "I am tired of my untidy hair.",
+          "Я устала от своих растрёпанных волос."
+        ],
+        [
+          "uncomfortable",
+          "неудобный; неприятный",
+          "Untidy hair is uncomfortable.",
+          "С растрёпанными волосами неудобно."
+        ],
+        ["mess up", "растрепать; испортить", "Wind messes up my hair.", "Ветер треплет мне волосы."],
+        [
+          "product",
+          "товар; средство (для чего-то)",
+          "I have the perfect product for you!",
+          "У меня есть идеальное средство для тебя!"
+        ],
+        ["perfect", "идеальный", "Hair Be Good sounds perfect!", "Hair Be Good — звучит идеально!"],
+        [
+          "imperfect",
+          "неидеальный; с изъянами",
+          "This is not perfect. This is imperfect!",
+          "Это не идеально. Это совсем не идеально!"
+        ],
+        [
+          "inexpensive",
+          "недорогой",
+          "Hair Be Good works and it's inexpensive.",
+          "Hair Be Good работает и стоит недорого."
+        ],
+        [
+          "dishonest",
+          "нечестный",
+          "I believed your ad, Pete. It was dishonest!",
+          "Я поверила твоей рекламе, Пит. Это было нечестно!"
+        ],
+        [
+          "spray",
+          "брызгать; распылять",
+          "Just spray Hair Be Good on your hair.",
+          "Просто брызни Hair Be Good на волосы."
+        ],
+        [
+          "online",
+          "онлайн; в интернете",
+          "Go online and order your Hair Be Good today!",
+          "Заходи в интернет и закажи Hair Be Good сегодня!"
+        ],
+        ["credit card", "кредитная карта", "I'll pay with a credit card.", "Я заплачу кредитной картой."],
+        ["delivery", "доставка", "My delivery will arrive in 2 days.", "Доставка придёт через 2 дня."],
+        ["fabulous", "потрясающий; сказочный", "Make my hair fabulous!", "Сделай мои волосы потрясающими!"],
+        [
+          "ad",
+          "реклама; рекламное объявление",
+          "You said in your ad it was a perfect product.",
+          "Ты сказал в рекламе, что это идеальное средство."
+        ]
+      ]
+    },
+    {
+      "id": "w13-opinions",
+      "title": "Мнения и спор",
+      "words": [
+        ["opinion", "мнение", "In my opinion, old friends are the best.", "По-моему, старые друзья — самые лучшие."],
+        ["reason", "причина; довод", "I live in the city for two reasons.", "Я живу в городе по двум причинам."],
+        ["agree", "соглашаться", "I agree with you.", "Я с тобой согласен."],
+        [
+          "disagree",
+          "не соглашаться",
+          "I disagree. I think the buildings are beautiful.",
+          "Я не согласна. По-моему, здания красивые."
+        ],
+        ["point", "мысль; довод", "I see your point, but I don't agree.", "Понимаю, о чём ты, но я не согласен."],
+        ["true", "правда; верно", "That's true, but the city is very noisy.", "Это правда, но в городе очень шумно."],
+        ["convince", "убедить", "You didn't convince me.", "Ты меня не убедил."],
+        ["prefer", "предпочитать", "I prefer the city to the country.", "Я предпочитаю город деревне."],
+        ["argue", "спорить", "They always argue about money.", "Они всегда спорят из-за денег."],
+        ["although", "хотя", "Although the city is noisy, I love it.", "Хотя в городе шумно, я его люблю."],
+        ["totally", "полностью; совершенно", "I totally agree.", "Полностью согласен."],
+        ["change your mind", "передумать; изменить мнение", "Did I change your mind?", "Я тебя переубедил?"],
+        [
+          "compromise",
+          "компромисс; уступить друг другу",
+          "Let's find a compromise: online lessons and one meeting a month.",
+          "Давай найдём компромисс: онлайн-уроки и одна встреча в месяц."
+        ],
+        [
+          "debate",
+          "спор; дебаты",
+          "We had a friendly debate about online classes.",
+          "Мы по-дружески поспорили об онлайн-уроках."
+        ],
+        [
+          "poll",
+          "опрос",
+          "In our poll, two out of three students chose online classes.",
+          "В нашем опросе двое из трёх студентов выбрали онлайн-уроки."
+        ]
+      ]
+    },
+    {
+      "id": "w14d1",
+      "day": "w14d1",
+      "title": "Урок 40 · прослушивание",
+      "words": [
+        [
+          "resolution",
+          "новогоднее обещание; решение",
+          "Some people make a resolution at the start of a new year.",
+          "Некоторые люди в начале года дают себе обещание."
+        ],
+        [
+          "promise",
+          "обещание; обещать",
+          "A resolution is a promise to yourself to be better.",
+          "Новогоднее обещание — это обещание себе стать лучше."
+        ],
+        ["actor", "актёр; актриса", "I want to be an actor on the stage!", "Я хочу быть актрисой на сцене!"],
+        [
+          "audition",
+          "прослушивание; пробоваться (на роль)",
+          "Today I will audition for a show.",
+          "Сегодня я пробуюсь на роль в спектакле."
+        ],
+        [
+          "wish me luck",
+          "пожелай мне удачи",
+          "I have an audition today. Wish me luck!",
+          "У меня сегодня прослушивание. Пожелай мне удачи!"
+        ],
+        ["woods", "лес", "You are lost in the woods.", "Ты заблудилась в лесу."],
+        ["search for", "искать", "You are searching desperately for a way out.", "Ты отчаянно ищешь выход."],
+        ["way out", "выход", "Is there a way out of these woods?", "Из этого леса есть выход?"],
+        ["softly", "тихо; мягко", "Anna, you are speaking too softly.", "Анна, ты говоришь слишком тихо."],
+        ["loudly", "громко", "Can you speak more loudly?", "Можешь говорить громче?"],
+        ["seriously", "серьёзно", "Can you speak a little more seriously?", "Можешь говорить чуть серьёзнее?"],
+        ["scene", "сцена; эпизод", "Let's try the last scene.", "Давай попробуем последнюю сцену."],
+        ["director", "режиссёр", "Director, how am I doing?", "Режиссёр, ну как у меня получается?"],
+        ["try on", "примерить", "Please go try it on.", "Пожалуйста, иди примерь его."],
+        [
+          "part",
+          "роль; часть",
+          "I think that I have the perfect part for you.",
+          "Кажется, у меня есть для тебя идеальная роль."
+        ]
+      ]
+    },
+    {
+      "id": "w14d2",
+      "day": "w14d2",
+      "title": "Урок 41 · оценка работы",
+      "words": [
+        ["review", "оценка; проверка (работы)", "Today I have my work review.", "Сегодня у меня оценка работы."],
+        [
+          "chart",
+          "график; диаграмма",
+          "This chart shows the audience of the show.",
+          "Этот график показывает аудиторию передачи."
+        ],
+        ["audience", "аудитория; зрители", "Your audience is big.", "У тебя большая аудитория."],
+        [
+          "upside down",
+          "вверх ногами; перевёрнутый",
+          "I think the chart is upside down.",
+          "По-моему, график перевёрнут."
+        ],
+        ["go up", "расти; подниматься", "I want to see these numbers go up!", "Я хочу, чтобы эти цифры росли!"],
+        ["go down", "падать; снижаться; (о сервере) упасть", "Your audience is going down!", "Твоя аудитория падает!"],
+        [
+          "enough",
+          "достаточно; хватит",
+          "Your audience is big, but not big enough.",
+          "Аудитория большая, но недостаточно."
+        ],
+        [
+          "poster",
+          "плакат",
+          "I like this poster. Please read it.",
+          "Мне нравится этот плакат. Прочитай его, пожалуйста."
+        ],
+        ["flip", "перевернуть", "Here, let's flip that around.", "Вот, давай его перевернём."],
+        [
+          "success",
+          "успех",
+          "If at first you succeed, you will be a success.",
+          "Если у тебя получится с первого раза, ты добьёшься успеха."
+        ],
+        [
+          "teamwork",
+          "командная работа",
+          "Teamwork works best with a team.",
+          "Командная работа лучше всего получается в команде."
+        ],
+        ["cute", "милый; симпатичный", "Well, it's a cute cat.", "Ну, это милый котик."],
+        [
+          "as you know",
+          "как ты знаешь; как вам известно",
+          "As you know, at the start of a new year we have a work review.",
+          "Как ты знаешь, в начале года у нас оценка работы."
+        ],
+        [
+          "right-side up",
+          "правильной стороной вверх (не вверх ногами)",
+          "Now, it's right-side up.",
+          "Теперь он стоит как надо."
+        ],
+        [
+          "work hard",
+          "много работать; стараться",
+          "Working hard looks hard because it really is hard.",
+          "Усердная работа выглядит тяжёлой, потому что она правда тяжёлая."
+        ]
+      ]
+    },
+    {
+      "id": "w14d3",
+      "day": "w14d3",
+      "title": "Урок 42 · свидетель",
+      "words": [
+        ["crime", "преступление", "I'm here at the scene of a crime.", "Я на месте преступления."],
+        ["robber", "грабитель", "Two robbers were grabbing her bag.", "Двое грабителей вырывали у неё сумку."],
+        ["grab", "хватать; выхватывать", "They grabbed her bag and ran away!", "Они схватили её сумку и убежали!"],
+        [
+          "fight",
+          "драться; бороться",
+          "At that time, I was not fighting the robbers.",
+          "В тот момент я не дралась с грабителями."
+        ],
+        ["far away", "далеко", "I was too far away.", "Я была слишком далеко."],
+        [
+          "mind your own business",
+          "заниматься своими делами; не лезть в чужие дела",
+          "I was minding my own business.",
+          "Я занималась своими делами, никого не трогала."
+        ],
+        ["run away", "убежать; убегать", "The robbers ran away with her bag.", "Грабители убежали с её сумкой."],
+        ["run after", "бежать за; гнаться за", "So, I ran after the bus.", "И я побежала за автобусом."],
+        ["come back", "вернуться; возвращаться", "Hey, come back with my umbrella!", "Эй, вернись с моим зонтом!"],
+        ["bench", "скамейка", "I was resting on a bench.", "Я отдыхала на скамейке."],
+        ["get on", "сесть (в автобус, поезд)", "The robbers got on a bus.", "Грабители сели в автобус."],
+        ["step on", "наступить на", "Someone stepped on my arm!", "Кто-то наступил мне на руку!"],
+        ["right away", "сразу; немедленно", "Yes, please come right away.", "Да, приезжайте, пожалуйста, сразу."],
+        ["stuck", "застрявший; застрять (get stuck)", "The bag was stuck.", "Пакет застрял."],
+        [
+          "vending machine",
+          "торговый автомат",
+          "My co-worker is stuck in a vending machine.",
+          "Моя коллега застряла в торговом автомате."
+        ]
+      ]
+    },
+    {
+      "id": "w14-stories",
+      "title": "Истории и случаи",
+      "words": [
+        ["suddenly", "вдруг; внезапно", "Suddenly, I heard a loud noise.", "Вдруг я услышал громкий шум."],
+        ["realize", "понять; осознать", "Then I realized that my wallet was gone.", "Тут я понял, что кошелька нет."],
+        [
+          "a few minutes later",
+          "через несколько минут",
+          "A few minutes later, the police arrived.",
+          "Через несколько минут приехала полиция."
+        ],
+        ["in the end", "в итоге; в конце концов", "In the end, everything was okay.", "В итоге всё было хорошо."],
+        [
+          "meanwhile",
+          "тем временем",
+          "I was looking for my keys. Meanwhile, my friend was waiting outside.",
+          "Я искал ключи. Тем временем друг ждал на улице."
+        ],
+        ["notice", "заметить", "I didn't notice the dog behind me.", "Я не заметил собаку позади себя."],
+        [
+          "scream",
+          "кричать (от страха); крик",
+          "We heard a scream and ran to the window.",
+          "Мы услышали крик и подбежали к окну."
+        ],
+        [
+          "witness",
+          "свидетель; стать свидетелем",
+          "The reporter talked to a witness.",
+          "Репортёр поговорил со свидетелем."
+        ],
+        ["chase", "гнаться за; погоня", "A big dog was chasing a cat.", "Большая собака гналась за кошкой."],
+        [
+          "unfortunately",
+          "к сожалению",
+          "Unfortunately, the last bus was already gone.",
+          "К сожалению, последний автобус уже ушёл."
+        ],
+        [
+          "strange",
+          "странный",
+          "Something strange happened on my way home.",
+          "По дороге домой случилось что-то странное."
+        ],
+        ["scared", "испуганный; напуганный", "I was really scared.", "Мне было очень страшно."],
+        [
+          "embarrassed",
+          "смущённый; (мне) неловко",
+          "Everybody was looking at me. I was so embarrassed!",
+          "Все на меня смотрели. Мне было так неловко!"
+        ],
+        ["luckily", "к счастью", "Luckily, nobody was hurt.", "К счастью, никто не пострадал."],
+        ["fault", "вина", "It wasn't my fault!", "Я не виноват!"]
+      ]
+    },
+    {
+      "id": "w15d1",
+      "day": "w15d1",
+      "title": "Урок 43 · план Б",
+      "words": [
+        ["wallet", "бумажник; кошелёк", "Oh, no! I lost my wallet!", "О нет! Я потеряла кошелёк!"],
+        [
+          "lose",
+          "терять (lost — потерял)",
+          "I lost my wallet and I'm stuck downtown.",
+          "Я потеряла кошелёк и застряла в центре."
+        ],
+        ["empty", "пустой", "It's empty too!", "Он тоже пустой!"],
+        ["plan B", "план Б; запасной план", "Time for Plan B.", "Пора переходить к плану Б."],
+        ["What's up?", "как дела?; что такое?", "Hi Anna. What's up?", "Привет, Анна. Что такое?"],
+        [
+          "downtown",
+          "в центре города; центр",
+          "I'm stuck downtown without any money.",
+          "Я застряла в центре без денег."
+        ],
+        [
+          "be able to",
+          "мочь; иметь возможность",
+          "Would you be able to come downtown?",
+          "Ты бы смогла приехать в центр?"
+        ],
+        [
+          "presentation",
+          "презентация; доклад",
+          "I have to give a big presentation in one hour.",
+          "Через час у меня большая презентация."
+        ],
+        [
+          "I was wondering",
+          "я хотел(а) спросить… — вежливая просьба",
+          "I was wondering if you could give me some money.",
+          "Я хотела спросить, не дашь ли ты мне денег."
+        ],
+        [
+          "I wish I could",
+          "я бы рад(а), но не могу",
+          "Anna, I wish I could. I'm at the airport with my mother.",
+          "Анна, я бы рад, но не могу. Я в аэропорту с мамой."
+        ],
+        [
+          "have a nice trip",
+          "счастливого пути; хорошей поездки",
+          "Tell your Mom to have a nice trip!",
+          "Пожелай маме счастливого пути!"
+        ],
+        [
+          "pay back",
+          "вернуть (деньги, долг)",
+          "I'll pay you back the money. I promise.",
+          "Я верну тебе деньги. Обещаю."
+        ],
+        ["babysit", "сидеть с ребёнком; нянчить", "I'm babysitting.", "Я сижу с ребёнком."],
+        [
+          "the end of the world",
+          "конец света",
+          "Losing your wallet is bad, but it's not the end of the world.",
+          "Потерять кошелёк — плохо, но это не конец света."
+        ],
+        ["thanks anyway", "всё равно спасибо", "Well, thanks anyway, Ashley!", "Ну, всё равно спасибо, Эшли!"]
+      ]
+    },
+    {
+      "id": "w15d2",
+      "day": "w15d2",
+      "title": "Урок 44 · здоровый выбор",
+      "words": [
+        [
+          "healthy",
+          "здоровый; полезный (о еде)",
+          "But I know I should eat healthy food.",
+          "Но я знаю, что мне надо есть здоровую еду."
+        ],
+        [
+          "junk food",
+          "вредная еда; фастфуд",
+          "When I'm hungry, I only want to eat junk food!",
+          "Когда я голодна, мне хочется только вредной еды!"
+        ],
+        ["huge", "огромный", "Wow! This supermarket is huge!", "Ого! Этот супермаркет огромный!"],
+        ["vegetables", "овощи", "I should eat more vegetables.", "Мне надо есть больше овощей."],
+        ["fruit", "фрукты; фрукт", "Go back! We forgot fruit.", "Назад! Мы забыли про фрукты."],
+        [
+          "cart",
+          "тележка (в магазине)",
+          "Take this cart to the frozen food aisle!",
+          "Вези тележку в ряд с замороженными продуктами!"
+        ],
+        [
+          "aisle",
+          "ряд, проход (в магазине, в самолёте)",
+          "Okay, we are in the frozen food aisle!",
+          "Так, мы в ряду с замороженными продуктами!"
+        ],
+        ["frozen", "замороженный", "Mmm, frozen peas!", "М-м, замороженный горошек!"],
+        ["smell", "чувствовать запах; пахнуть; запах", "I smell fresh bread!", "Чувствую запах свежего хлеба!"],
+        ["bakery", "пекарня", "I love the smells of a bakery!", "Обожаю запахи пекарни!"],
+        [
+          "sugar",
+          "сахар",
+          "You mustn't buy donuts. They are only fat and sugar.",
+          "Пончики покупать нельзя. Там один жир и сахар."
+        ],
+        ["fat", "жир; жирный", "This cheese has a lot of fat.", "В этом сыре много жира."],
+        [
+          "be nice to",
+          "быть добрым, вежливым с кем-то",
+          "Will you two please be nice to each other?",
+          "Вы двое можете быть друг с другом повежливее?"
+        ],
+        [
+          "sick and tired",
+          "сыт по горло; до смерти надоело",
+          "I am sick and tired of the both of you!",
+          "Вы оба мне надоели до смерти!"
+        ],
+        ["cool off", "остыть; успокоиться", "You two need to cool off!", "Вам двоим надо остыть!"]
+      ]
+    },
+    {
+      "id": "w15d3",
+      "day": "w15d3",
+      "title": "Урок 45 · через всю Америку",
+      "words": [
+        [
+          "road trip",
+          "поездка на машине; автопутешествие",
+          "So, we are going on a road trip together!",
+          "Так что мы вместе едем в путешествие на машине!"
+        ],
+        [
+          "at the same time",
+          "в одно и то же время; одновременно",
+          "Marsha and I will be on vacation at the same time.",
+          "У нас с Маршей отпуск в одно и то же время."
+        ],
+        [
+          "make a list",
+          "составить список",
+          "Did you make a list of all the places you want to see?",
+          "Ты составила список всех мест, которые хочешь увидеть?"
+        ],
+        [
+          "forest",
+          "лес",
+          "Let's not forget California's redwood forest!",
+          "Давай не забудем про секвойный лес в Калифорнии!"
+        ],
+        [
+          "land",
+          "земля; страна",
+          "This land is your land, this land is my land.",
+          "Эта земля — твоя земля, эта земля — моя земля."
+        ],
+        [
+          "organic",
+          "органический; без химии",
+          "Here, have an apple. It's organic!",
+          "Вот, возьми яблоко. Оно органическое!"
+        ],
+        ["litter", "мусорить; мусор", "Oh no! We littered!", "О нет! Мы намусорили!"],
+        [
+          "bring",
+          "приносить; брать с собой (brought)",
+          "Don't worry. I brought the book.",
+          "Не волнуйся. Я взяла с собой книгу."
+        ],
+        ["listener", "слушатель", "Marsha, you are a great listener.", "Марша, ты отличный слушатель."],
+        [
+          "any minute now",
+          "с минуты на минуту",
+          "We will be entering North Dakota any minute now!",
+          "С минуты на минуту мы въедем в Северную Дакоту!"
+        ],
+        ["direction", "направление; сторона", "We are going in the wrong direction!", "Мы едем не в ту сторону!"],
+        [
+          "highway",
+          "шоссе; трасса",
+          "No problem. I will just exit the highway.",
+          "Не проблема. Я просто съеду с трассы."
+        ],
+        ["south", "юг; на юг", "We're going south!", "Мы едем на юг!"],
+        [
+          "bathroom break",
+          "остановка, чтобы сходить в туалет",
+          "We will be stopping for gas and a bathroom break in about an hour.",
+          "Примерно через час остановимся на заправке и сходим в туалет."
+        ],
+        ["make it", "добраться; успеть; справиться", "We made it to California!", "Мы добрались до Калифорнии!"]
+      ]
+    },
+    {
+      "id": "w15-health",
+      "title": "Здоровье",
+      "words": [
+        ["symptom", "симптом", "What are your symptoms?", "Какие у вас симптомы?"],
+        ["fever", "температура; жар", "Do you have a fever?", "У вас есть температура?"],
+        ["cough", "кашель; кашлять", "I have a bad cough.", "У меня сильный кашель."],
+        ["sore throat", "больное горло", "I've got a sore throat and a headache.", "У меня болит горло и голова."],
+        ["headache", "головная боль", "I've had a headache since Monday.", "У меня болит голова с понедельника."],
+        ["runny nose", "насморк", "I have a runny nose and I can't sleep.", "У меня насморк, и я не могу уснуть."],
+        ["catch a cold", "простудиться", "I think I caught a cold.", "Кажется, я простудился."],
+        ["sneeze", "чихать", "I sneeze a lot in the spring.", "Весной я много чихаю."],
+        ["rest", "отдых; отдыхать", "You should get some rest.", "Тебе надо отдохнуть."],
+        ["medicine", "лекарство", "Take this medicine twice a day.", "Принимай это лекарство два раза в день."],
+        ["pill", "таблетка", "Take one pill every six hours.", "Принимай по одной таблетке каждые шесть часов."],
+        [
+          "prescription",
+          "рецепт (от врача)",
+          "You need a prescription for this medicine.",
+          "На это лекарство нужен рецепт."
+        ],
+        ["drugstore", "аптека (в США)", "Is there a drugstore near here?", "Здесь рядом есть аптека?"],
+        [
+          "allergic",
+          "с аллергией (на что-то)",
+          "Are you allergic to any medicine?",
+          "У вас есть аллергия на какие-нибудь лекарства?"
+        ],
+        ["get worse", "ухудшаться; становиться хуже", "If it gets worse, call me.", "Если станет хуже, позвони мне."]
+      ]
+    },
+    {
+      "id": "w16d1",
+      "day": "w16d1",
+      "title": "Урок 46 · взять на время",
+      "words": [
+        [
+          "borrow",
+          "брать на время; одалживать (у кого-то)",
+          "Amelia, may I borrow your stapler?",
+          "Амелия, можно взять твой степлер?"
+        ],
+        [
+          "lend",
+          "давать на время; одалживать (кому-то)",
+          "Sure. I can lend you my stapler, Anna.",
+          "Конечно. Могу одолжить тебе свой степлер, Анна."
+        ],
+        [
+          "loan",
+          "одалживать (кому-то); заём",
+          "One time, I loaned my stapler to the wrong person.",
+          "Однажды я одолжила свой степлер не тому человеку."
+        ],
+        ["return", "возвращать; вернуть", "But please return it.", "Но, пожалуйста, верни его."],
+        ["bring back", "принести обратно; вернуть", "And I’ll bring them back tomorrow.", "И я верну их завтра."],
+        ["paper clip", "скрепка", "Do you have a paper clip I can borrow?", "У тебя не найдётся скрепки?"],
+        ["stapler", "степлер", "It’s my favorite stapler.", "Это мой любимый степлер."],
+        ["scissors", "ножницы", "Can I borrow your scissors?", "Можно взять твои ножницы?"],
+        ["sharp", "острый", "Wow, those are sharp.", "Ого, какие острые."],
+        [
+          "paycheck",
+          "зарплата (выплата за период)",
+          "I don’t get my paycheck until next week.",
+          "Зарплату я получу только на следующей неделе."
+        ],
+        ["gift", "подарок", "I’ll make her a gift.", "Я сама сделаю ей подарок."],
+        [
+          "celebrate",
+          "праздновать; отмечать",
+          "We are celebrating at 7pm tonight.",
+          "Мы празднуем сегодня в семь вечера."
+        ],
+        ["office supplies", "канцелярские товары; канцелярия", "You need office supplies.", "Тебе нужна канцелярия."],
+        [
+          "tape",
+          "скотч; клейкая лента",
+          "It has paper, pens, tape and erasers.",
+          "Там есть бумага, ручки, скотч и ластики."
+        ],
+        ["don't mention it", "не за что", "Thanks, Amelia. — Don’t mention it.", "Спасибо, Амелия. — Не за что."]
+      ]
+    },
+    {
+      "id": "w16d2",
+      "day": "w16d2",
+      "title": "Урок 47 · сам починю",
+      "words": [
+        [
+          "spark plug",
+          "свеча зажигания",
+          "These are spark plugs. They start the engine.",
+          "Это свечи зажигания. Они запускают двигатель."
+        ],
+        ["tool", "инструмент", "Where’re your tools?", "Где твои инструменты?"],
+        ["in a flash", "мигом; в одно мгновение", "I’ll be back in a flash!", "Я мигом!"],
+        ["master", "мастер; учитель своего дела", "I learned from a master.", "Я училась у мастера."],
+        ["kick", "пинать; бить ногой", "Kicking the tires will not help.", "Пинать колёса не поможет."],
+        ["tire", "шина; колесо", "I think we have a flat tire.", "Кажется, у нас спустило колесо."],
+        ["out of gas", "без бензина; бензин кончился", "You are out of gas.", "У тебя кончился бензин."],
+        [
+          "full tank",
+          "полный бак",
+          "Always make sure you have a full tank of gas!",
+          "Всегда следи, чтобы бак был полный!"
+        ],
+        ["make sure", "убедиться; проследить", "Make sure you have your keys.", "Проверь, что ключи с собой."],
+        [
+          "take too long",
+          "занять слишком много времени",
+          "450 lessons! That’ll take too long!",
+          "450 уроков! Это слишком долго!"
+        ],
+        [
+          "pull yourself together",
+          "возьми себя в руки",
+          "Pete! Pull yourself together, man.",
+          "Пит! Возьми себя в руки, дружище."
+        ],
+        [
+          "online course",
+          "онлайн-курс",
+          "Last night I was watching an online video course.",
+          "Вчера вечером я смотрел онлайн-видеокурс."
+        ],
+        [
+          "the rest",
+          "остальное; остальная часть",
+          "You can watch the rest of your online video course.",
+          "Можешь досмотреть остальную часть своего видеокурса."
+        ],
+        [
+          "go get",
+          "сходить за (чем-то)",
+          "I’m out of gas. Sorry, Anna. I’ll go get some.",
+          "У меня кончился бензин. Прости, Анна, я схожу за ним."
+        ]
+      ]
+    },
+    {
+      "id": "w16d3",
+      "day": "w16d3",
+      "title": "Урок 48 · а ты когда-нибудь…?",
+      "words": [
+        [
+          "ever",
+          "когда-нибудь (в вопросах)",
+          "Have you ever seen sculptures in a garden?",
+          "Ты когда-нибудь видела скульптуры в саду?"
+        ],
+        [
+          "have been to",
+          "бывать (где-то); съездить и вернуться",
+          "Have you been to the Museum of the American Indian?",
+          "Ты была в Музее американских индейцев?"
+        ],
+        ["fly in", "прилетать", "I’ve just flown in from Boston.", "Я только что прилетела из Бостона."],
+        [
+          "wrong way",
+          "не туда; не в ту сторону",
+          "That's the wrong way. Where is it again?",
+          "Это не туда. Так где же это?"
+        ],
+        [
+          "anyway",
+          "ну ладно; так или иначе",
+          "I really feel like we’ve met before. Anyway, how can I help?",
+          "Мне правда кажется, что мы встречались. Ну ладно, чем помочь?"
+        ],
+        ["sculpture", "скульптура", "I like the Sculpture Garden.", "Мне нравится Сад скульптур."],
+        ["garden", "сад", "I have never seen a garden of sculptures!", "Я никогда не видела сада скульптур!"],
+        ["suggestion", "предложение; совет", "Do you have any other suggestions?", "Что ещё посоветуешь?"],
+        ["plant", "растение", "I have always loved plants.", "Я всегда любила растения."],
+        ["over a year", "больше года", "Well, I have lived here for over a year.", "Ну, я живу здесь больше года."],
+        ["zoo", "зоопарк", "I've never been to any zoos!", "Я ни разу не была ни в одном зоопарке!"],
+        [
+          "elephant",
+          "слон",
+          "Have you ever seen a real, live elephant?",
+          "Ты когда-нибудь видел настоящего живого слона?"
+        ],
+        ["farm", "ферма", "I grew up on a farm.", "Я выросла на ферме."],
+        [
+          "must-see",
+          "то, что обязательно надо увидеть",
+          "I’ve written my own must-see zoo animal list!",
+          "Я составила свой список животных, которых обязательно надо увидеть!"
+        ],
+        [
+          "pretty well",
+          "довольно хорошо",
+          "I feel that I know this city pretty well.",
+          "Мне кажется, я довольно хорошо знаю этот город."
+        ]
+      ]
+    },
+    {
+      "id": "w16-requests",
+      "title": "Просьбы и помощь",
+      "words": [
+        ["charger", "зарядка; зарядное устройство", "May I borrow your charger?", "Можно взять твою зарядку?"],
+        ["favor", "одолжение; услуга", "Could you do me a favor?", "Можешь сделать мне одолжение?"],
+        [
+          "offer",
+          "предлагать; предложение",
+          "Thanks for the offer, but I'm fine.",
+          "Спасибо за предложение, но я справлюсь."
+        ],
+        ["owe", "быть должным", "Thanks a lot! I owe you one.", "Огромное спасибо! С меня причитается."],
+        [
+          "go ahead",
+          "давай; конечно, бери",
+          "May I use your phone? — Sure, go ahead.",
+          "Можно позвонить с твоего телефона? — Конечно, звони."
+        ],
+        [
+          "no problem",
+          "без проблем; не за что",
+          "Thanks for your help! — No problem.",
+          "Спасибо за помощь! — Не за что."
+        ],
+        ["request", "просьба; запрос", "I have a small request.", "У меня небольшая просьба."],
+        ["get lost", "заблудиться", "We got lost in the old town.", "Мы заблудились в старом городе."],
+        [
+          "directions",
+          "объяснение, как пройти; дорога",
+          "Could you give me directions to the station?",
+          "Не подскажете, как пройти к вокзалу?"
+        ],
+        ["block", "квартал", "The museum is two blocks away.", "Музей в двух кварталах отсюда."],
+        ["cross", "переходить (улицу)", "Cross the street at the traffic light.", "Перейди улицу на светофоре."],
+        ["traffic light", "светофор", "Turn left at the traffic light.", "У светофора поверни налево."],
+        ["on foot", "пешком", "It's ten minutes on foot.", "Это десять минут пешком."],
+        ["show the way", "показать дорогу", "Let me show you the way.", "Давайте я покажу вам дорогу."]
+      ]
+    },
+    {
+      "id": "w17d1",
+      "day": "w17d1",
+      "title": "Урок 49 · шпионская миссия",
+      "words": [
+        [
+          "spy",
+          "шпион; шпионить",
+          "It is no secret that Washington, D.C. has spies.",
+          "Ни для кого не секрет, что в Вашингтоне есть шпионы."
+        ],
+        [
+          "secret",
+          "секрет; секретный",
+          "Well, it should be a secret because spying is secret.",
+          "Вообще-то это должно быть секретом: шпионаж — дело тайное."
+        ],
+        [
+          "mission",
+          "задание; миссия",
+          "My boss has sent me here on a mission!",
+          "Начальница отправила меня сюда на задание!"
+        ],
+        [
+          "collection",
+          "коллекция; собрание",
+          "The museum has created an amazing collection of spy things!",
+          "Музей собрал потрясающую коллекцию шпионских вещей!"
+        ],
+        ["collect", "собирать", "You mean, collect intelligence?", "То есть собирать разведданные?"],
+        [
+          "sneak",
+          "красться; пробираться тайком",
+          "Spies sometimes sneak down air ducts.",
+          "Шпионы иногда пробираются по вентиляционным шахтам."
+        ],
+        [
+          "air duct",
+          "вентиляционная шахта; воздуховод",
+          "Agent Peacock, I'm at an air duct!",
+          "Агент Павлин, я у вентиляционной шахты!"
+        ],
+        ["trouble", "трудность; проблема", "I'm having a little trouble breathing.", "Мне немного трудно дышать."],
+        [
+          "keep going",
+          "продолжать; не останавливаться",
+          "Just keep going, Agent Flamingo.",
+          "Просто продолжай, агент Фламинго."
+        ],
+        ["intelligence", "разведданные; разведка", "You mean, collect intelligence?", "То есть собирать разведданные?"],
+        [
+          "crack a code",
+          "взломать шифр; разгадать код",
+          "I've never cracked a code before.",
+          "Я никогда раньше не взламывала шифр."
+        ],
+        ["brain", "мозг; голова (ум)", "Spies use their brains.", "Шпионы работают головой."],
+        [
+          "in good shape",
+          "в хорошей форме",
+          "Spies have to be in really good shape!",
+          "Шпионы должны быть в отличной форме!"
+        ],
+        [
+          "break up",
+          "прерываться (о связи); расстаться",
+          "Can you hear me? — You're breaking up.",
+          "Ты меня слышишь? — Связь прерывается."
+        ],
+        [
+          "complete",
+          "выполнить; завершить",
+          "Agent Peacock, I completed the mission!",
+          "Агент Павлин, я выполнила задание!"
+        ]
+      ]
+    },
+    {
+      "id": "w17d2",
+      "day": "w17d2",
+      "title": "Урок 50 · снова за парту",
+      "words": [
+        ["go back to school", "вернуться к учёбе", "I am going back to school!", "Я возвращаюсь к учёбе!"],
+        ["professor", "профессор; преподаватель (в вузе)", "The professor isn't here yet.", "Профессора ещё нет."],
+        ["topic", "тема", "The topic is “Violence in the city.”", "Тема — «Насилие в городе»."],
+        [
+          "since",
+          "с (какого-то времени); с тех пор как",
+          "I've been studying here since 2015.",
+          "Я учусь здесь с 2015 года."
+        ],
+        [
+          "how long",
+          "как долго; сколько (времени)",
+          "How long have you been studying at Georgetown?",
+          "Сколько ты уже учишься в Джорджтауне?"
+        ],
+        [
+          "for a long time",
+          "давно; долго",
+          "I've been wanting to go back to school for a long time.",
+          "Я давно хотела вернуться к учёбе."
+        ],
+        ["pencil sharpener", "точилка для карандашей", "I forgot my pencil sharpener.", "Я забыла точилку."],
+        ["that was close", "пронесло; чуть не случилось", "Whew, that was close.", "Фух, пронесло."],
+        ["several", "несколько", "I've been working for several years now.", "Я работаю уже несколько лет."],
+        [
+          "pay attention",
+          "быть внимательным; обращать внимание",
+          "Just pay attention and do your best!",
+          "Просто будь внимательна и старайся изо всех сил!"
+        ],
+        [
+          "do your best",
+          "стараться изо всех сил",
+          "Don't worry about the test. Just do your best.",
+          "Не переживай из-за теста. Просто постарайся."
+        ],
+        ["draft", "черновик", "The professor told us to bring our drafts.", "Профессор велела принести черновики."],
+        ["patiently", "терпеливо", "I see you've been waiting very patiently.", "Вижу, вы очень терпеливо ждали."],
+        ["get started", "начать; приступить", "So, let's get started!", "Итак, давайте начнём!"],
+        ["give a talk", "выступить (с докладом)", "Who wants to give their talk first?", "Кто хочет выступить первым?"]
+      ]
+    },
+    {
+      "id": "w17-progress",
+      "title": "Прогресс и дела",
+      "words": [
+        ["deadline", "срок сдачи; дедлайн", "The deadline is Friday at noon.", "Срок сдачи — пятница, полдень."],
+        ["task", "задача; задание", "I've done three tasks today.", "Сегодня я сделал три задачи."],
+        [
+          "progress",
+          "прогресс; продвижение",
+          "I've made good progress this month.",
+          "За этот месяц я хорошо продвинулся."
+        ],
+        [
+          "report",
+          "отчёт; доклад; сообщать",
+          "I send a weekly report to my manager every Friday.",
+          "Каждую пятницу я отправляю руководителю отчёт за неделю."
+        ],
+        [
+          "update",
+          "новости (о ходе дел); обновлять",
+          "Quick update: the tests pass now.",
+          "Коротко о новостях: тесты теперь проходят."
+        ],
+        ["already", "уже", "I've already sent the report.", "Я уже отправил отчёт."],
+        ["yet", "ещё (не); уже (в вопросе)", "Have you booked the hotel yet?", "Ты уже забронировал отель?"],
+        ["just", "только что; просто", "I've just pushed the changes.", "Я только что отправил изменения."],
+        ["so far", "пока что; на данный момент", "So far I've learned 500 words.", "Пока что я выучил 500 слов."],
+        ["to-do list", "список дел", "The report is first on my to-do list.", "Отчёт — первый в моём списке дел."],
+        ["done", "готово; сделано", "The login page is done.", "Страница входа готова."],
+        [
+          "on track",
+          "по плану; в графике",
+          "We're on track to finish by Friday.",
+          "Мы укладываемся в график и закончим к пятнице."
+        ],
+        [
+          "behind schedule",
+          "отстаём от графика",
+          "The project is two days behind schedule.",
+          "Проект отстаёт от графика на два дня."
+        ],
+        [
+          "recently",
+          "недавно; в последнее время",
+          "I've recently started a new course.",
+          "Я недавно начал новый курс."
+        ],
+        [
+          "priority",
+          "приоритет; главная задача",
+          "My top priority this week is the login page.",
+          "Моя главная задача на этой неделе — страница входа."
+        ]
+      ]
+    },
+    {
+      "id": "w18d1",
+      "day": "w18d1",
+      "title": "Урок 51 · хорошая привычка",
+      "words": [
+        ["marathon", "марафон", "D.C. is a popular city for marathons!", "Вашингтон — популярный город для марафонов!"],
+        ["race", "забег; гонка", "A marathon is a long race.", "Марафон — это длинный забег."],
+        [
+          "charity",
+          "благотворительность",
+          "Many marathons raise money for charity.",
+          "Многие марафоны собирают деньги на благотворительность."
+        ],
+        [
+          "raise money",
+          "собирать деньги (на доброе дело)",
+          "We want to raise money for sick children.",
+          "Мы хотим собрать деньги для больных детей."
+        ],
+        [
+          "fitness",
+          "физическая форма; фитнес",
+          "A marathon is a good fitness goal too.",
+          "Марафон — ещё и хорошая цель для спортивной формы."
+        ],
+        [
+          "challenge",
+          "испытание; бросить вызов (себе)",
+          "I want to challenge myself in a marathon.",
+          "Хочу испытать себя в марафоне."
+        ],
+        ["medal", "медаль", "The website said everyone gets a medal.", "На сайте написано, что медаль получают все."],
+        [
+          "training",
+          "тренировки; подготовка",
+          "Marathon training takes months, not hours.",
+          "Подготовка к марафону занимает месяцы, а не часы."
+        ],
+        [
+          "get into",
+          "втянуться; завести (привычку)",
+          "Training a little every day is a good habit to get into.",
+          "Понемногу тренироваться каждый день — хорошая привычка, стоит её завести."
+        ],
+        [
+          "at once",
+          "сразу; за один раз",
+          "A little every day, not all at once!",
+          "Понемногу каждый день, а не всё сразу!"
+        ],
+        [
+          "enter",
+          "участвовать (в забеге, конкурсе); входить",
+          "I am here to enter the race!",
+          "Я пришла участвовать в забеге!"
+        ],
+        [
+          "get to",
+          "получить возможность (что-то сделать)",
+          "And I get to wear a medal.",
+          "И медаль мне всё-таки достанется."
+        ],
+        [
+          "in fact",
+          "на самом деле; более того",
+          "In fact, this weekend, I will run in my first marathon.",
+          "Более того, в эти выходные я бегу свой первый марафон."
+        ],
+        [
+          "ma'am",
+          "мэм (вежливое обращение к женщине)",
+          "But ma'am, you can't enter the race.",
+          "Но, мэм, вам нельзя участвовать в забеге."
+        ]
+      ]
+    },
+    {
+      "id": "w18d2",
+      "day": "w18d2",
+      "title": "Урок 52 · смелые решения",
+      "words": [
+        [
+          "look back",
+          "оглядываться назад; вспоминать (прошлое)",
+          "Looking back over the past year, I've done so many amazing things!",
+          "Оглядываясь на прошедший год, вижу: я сделала столько всего потрясающего!"
+        ],
+        [
+          "not too long ago",
+          "не так давно",
+          "Not too long ago, I didn't feel very good about my life.",
+          "Не так давно я была не очень довольна своей жизнью."
+        ],
+        ["dream of", "мечтать о", "Many people dream of becoming actors.", "Многие мечтают стать актёрами."],
+        [
+          "make a change",
+          "что-то изменить; внести перемены",
+          "I had to make a change.",
+          "Мне нужно было что-то изменить."
+        ],
+        [
+          "career",
+          "карьера",
+          "Her acting career has really taken off.",
+          "Её актёрская карьера по-настоящему пошла в гору."
+        ],
+        [
+          "bring to life",
+          "оживить; вдохнуть жизнь",
+          "She really brought the part of Tree Number 15 to life!",
+          "Она по-настоящему оживила роль Дерева номер 15!"
+        ],
+        [
+          "have to do with",
+          "быть связанным с; иметь отношение к",
+          "Does this have anything to do with your big news?",
+          "Это как-то связано с твоей большой новостью?"
+        ],
+        [
+          "science fiction",
+          "научная фантастика",
+          "The first is a science fiction movie.",
+          "Первый — научно-фантастический фильм."
+        ],
+        [
+          "romantic comedy",
+          "романтическая комедия",
+          "The second is a romantic comedy.",
+          "Второй — романтическая комедия."
+        ],
+        ["action movie", "боевик", "And the third is an action movie.", "А третий — боевик."],
+        [
+          "find out",
+          "узнать; выяснить",
+          "I had to find out what it was like to be a tree.",
+          "Мне нужно было узнать, каково это — быть деревом."
+        ],
+        [
+          "get around",
+          "передвигаться (по городу)",
+          "It's easy to get around the city by metro.",
+          "По городу легко передвигаться на метро."
+        ],
+        [
+          "proud",
+          "гордый; гордиться",
+          "I'm sure your family is very proud.",
+          "Уверена, твоя семья тобой очень гордится."
+        ],
+        [
+          "succeed",
+          "добиться успеха; получиться",
+          "Sometimes I succeeded. Sometimes I failed.",
+          "Иногда получалось, иногда — нет."
+        ],
+        [
+          "let me guess",
+          "дай угадаю",
+          "Let me guess — you're playing a tree in all of them!",
+          "Дай угадаю: во всех трёх ты играешь дерево!"
+        ]
+      ]
+    },
+    {
+      "id": "w18-habits",
+      "title": "Привычки и решения",
+      "words": [
+        [
+          "habit",
+          "привычка",
+          "Checking my phone in bed is a bad habit.",
+          "Проверять телефон в постели — вредная привычка."
+        ],
+        ["goal", "цель", "How am I going to meet my goal?", "Как же я достигну своей цели?"],
+        [
+          "routine",
+          "распорядок; привычный порядок дел",
+          "A short walk is part of my morning routine.",
+          "Короткая прогулка — часть моего утреннего распорядка."
+        ],
+        ["decide", "решать; принимать решение", "I decided to make a change.", "Я решил что-то изменить."],
+        [
+          "quit",
+          "бросить; уйти (с работы)",
+          "She quit her job to become an actor.",
+          "Она ушла с работы, чтобы стать актрисой."
+        ],
+        [
+          "give up",
+          "бросить; отказаться (от); сдаться",
+          "I'm trying to give up sugar.",
+          "Я пытаюсь отказаться от сладкого."
+        ],
+        [
+          "take up",
+          "начать заниматься (спортом, хобби)",
+          "Last year I took up running.",
+          "В прошлом году я начал бегать."
+        ],
+        [
+          "put off",
+          "откладывать",
+          "Don't put off your goals until next year.",
+          "Не откладывай свои цели на следующий год."
+        ],
+        [
+          "keep on",
+          "продолжать (несмотря ни на что)",
+          "It was hard, but I kept on training.",
+          "Было тяжело, но я продолжал тренироваться."
+        ],
+        [
+          "look after",
+          "заботиться (о); присматривать (за)",
+          "Look after yourself: sleep eight hours a night.",
+          "Береги себя: спи по восемь часов."
+        ],
+        ["chance", "шанс; возможность", "And I've taken a lot of chances.", "И я много рисковала."],
+        ["risk", "риск; рисковать", "Moving to a new city is a big risk.", "Переезд в новый город — большой риск."],
+        ["brave", "смелый; храбрый", "That was a brave decision.", "Это было смелое решение."],
+        [
+          "achieve",
+          "достигать (цели)",
+          "You can achieve any goal step by step.",
+          "Любой цели можно достичь шаг за шагом."
+        ],
+        ["worth it", "того стоит", "It's hard, but it's worth it.", "Это трудно, но оно того стоит."]
+      ]
+    },
+    {
+      "id": "w21d1",
+      "day": "w21d1",
+      "title": "Lesson 7 · A duck tour",
+      "words": [
+        ["tour guide", "экскурсовод; гид", "And your son is a great tour guide!", "А ваш сын — отличный экскурсовод!"],
+        [
+          "fun fact",
+          "интересный факт",
+          "I have a great fun fact about the U.S. Capitol.",
+          "Я знаю классный факт о Капитолии."
+        ],
+        ["mistake", "ошибка", "Well, we all make mistakes.", "Ну, все мы ошибаемся."],
+        [
+          "carve",
+          "вырезать (на камне, дереве)",
+          "The word “FUTURE” was carved wrong!",
+          "Слово FUTURE вырезали с ошибкой!"
+        ],
+        ["stone", "камень", "Yeah, but this mistake was carved in stone!", "Да, но эту ошибку вырезали в камне!"],
+        ["bridge", "мост", "I love riding over bridges!", "Обожаю ездить по мостам!"],
+        ["along", "вдоль; по", "A minute ago, we were riding along the river.", "Минуту назад мы ехали вдоль реки."],
+        [
+          "pass by",
+          "проезжать мимо; проходить мимо",
+          "Hey, we're passing by the Pentagon on our right!",
+          "Смотри, справа мы проезжаем мимо Пентагона!"
+        ],
+        [
+          "come up",
+          "показаться впереди; приближаться (по пути)",
+          "Look, the U.S. Capitol is coming up!",
+          "Смотри, сейчас покажется Капитолий!"
+        ],
+        ["tunnel", "туннель", "There are tunnels under the Capitol.", "Под Капитолием есть туннели."],
+        [
+          "connect",
+          "соединять",
+          "They connect the Capitol and office buildings of lawmakers.",
+          "Они соединяют Капитолий и офисные здания законодателей."
+        ],
+        [
+          "lawmaker",
+          "законодатель; член конгресса",
+          "The lawmakers did not want to walk around outside in bad weather.",
+          "Законодатели не хотели ходить по улице в плохую погоду."
+        ],
+        [
+          "creepy",
+          "жуткий; жутковатый",
+          "Do you want to know a creepy fun fact about Union Station?",
+          "Хотите узнать жуткий факт о вокзале Юнион-Стейшн?"
+        ],
+        ["captain", "капитан", "Captain, that was awesome!", "Капитан, это было потрясающе!"],
+        ["I've gotta run", "мне пора бежать", "Well, I've gotta run!", "Ну, мне пора бежать!"]
+      ]
+    },
+    {
+      "id": "w21d2",
+      "day": "w21d2",
+      "title": "Lesson 8 · Barbecue battle",
+      "words": [
+        [
+          "barbecue",
+          "барбекю; мясо, жаренное на огне",
+          "Barbecue is meat that is cooked over an open fire or on a grill.",
+          "Барбекю — это мясо, приготовленное на открытом огне или на гриле."
+        ],
+        [
+          "cover",
+          "освещать (событие в новостях)",
+          "I heard you were sent to cover a big food festival.",
+          "Я слышала, тебя отправили освещать большой фестиваль еды."
+        ],
+        ["how did it go", "как всё прошло", "So, how did it go?", "Ну и как всё прошло?"],
+        [
+          "meat",
+          "мясо",
+          "No matter which meat you like to barbecue, the sauce is very important.",
+          "Какое бы мясо ты ни жарил, соус очень важен."
+        ],
+        [
+          "grill",
+          "гриль; жарить на гриле",
+          "Chicken, pork and beef are all common meats to grill on a barbecue!",
+          "Курицу, свинину и говядину чаще всего жарят на гриле!"
+        ],
+        ["pork", "свинина", "I don't eat pork, so I'll have the chicken.", "Я не ем свинину, так что возьму курицу."],
+        [
+          "sauce",
+          "соус",
+          "So, can you tell us what is in your barbecue sauce?",
+          "Расскажете, что в вашем соусе для барбекю?"
+        ],
+        [
+          "keep secret",
+          "держать в секрете",
+          "Most ingredients are kept secret!",
+          "Большинство ингредиентов держат в секрете!"
+        ],
+        [
+          "spice",
+          "специя; пряность",
+          "Most sauces are made with a tomato sauce, vinegar, and spices.",
+          "Большинство соусов делают из томатного соуса, уксуса и специй."
+        ],
+        [
+          "be known as",
+          "быть известным как; называться",
+          "This festival is known as one of the biggest food festivals in the United States.",
+          "Этот фестиваль известен как один из крупнейших фестивалей еды в США."
+        ],
+        [
+          "tasty",
+          "вкусный",
+          "Some areas of the U.S. are known for their tasty barbecue.",
+          "Некоторые районы США славятся вкусным барбекю."
+        ],
+        [
+          "loyal",
+          "верный; преданный",
+          "People who are loyal to barbecue are really loyal to their favorite barbecue.",
+          "Кто предан барбекю, тот по-настоящему верен своему любимому."
+        ],
+        [
+          "battle",
+          "битва; сражение",
+          "That is why this festival is called a battle!",
+          "Вот почему этот фестиваль называют битвой!"
+        ],
+        [
+          "take seriously",
+          "относиться серьёзно",
+          "Sauces are taken very seriously by chefs.",
+          "Повара относятся к соусам очень серьёзно."
+        ],
+        [
+          "feel strongly",
+          "иметь твёрдое мнение; горячо переживать (из-за чего-то)",
+          "Kelly, people feel so strongly about barbecue.",
+          "Келли, люди так горячо спорят о барбекю."
+        ]
+      ]
+    },
+    {
+      "id": "w21d3",
+      "day": "w21d3",
+      "title": "Lesson 9 · A pet contest",
+      "words": [
+        [
+          "state fair",
+          "ярмарка штата (с конкурсами, едой и музыкой)",
+          "It was great! I went to the D.C. State Fair.",
+          "Было здорово! Я ходила на ярмарку D.C. State Fair."
+        ],
+        [
+          "yes and no",
+          "и да и нет",
+          "Yes and no. What do you mean by “pet”?",
+          "И да и нет. Что ты имеешь в виду под «питомцем»?"
+        ],
+        [
+          "contest",
+          "конкурс; соревнование",
+          "I won first place in a pet contest!",
+          "Я заняла первое место на конкурсе питомцев!"
+        ],
+        [
+          "win",
+          "выигрывать; побеждать (won — выиграл)",
+          "How did you win a pet contest without a pet?",
+          "Как ты выиграла конкурс питомцев без питомца?"
+        ],
+        [
+          "watermelon",
+          "арбуз",
+          "There was a contest to see who could spit a watermelon seed the farthest.",
+          "Был конкурс: кто дальше всех выплюнет арбузную косточку."
+        ],
+        [
+          "parade",
+          "парад; шествие",
+          "There was a pet parade. Lots of people walked with their dogs.",
+          "Был парад питомцев. Много людей шли со своими собаками."
+        ],
+        [
+          "pet rock",
+          "камень-питомец (шуточный «питомец»)",
+          "Okay, the closest thing I have is my pet rock.",
+          "Ладно, самое похожее, что у меня есть, — мой камень-питомец."
+        ],
+        [
+          "matching",
+          "одинаковый; парный (об одежде)",
+          "She and her dog wore matching princess costumes!",
+          "Она и её собака были в одинаковых костюмах принцесс!"
+        ],
+        ["trick", "трюк; фокус", "Does he know any tricks?", "Он знает какие-нибудь трюки?"],
+        ["become", "становиться", "And they become part of your family.", "И они становятся частью семьи."],
+        ["responsibility", "ответственность", "It's a big responsibility.", "Это большая ответственность."],
+        [
+          "spend time",
+          "проводить время",
+          "You may want to spend time with a dog first.",
+          "Может, сначала стоит побыть немного с собакой."
+        ],
+        ["lonely", "одинокий", "I don't want you to be lonely.", "Не хочу, чтобы тебе было одиноко."],
+        [
+          "should have",
+          "надо было (сделать); стоило бы",
+          "You should have seen all the people who wanted to spit a watermelon seed!",
+          "Видела бы ты, сколько людей хотели плюнуть арбузной косточкой!"
+        ],
+        [
+          "would have",
+          "бы (сделал, но не сделал)",
+          "I would have gone, but I was busy.",
+          "Я бы пошла, но была занята."
+        ]
+      ]
+    },
+    {
+      "id": "w21-pets",
+      "title": "Pets and tours",
+      "words": [
+        [
+          "pet",
+          "домашний питомец",
+          "A pet is an animal that lives with you.",
+          "Питомец — это животное, которое живёт с тобой."
+        ],
+        ["puppy", "щенок", "Our new puppy chews everything in the house.", "Наш новый щенок грызёт в доме всё подряд."],
+        ["kitten", "котёнок", "My neighbor's cat had five kittens.", "У соседской кошки родились пятеро котят."],
+        [
+          "vet",
+          "ветеринар",
+          "I have to take my cat to the vet on Friday.",
+          "В пятницу мне нужно отвезти кошку к ветеринару."
+        ],
+        ["leash", "поводок", "Here's his leash.", "Вот его поводок."],
+        [
+          "adopt",
+          "взять (животное) из приюта; усыновить",
+          "We adopted a dog from a shelter.",
+          "Мы взяли собаку из приюта."
+        ],
+        [
+          "shelter",
+          "приют (для животных); укрытие",
+          "She helps at an animal shelter on weekends.",
+          "По выходным она помогает в приюте для животных."
+        ],
+        ["feed", "кормить", "Can you feed my cat while I'm away?", "Покормишь мою кошку, пока меня не будет?"],
+        ["walk the dog", "выгуливать собаку", "I walk the dog twice a day.", "Я выгуливаю собаку два раза в день."],
+        [
+          "guide",
+          "гид; экскурсовод; путеводитель",
+          "Our guide speaks three languages.",
+          "Наш гид говорит на трёх языках."
+        ],
+        ["tour", "экскурсия; тур", "The bus tour starts at ten.", "Автобусная экскурсия начинается в десять."],
+        [
+          "landmark",
+          "достопримечательность; ориентир",
+          "The Lincoln Memorial is a famous landmark.",
+          "Мемориал Линкольна — знаменитая достопримечательность."
+        ],
+        [
+          "meeting point",
+          "место сбора",
+          "The meeting point is in front of Union Station.",
+          "Место сбора — перед вокзалом Юнион-Стейшн."
+        ],
+        ["admission", "вход; плата за вход", "Admission is free for children.", "Для детей вход бесплатный."],
+        [
+          "extra charge",
+          "доплата; дополнительная плата",
+          "There's an extra charge for the boat ride.",
+          "За прогулку на лодке — доплата."
+        ]
+      ]
     }
   ]
 }

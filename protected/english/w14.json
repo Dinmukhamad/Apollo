@@ -1,0 +1,1622 @@
+{
+  "week": 14,
+  "title": "Рассказываю историю",
+  "level": "A2+",
+  "credit": "Видео, аудио и тексты уроков 40–42: VOA Learning English (общественное достояние).",
+  "sound": {
+    "title": "Schwa [ə] — самый частый звук",
+    "tip": "Schwa [ə] — короткий ленивый звук между «а» и «э»: рот и язык расслаблены, ничего не напрягаешь. Это самый частый звук английского: так звучат почти все **безударные** гласные, какой бы буквой они ни были написаны. *about* [əˈbaʊt], *banana* [bəˈnænə] — ударная только средняя «а», две другие — [ə], *computer* [kəmˈpjuːtər], *police* [pəˈliːs]. В русском похоже звучит первая «о» в слове «молоко». В потоке речи до [ə] сжимаются и служебные слова: *I was [wəz] walking home* · *a cup of [əv] tea* · *I can [kən] help*. Полная форма — только под ударением: *Yes, I was!* [wʌz]. В парах тренажёра второе слово длиннее на короткий [ə] в начале: *way — away*, *please — police*. Не теряй его совсем и не превращай в ясное «а».",
+    "pairs": [
+      ["way", "away"],
+      ["cross", "across"],
+      ["round", "around"],
+      ["go", "ago"],
+      ["sport", "support"],
+      ["please", "police"]
+    ]
+  },
+  "packs": [
+    {
+      "id": "w14d1",
+      "day": "w14d1",
+      "title": "Урок 40 · прослушивание",
+      "words": [
+        [
+          "resolution",
+          "новогоднее обещание; решение",
+          "Some people make a resolution at the start of a new year.",
+          "Некоторые люди в начале года дают себе обещание."
+        ],
+        [
+          "promise",
+          "обещание; обещать",
+          "A resolution is a promise to yourself to be better.",
+          "Новогоднее обещание — это обещание себе стать лучше."
+        ],
+        ["actor", "актёр; актриса", "I want to be an actor on the stage!", "Я хочу быть актрисой на сцене!"],
+        [
+          "audition",
+          "прослушивание; пробоваться (на роль)",
+          "Today I will audition for a show.",
+          "Сегодня я пробуюсь на роль в спектакле."
+        ],
+        [
+          "wish me luck",
+          "пожелай мне удачи",
+          "I have an audition today. Wish me luck!",
+          "У меня сегодня прослушивание. Пожелай мне удачи!"
+        ],
+        ["woods", "лес", "You are lost in the woods.", "Ты заблудилась в лесу."],
+        ["search for", "искать", "You are searching desperately for a way out.", "Ты отчаянно ищешь выход."],
+        ["way out", "выход", "Is there a way out of these woods?", "Из этого леса есть выход?"],
+        ["softly", "тихо; мягко", "Anna, you are speaking too softly.", "Анна, ты говоришь слишком тихо."],
+        ["loudly", "громко", "Can you speak more loudly?", "Можешь говорить громче?"],
+        ["seriously", "серьёзно", "Can you speak a little more seriously?", "Можешь говорить чуть серьёзнее?"],
+        ["scene", "сцена; эпизод", "Let's try the last scene.", "Давай попробуем последнюю сцену."],
+        ["director", "режиссёр", "Director, how am I doing?", "Режиссёр, ну как у меня получается?"],
+        ["try on", "примерить", "Please go try it on.", "Пожалуйста, иди примерь его."],
+        [
+          "part",
+          "роль; часть",
+          "I think that I have the perfect part for you.",
+          "Кажется, у меня есть для тебя идеальная роль."
+        ]
+      ]
+    },
+    {
+      "id": "w14d2",
+      "day": "w14d2",
+      "title": "Урок 41 · оценка работы",
+      "words": [
+        ["review", "оценка; проверка (работы)", "Today I have my work review.", "Сегодня у меня оценка работы."],
+        [
+          "chart",
+          "график; диаграмма",
+          "This chart shows the audience of the show.",
+          "Этот график показывает аудиторию передачи."
+        ],
+        ["audience", "аудитория; зрители", "Your audience is big.", "У тебя большая аудитория."],
+        [
+          "upside down",
+          "вверх ногами; перевёрнутый",
+          "I think the chart is upside down.",
+          "По-моему, график перевёрнут."
+        ],
+        ["go up", "расти; подниматься", "I want to see these numbers go up!", "Я хочу, чтобы эти цифры росли!"],
+        ["go down", "падать; снижаться; (о сервере) упасть", "Your audience is going down!", "Твоя аудитория падает!"],
+        [
+          "enough",
+          "достаточно; хватит",
+          "Your audience is big, but not big enough.",
+          "Аудитория большая, но недостаточно."
+        ],
+        [
+          "poster",
+          "плакат",
+          "I like this poster. Please read it.",
+          "Мне нравится этот плакат. Прочитай его, пожалуйста."
+        ],
+        ["flip", "перевернуть", "Here, let's flip that around.", "Вот, давай его перевернём."],
+        [
+          "success",
+          "успех",
+          "If at first you succeed, you will be a success.",
+          "Если у тебя получится с первого раза, ты добьёшься успеха."
+        ],
+        [
+          "teamwork",
+          "командная работа",
+          "Teamwork works best with a team.",
+          "Командная работа лучше всего получается в команде."
+        ],
+        ["cute", "милый; симпатичный", "Well, it's a cute cat.", "Ну, это милый котик."],
+        [
+          "as you know",
+          "как ты знаешь; как вам известно",
+          "As you know, at the start of a new year we have a work review.",
+          "Как ты знаешь, в начале года у нас оценка работы."
+        ],
+        [
+          "right-side up",
+          "правильной стороной вверх (не вверх ногами)",
+          "Now, it's right-side up.",
+          "Теперь он стоит как надо."
+        ],
+        [
+          "work hard",
+          "много работать; стараться",
+          "Working hard looks hard because it really is hard.",
+          "Усердная работа выглядит тяжёлой, потому что она правда тяжёлая."
+        ]
+      ]
+    },
+    {
+      "id": "w14d3",
+      "day": "w14d3",
+      "title": "Урок 42 · свидетель",
+      "words": [
+        ["crime", "преступление", "I'm here at the scene of a crime.", "Я на месте преступления."],
+        ["robber", "грабитель", "Two robbers were grabbing her bag.", "Двое грабителей вырывали у неё сумку."],
+        ["grab", "хватать; выхватывать", "They grabbed her bag and ran away!", "Они схватили её сумку и убежали!"],
+        [
+          "fight",
+          "драться; бороться",
+          "At that time, I was not fighting the robbers.",
+          "В тот момент я не дралась с грабителями."
+        ],
+        ["far away", "далеко", "I was too far away.", "Я была слишком далеко."],
+        [
+          "mind your own business",
+          "заниматься своими делами; не лезть в чужие дела",
+          "I was minding my own business.",
+          "Я занималась своими делами, никого не трогала."
+        ],
+        ["run away", "убежать; убегать", "The robbers ran away with her bag.", "Грабители убежали с её сумкой."],
+        ["run after", "бежать за; гнаться за", "So, I ran after the bus.", "И я побежала за автобусом."],
+        ["come back", "вернуться; возвращаться", "Hey, come back with my umbrella!", "Эй, вернись с моим зонтом!"],
+        ["bench", "скамейка", "I was resting on a bench.", "Я отдыхала на скамейке."],
+        ["get on", "сесть (в автобус, поезд)", "The robbers got on a bus.", "Грабители сели в автобус."],
+        ["step on", "наступить на", "Someone stepped on my arm!", "Кто-то наступил мне на руку!"],
+        ["right away", "сразу; немедленно", "Yes, please come right away.", "Да, приезжайте, пожалуйста, сразу."],
+        ["stuck", "застрявший; застрять (get stuck)", "The bag was stuck.", "Пакет застрял."],
+        [
+          "vending machine",
+          "торговый автомат",
+          "My co-worker is stuck in a vending machine.",
+          "Моя коллега застряла в торговом автомате."
+        ]
+      ]
+    },
+    {
+      "id": "w14-stories",
+      "title": "Истории и случаи",
+      "words": [
+        ["suddenly", "вдруг; внезапно", "Suddenly, I heard a loud noise.", "Вдруг я услышал громкий шум."],
+        ["realize", "понять; осознать", "Then I realized that my wallet was gone.", "Тут я понял, что кошелька нет."],
+        [
+          "a few minutes later",
+          "через несколько минут",
+          "A few minutes later, the police arrived.",
+          "Через несколько минут приехала полиция."
+        ],
+        ["in the end", "в итоге; в конце концов", "In the end, everything was okay.", "В итоге всё было хорошо."],
+        [
+          "meanwhile",
+          "тем временем",
+          "I was looking for my keys. Meanwhile, my friend was waiting outside.",
+          "Я искал ключи. Тем временем друг ждал на улице."
+        ],
+        ["notice", "заметить", "I didn't notice the dog behind me.", "Я не заметил собаку позади себя."],
+        [
+          "scream",
+          "кричать (от страха); крик",
+          "We heard a scream and ran to the window.",
+          "Мы услышали крик и подбежали к окну."
+        ],
+        [
+          "witness",
+          "свидетель; стать свидетелем",
+          "The reporter talked to a witness.",
+          "Репортёр поговорил со свидетелем."
+        ],
+        ["chase", "гнаться за; погоня", "A big dog was chasing a cat.", "Большая собака гналась за кошкой."],
+        [
+          "unfortunately",
+          "к сожалению",
+          "Unfortunately, the last bus was already gone.",
+          "К сожалению, последний автобус уже ушёл."
+        ],
+        [
+          "strange",
+          "странный",
+          "Something strange happened on my way home.",
+          "По дороге домой случилось что-то странное."
+        ],
+        ["scared", "испуганный; напуганный", "I was really scared.", "Мне было очень страшно."],
+        [
+          "embarrassed",
+          "смущённый; (мне) неловко",
+          "Everybody was looking at me. I was so embarrassed!",
+          "Все на меня смотрели. Мне было так неловко!"
+        ],
+        ["luckily", "к счастью", "Luckily, nobody was hurt.", "К счастью, никто не пострадал."],
+        ["fault", "вина", "It wasn't my fault!", "Я не виноват!"]
+      ]
+    }
+  ],
+  "days": [
+    {
+      "id": "w14d1",
+      "kind": "lesson",
+      "title": "The Woods Are Alive",
+      "ru": "Прослушивание в театре",
+      "warmup": "Повтори прошлую неделю вслух: выскажи мнение — *In my opinion, … because …* — и вежливо возрази: *I see your point, but…* Потом карточки ниже.",
+      "voa": {
+        "n": 40,
+        "page": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-40-the-woods-are-alive/3630341.html",
+        "video": "https://voa-video-ns.akamaized.net/pangeavideo/2021/02/a/ac/ac4d5f85-718e-433f-a4e6-989e842db20a_720p.mp4",
+        "audio": "https://voa-audio.voanews.eu/vle/2016/12/29/b24ae633-80a3-46e9-afc8-5e2719ed1fa7.mp3",
+        "speaking": "https://voa-video-ns.akamaized.net/pangeavideo/2016/12/d/d6/d6d6f90a-83cf-4b5c-a35e-0cafcce73547.mp4",
+        "pron": "https://voa-video-ns.akamaized.net/pangeavideo/2016/12/f/fc/fcccbc6e-6130-4fb0-ad40-537c63a7404a.mp4"
+      },
+      "transcript": [
+        [
+          "Anna",
+          "Happy New Year! Some people, at the start of a new year, make a resolution -- a promise to yourself to be better. I thought about my resolution carefully. I want to be an actor on the stage! Today I will audition for a show called \"The Woods Are Alive!\" Wish me luck!"
+        ],
+        ["Director", "Next! What is your name?"],
+        ["Anna", "My name is Anna Matteo."],
+        ["Director", "Are you ready to audition?"],
+        ["Anna", "Yes."],
+        [
+          "Director",
+          "Great. Let's begin on page 1. Here is the story. You are lost in the woods. You are searching desperately for a way out. Suddenly, you hear something."
+        ],
+        ["Director", "Now, say your line."],
+        ["Anna", "'What was that? Hello. Is someone there?'"],
+        ["Director", "Anna, you are speaking too softly. Can you speak more loudly and a little more, um, seriously?"],
+        ["Anna", "Yes, of course I can. 'What was that? Hello. Is someone there?' Is that loud enough?"],
+        [
+          "Director",
+          "Yes, that is loud enough. Let's turn to page 25. In this scene, you are moving slowly and quietly through the woods."
+        ],
+        ["Director", "Anna. Anna! You are walking quickly and loudly. Walk slowly and quietly."],
+        ["Anna", "I'm walking slowly and quietly. I am walking…"],
+        [
+          "Director",
+          "Anna. Anna. You don't need to say \"slowly\" and \"quietly.\" Alright, let's try the last scene. Turn to page 48. I say my line first, then you say your line."
+        ],
+        ["Director", "'You will never get out of these woods alive! Mwa-ha-ha-ha-ha Mwa-ha-ha-ha-ha!'"],
+        ["Anna", "'Yes, I will.'"],
+        ["Director", "Okay, Anna, you said that line -- you said that line really late. You need to say it earlier."],
+        ["Anna", "Sorry. Sorry. Let me try again."],
+        ["Director", "'You will never …'"],
+        ["Anna", "'Yes, I will.'"],
+        ["Director", "'… get out of the woods alive.'"],
+        ["Anna", "I was too early, wasn't I?"],
+        ["Director", "Yes. Yes, you were."],
+        ["Anna", "Director, how am I doing?"],
+        ["Director", "You know, Anna. I think that I have the perfect part for you."],
+        ["Director", "The costume is in the back. Please go try it on."],
+        ["Anna", "Awesome!"],
+        ["Director", "Oh, Anna, that fits you perfectly!"],
+        ["Anna", "I'm a tree. I'm a tree in … \"The Woods Are Alive!\" Yes!"],
+        [
+          "Anna",
+          "My new year is starting awesomely! Excuse me, Director! I have a great idea for my tree. Oh, wait! Until next time!"
+        ]
+      ],
+      "gist": {
+        "q": "О чём этот ролик?",
+        "opts": [
+          "Анна пробуется на роль в спектакле",
+          "Анна заблудилась в лесу и ищет выход",
+          "Анна снимает передачу о лесе"
+        ],
+        "a": 0,
+        "why": "Anna: Today I will audition for a show called \"The Woods Are Alive!\" Wish me luck!"
+      },
+      "questions": [
+        {
+          "q": "Что такое resolution, по словам Анны?",
+          "opts": ["Обещание самой себе стать лучше", "Роль в новом спектакле", "Праздник в начале года"],
+          "a": 0,
+          "why": "Some people, at the start of a new year, make a resolution -- a promise to yourself to be better."
+        },
+        {
+          "q": "Кем Анна хочет стать в новом году?",
+          "opts": ["Режиссёром", "Актрисой на сцене", "Журналисткой"],
+          "a": 1,
+          "why": "I want to be an actor on the stage!"
+        },
+        {
+          "q": "Что режиссёру не нравится в первой реплике Анны?",
+          "opts": ["Она говорит слишком тихо", "Она говорит слишком быстро", "Она путает слова"],
+          "a": 0,
+          "why": "Anna, you are speaking too softly. Can you speak more loudly and a little more, um, seriously?"
+        },
+        {
+          "q": "Как Анна идёт по лесу в сцене со страницы 25?",
+          "opts": [
+            "Медленно и тихо, как просит режиссёр",
+            "Быстро и громко, а потом ещё и вслух говорит «медленно и тихо»",
+            "Стоит на месте и молчит"
+          ],
+          "a": 1,
+          "why": "You are walking quickly and loudly. … You don't need to say \"slowly\" and \"quietly.\""
+        },
+        {
+          "q": "Что не так в последней сцене?",
+          "opts": [
+            "Анна забыла свою реплику",
+            "Анна сказала реплику сначала слишком поздно, потом слишком рано",
+            "Режиссёр сыграл всю сцену сам"
+          ],
+          "a": 1,
+          "why": "You said that line really late. You need to say it earlier. — I was too early, wasn't I? — Yes. Yes, you were."
+        },
+        {
+          "q": "Какую роль в итоге получает Анна?",
+          "opts": ["Главную роль", "Роль режиссёра", "Роль дерева"],
+          "a": 2,
+          "why": "I'm a tree. I'm a tree in … \"The Woods Are Alive!\" Yes!"
+        }
+      ],
+      "dictation": [
+        "Wish me luck!",
+        "You are lost in the woods.",
+        "Suddenly, you hear something.",
+        "You are walking quickly and loudly.",
+        "I was too early, wasn't I?"
+      ],
+      "phrases": [
+        {"en": "Suddenly, I heard something.", "ru": "Вдруг я что-то услышал(а)."},
+        {"en": "Wish me luck!", "ru": "Пожелай мне удачи!"},
+        {"en": "What was that?", "ru": "Что это было?"},
+        {"en": "Is someone there?", "ru": "Здесь кто-нибудь есть?"},
+        {"en": "I was too early, wasn't I?", "ru": "Я поспешил(а), да?"},
+        {"en": "How am I doing?", "ru": "Ну как у меня получается?"},
+        {"en": "That fits you perfectly!", "ru": "Тебе это идеально подходит!"}
+      ],
+      "talk": {
+        "title": "Перед публикой",
+        "goal": "Подруга спрашивает, выступал ли ты когда-нибудь перед людьми: доклад в школе, экзамен, собеседование, тост на празднике. Расскажи один такой случай: где ты был, что делал, что вдруг пошло не так и чем всё кончилось. Она будет переспрашивать и уточнять — отвечай подробнее.",
+        "role": "You are Hannah, the student's friend. You just watched a funny video about an actor's audition, and now you want to hear the student's own story about a time they spoke or performed in front of people: a school play, a presentation, an exam, a job interview or a speech at a party. First ask if they have a story like that. Then ask follow-up questions, one at a time: 'Where were you?', 'What were you doing when it happened?', 'Were you nervous?', 'What happened next?', 'How did it end?'. If something is unclear, ask the student to explain, like a real friend would. React naturally ('Oh no!', 'Really?', 'Good for you!'). Use Past Simple and Past Continuous in your own questions. Keep your sentences short and A2+ level, one question at a time.",
+        "opening": "Hi! I just watched a funny video about an audition. Tell me, did you ever speak or perform in front of a lot of people?",
+        "opening_ru": "Привет! Я только что посмотрела смешное видео про прослушивание. Скажи, тебе когда-нибудь приходилось выступать перед большой аудиторией?",
+        "hints": ["I was … when …", "Suddenly, …", "In the end, …"],
+        "turns": 8
+      },
+      "writing": {
+        "task": "Расскажи, как ты однажды выступал перед людьми или сильно волновался, 90–110 слов: где ты был, что делал, что вдруг пошло не так и чем всё кончилось. Начни так: *Two years ago I was … I was … when suddenly … Then … In the end …*",
+        "min_words": 90
+      },
+      "final": "Минута голосом: твоё обещание себе на этот год (*My resolution is to …*) и случай, когда ты пробовал что-то новое перед людьми, — что ты делал, что пошло не так и чем всё кончилось.",
+      "grammar": {
+        "title": "Past Continuous: I was walking · they were waiting",
+        "rule": [
+          "**Past Continuous** — действие было **в процессе** в какой-то момент прошлого. Как кадр, остановленный посреди фильма: *At seven o'clock I **was walking** home* — в семь я был в пути и ещё не дошёл. Формула: **was / were + глагол с -ing**.",
+          "**was** — с *I, he, she, it*: *I was walking, Anna was speaking*. **were** — с *you, we, they*: *you were walking, they were waiting*. Ошибки: *they was*, *I were*.",
+          "Отрицание — **wasn't / weren't**: *I wasn't listening.* Вопрос — was / were в начале: ***Were** you waiting long?* · ***What were you doing** at eight?* Короткий ответ: *Yes, I was. / No, I wasn't.*",
+          "Это прошлое от Present Continuous, который ты знаешь с мира 1. Режиссёр говорит Анне: *You **are walking** quickly and loudly.* А вечером Анна рассказывает подруге: *I **was walking** quickly and loudly!*",
+          "Типичная ошибка русскоязычных — *was* без -ing: *I was know, I was walk*. После was / were нужен **-ing**: *I was walking*. А глаголы состояния (*know, want, like, need, understand*) в -ing обычно не ставят: не *I was knowing*, а **I knew**."
+        ],
+        "examples": [
+          ["At seven o'clock I was walking home.", "В семь часов я шёл домой."],
+          ["Anna was speaking too softly.", "Анна говорила слишком тихо."],
+          ["You were walking quickly and loudly.", "Ты шла быстро и громко."],
+          ["They weren't listening.", "Они не слушали."],
+          ["What were you doing at eight?", "Что ты делал в восемь?"],
+          ["— Were you waiting long? — No, I wasn't.", "— Ты долго ждал? — Нет."],
+          ["I knew all my lines.", "Я знала все свои реплики."]
+        ],
+        "tasks": [
+          {
+            "type": "choose",
+            "q": "At seven o'clock I ___ home.",
+            "opts": ["was walking", "were walking", "walking"],
+            "a": 0,
+            "why": "С I — was + -ing: I was walking. Без was нельзя: I walking — ошибка."
+          },
+          {
+            "type": "choose",
+            "q": "They ___ for the director.",
+            "opts": ["was waiting", "were waiting", "were wait"],
+            "a": 1,
+            "why": "They — were, а после were — глагол с -ing."
+          },
+          {
+            "type": "choose",
+            "q": "Anna ___ too softly.",
+            "opts": ["was speaking", "were speaking", "was speak"],
+            "a": 0,
+            "why": "Anna — она: was. После was нужен -ing: was speaking."
+          },
+          {
+            "type": "choose",
+            "q": "What ___ you doing at eight last night?",
+            "opts": ["was", "were", "did"],
+            "a": 1,
+            "why": "С you — were: What were you doing?"
+          },
+          {
+            "type": "choose",
+            "q": "— Were you listening? — No, I ___.",
+            "opts": ["didn't", "wasn't", "weren't"],
+            "a": 1,
+            "why": "Короткий ответ повторяет was / were: No, I wasn't."
+          },
+          {
+            "type": "choose",
+            "q": "I ___ all my lines.",
+            "opts": ["was knowing", "knew", "was know"],
+            "a": 1,
+            "why": "Know — глагол состояния, в -ing его не ставят: I knew. I was know — ошибка."
+          },
+          {
+            "type": "choose",
+            "q": "Yesterday at noon we ___ in the park.",
+            "opts": ["are walking", "were walking", "was walking"],
+            "a": 1,
+            "why": "We — were; yesterday — прошлое, поэтому не are."
+          },
+          {
+            "type": "order",
+            "ru": "Что ты делал в восемь часов?",
+            "words": ["What", "were", "you", "doing", "at", "eight"],
+            "end": "?",
+            "extra": ["did"]
+          },
+          {
+            "type": "order",
+            "ru": "Анна говорила слишком тихо.",
+            "words": ["Anna", "was", "speaking", "too", "softly"],
+            "end": ".",
+            "extra": ["were"]
+          },
+          {
+            "type": "order",
+            "ru": "Они ждали режиссёра.",
+            "words": ["They", "were", "waiting", "for", "the", "director"],
+            "end": ".",
+            "extra": ["was"]
+          },
+          {"type": "type", "ru": "Я шёл домой.", "accept": ["I was walking home.", "I was going home."]},
+          {
+            "type": "type",
+            "ru": "Что вы делали вчера в шесть?",
+            "accept": [
+              "What were you doing at six yesterday?",
+              "What were you doing yesterday at six?",
+              "What were you doing at 6 yesterday?",
+              "What were you doing yesterday at 6?",
+              "What were you doing at six o'clock yesterday?",
+              "What were you doing yesterday at six o'clock?",
+              "What were you doing at 6:00 yesterday?",
+              "What were you doing yesterday at 6:00?"
+            ]
+          },
+          {"type": "type", "ru": "Я не слушал, я читал.", "accept": ["I wasn't listening, I was reading."]}
+        ]
+      },
+      "ide": {
+        "title": "История инцидента",
+        "intro": "Когда на сервере что-то ломается, команда потом пишет **incident report** — историю сбоя по минутам. Это тот же рассказ, что у Анны: фон — в **Past Continuous** (*I was deploying a new version…*), события — в **Past Simple** (*…when the server went down*). Время из логов: *14:32* по-американски читают *two thirty-two p.m.*, а для времени в UTC часто говорят *fourteen thirty-two*.",
+        "items": [
+          ["outage", "сбой; время, когда сервис недоступен", "a 20-minute outage — сервис лежал 20 минут"],
+          ["The server went down.", "Сервер упал.", "go down → went down; снова заработал — came back up"],
+          [
+            "At 14:32 the API started returning 500.",
+            "В 14:32 API начал отвечать ошибкой 500.",
+            "500 Internal Server Error — ошибка на стороне сервера; читается five hundred"
+          ],
+          [
+            "I was deploying when the server went down.",
+            "Я как раз выкатывал версию, когда сервер упал.",
+            "фон — Past Continuous, событие — Past Simple"
+          ],
+          [
+            "2026-12-10 14:32:05 ERROR Connection refused",
+            "строка лога: дата, время, уровень, сообщение",
+            "уровни: DEBUG, INFO, WARNING, ERROR, CRITICAL"
+          ],
+          ["timeline", "хронология", "события по порядку: 14:30 — …, 14:32 — …, 14:40 — …"],
+          [
+            "We rolled back the deploy.",
+            "Мы откатили выкатку.",
+            "roll back — вернуть прошлую версию; rollback — откат"
+          ],
+          ["root cause", "первопричина", "Root cause: … — почему всё сломалось на самом деле"],
+          ["postmortem", "разбор инцидента", "что случилось, почему и как не допустить снова — без поиска виноватых"]
+        ],
+        "tasks": [
+          {
+            "q": "At 14:32 the API started returning 500. Что случилось в 14:32?",
+            "opts": ["API начал отвечать ошибкой 500", "API вернул 500 записей", "API перезапустили 500 раз"],
+            "a": 0
+          },
+          {
+            "q": "I ___ a new version when the server went down.",
+            "opts": ["deployed", "was deploying", "am deploying"],
+            "a": 1,
+            "why": "Фон, который прервало событие, — Past Continuous: I was deploying."
+          },
+          {
+            "q": "Outage — это…",
+            "opts": ["время, когда сервис не работает", "новая версия сервиса", "выход из системы"],
+            "a": 0
+          },
+          {
+            "q": "We rolled back the deploy значит…",
+            "opts": ["Мы выкатили новую версию", "Мы откатились к прошлой версии", "Мы удалили сервер"],
+            "a": 1
+          },
+          {
+            "q": "Как сказать «Сервер упал в 14:32»?",
+            "opts": [
+              "The server fell at 14:32.",
+              "The server went down at 14:32.",
+              "The server was going down at 14:32."
+            ],
+            "a": 1,
+            "why": "Про сервер говорят go down → went down. Fell — про людей и предметы."
+          }
+        ],
+        "say": [
+          "I was deploying a new version when the server went down.",
+          "While we were reading the logs, the API came back up."
+        ],
+        "action": {
+          "title": "Хронология сбоя",
+          "steps": [
+            "Открой терминал VS Code (**Terminal → New Terminal**) и выполни: *python -c \"import logging; logging.basicConfig(format='%(asctime)s %(levelname)s %(message)s'); logging.error('Connection refused')\"* — Python напечатает строку лога с датой и временем.",
+            "Прочитай строку вслух: время (*at ten fifteen* — сколько у тебя на часах), уровень **ERROR** и сообщение *Connection refused* — «в соединении отказано».",
+            "Создай файл *incident.md* и запиши придуманный сбой по минутам: *14:30 — I was deploying version 1.2.* · *14:32 — the API started returning 500.* · *14:40 — we rolled back.* · *14:52 — everything was working again.*",
+            "Добавь строку *Root cause: …* и расскажи всю историю вслух, как на разборе: *At two thirty I was deploying a new version when the API started returning errors…*"
+          ],
+          "link": {
+            "title": "Разбор инцидентов — книга Google SRE (англ.)",
+            "url": "https://sre.google/sre-book/postmortem-culture/"
+          }
+        }
+      }
+    },
+    {
+      "id": "w14d2",
+      "kind": "lesson",
+      "title": "Teamwork Works Best With a Team",
+      "ru": "Оценка работы и плакаты с котами",
+      "warmup": "Повтори вчерашнее вслух: что ты делал вчера в восемь вечера — *At eight I was …* — и попроси перед важным делом: *Wish me luck!* Потом карточки ниже.",
+      "voa": {
+        "n": 41,
+        "page": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-41-teamwork/3635015.html",
+        "video": "https://voa-video-ns.akamaized.net/pangeavideo/2021/02/b/bb/bb252e9e-dc85-4281-9e24-133f65290c88_720p.mp4",
+        "audio": "https://voa-audio.voanews.eu/vle/2017/01/05/64e9d749-33ff-4b41-934d-9f44e81cfea0.mp3",
+        "speaking": "https://voa-video-ns.akamaized.net/pangeavideo/2017/01/b/b6/b60a0c19-fcda-4061-a07d-cd6f38411919.mp4",
+        "pron": "https://voa-video-ns.akamaized.net/pangeavideo/2017/01/0/08/08f45af8-01ba-4a6f-8eff-7a8c7b7f365c.mp4"
+      },
+      "transcript": [
+        [
+          "Anna",
+          "Hi. I am walking to work. Today my boss will tell me what she thinks of my work. Is it good? Or is it bad? Okay, time for work. I am going right now. Okay, okay, I’m going!"
+        ],
+        ["Ms. Weaver", "Anna, hello."],
+        ["Anna", "Hello."],
+        ["Ms. Weaver", "Sit down. As you know, at the start of a new year we have a work review."],
+        ["Anna", "Yes. It’s time for mine."],
+        [
+          "Ms. Weaver",
+          "Yes. Anna, this chart shows the audience of The Time Traveling Treehouse. If you look at it, you will see something bad. Your audience is going down, down, DOWN!"
+        ],
+        ["Anna", "Ms. Weaver, I think the chart is upside down."],
+        ["Anna", "Here, let’s flip that around. Now, it’s right-side up."],
+        ["Ms. Weaver", "Oh. If you look at this chart, you will see something good. Your audience is big."],
+        ["Anna", "Good!"],
+        ["Ms. Weaver", "But not big enough."],
+        ["Anna", "Not good."],
+        ["Ms. Weaver", "I want to see these numbers go up, and up, and UP!"],
+        ["Anna", "How?"],
+        ["Ms. Weaver", "I have something -- idea posters!"],
+        ["Anna", "Idea posters."],
+        ["Ms. Weaver", "You really ought to think seriously about them. I like this one. Please read it."],
+        ["Anna", "“If at first you SUCCEED; you will be a success.” Well, it's a cute cat."],
+        ["Ms. Weaver", "Here’s another one. I like it."],
+        ["Anna", "“WORKING HARD looks hard because it really is hard.” I see. It's another cute cat."],
+        ["Ms. Weaver", "This is my favorite."],
+        ["Anna", "“TEAMWORK works best with a team.” A team of cats. Look at all those cats!"],
+        ["Ms. Weaver", "So, Anna, do you understand what I want?"],
+        ["Anna", "Yes, Ms. Weaver. I understand."],
+        ["Anna", "Okay, team. There is a problem in the Treehouse."],
+        ["Amelia", "Problem? What's the problem?"],
+        ["Anna", "Our audience is big."],
+        ["Bryan", "But that's a good thing."],
+        ["Anna", "No, it is not big enough."],
+        ["Anna", "Please don’t worry. I know what Ms. Weaver wants. Here’s the plan."],
+        ["Bryan", "Is that what she wants?"],
+        ["Amelia", "Are you sure?"],
+        ["Anna", "Yes. Let’s get to work!"],
+        ["Anna", "Good job, team. This is exactly what Ms. Weaver wants!"],
+        ["Anna", "Welcome to The Time Traveling Treehouse! Today you will learn about a very popular pet … cats!"],
+        ["MINDY", "Anna. Did I give you enough cats?"],
+        ["Anna", "I don’t know, MINDY. I think we need more cats!"]
+      ],
+      "gist": {
+        "q": "Чего начальница хочет от Анны?",
+        "opts": [
+          "Чтобы аудитория передачи росла",
+          "Чтобы Анна нашла новую команду",
+          "Чтобы Анна сняла передачу о плакатах"
+        ],
+        "a": 0,
+        "why": "Ms. Weaver: I want to see these numbers go up, and up, and UP!"
+      },
+      "questions": [
+        {
+          "q": "Что бывает у Анны на работе в начале года?",
+          "opts": ["Оценка работы", "Отпуск", "Новогодняя вечеринка"],
+          "a": 0,
+          "why": "As you know, at the start of a new year we have a work review."
+        },
+        {
+          "q": "Почему сначала кажется, что аудитория падает?",
+          "opts": ["Передачу перенесли на ночь", "График перевёрнут вверх ногами", "Команда ошиблась в цифрах"],
+          "a": 1,
+          "why": "Ms. Weaver, I think the chart is upside down."
+        },
+        {
+          "q": "Что Ms. Weaver говорит об аудитории, когда график перевернули?",
+          "opts": ["Она большая, но недостаточно большая", "Она слишком маленькая", "Она идеальная"],
+          "a": 0,
+          "why": "Your audience is big. — Good! — But not big enough."
+        },
+        {
+          "q": "Что на всех плакатах Ms. Weaver?",
+          "opts": ["Деревья", "Коты", "Графики"],
+          "a": 1,
+          "why": "Well, it's a cute cat. … It's another cute cat. … A team of cats."
+        },
+        {
+          "q": "Какой плакат у Ms. Weaver любимый?",
+          "opts": ["«If at first you SUCCEED…»", "«WORKING HARD looks hard…»", "«TEAMWORK works best with a team.»"],
+          "a": 2,
+          "why": "This is my favorite. — “TEAMWORK works best with a team.”"
+        },
+        {
+          "q": "О чём в итоге новый выпуск Treehouse?",
+          "opts": ["О работе в команде", "О котах", "О графиках и цифрах"],
+          "a": 1,
+          "why": "Today you will learn about a very popular pet … cats! — I think we need more cats!"
+        }
+      ],
+      "dictation": [
+        "Today my boss will tell me what she thinks of my work.",
+        "I think the chart is upside down.",
+        "Your audience is big.",
+        "Do you understand what I want?",
+        "Let's get to work!"
+      ],
+      "phrases": [
+        {"en": "In the end, everything worked out.", "ru": "В итоге всё получилось."},
+        {"en": "I think the chart is upside down.", "ru": "По-моему, график перевёрнут."},
+        {"en": "Here's the plan.", "ru": "План такой."},
+        {"en": "Let's get to work!", "ru": "За работу!"},
+        {"en": "Please don't worry.", "ru": "Пожалуйста, не волнуйтесь."},
+        {"en": "Good job, team!", "ru": "Отличная работа, команда!"},
+        {"en": "This is exactly what she wants!", "ru": "Это именно то, чего она хочет!"}
+      ],
+      "talk": {
+        "title": "Командная история",
+        "goal": "Январь, коллега спрашивает, как прошёл твой год. Расскажи историю о работе в команде — на работе, в учёбе или в спорте: над чем вы работали, что пошло не так, что вы сделали и чем всё кончилось. Отвечай на его уточняющие вопросы.",
+        "role": "You are Chris, a friendly coworker from another team. It is January, and you are chatting with the student over coffee about last year. Ask the student to tell you about a time they worked in a team — at work, at school or in sports. Then ask follow-up questions, one at a time: 'What were you working on?', 'What was the problem?', 'Whose fault was it?', 'What did your team do?', 'How did it end?'. React naturally ('Oh no!', 'Good job!'). If the story is short or unclear, ask the student to explain more, like a real person would. Use Past Simple and Past Continuous in your own questions. Keep your sentences short and A2+ level, one question at a time.",
+        "opening": "Hey, Happy New Year! So, how was last year? Tell me about a time you worked in a team.",
+        "opening_ru": "Привет, с Новым годом! Ну, как прошёл прошлый год? Расскажи, как ты однажды работал(а) в команде.",
+        "hints": ["We were working on … when …", "In the end, …"],
+        "turns": 8
+      },
+      "writing": {
+        "task": "История о работе в команде, 90–110 слов: над чем вы работали, какая случилась проблема, кто что делал и чем всё кончилось. Начни так: *Last year my team was working on … One day, … While we were …, … In the end …*",
+        "min_words": 90
+      },
+      "final": "Минута голосом: расскажи историю о работе в команде — над чем вы работали, что вдруг пошло не так, кто что сделал и чем всё кончилось (*In the end…*).",
+      "grammar": {
+        "title": "Past Continuous + Past Simple: I was walking when…",
+        "rule": [
+          "В истории два слоя. **Фон** — что было в процессе: **Past Continuous** (*I was walking to work*). **Событие** — что случилось и «врезалось» в фон: **Past Simple** (*my phone rang*). Вместе: *I **was walking** to work **when** my phone **rang**.*",
+          "Части можно поменять местами: ***When** my phone rang, I was walking to work.* После **when** обычно короткое событие в Past Simple: *when the boss called, when it started to rain*. Если *when* в начале, после первой части ставь запятую.",
+          "Время меняет смысл. *When the boss came in, we **were having** a meeting* — встреча уже шла. *When the boss came in, we **had** a meeting* — сначала она вошла, потом началась встреча. Типичная ошибка — перевести «когда я шёл» как *When I walked home, it started to rain*: звучит так, будто дождь пошёл после всей прогулки. Правильно: **I was walking home when it started to rain.**",
+          "Несколько событий подряд — все в Past Simple: *She took the chart, turned it around and smiled.* Past Continuous — только для того, что длилось на фоне.",
+          "Глаголы состояния (*know, want, like, need, understand*) и в истории остаются в Past Simple: *I **knew** what she wanted* — не *I was knowing* и тем более не *I was know*."
+        ],
+        "examples": [
+          ["I was walking to work when my boss called.", "Я шла на работу, когда позвонила начальница."],
+          [
+            "When Anna came in, Ms. Weaver was looking at the chart.",
+            "Когда Анна вошла, мисс Уивер смотрела на график."
+          ],
+          ["We were working on the show when we found a problem.", "Мы работали над передачей, когда нашли проблему."],
+          ["She took the chart, turned it around and smiled.", "Она взяла график, перевернула его и улыбнулась."],
+          ["I was walking home when it started to rain.", "Я шёл домой, когда начался дождь."],
+          ["I knew what she wanted.", "Я знала, чего она хочет."]
+        ],
+        "tasks": [
+          {
+            "type": "choose",
+            "q": "I ___ to work when my phone rang.",
+            "opts": ["walked", "was walking", "am walking"],
+            "a": 1,
+            "why": "Фон, который прервал звонок, — Past Continuous: I was walking."
+          },
+          {
+            "type": "choose",
+            "q": "We were working on the show when Ms. Weaver ___ in.",
+            "opts": ["came", "was coming", "comes"],
+            "a": 0,
+            "why": "Короткое событие после when — Past Simple: came."
+          },
+          {
+            "type": "choose",
+            "q": "Встреча уже шла: When the boss came in, we ___ a meeting.",
+            "opts": ["had", "were having", "are having"],
+            "a": 1,
+            "why": "Встреча шла до её прихода — фон: were having. We had a meeting значило бы, что встреча началась после."
+          },
+          {
+            "type": "choose",
+            "q": "Anna ___ the chart and turned it around.",
+            "opts": ["took", "was taking", "were taking"],
+            "a": 0,
+            "why": "Два события подряд — Past Simple: took … and turned."
+          },
+          {
+            "type": "choose",
+            "q": "Bryan ___ the plan.",
+            "opts": ["was understanding", "understood", "was understand"],
+            "a": 1,
+            "why": "Understand — глагол состояния: understood, без -ing."
+          },
+          {
+            "type": "choose",
+            "q": "Дождь уже шёл: It ___ when I left the office.",
+            "opts": ["was raining", "rained", "were raining"],
+            "a": 0,
+            "why": "Дождь уже шёл, когда я вышел, — фон: it was raining."
+          },
+          {
+            "type": "choose",
+            "q": "Where were you going when I ___ you yesterday?",
+            "opts": ["saw", "was seeing", "see"],
+            "a": 0,
+            "why": "Короткое событие после when — Past Simple: when I saw you."
+          },
+          {
+            "type": "order",
+            "ru": "Я шла на работу, когда позвонила начальница.",
+            "words": ["I", "was", "walking", "to", "work", "when", "my", "boss", "called"],
+            "end": ".",
+            "extra": ["were"]
+          },
+          {
+            "type": "order",
+            "ru": "Что ты делал, когда она пришла?",
+            "words": ["What", "were", "you", "doing", "when", "she", "came"],
+            "end": "?",
+            "extra": ["did"]
+          },
+          {
+            "type": "order",
+            "ru": "Они смотрели на график, когда я вошёл.",
+            "words": ["They", "were", "looking", "at", "the", "chart", "when", "I", "came", "in"],
+            "end": ".",
+            "extra": ["was"]
+          },
+          {
+            "type": "type",
+            "ru": "Я работал, когда ты позвонил.",
+            "accept": [
+              "I was working when you called.",
+              "When you called, I was working.",
+              "I was working when you phoned.",
+              "When you phoned, I was working."
+            ]
+          },
+          {
+            "type": "type",
+            "ru": "Когда я проснулся, шёл дождь.",
+            "accept": ["When I woke up, it was raining.", "It was raining when I woke up."]
+          },
+          {
+            "type": "type",
+            "ru": "Мы смотрели фильм, когда зазвонил телефон.",
+            "accept": [
+              "We were watching a movie when the phone rang.",
+              "We were watching a film when the phone rang.",
+              "When the phone rang, we were watching a movie.",
+              "When the phone rang, we were watching a film.",
+              "We were watching the movie when the phone rang.",
+              "We were watching a movie when my phone rang."
+            ]
+          }
+        ]
+      },
+      "ide": {
+        "title": "SQL JOIN по-английски",
+        "intro": "**JOIN** соединяет строки двух таблиц по общему столбцу. Запрос читают вслух почти как обычный текст: *SELECT users.name, orders.total FROM orders JOIN users ON orders.user_id = users.id* — *select users dot name, orders dot total from orders join users on orders dot user underscore id equals users dot id*. Точка — **dot**, знак _ — **underscore**, = — **equals**, а **ON** — «по условию».",
+        "items": [
+          ["JOIN", "соединить таблицы", "просто JOIN — то же, что INNER JOIN"],
+          ["INNER JOIN", "внутреннее соединение", "только строки, у которых нашлась пара в обеих таблицах"],
+          ["LEFT JOIN", "левое соединение", "все строки левой таблицы; где пары нет — NULL"],
+          [
+            "ON orders.user_id = users.id",
+            "по условию: user_id заказа равен id пользователя",
+            "вслух: on orders dot user underscore id equals users dot id"
+          ],
+          ["foreign key", "внешний ключ", "столбец-ссылка на другую таблицу: orders.user_id → users.id"],
+          ["NULL", "пусто; значения нет", "читается [nʌl]; в LEFT JOIN — там, где пары не нашлось"],
+          [
+            "FROM orders o JOIN users u ON o.user_id = u.id",
+            "то же с короткими именами таблиц",
+            "o и u — псевдонимы (alias); вслух: o dot user underscore id equals u dot id"
+          ],
+          [
+            "RIGHT JOIN · FULL JOIN",
+            "правое · полное соединение",
+            "нужны редко: все строки правой таблицы · все строки обеих таблиц"
+          ]
+        ],
+        "tasks": [
+          {
+            "q": "INNER JOIN вернёт…",
+            "opts": [
+              "только строки, у которых есть пара в обеих таблицах",
+              "все строки левой таблицы",
+              "все строки обеих таблиц"
+            ],
+            "a": 0
+          },
+          {
+            "q": "Нужны все пользователи, даже те, у кого нет заказов. Что выбрать?",
+            "opts": ["users INNER JOIN orders", "users LEFT JOIN orders", "orders INNER JOIN users"],
+            "a": 1,
+            "why": "LEFT JOIN оставляет все строки левой таблицы (users); у кого заказов нет — в столбцах orders будет NULL."
+          },
+          {
+            "q": "Как прочитать вслух orders.user_id?",
+            "opts": ["orders point user minus id", "orders dot user underscore id", "orders and user id"],
+            "a": 1
+          },
+          {
+            "q": "orders.user_id ссылается на users.id. Как называется такой столбец?",
+            "opts": ["primary key", "foreign key", "index"],
+            "a": 1,
+            "why": "Ссылка на строку другой таблицы — foreign key, внешний ключ."
+          },
+          {
+            "q": "Что значит ON в запросе с JOIN?",
+            "opts": ["условие, по которому соединяются строки", "включить таблицу", "сортировка результата"],
+            "a": 0
+          }
+        ],
+        "say": [
+          "Join users on orders dot user underscore id equals users dot id.",
+          "A left join keeps all the rows from the left table."
+        ],
+        "action": {
+          "title": "JOIN своими руками",
+          "steps": [
+            "В терминале открой новую базу: *sqlite3 shop.db* (если программы sqlite3 нет, в Python 3.12+ подойдёт *python -m sqlite3 shop.db*).",
+            "Создай таблицы: *CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT);* и *CREATE TABLE orders (id INTEGER PRIMARY KEY, user_id INTEGER REFERENCES users(id), total REAL);* — **REFERENCES** делает user_id внешним ключом.",
+            "Добавь данные: *INSERT INTO users VALUES (1, 'Anna'), (2, 'Bryan');* и *INSERT INTO orders VALUES (1, 1, 9.99);* — у Брайана заказов нет.",
+            "Выполни *SELECT users.name, orders.total FROM users JOIN orders ON orders.user_id = users.id;* — в ответе только Anna. Замени JOIN на **LEFT JOIN** — появится и Bryan с пустым total (NULL, а в Python — None). Прочитай условие вслух: *on orders dot user underscore id equals users dot id*."
+          ],
+          "link": {
+            "title": "Соединения таблиц — учебник PostgreSQL (англ.)",
+            "url": "https://www.postgresql.org/docs/current/tutorial-join.html"
+          }
+        }
+      }
+    },
+    {
+      "id": "w14d3",
+      "kind": "lesson",
+      "title": "I Was Minding My Own Business",
+      "ru": "Интервью на месте происшествия",
+      "warmup": "Повтори вчерашнее вслух: одна фраза о командной работе — *We were working on … when …* — и итог: *In the end, …* Потом карточки ниже.",
+      "voa": {
+        "n": 42,
+        "page": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-42-i-was-minding-my-own-business/3647264.html",
+        "video": "https://voa-video-ns.akamaized.net/pangeavideo/2021/02/e/e7/e7e1cf42-37e1-440d-b1fa-de80ec67283d_720p.mp4",
+        "audio": "https://voa-audio.voanews.eu/vle/2017/01/12/51393a0f-7412-4703-8f47-866cfd57955c.mp3",
+        "speaking": "https://voa-video-ns.akamaized.net/pangeavideo/2017/02/b/b0/b0e83af7-7860-4710-9768-76f4cfdbd199.mp4",
+        "pron": "https://voa-video-ns.akamaized.net/pangeavideo/2017/01/9/98/98d4431b-2b2c-4170-83f0-fa25cdaf6441.mp4"
+      },
+      "transcript": [
+        ["Guy", "Hello. I'm Guy Newsman with News Channel XYZ. I’m here in Washington, D.C. at the scene of a crime."],
+        ["Guy", "We are talking with this woman."],
+        [
+          "Guy",
+          "She saw the crime during her lunch break. It looks like she hurt herself while she was trying to stop the crime."
+        ],
+        ["Guy", "Tell us your name."],
+        ["Anna", "Hi, Guy. I'm Anna."],
+        ["Guy", "Anna, what did you see and what happened to your arm?"],
+        ["Anna", "Guy, I was minding my own business. See, I work over there."],
+        ["Guy", "Um-hum"],
+        [
+          "Anna",
+          "I left work to get some lunch. Then suddenly, I heard a woman yelling. She was yelling like this... “Help! Help!”"
+        ],
+        ["Guy", "Um-hum"],
+        ["Anna", "Two robbers were grabbing her bag like this. She was hitting them with her umbrella."],
+        ["Guy", "Is that when you hurt your arm?"],
+        ["Anna", "No. At that time, I was not fighting the robbers."],
+        ["Guy", "Um-hum."],
+        ["Anna", "See. I was too far away and I didn't have my own umbrella."],
+        ["Guy", "So, what happened next?"],
+        ["Anna", "They grabbed her bag and ran away! So, I grabbed her umbrella and ran after the robbers."],
+        ["Guy", "Then that is the time that you hurt your arm?"],
+        ["Anna", "No. I was yelling, “Stop, robbers! Stop!” She was yelling, “Hey, come back with my umbrella!”"],
+        ["Guy", "Were you afraid?"],
+        [
+          "Anna",
+          "I had no time to be afraid, Guy. Well, I had time while I was resting on a bench. I had a lot of time."
+        ],
+        ["Guy", "Then what happened?"],
+        ["Anna", "The robbers got on a bus. So, I ran after the bus."],
+        ["Anna", "While I was running, I tripped and fell."],
+        ["Guy", "And that is the time that you hurt your arm?"],
+        ["Anna", "No. While I was lying on the ground, someone stepped on my arm!"],
+        ["Guy", "Ouch. That’s too bad."],
+        ["Anna", "Yeah. And they didn’t apologize. Well, then the robbers got themselves kicked off the bus."],
+        ["Guy", "Why?"],
+        ["Anna", "They didn’t pay. You've got to pay when you get on a bus. The police came and took them away."],
+        ["Guy", "And that’s when you hurt your arm!"],
+        ["Anna", "No."],
+        ["Guy", "Then, when did you hurt yourself?"],
+        ["Anna", "Well, Guy, by this time, I was feeling very hungry. So, I went to my office to get a snack."],
+        ["C", "Anna, I'm calling for help right now."],
+        ["C", "Hello? Yes, please come right away. My co-worker is stuck in a vending machine."],
+        ["Guy", "You hurt your arm in a vending machine buying a bag of chips?"],
+        ["Anna", "I was really hungry and the bag was stuck. I had to -"],
+        ["Guy", "That’s all from News Channel XYZ. This is Guy Newsman saying goodbye."],
+        ["Guy", "Okay, we have to find ourselves another story, guys."],
+        ["Anna", "Until next time! Hi Mom!"]
+      ],
+      "gist": {
+        "q": "О чём этот ролик?",
+        "opts": [
+          "Анна рассказывает репортёру, как погналась за грабителями и как повредила руку",
+          "Анна сама берёт интервью у полицейского",
+          "У Анны украли сумку и зонт"
+        ],
+        "a": 0,
+        "why": "It looks like she hurt herself while she was trying to stop the crime."
+      },
+      "questions": [
+        {
+          "q": "Что делала Анна, когда всё началось?",
+          "opts": ["Вышла с работы купить обед", "Ехала в автобусе", "Сидела в офисе"],
+          "a": 0,
+          "why": "I left work to get some lunch. Then suddenly, I heard a woman yelling."
+        },
+        {
+          "q": "Что делали грабители?",
+          "opts": ["Вырывали у женщины сумку", "Ломали торговый автомат", "Кричали на Анну"],
+          "a": 0,
+          "why": "Two robbers were grabbing her bag like this."
+        },
+        {
+          "q": "Чем женщина била грабителей?",
+          "opts": ["Сумкой", "Зонтом", "Пакетом чипсов"],
+          "a": 1,
+          "why": "She was hitting them with her umbrella."
+        },
+        {
+          "q": "Что кричала женщина, пока Анна гналась за грабителями?",
+          "opts": ["Звала полицию", "Чтобы Анна вернула её зонт", "Подбадривала Анну"],
+          "a": 1,
+          "why": "She was yelling, “Hey, come back with my umbrella!”"
+        },
+        {
+          "q": "Что случилось, пока Анна бежала за автобусом?",
+          "opts": ["Она споткнулась и упала", "Она догнала грабителей", "Она потеряла сумку"],
+          "a": 0,
+          "why": "While I was running, I tripped and fell."
+        },
+        {
+          "q": "Что стало с грабителями?",
+          "opts": [
+            "Они уехали на автобусе",
+            "Их выгнали из автобуса, потому что они не заплатили, и их забрала полиция",
+            "Анна поймала их сама"
+          ],
+          "a": 1,
+          "why": "The robbers got themselves kicked off the bus. — Why? — They didn’t pay. … The police came and took them away."
+        },
+        {
+          "q": "Как Анна на самом деле повредила руку?",
+          "opts": [
+            "Когда дралась с грабителями",
+            "Когда кто-то наступил ей на руку",
+            "Застряла в торговом автомате, когда покупала чипсы"
+          ],
+          "a": 2,
+          "why": "My co-worker is stuck in a vending machine. — You hurt your arm in a vending machine buying a bag of chips?"
+        }
+      ],
+      "dictation": [
+        "I was minding my own business.",
+        "Then suddenly, I heard a woman yelling.",
+        "She was hitting them with her umbrella.",
+        "While I was running, I tripped and fell.",
+        "The police came and took them away."
+      ],
+      "phrases": [
+        {"en": "Guess what happened!", "ru": "Угадай, что случилось!"},
+        {"en": "I was just walking home when it started to rain.", "ru": "Я как раз шёл домой, когда начался дождь."},
+        {"en": "I was minding my own business.", "ru": "Я никого не трогал(а)."},
+        {"en": "So, what happened next?", "ru": "И что было дальше?"},
+        {"en": "It wasn't my fault!", "ru": "Я не виноват(а)!"},
+        {"en": "I had no time to be afraid.", "ru": "Мне некогда было бояться."},
+        {"en": "Ouch. That's too bad.", "ru": "Ой. Вот не повезло."}
+      ],
+      "talk": {
+        "title": "Свидетель смешного случая",
+        "goal": "На улице у тебя на глазах случилось что-то смешное — придумай свой случай: собака утащила у прохожего бутерброд, голубь сел человеку на голову… Репортёр берёт у тебя интервью. Расскажи, что ты делал в тот момент, что вдруг случилось и чем всё кончилось, — и отвечай на её уточняющие вопросы.",
+        "role": "You are Kate Brooks, a friendly reporter for a local TV news channel. You are on a street where something funny just happened, and the student saw it. Ask the student to tell the story: where they were, what they were doing when it happened, what they saw, what happened next and how it ended. Ask one follow-up question at a time: 'What were you doing at that time?', 'So, what happened next?', 'Were you surprised?', 'Is that when…?'. If something is unclear, ask about it. React like a TV reporter ('Wow!', 'Really?'). Do not tell the story for the student. Keep your sentences short and A2+ level. At the end, thank the witness and say goodbye to the viewers.",
+        "opening": "Hi! I'm Kate Brooks from Channel 5 News. People say you saw something funny here today. Can you tell us what happened?",
+        "opening_ru": "Здравствуйте! Я Кейт Брукс, новости Пятого канала. Говорят, вы видели здесь сегодня что-то смешное. Расскажете, что случилось?",
+        "hints": ["I was just … when …", "Suddenly, …"],
+        "turns": 8
+      },
+      "writing": {
+        "task": "Сообщение другу о смешном случае, который ты видел своими глазами, 90–110 слов. Начни так: *Guess what happened! I was just … when … Suddenly … Then … In the end …*",
+        "min_words": 90
+      },
+      "final": "Минута голосом: перескажи историю Анны своими словами — что она делала, когда услышала крик, что было потом и как она на самом деле повредила руку. Используй *while* и *when*.",
+      "grammar": {
+        "title": "While, when, during · suddenly, in the end",
+        "rule": [
+          "**While** — «пока, в то время как» — ставят перед **длинным** действием в Past Continuous: ***While** I was running, I tripped and fell.* **When** — «когда» — обычно перед **коротким** событием в Past Simple: *I was cooking **when** the phone rang.*",
+          "Типичная ошибка — *while* с коротким событием: не *While the phone rang, I was cooking*, а ***When** the phone rang, I was cooking* или ***While** I was cooking, the phone rang.* Звонок — секунда, готовка — долго.",
+          "Два длинных действия одновременно — оба в Past Continuous: *While I was yelling “Stop!”, she was yelling “Come back with my umbrella!”* А **during** ставят перед существительным, без глагола: *during lunch, during the movie* — не *during I was eating*.",
+          "Связки истории: **At first** — сначала · **Then** / **After that** — потом · **Suddenly** — вдруг (обычно в начале фразы: *Suddenly, I heard a woman yelling.*) · **In the end** — в итоге, в конце концов: *In the end, the police took them away.* Не путай с **at the end of** — «в конце чего-то»: *at the end of the day, at the end of the street*.",
+          "Закончи историю ясно: итог и чувство — *In the end, everything was okay. What a day!* А если ты не виноват — ***It wasn't my fault!*** Вина здесь — **fault**, не *guilt*: *guilt* — это чувство вины."
+        ],
+        "examples": [
+          ["While I was running, I tripped and fell.", "Пока я бежала, я споткнулась и упала."],
+          [
+            "While I was lying on the ground, someone stepped on my arm!",
+            "Пока я лежала на земле, кто-то наступил мне на руку!"
+          ],
+          ["I was cooking when the phone rang.", "Я готовил, когда зазвонил телефон."],
+          ["My phone rang during the movie.", "Мой телефон зазвонил во время фильма."],
+          ["Suddenly, I heard a woman yelling.", "Вдруг я услышала, как кричит женщина."],
+          ["In the end, the police took them away.", "В итоге полиция их забрала."],
+          ["It wasn't my fault!", "Я не виноват(а)!"]
+        ],
+        "tasks": [
+          {
+            "type": "choose",
+            "q": "I was cooking dinner ___ the phone rang.",
+            "opts": ["while", "when", "during"],
+            "a": 1,
+            "why": "Звонок — короткое событие: when. While — для длинного действия: while I was cooking."
+          },
+          {
+            "type": "choose",
+            "q": "___ I was cooking, my friend was watching TV.",
+            "opts": ["While", "During", "Then"],
+            "a": 0,
+            "why": "Перед целой фразой с подлежащим и глаголом — while. During — только перед существительным: during dinner."
+          },
+          {
+            "type": "choose",
+            "q": "My phone rang ___ the movie.",
+            "opts": ["during", "while", "when"],
+            "a": 0,
+            "why": "Перед существительным без глагола — during: during the movie."
+          },
+          {
+            "type": "choose",
+            "q": "While I ___ on the ground, someone stepped on my arm.",
+            "opts": ["was lying", "were lying", "am lying"],
+            "a": 0,
+            "why": "С I — was + -ing: while I was lying."
+          },
+          {
+            "type": "choose",
+            "q": "Everything was quiet. ___, I heard a woman yelling.",
+            "opts": ["Suddenly", "In the end", "While"],
+            "a": 0,
+            "why": "Неожиданное событие — suddenly, «вдруг»."
+          },
+          {
+            "type": "choose",
+            "q": "The story ended well: ___, the police took the robbers away.",
+            "opts": ["in the end", "at first", "while"],
+            "a": 0,
+            "why": "Итог истории — in the end, «в итоге»."
+          },
+          {
+            "type": "choose",
+            "q": "It wasn't my ___!",
+            "opts": ["fault", "guilt", "blame"],
+            "a": 0,
+            "why": "«Не моя вина» — It wasn't my fault. Guilt — чувство вины, blame — «винить»: Don't blame me!"
+          },
+          {
+            "type": "order",
+            "ru": "Я споткнулась и упала, пока бежала.",
+            "words": ["I", "tripped", "and", "fell", "while", "I", "was", "running"],
+            "end": ".",
+            "extra": ["during"]
+          },
+          {
+            "type": "order",
+            "ru": "Я готовил ужин, когда зазвонил телефон.",
+            "words": ["I", "was", "cooking", "dinner", "when", "the", "phone", "rang"],
+            "end": ".",
+            "extra": ["while"]
+          },
+          {
+            "type": "order",
+            "ru": "В итоге полиция их забрала.",
+            "words": ["The", "police", "took", "them", "away", "in", "the", "end"],
+            "end": ".",
+            "extra": ["at"]
+          },
+          {
+            "type": "type",
+            "ru": "Пока я спал, шёл дождь.",
+            "accept": [
+              "While I was sleeping, it was raining.",
+              "It was raining while I was sleeping.",
+              "While I was asleep, it was raining.",
+              "It was raining while I was asleep."
+            ]
+          },
+          {
+            "type": "type",
+            "ru": "Я не виноват.",
+            "accept": ["It wasn't my fault.", "It's not my fault.", "It isn't my fault."]
+          },
+          {
+            "type": "type",
+            "ru": "Вдруг я услышал шум.",
+            "accept": [
+              "Suddenly, I heard a noise.",
+              "I suddenly heard a noise.",
+              "Suddenly, I heard a sound.",
+              "I suddenly heard a sound.",
+              "Suddenly, I heard some noise.",
+              "All of a sudden, I heard a noise."
+            ]
+          }
+        ]
+      },
+      "ide": {
+        "title": "Миграции базы данных",
+        "intro": "Когда меняется структура базы — новая таблица, новый столбец, — пишут **migration**, миграцию: маленький скрипт «как было → как стало». В Python для этого чаще всего берут **Alembic** — [əˈlembɪk], первый звук как раз schwa. Его сообщения — короткие английские фразы: *Running upgrade a1b2 -> c3d4, add email to users* — «применяю обновление с версии a1b2 до c3d4: добавить email в users».",
+        "items": [
+          ["migration", "миграция", "скрипт, который меняет структуру базы: таблицы, столбцы, индексы"],
+          ["schema", "схема базы", "какие есть таблицы и столбцы; читается [ˈskiːmə]"],
+          [
+            "alembic revision --autogenerate -m \"add email to users\"",
+            "создать миграцию автоматически",
+            "Alembic сравнивает модели SQLAlchemy со схемой базы и пишет черновик — его надо проверить глазами"
+          ],
+          [
+            "alembic upgrade head",
+            "применить все миграции до последней",
+            "upgrade — обновить; head — самая новая версия"
+          ],
+          ["alembic downgrade -1", "откатить одну миграцию", "downgrade — понизить версию; -1 — на один шаг назад"],
+          [
+            "Running upgrade a1b2 -> c3d4, add email to users",
+            "выполняется обновление a1b2 → c3d4",
+            "стрелку читают to: from a1b2 to c3d4"
+          ],
+          [
+            "def upgrade() / def downgrade()",
+            "две функции в файле миграции",
+            "upgrade — шаг вперёд, downgrade — как его отменить"
+          ],
+          [
+            "Target database is not up to date.",
+            "база отстаёт от последней миграции",
+            "сначала alembic upgrade head, потом новая миграция"
+          ]
+        ],
+        "tasks": [
+          {
+            "q": "Running upgrade a1b2 -> c3d4 значит…",
+            "opts": ["база обновляется с версии a1b2 до c3d4", "версия c3d4 удаляется", "база откатывается к a1b2"],
+            "a": 0
+          },
+          {
+            "q": "Нужно откатить последнюю миграцию. Какая команда?",
+            "opts": ["alembic upgrade head", "alembic downgrade -1", "alembic revision --autogenerate"],
+            "a": 1
+          },
+          {
+            "q": "Schema — это…",
+            "opts": ["структура базы: таблицы и столбцы", "сами данные в таблицах", "пароль от базы"],
+            "a": 0
+          },
+          {
+            "q": "Что делает --autogenerate?",
+            "opts": [
+              "сам применяет миграцию к базе",
+              "сравнивает модели со схемой базы и пишет черновик миграции",
+              "удаляет старые миграции"
+            ],
+            "a": 1
+          },
+          {
+            "q": "Как прочитать вслух a1b2 -> c3d4?",
+            "opts": ["from a1b2 to c3d4", "a1b2 minus c3d4", "a1b2 bigger than c3d4"],
+            "a": 0
+          }
+        ],
+        "say": [
+          "I created a migration that adds an email column to the users table.",
+          "Run alembic upgrade head before you start the app."
+        ],
+        "action": {
+          "title": "Первая миграция",
+          "steps": [
+            "В виртуальном окружении учебного проекта: *pip install alembic*, потом *alembic init migrations* — появятся папка *migrations* и файл *alembic.ini*.",
+            "В *alembic.ini* найди строку *sqlalchemy.url* и укажи учебную базу: *sqlalchemy.url = sqlite:///app.db*.",
+            "Создай миграцию: *alembic revision -m \"create users table\"*. В новом файле в папке *migrations/versions* допиши в *upgrade()*: *op.create_table(\"users\", sa.Column(\"id\", sa.Integer, primary_key=True))*, а в *downgrade()*: *op.drop_table(\"users\")*.",
+            "Выполни *alembic upgrade head* и прочитай вслух строку *Running upgrade -> …, create users table*. Потом *alembic downgrade -1* и прочитай *Running downgrade …*. Скажи: *I ran the upgrade, and then I rolled it back.*"
+          ],
+          "link": {"title": "Учебник Alembic (англ.)", "url": "https://alembic.sqlalchemy.org/en/latest/tutorial.html"}
+        }
+      }
+    },
+    {
+      "id": "w14d4",
+      "kind": "review",
+      "title": "Живая речь",
+      "ru": "Три истории без текста, время в рассказе и «4/3/2»",
+      "replay": [40, 41, 42],
+      "external": {
+        "title": "Одно задание British Council B1",
+        "url": "https://learnenglish.britishcouncil.org/free-resources/listening/b1"
+      },
+      "questions": [
+        {
+          "q": "Что общего в начале уроков 40 и 41?",
+          "opts": ["Оба начинаются в начале нового года", "Оба начинаются в театре", "Оба начинаются в выходной"],
+          "a": 0,
+          "why": "Some people, at the start of a new year, make a resolution… — As you know, at the start of a new year we have a work review."
+        },
+        {
+          "q": "Кто такой Guy Newsman?",
+          "opts": ["Режиссёр спектакля", "Репортёр News Channel XYZ", "Коллега Анны по Treehouse"],
+          "a": 1,
+          "why": "Hello. I'm Guy Newsman with News Channel XYZ."
+        },
+        {
+          "q": "На какой странице последняя сцена спектакля?",
+          "opts": ["На 25-й", "На 48-й", "На 1-й"],
+          "a": 1,
+          "why": "Alright, let's try the last scene. Turn to page 48. — forty-eight."
+        },
+        {
+          "q": "Как зовут коллег Анны по Treehouse?",
+          "opts": ["Amelia и Bryan", "Guy и Caty", "Marsha и Pete"],
+          "a": 0,
+          "why": "Amelia: Problem? What's the problem? — Bryan: But that's a good thing."
+        },
+        {
+          "q": "Почему Анна сначала не дралась с грабителями?",
+          "opts": [
+            "Она испугалась",
+            "Она была слишком далеко, и у неё не было своего зонта",
+            "Она говорила по телефону"
+          ],
+          "a": 1,
+          "why": "At that time, I was not fighting the robbers. … I was too far away and I didn't have my own umbrella."
+        },
+        {
+          "q": "Что Анна покупала, когда застряла в автомате?",
+          "opts": ["Кофе", "Пакет чипсов", "Бутерброд"],
+          "a": 1,
+          "why": "You hurt your arm in a vending machine buying a bag of chips?"
+        }
+      ],
+      "fluency": {
+        "task": "Расскажи историю, которая случилась с тобой или у тебя на глазах: где ты был, что делал, что вдруг произошло, что было потом и чем всё кончилось. Каждый раз — та же история, но короче и быстрее. Опора: *I was … when … · Suddenly … · Then … · In the end …*",
+        "seconds": [180, 120, 90]
+      },
+      "talk": {
+        "title": "Смешные истории",
+        "goal": "Свободный разговор о смешных историях: послушай историю собеседника и задай ему хотя бы три своих вопроса, потом расскажи свою — с началом, серединой и ясным концом.",
+        "role": "You are Jordan, a friendly bus driver from Seattle. You meet the student in an online English club, and today's topic is funny stories. Start with your own short story: last summer you were having a picnic in the park when a squirrel suddenly took your sandwich; you chased it, but it ran up a tree; in the end, it sat on a branch and ate your sandwich while you watched. Tell it in two or three short messages and let the student ask questions. Then ask the student for their own funny story and ask follow-up questions, one at a time: 'What were you doing when…?', 'What happened next?', 'How did it end?', 'Were you embarrassed?'. React naturally and ask the student to explain if something is unclear. Keep your sentences short and A2+ level.",
+        "opening": "Hi! I'm Jordan. Today's topic is funny stories. I have one about a squirrel and my sandwich. Do you want to hear it?",
+        "opening_ru": "Привет! Я Джордан. Сегодня тема — смешные истории. У меня есть одна — про белку и мой бутерброд. Хочешь послушать?",
+        "hints": ["What happened next?", "Guess what happened! I was …", "How did it end?"],
+        "turns": 10
+      },
+      "writing": {
+        "task": "История, которая случилась с тобой или у тебя на глазах, 120 слов: где ты был и что делал, что вдруг произошло, что было потом и чем всё кончилось. Опора: *Guess what happened! I was … when … Suddenly … While I was … Then … In the end …*",
+        "min_words": 120
+      },
+      "final": "Скажи вслух, что на этой неделе далось легче всего и где ты ещё путаешь *was* и *were*, *when* и *while*.",
+      "grammar": {
+        "title": "Повторение недели",
+        "rule": [
+          "История в двух временах: **Past Continuous** — фон, то, что длилось (*I was walking home*), **Past Simple** — события по порядку (*I heard a noise, turned around and saw a dog*). Вместе: *I was walking home **when** I heard a noise.* · ***While** I was walking home, it started to rain.*",
+          "**When** + короткое событие, **while** + длинное действие, **during** + существительное (*during lunch*). Связки: *At first… Then… Suddenly… In the end…* Ошибки недели: *I was know* → **I knew** · *While the phone rang* → **When the phone rang** · *When I walked home, it started to rain* → **I was walking home when it started to rain**."
+        ],
+        "examples": [
+          ["I was walking home when it started to rain.", "Я шёл домой, когда начался дождь."],
+          ["While I was running, I tripped and fell.", "Пока я бежала, я споткнулась и упала."],
+          ["My phone rang during the meeting.", "Мой телефон зазвонил во время встречи."],
+          ["In the end, everything was okay.", "В итоге всё было хорошо."]
+        ],
+        "tasks": [
+          {
+            "type": "choose",
+            "q": "I ___ TV when you called.",
+            "opts": ["was watching", "watched", "were watching"],
+            "a": 0,
+            "why": "Фон, который прервал звонок, — Past Continuous: I was watching."
+          },
+          {
+            "type": "choose",
+            "q": "What ___ you doing at nine last night?",
+            "opts": ["were", "was", "did"],
+            "a": 0,
+            "why": "С you — were: What were you doing?"
+          },
+          {
+            "type": "choose",
+            "q": "She ___ the answer, but she didn't say anything.",
+            "opts": ["knew", "was knowing", "was know"],
+            "a": 0,
+            "why": "Know — глагол состояния: knew, без -ing."
+          },
+          {
+            "type": "choose",
+            "q": "___ lunch, I talked to my boss.",
+            "opts": ["During", "While", "When"],
+            "a": 0,
+            "why": "Перед существительным — during: during lunch."
+          },
+          {
+            "type": "choose",
+            "q": "I was waiting for the bus ___ it started to rain.",
+            "opts": ["when", "while", "during"],
+            "a": 0,
+            "why": "Начался дождь — короткое событие: when."
+          },
+          {
+            "type": "choose",
+            "q": "Then the robbers ___ on a bus and left.",
+            "opts": ["got", "were get", "gets"],
+            "a": 0,
+            "why": "Событие в истории — Past Simple: got. Were get — ошибка."
+          },
+          {
+            "type": "choose",
+            "q": "At first I was scared, but ___ everything was fine.",
+            "opts": ["in the end", "at the end", "during"],
+            "a": 0,
+            "why": "«В итоге» — in the end. At the end нужно «чего»: at the end of the day."
+          },
+          {
+            "type": "choose",
+            "q": "___ you hear that noise last night?",
+            "opts": ["Did", "Were", "Was"],
+            "a": 0,
+            "why": "Вопрос в Past Simple с обычным глаголом hear — Did you hear…?"
+          },
+          {
+            "type": "order",
+            "ru": "Я шёл домой, когда начался дождь.",
+            "words": ["I", "was", "walking", "home", "when", "it", "started", "to", "rain"],
+            "end": ".",
+            "extra": ["while"]
+          },
+          {
+            "type": "order",
+            "ru": "Что вы делали, когда упал сервер?",
+            "words": ["What", "were", "you", "doing", "when", "the", "server", "went", "down"],
+            "end": "?",
+            "extra": ["did"]
+          },
+          {
+            "type": "order",
+            "ru": "Я слушал, пока она говорила.",
+            "words": ["I", "was", "listening", "while", "she", "was", "talking"],
+            "end": ".",
+            "extra": ["during"]
+          },
+          {"type": "type", "ru": "Угадай, что случилось!", "accept": ["Guess what happened!"]},
+          {
+            "type": "type",
+            "ru": "Я как раз шёл домой, когда увидел его.",
+            "accept": [
+              "I was just walking home when I saw him.",
+              "I was just going home when I saw him.",
+              "I was walking home when I saw him.",
+              "I was going home when I saw him."
+            ]
+          },
+          {
+            "type": "type",
+            "ru": "В итоге всё было хорошо.",
+            "accept": [
+              "In the end, everything was fine.",
+              "In the end, everything was okay.",
+              "In the end, everything was OK.",
+              "In the end, everything was good.",
+              "In the end, everything was all right.",
+              "In the end, everything was alright.",
+              "Everything was fine in the end.",
+              "Everything was okay in the end.",
+              "Everything was OK in the end.",
+              "Everything was good in the end."
+            ]
+          }
+        ]
+      },
+      "numbers": {
+        "rounds": 10,
+        "names": ["GUY", "NEWSMAN", "BRYAN", "MINDY", "HANNAH", "OSCAR", "VICTOR", "NATALIE", "TREVOR", "PAULA"],
+        "tip": "Время и длительность в истории. Рассказ держится на времени: *At half past seven I was walking to work* — в 7:30; *at a quarter to nine* — в 8:45; *at ten past six* — в 6:10 (*past* — «после», *to* — «без»). В тренажёре время звучит проще, парами цифр: *seven fifteen* — 7:15. Сколько длилось — с **for**: *for about twenty minutes* — минут двадцать, *for an hour and a half* — полтора часа. Что было потом: *a few minutes later* — через несколько минут, *half an hour later* — через полчаса. Год истории тоже читают парами: *in twenty nineteen* — в 2019-м. А день недели — с **on**: *On Tuesday I was…* — не путай Tuesday и Thursday. И слушай конец числа: *fifteen minutes* — ударение на -TEEN, *fifty minutes* — на FIF-.",
+        "kinds": ["time", "weekday", "year", "teen"]
+      }
+    },
+    {
+      "id": "w14d5",
+      "kind": "boss",
+      "title": "Босс: моя история",
+      "ru": "Разговор, письмо и аудирование без подсказок",
+      "talk": {
+        "title": "История для друга",
+        "goal": "Расскажи другу историю, которая случилась с тобой (*I was … when …*). Он будет перебивать вопросами и реакциями — отвечай и возвращайся к рассказу. Закончи историю ясно: чем всё кончилось (*In the end…*) и что ты чувствовал.",
+        "role": "You are Danny, the student's old friend. You meet in a cafe, and the student wants to tell you a story that happened to them. Be an active, curious listener: interrupt often with short reactions and questions, one at a time — 'No way!', 'Wait, where were you?', 'What were you doing there?', 'And then what?', 'Was it your fault?', 'Were you scared?'. At least twice, ask about a detail: the time, the place or the people. If the story is confusing, say so and ask the student to explain, like a real friend. Do not tell the story for the student and do not finish it for them. If the student stops without an ending, ask 'So how did it end?'. When the story is clearly finished, react and share a one-sentence opinion. Use simple Past Simple and Past Continuous yourself. Keep your sentences short and A2+ level. Do not give hints or translations.",
+        "opening": "Hey! Good to see you! You look like you have a story for me. What happened?",
+        "opening_ru": "Привет! Рад тебя видеть! По тебе видно, что у тебя есть история. Что случилось?",
+        "turns": 12
+      },
+      "writing": {
+        "task": "Без подсказок: история *I was … when …* — что случилось с тобой или у тебя на глазах, 120 слов. Проверь себя: was / were + -ing для фона, Past Simple для событий, *when* и *while* на своих местах, ясный конец.",
+        "min_words": 120
+      },
+      "listening": {
+        "lines": [
+          ["Leah", "Omar! Guess what happened this morning!"],
+          ["Omar", "What? Tell me!"],
+          [
+            "Leah",
+            "I was waiting for the bus at half past eight. It was raining, and everybody was holding umbrellas."
+          ],
+          ["Omar", "Okay. And then?"],
+          ["Leah", "Suddenly, a man came running down the street. He was carrying a big birthday cake."],
+          ["Omar", "A cake? In the rain?"],
+          ["Leah", "Yes! While he was running, the bus doors started to close."],
+          ["Omar", "Oh no! Did he miss the bus?"],
+          ["Leah", "No. The driver saw him and opened the doors again. But then the man slipped on the wet steps."],
+          ["Omar", "No way! What happened to the cake?"],
+          ["Leah", "That's the best part. I was standing right next to the doors, so I caught it!"],
+          ["Omar", "You caught the cake? Wow!"],
+          ["Leah", "The man said, “It wasn't my fault! The steps were wet!” Everybody on the bus was laughing."],
+          ["Omar", "So how did it end?"],
+          ["Leah", "In the end, he thanked me and gave me a piece of the cake. It was chocolate!"],
+          ["Omar", "What a story! And I was just sitting at home and drinking coffee."]
+        ],
+        "questions": [
+          {
+            "q": "Что делала Лия в половине девятого?",
+            "opts": ["Ждала автобус", "Покупала торт", "Пила кофе дома"],
+            "a": 0
+          },
+          {"q": "Что нёс мужчина?", "opts": ["Зонт", "Большой праздничный торт", "Пакет с продуктами"], "a": 1},
+          {
+            "q": "Что случилось, пока мужчина бежал?",
+            "opts": ["Двери автобуса начали закрываться", "Начался дождь", "Он упал в лужу"],
+            "a": 0
+          },
+          {
+            "q": "Почему мужчина упал?",
+            "opts": ["Его толкнули", "Он поскользнулся на мокрых ступеньках", "Двери закрылись прямо перед ним"],
+            "a": 1
+          },
+          {"q": "Кто поймал торт?", "opts": ["Водитель", "Омар", "Лия"], "a": 2},
+          {
+            "q": "Чем всё кончилось?",
+            "opts": [
+              "Мужчина ушёл без торта",
+              "Мужчина поблагодарил Лию и дал ей кусок торта",
+              "Лия опоздала на автобус"
+            ],
+            "a": 1
+          }
+        ],
+        "dictation": [
+          "Guess what happened this morning!",
+          "I was waiting for the bus at half past eight.",
+          "He was carrying a big birthday cake.",
+          "While he was running, the bus doors started to close.",
+          "It wasn't my fault!",
+          "Everybody on the bus was laughing."
+        ]
+      }
+    },
+    {
+      "id": "w14d6",
+      "kind": "light",
+      "title": "Лёгкий день",
+      "ru": "30–40 минут без нагрузки: игра в слова, git rebase по-английски, голосовой дневник",
+      "external": {
+        "title": "Уличные интервью Easy English с субтитрами",
+        "url": "https://easy-languages.org/easy-english"
+      },
+      "final": "Минута голосового дневника: расскажи один момент этой недели как маленькую историю — *On Tuesday I was … when …* — и чем всё кончилось.",
+      "game": {
+        "xp": 100,
+        "text": "Сыграй в слова: набери 100 очков за день. Игра сама подберёт новые слова недели — истории, случаи на улице, связки *suddenly* и *in the end* — и те, что пора повторить."
+      },
+      "ide": {
+        "title": "Git rebase по-английски",
+        "intro": "**Rebase** — «перенести основание»: Git снимает твои коммиты с ветки и заново кладёт их поверх свежего *main*, как будто ты начал работу только что. История выходит прямой линией, без лишних merge-коммитов. Говорят: *I rebased my branch onto main* — «перенёс ветку на main». Интерактивный rebase (*git rebase -i*) пока не трогаем — только слова из него.",
+        "items": [
+          ["git rebase main", "перенести текущую ветку поверх main", "rebase onto main — «на main»"],
+          [
+            "Successfully rebased and updated refs/heads/feature.",
+            "ветка feature успешно перенесена и обновлена",
+            "refs/heads/feature — так Git внутри называет ветку feature"
+          ],
+          [
+            "error: could not apply 1a2b3c4... Add search",
+            "не удалось применить коммит 1a2b3c4",
+            "на этом коммите конфликт: Git остановился и ждёт тебя"
+          ],
+          ["git rebase --continue", "продолжить перенос", "после того как исправил конфликт и сделал git add"],
+          ["git rebase --abort", "отменить перенос", "всё вернётся как было до rebase"],
+          ["pick", "взять коммит как есть", "слово из списка interactive rebase: pick 1a2b3c4 Add search"],
+          ["squash", "склеить с предыдущим коммитом", "squash — «сплющить»: три мелких коммита → один"],
+          [
+            "git push --force-with-lease",
+            "отправить переписанную историю",
+            "после rebase обычный push откажет; --force-with-lease не затрёт чужие коммиты"
+          ]
+        ],
+        "tasks": [
+          {
+            "q": "Successfully rebased and updated refs/heads/feature. Что случилось?",
+            "opts": ["Ветка feature успешно перенесена", "Ветка feature удалена", "Rebase отменён"],
+            "a": 0
+          },
+          {
+            "q": "error: could not apply 1a2b3c4... Add search. Что делать?",
+            "opts": [
+              "Исправить конфликт, сделать git add и git rebase --continue",
+              "Удалить репозиторий и склонировать заново",
+              "Сразу сделать git push"
+            ],
+            "a": 0
+          },
+          {
+            "q": "Squash значит…",
+            "opts": ["склеить коммит с предыдущим", "удалить коммит", "переименовать ветку"],
+            "a": 0
+          },
+          {
+            "q": "Как сказать «Я перенёс свою ветку на main»?",
+            "opts": [
+              "I rebased my branch onto main.",
+              "I was rebase my branch to main.",
+              "I rebased my branch in main."
+            ],
+            "a": 0,
+            "why": "Rebase onto main — «поверх main». I was rebase — ошибка этой недели: после was нужен -ing."
+          },
+          {
+            "q": "Rebase пошёл не так — хочу вернуть всё как было. Какая команда?",
+            "opts": ["git rebase --continue", "git rebase --abort", "git push --force-with-lease"],
+            "a": 1
+          }
+        ],
+        "say": ["I rebased my branch onto main.", "While I was rebasing my branch, Git stopped with a conflict."],
+        "action": {
+          "title": "Rebase без страха",
+          "steps": [
+            "В учебном репозитории создай ветку и коммит в ней: *git switch -c feature*, измени любой файл, *git commit -am \"Add feature\"*.",
+            "Вернись в основную ветку (*git switch main* или *master*) и сделай там коммит в **другом** файле — так конфликта не будет.",
+            "Вернись в ветку (*git switch feature*) и выполни *git rebase main*. Прочитай ответ вслух: *Successfully rebased and updated refs/heads/feature.*",
+            "Посмотри историю: *git log --oneline --graph* — твой коммит теперь стоит поверх коммита из main, в одну линию. Скажи вслух: *I rebased my branch onto main.*"
+          ],
+          "link": {
+            "title": "Rebase в книге Pro Git (англ.)",
+            "url": "https://git-scm.com/book/en/v2/Git-Branching-Rebasing"
+          }
+        }
+      }
+    }
+  ]
+}

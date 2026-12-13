@@ -1,0 +1,1720 @@
+{
+  "week": 15,
+  "title": "Советы и здоровье",
+  "level": "A2+",
+  "credit": "Видео, аудио и тексты уроков 43–45: VOA Learning English (общественное достояние).",
+  "sound": {
+    "title": "Американское r: right, car, around",
+    "tip": "Американское r не дрожит. Кончик языка ничего не касается: он чуть загнут назад и висит в воздухе, губы слегка вытянуты вперёд. Звук тянется, почти как гласный: *right, road, around*. После гласной r не пропадает, как в британском, а звучит: *car, here, work, doctor*. Сочетания *er, ir, ur* — один долгий r-звук: *bird, nurse, better*. Для l, наоборот, кончик языка прижат к бугоркам за верхними зубами — сравни *right* и *light*, *road* и *load*. Если выходит раскатистое русское «р», тяни *rrr* медленно и не касайся языком нёба.",
+    "pairs": [
+      ["right", "light"],
+      ["road", "load"],
+      ["car", "caw"],
+      ["wrong", "long"],
+      ["heart", "hot"],
+      ["bird", "bud"]
+    ]
+  },
+  "packs": [
+    {
+      "id": "w15d1",
+      "day": "w15d1",
+      "title": "Урок 43 · план Б",
+      "words": [
+        ["wallet", "бумажник; кошелёк", "Oh, no! I lost my wallet!", "О нет! Я потеряла кошелёк!"],
+        [
+          "lose",
+          "терять (lost — потерял)",
+          "I lost my wallet and I'm stuck downtown.",
+          "Я потеряла кошелёк и застряла в центре."
+        ],
+        ["empty", "пустой", "It's empty too!", "Он тоже пустой!"],
+        ["plan B", "план Б; запасной план", "Time for Plan B.", "Пора переходить к плану Б."],
+        ["What's up?", "как дела?; что такое?", "Hi Anna. What's up?", "Привет, Анна. Что такое?"],
+        [
+          "downtown",
+          "в центре города; центр",
+          "I'm stuck downtown without any money.",
+          "Я застряла в центре без денег."
+        ],
+        [
+          "be able to",
+          "мочь; иметь возможность",
+          "Would you be able to come downtown?",
+          "Ты бы смогла приехать в центр?"
+        ],
+        [
+          "presentation",
+          "презентация; доклад",
+          "I have to give a big presentation in one hour.",
+          "Через час у меня большая презентация."
+        ],
+        [
+          "I was wondering",
+          "я хотел(а) спросить… — вежливая просьба",
+          "I was wondering if you could give me some money.",
+          "Я хотела спросить, не дашь ли ты мне денег."
+        ],
+        [
+          "I wish I could",
+          "я бы рад(а), но не могу",
+          "Anna, I wish I could. I'm at the airport with my mother.",
+          "Анна, я бы рад, но не могу. Я в аэропорту с мамой."
+        ],
+        [
+          "have a nice trip",
+          "счастливого пути; хорошей поездки",
+          "Tell your Mom to have a nice trip!",
+          "Пожелай маме счастливого пути!"
+        ],
+        [
+          "pay back",
+          "вернуть (деньги, долг)",
+          "I'll pay you back the money. I promise.",
+          "Я верну тебе деньги. Обещаю."
+        ],
+        ["babysit", "сидеть с ребёнком; нянчить", "I'm babysitting.", "Я сижу с ребёнком."],
+        [
+          "the end of the world",
+          "конец света",
+          "Losing your wallet is bad, but it's not the end of the world.",
+          "Потерять кошелёк — плохо, но это не конец света."
+        ],
+        ["thanks anyway", "всё равно спасибо", "Well, thanks anyway, Ashley!", "Ну, всё равно спасибо, Эшли!"]
+      ]
+    },
+    {
+      "id": "w15d2",
+      "day": "w15d2",
+      "title": "Урок 44 · здоровый выбор",
+      "words": [
+        [
+          "healthy",
+          "здоровый; полезный (о еде)",
+          "But I know I should eat healthy food.",
+          "Но я знаю, что мне надо есть здоровую еду."
+        ],
+        [
+          "junk food",
+          "вредная еда; фастфуд",
+          "When I'm hungry, I only want to eat junk food!",
+          "Когда я голодна, мне хочется только вредной еды!"
+        ],
+        ["huge", "огромный", "Wow! This supermarket is huge!", "Ого! Этот супермаркет огромный!"],
+        ["vegetables", "овощи", "I should eat more vegetables.", "Мне надо есть больше овощей."],
+        ["fruit", "фрукты; фрукт", "Go back! We forgot fruit.", "Назад! Мы забыли про фрукты."],
+        [
+          "cart",
+          "тележка (в магазине)",
+          "Take this cart to the frozen food aisle!",
+          "Вези тележку в ряд с замороженными продуктами!"
+        ],
+        [
+          "aisle",
+          "ряд, проход (в магазине, в самолёте)",
+          "Okay, we are in the frozen food aisle!",
+          "Так, мы в ряду с замороженными продуктами!"
+        ],
+        ["frozen", "замороженный", "Mmm, frozen peas!", "М-м, замороженный горошек!"],
+        ["smell", "чувствовать запах; пахнуть; запах", "I smell fresh bread!", "Чувствую запах свежего хлеба!"],
+        ["bakery", "пекарня", "I love the smells of a bakery!", "Обожаю запахи пекарни!"],
+        [
+          "sugar",
+          "сахар",
+          "You mustn't buy donuts. They are only fat and sugar.",
+          "Пончики покупать нельзя. Там один жир и сахар."
+        ],
+        ["fat", "жир; жирный", "This cheese has a lot of fat.", "В этом сыре много жира."],
+        [
+          "be nice to",
+          "быть добрым, вежливым с кем-то",
+          "Will you two please be nice to each other?",
+          "Вы двое можете быть друг с другом повежливее?"
+        ],
+        [
+          "sick and tired",
+          "сыт по горло; до смерти надоело",
+          "I am sick and tired of the both of you!",
+          "Вы оба мне надоели до смерти!"
+        ],
+        ["cool off", "остыть; успокоиться", "You two need to cool off!", "Вам двоим надо остыть!"]
+      ]
+    },
+    {
+      "id": "w15d3",
+      "day": "w15d3",
+      "title": "Урок 45 · через всю Америку",
+      "words": [
+        [
+          "road trip",
+          "поездка на машине; автопутешествие",
+          "So, we are going on a road trip together!",
+          "Так что мы вместе едем в путешествие на машине!"
+        ],
+        [
+          "at the same time",
+          "в одно и то же время; одновременно",
+          "Marsha and I will be on vacation at the same time.",
+          "У нас с Маршей отпуск в одно и то же время."
+        ],
+        [
+          "make a list",
+          "составить список",
+          "Did you make a list of all the places you want to see?",
+          "Ты составила список всех мест, которые хочешь увидеть?"
+        ],
+        [
+          "forest",
+          "лес",
+          "Let's not forget California's redwood forest!",
+          "Давай не забудем про секвойный лес в Калифорнии!"
+        ],
+        [
+          "land",
+          "земля; страна",
+          "This land is your land, this land is my land.",
+          "Эта земля — твоя земля, эта земля — моя земля."
+        ],
+        [
+          "organic",
+          "органический; без химии",
+          "Here, have an apple. It's organic!",
+          "Вот, возьми яблоко. Оно органическое!"
+        ],
+        ["litter", "мусорить; мусор", "Oh no! We littered!", "О нет! Мы намусорили!"],
+        [
+          "bring",
+          "приносить; брать с собой (brought)",
+          "Don't worry. I brought the book.",
+          "Не волнуйся. Я взяла с собой книгу."
+        ],
+        ["listener", "слушатель", "Marsha, you are a great listener.", "Марша, ты отличный слушатель."],
+        [
+          "any minute now",
+          "с минуты на минуту",
+          "We will be entering North Dakota any minute now!",
+          "С минуты на минуту мы въедем в Северную Дакоту!"
+        ],
+        ["direction", "направление; сторона", "We are going in the wrong direction!", "Мы едем не в ту сторону!"],
+        [
+          "highway",
+          "шоссе; трасса",
+          "No problem. I will just exit the highway.",
+          "Не проблема. Я просто съеду с трассы."
+        ],
+        ["south", "юг; на юг", "We're going south!", "Мы едем на юг!"],
+        [
+          "bathroom break",
+          "остановка, чтобы сходить в туалет",
+          "We will be stopping for gas and a bathroom break in about an hour.",
+          "Примерно через час остановимся на заправке и сходим в туалет."
+        ],
+        ["make it", "добраться; успеть; справиться", "We made it to California!", "Мы добрались до Калифорнии!"]
+      ]
+    },
+    {
+      "id": "w15-health",
+      "title": "Здоровье",
+      "words": [
+        ["symptom", "симптом", "What are your symptoms?", "Какие у вас симптомы?"],
+        ["fever", "температура; жар", "Do you have a fever?", "У вас есть температура?"],
+        ["cough", "кашель; кашлять", "I have a bad cough.", "У меня сильный кашель."],
+        ["sore throat", "больное горло", "I've got a sore throat and a headache.", "У меня болит горло и голова."],
+        ["headache", "головная боль", "I've had a headache since Monday.", "У меня болит голова с понедельника."],
+        ["runny nose", "насморк", "I have a runny nose and I can't sleep.", "У меня насморк, и я не могу уснуть."],
+        ["catch a cold", "простудиться", "I think I caught a cold.", "Кажется, я простудился."],
+        ["sneeze", "чихать", "I sneeze a lot in the spring.", "Весной я много чихаю."],
+        ["rest", "отдых; отдыхать", "You should get some rest.", "Тебе надо отдохнуть."],
+        ["medicine", "лекарство", "Take this medicine twice a day.", "Принимай это лекарство два раза в день."],
+        ["pill", "таблетка", "Take one pill every six hours.", "Принимай по одной таблетке каждые шесть часов."],
+        [
+          "prescription",
+          "рецепт (от врача)",
+          "You need a prescription for this medicine.",
+          "На это лекарство нужен рецепт."
+        ],
+        ["drugstore", "аптека (в США)", "Is there a drugstore near here?", "Здесь рядом есть аптека?"],
+        [
+          "allergic",
+          "с аллергией (на что-то)",
+          "Are you allergic to any medicine?",
+          "У вас есть аллергия на какие-нибудь лекарства?"
+        ],
+        ["get worse", "ухудшаться; становиться хуже", "If it gets worse, call me.", "Если станет хуже, позвони мне."]
+      ]
+    }
+  ],
+  "days": [
+    {
+      "id": "w15d1",
+      "kind": "lesson",
+      "title": "Time for Plan B",
+      "ru": "Потерянный кошелёк и запасные планы",
+      "warmup": "Повтори прошлую неделю вслух: расскажи короткую историю — *Guess what happened! I was just walking home when… Suddenly… In the end…* Потом карточки ниже.",
+      "voa": {
+        "n": 43,
+        "page": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-43-time-for-plan-b/3666458.html",
+        "video": "https://voa-video-ns.akamaized.net/pangeavideo/2021/02/9/9b/9b044a43-6f81-4c9d-9724-f48a5e1a6da7_720p.mp4",
+        "audio": "https://voa-audio.voanews.eu/vle/2017/01/18/b97c84f3-f68d-4b35-bf71-9c369a107e82.mp3",
+        "speaking": "https://voa-video-ns.akamaized.net/pangeavideo/2017/01/7/7f/7f9aab58-312c-4558-9f76-a2491411a0c3.mp4",
+        "pron": "https://voa-video-ns.akamaized.net/pangeavideo/2017/01/b/ba/ba63ca1f-bac4-40ee-b5f4-628e7b4fbcf3.mp4"
+      },
+      "transcript": [
+        [
+          "Anna",
+          "Hey there! Tonight, I am teaching my ukulele class. It is far away. So, I am going to ride the Metro. Oh, no! I lost my wallet! It has my Metro card, my credit card and my money! Oh, no!"
+        ],
+        [
+          "Anna",
+          "It's times like this I remember my father’s important words. He said, “Anna, never …” No wait, “Always have emergency money.” It's empty. Time for Plan B. ‘Extra Emergency Money.’"
+        ],
+        ["Anna", "No! It's empty too! Anna, it's time for Plan C."],
+        ["Anna", "Hi, Marsha!"],
+        ["Marsha", "Hi Anna. What’s up?"],
+        ["Anna", "I’m stuck downtown without any money. Would you be able to come downtown? Please?"],
+        ["Marsha", "Anna, I can’t. I’m too busy. I have to give a big presentation in one hour. Sorry!"],
+        ["Anna", "That's ok. Good luck with your presentation!"],
+        ["Marsha", "Thanks!"],
+        ["Anna", "Time for Plan D."],
+        ["Anna", "Hi, Jonathan! How’s it going?"],
+        ["Jonathan", "Hey, Anna. Things are great. What’s up?"],
+        ["Anna", "Well, I was wondering if you could give me some money."],
+        ["Jonathan", "What?"],
+        ["Anna", "See, I lost my wallet and I’m stuck downtown and I --"],
+        ["Jonathan", "Anna, I wish I could. I'm at the airport with my mother. Her flight leaves in two hours."],
+        ["Anna", "That’s okay. Tell your Mom to have a nice trip!"],
+        ["Jonathan", "I do wish I could help. Thanks."],
+        ["Anna", "'Bye."],
+        ["Anna", "This is serious. Time for … Plan E."],
+        ["Ashley", "Hello."],
+        ["Anna", "Hi, Ashley! What are you doing?"],
+        ["Ashley", "Oh! Hi Anna!"],
+        ["Anna", "Ashley, I was wondering, uh, would you be able to come downtown? And could you give me $20?"],
+        ["Ashley", "Anna, I can’t."],
+        ["Anna", "I’ll pay you back the money. I promise."],
+        ["Ashley", "Anna, I’m not worried about the money. I’m babysitting. That was very, very, bad!"],
+        ["Anna", "Well, losing your wallet is bad, but it's not the end of the world, Ashley."],
+        ["Ashley", "I was talking to my niece, Anna."],
+        ["Anna", "Well, thanks anyway, Ashley!"],
+        ["Ashley", "Good luck getting money."],
+        ["Anna", "Good luck babysitting!"],
+        ["Ashley", "Thanks."],
+        ["Anna", "Well, Plans A, B, C, D and E did not work. Think, Anna, think. Time for Plan F."],
+        [
+          "Anna",
+          "Won't you give, could -- Thank you very much, sir! -- would you give me money, won't you give -- Thank you very much! -- could you give, won't you give me money -- until next time! -- won't you give me money?"
+        ]
+      ],
+      "gist": {
+        "q": "О чём этот ролик?",
+        "opts": [
+          "Анна потеряла кошелёк и пробует план за планом, чтобы достать денег",
+          "Анна учит Маршу играть на укулеле",
+          "Анна провожает маму Джонатана в аэропорт"
+        ],
+        "a": 0,
+        "why": "Oh, no! I lost my wallet! … Time for Plan B."
+      },
+      "questions": [
+        {
+          "q": "Куда Анна едет вечером?",
+          "opts": ["На свой урок укулеле — она его ведёт", "В аэропорт", "На презентацию Марши"],
+          "a": 0,
+          "why": "Tonight, I am teaching my ukulele class. It is far away. So, I am going to ride the Metro."
+        },
+        {
+          "q": "Что было в кошельке Анны?",
+          "opts": ["Проездной на метро, кредитка и деньги", "Только ключи от дома", "Паспорт и билет на самолёт"],
+          "a": 0,
+          "why": "It has my Metro card, my credit card and my money!"
+        },
+        {
+          "q": "Что всегда советовал Анне отец?",
+          "opts": ["Всегда иметь деньги на крайний случай", "Никогда не ездить на метро", "Всегда звонить друзьям"],
+          "a": 0,
+          "why": "He said, “Anna, never …” No wait, “Always have emergency money.”"
+        },
+        {
+          "q": "Почему Марша не может приехать?",
+          "opts": ["Через час у неё большая презентация", "Она в аэропорту", "Она сидит с племянницей"],
+          "a": 0,
+          "why": "I’m too busy. I have to give a big presentation in one hour."
+        },
+        {
+          "q": "Где Джонатан?",
+          "opts": ["В аэропорту с мамой: её рейс через два часа", "На работе, на совещании", "В метро"],
+          "a": 0,
+          "why": "I'm at the airport with my mother. Her flight leaves in two hours."
+        },
+        {
+          "q": "Кому Эшли говорит «That was very, very bad!»?",
+          "opts": ["Своей племяннице", "Анне", "Джонатану"],
+          "a": 0,
+          "why": "I’m babysitting. … I was talking to my niece, Anna."
+        },
+        {
+          "q": "Какой план в итоге срабатывает?",
+          "opts": [
+            "План F: Анна поёт песню про деньги, и ей начинают их давать",
+            "План B: деньги нашлись во втором конверте",
+            "План E: Эшли привозит ей 20 долларов"
+          ],
+          "a": 0,
+          "why": "Plans A, B, C, D and E did not work. … Time for Plan F. — Won't you give me money … Thank you very much, sir!"
+        }
+      ],
+      "dictation": [
+        "I lost my wallet!",
+        "Always have emergency money.",
+        "I'm stuck downtown without any money.",
+        "Her flight leaves in two hours.",
+        "I'll pay you back the money. I promise."
+      ],
+      "phrases": [
+        {"en": "Let's go with plan B.", "ru": "Давай перейдём к плану Б."},
+        {"en": "I lost my wallet!", "ru": "Я потерял кошелёк!"},
+        {"en": "I'm stuck downtown without any money.", "ru": "Я застрял в центре без денег."},
+        {"en": "Would you be able to come downtown?", "ru": "Ты бы смог приехать в центр?"},
+        {"en": "I was wondering if you could help me.", "ru": "Я хотел спросить, не мог бы ты мне помочь."},
+        {"en": "I wish I could.", "ru": "Я бы рад, но не могу."},
+        {"en": "I'll pay you back. I promise.", "ru": "Я тебе верну. Обещаю."},
+        {"en": "It's not the end of the world.", "ru": "Это не конец света."}
+      ],
+      "talk": {
+        "title": "План Б",
+        "goal": "Ты в центре города без кошелька и денег. Позвони другу: объясни, что случилось, и вежливо попроси помочь — *Would you be able to…? · I was wondering if you could…* Друг приехать не сможет — придумайте вместе план Б: *If you can't come, I'll… · Let's go with plan B.*",
+        "role": "You are Kyle, the student's friend. The student calls you: they lost their wallet downtown and have no money. Ask follow-up questions one at a time, like a real friend: where exactly they are, what was in the wallet, when they last had it, whether they still have their phone. You can't come downtown: you are at work and you have an important meeting in an hour. Say no politely, for example 'I wish I could, but…'. Then help the student think of a plan B: ask 'What will you do if…?' and give simple advice with should and if, for example 'You should call your bank' or 'If you go back to the cafe, maybe they'll have it'. When the student says 'Let's go with plan B', agree and ask how they will get home. If something is not clear, ask the student to say it again in other words. Speak at A2+ level: short sentences, one question at a time.",
+        "opening": "Hey! What's up? You sound worried.",
+        "opening_ru": "Привет! Что случилось? Голос у тебя встревоженный.",
+        "hints": ["I lost my wallet and I'm stuck …", "Would you be able to …?", "If you can't, I'll …"],
+        "turns": 8
+      },
+      "writing": {
+        "task": "Сообщение другу, 90 слов: однажды твой план А не сработал — ты потерял ключи, опоздал на поезд или ноутбук сломался перед дедлайном. Расскажи, что случилось, кого ты просил о помощи, каким был план Б и что ты сделаешь, если это случится снова. Начни так: *Guess what happened to me last week! I lost my … I called …, but … So I went with plan B: … Next time, if I …, I'll …*",
+        "min_words": 90
+      },
+      "final": "Минута голосом: что ты сделаешь, если потеряешь кошелёк или телефон в чужом городе? Расскажи план А, план Б и план В: *If I lose my wallet, I'll… If that doesn't work, I'll… Then I'll go with plan C…*",
+      "grammar": {
+        "title": "If it rains, we'll…: условие и результат",
+        "rule": [
+          "Что будет, если… — **if + Present Simple, will + глагол**: *If Marsha can't come, Anna will call Jonathan. If Plan B doesn't work, we'll try Plan C.* Это реальное условие: так вполне может случиться.",
+          "Главная ошибка русскоязычных: по-русски «если пойдёт дождь» — будущее время, а по-английски после **if** — настоящее. Не *If it will rain*, а **If it rains, we'll stay home**. *Will* — только в части с результатом.",
+          "Части можно поменять местами: *If you're busy, I'll ask Ashley* = *I'll ask Ashley if you're busy*. Запятая нужна, только когда **if** стоит в начале.",
+          "Отрицание: *If I don't find my wallet, I won't take the Metro.* **Won't** = *will not*. Вопрос: **What will you do if** *you lose your wallet?* — *I'll call a friend.*",
+          "**Will** — ещё и обещание или решение прямо сейчас: *I'll pay you back. I promise.* А когда план А не сработал, говорят: **Let's go with plan B** — «переходим к плану Б»."
+        ],
+        "examples": [
+          ["If Marsha can't come, Anna will call Jonathan.", "Если Марша не сможет приехать, Анна позвонит Джонатану."],
+          ["If it rains, we'll stay home.", "Если пойдёт дождь, мы останемся дома."],
+          ["If Plan B doesn't work, we'll try Plan C.", "Если план Б не сработает, попробуем план В."],
+          ["I'll ask Ashley if you're busy.", "Если ты занят, я попрошу Эшли."],
+          ["What will you do if you lose your wallet?", "Что ты будешь делать, если потеряешь кошелёк?"],
+          ["I'll pay you back. I promise.", "Я тебе верну. Обещаю."],
+          ["Let's go with plan B.", "Давай перейдём к плану Б."]
+        ],
+        "tasks": [
+          {
+            "type": "choose",
+            "q": "If it ___ tomorrow, we'll stay home.",
+            "opts": ["rains", "will rain", "rain"],
+            "a": 0,
+            "why": "После if — Present Simple, а с it — окончание -s: if it rains. If it will rain — типичная ошибка."
+          },
+          {
+            "type": "choose",
+            "q": "If Marsha can't come, Anna ___ Jonathan.",
+            "opts": ["will call", "call", "will calls"],
+            "a": 0,
+            "why": "Результат в будущем — will + глагол без окончаний: will call."
+          },
+          {
+            "type": "choose",
+            "q": "If you ___ an umbrella, you'll get wet.",
+            "opts": ["don't take", "won't take", "not take"],
+            "a": 0,
+            "why": "Отрицание после if — тоже в Present Simple: if you don't take. Won't после if не ставят."
+          },
+          {
+            "type": "choose",
+            "q": "What will you do if you ___ your wallet?",
+            "opts": ["lose", "will lose", "lost"],
+            "a": 0,
+            "why": "После if — Present Simple даже в вопросе: if you lose."
+          },
+          {
+            "type": "choose",
+            "q": "If Plan B ___ work, we'll try Plan C.",
+            "opts": ["doesn't", "won't", "isn't"],
+            "a": 0,
+            "why": "Plan B — «он»: doesn't work. Will и won't — только в части с результатом."
+          },
+          {
+            "type": "choose",
+            "q": "— I'm stuck downtown! — Don't worry, I ___ you some money.",
+            "opts": ["will give", "give", "am give"],
+            "a": 0,
+            "why": "Решение прямо сейчас и обещание — will: I'll give you some money."
+          },
+          {
+            "type": "choose",
+            "q": "I ___ home if it rains.",
+            "opts": ["will stay", "will to stay", "am stay"],
+            "a": 0,
+            "why": "После will глагол идёт без to: will stay."
+          },
+          {
+            "type": "order",
+            "ru": "Мы останемся дома, если пойдёт дождь.",
+            "words": ["We'll", "stay", "home", "if", "it", "rains"],
+            "end": ".",
+            "extra": ["will"]
+          },
+          {
+            "type": "order",
+            "ru": "Что ты будешь делать, если потеряешь телефон?",
+            "words": ["What", "will", "you", "do", "if", "you", "lose", "your", "phone"],
+            "end": "?",
+            "extra": ["lost"]
+          },
+          {
+            "type": "order",
+            "ru": "Я верну тебе деньги завтра.",
+            "words": ["I'll", "pay", "you", "back", "tomorrow"],
+            "end": ".",
+            "extra": ["paid"]
+          },
+          {
+            "type": "type",
+            "ru": "Давай перейдём к плану Б.",
+            "accept": [
+              "Let's go with plan B.",
+              "Let's try plan B.",
+              "Let's use plan B.",
+              "Let's move to plan B.",
+              "Let's switch to plan B.",
+              "Let's go to plan B."
+            ]
+          },
+          {
+            "type": "type",
+            "ru": "Если ты занят, я позвоню Эшли.",
+            "accept": [
+              "If you're busy, I'll call Ashley.",
+              "If you're busy, I will call Ashley.",
+              "I'll call Ashley if you're busy.",
+              "I will call Ashley if you're busy."
+            ]
+          },
+          {
+            "type": "type",
+            "ru": "Если пойдёт дождь, мы возьмём такси.",
+            "accept": [
+              "If it rains, we'll take a taxi.",
+              "If it rains, we will take a taxi.",
+              "We'll take a taxi if it rains.",
+              "We will take a taxi if it rains.",
+              "If it rains, we'll take a cab.",
+              "If it rains, we will take a cab.",
+              "We'll take a cab if it rains.",
+              "We will take a cab if it rains."
+            ]
+          }
+        ]
+      },
+      "ide": {
+        "title": "Советы в код-ревью",
+        "intro": "Кнопки ревью на GitHub ты уже знаешь — теперь сами **советы** в комментариях. Их пишут теми же конструкциями, что в уроке: *You should add a test. If you add an index, the query will be faster.* Мягче — **I'd suggest…** и **You might want to…**. А приказ (*Add a test!*) в ревью звучит грубо.",
+        "items": [
+          ["You should add a test for this.", "Стоит добавить на это тест.", "should — совет коллеге, а не приказ"],
+          ["You shouldn't commit debug prints.", "Не стоит коммитить отладочные print.", "shouldn't — «лучше не надо»"],
+          [
+            "If you add an index, the query will be faster.",
+            "Если добавишь индекс, запрос станет быстрее.",
+            "if + Present Simple, will — совет вместе с причиной"
+          ],
+          [
+            "If we don't handle this error, the app will crash.",
+            "Если не обработаем эту ошибку, приложение упадёт.",
+            "так объясняют, зачем нужна правка"
+          ],
+          [
+            "I'd suggest moving this into a function.",
+            "Я бы предложил вынести это в функцию.",
+            "I'd suggest + -ing — мягкий совет"
+          ],
+          [
+            "You might want to rename this variable.",
+            "Возможно, стоит переименовать эту переменную.",
+            "might want to — очень вежливый совет"
+          ],
+          [
+            "This will break unless the list is sorted.",
+            "Это сломается, если список не отсортирован.",
+            "unless = if … not"
+          ],
+          ["What if we cache the result?", "А что, если закешировать результат?", "предложение в форме вопроса"],
+          ["Thanks, I'll fix it.", "Спасибо, исправлю.", "ответ автора: will — решение прямо сейчас"],
+          ["Fixed in the last commit.", "Исправил в последнем коммите.", "короткий ответ на замечание"]
+        ],
+        "tasks": [
+          {
+            "q": "Какой комментарий в ревью звучит вежливо?",
+            "opts": ["Add a test!", "You should add a test for this.", "Test is missing, fix it."],
+            "a": 1
+          },
+          {
+            "q": "If you add an index, the query ___ faster.",
+            "opts": ["will be", "is will", "be"],
+            "a": 0,
+            "why": "If + Present Simple, will + глагол: will be faster."
+          },
+          {
+            "q": "I'd suggest ___ this into a function.",
+            "opts": ["moving", "to move", "move"],
+            "a": 0,
+            "why": "После suggest — форма на -ing: I'd suggest moving."
+          },
+          {
+            "q": "This will break unless the list ___ sorted.",
+            "opts": ["is", "isn't", "will be"],
+            "a": 0,
+            "why": "Unless = if not. После unless — утвердительный глагол в Present Simple: unless the list is sorted."
+          },
+          {
+            "q": "Ревьюер пишет: You might want to rename this variable. Это…",
+            "opts": [
+              "мягкий совет переименовать переменную",
+              "приказ срочно всё переименовать",
+              "вопрос, как называется переменная"
+            ],
+            "a": 0
+          }
+        ],
+        "say": ["You should add a test for this function.", "If you add an index, the query will be faster."],
+        "action": {
+          "title": "Оставь три совета в ревью",
+          "steps": [
+            "Открой на GitHub свой учебный пул-реквест (или создай: новая ветка, небольшое изменение, **Compare & pull request**).",
+            "На вкладке **Files changed** найди три места, где код можно улучшить: нет теста, длинная функция, непонятное имя.",
+            "К каждому напиши совет по-английски, и каждый раз по-новому: *You should…*, *If you…, it will…*, *I'd suggest …-ing*. Нажимай **Start a review**, а в конце — **Review changes → Comment → Submit review**.",
+            "Прочитай свои советы вслух и проверь себя: нет ли *should to* и *will* после *if*.",
+            "Ответь на свои комментарии как автор: *Thanks, I'll fix it.* или *Fixed in the last commit.*"
+          ],
+          "link": {
+            "title": "Ревью пул-реквеста на GitHub (англ.)",
+            "url": "https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/reviewing-proposed-changes-in-a-pull-request"
+          }
+        }
+      }
+    },
+    {
+      "id": "w15d2",
+      "kind": "lesson",
+      "title": "Making Healthy Choices",
+      "ru": "Здоровая еда против вредной",
+      "warmup": "Повтори вчерашнее вслух: что ты сделаешь, если потеряешь кошелёк? *If I lose my wallet, I'll… If that doesn't work, let's go with plan B.* Потом карточки ниже.",
+      "voa": {
+        "n": 44,
+        "page": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-44-making-healthy-choices/3688552.html",
+        "video": "https://voa-video-ns.akamaized.net/pangeavideo/2021/02/1/1b/1b5c7537-8259-49ea-870c-abec2a1b94d1_720p.mp4",
+        "audio": "https://voa-audio.voanews.eu/vle/2017/01/30/e8edcdf8-a252-41eb-af50-d1337bbb614f.mp3",
+        "speaking": "https://voa-video-ns.akamaized.net/pangeavideo/2017/02/0/04/04dddcef-4f75-4544-9f77-f2ba93b0f617.mp4",
+        "pron": "https://voa-video-ns.akamaized.net/pangeavideo/2017/02/8/8a/8a98d465-0624-4125-9d9d-ce276f952554.mp4"
+      },
+      "transcript": [
+        ["Anna", "Hi there, Ashley!"],
+        ["Ashley", "Anna! Hi! Where are you going?"],
+        ["Ashley", "What was that?"],
+        [
+          "Anna",
+          "I’m hungry. When I’m hungry, I only want to eat junk food! But I know I should eat healthy food. So, I fight with myself. One side says, ‘You should eat healthy food.’ The other side says, ‘But I want to eat junk food!’"
+        ],
+        [
+          "Ashley",
+          "Well, Anna, go to the Giant supermarket. You should be able to find all kinds of food there - for all of you."
+        ],
+        ["Anna", "Good idea, Ashley. See you later!"],
+        ["Ashley", "'Bye, Anna."],
+        [
+          "Anna",
+          "Wow! This supermarket is huge! Look at all of these fruits and vegetables! I should eat more vegetables."
+        ],
+        ["Healthy", "Good idea, Anna. You must eat more vegetables … like celery!"],
+        ["Junky", "Celery?! Do you know what the web says about celery?"],
+        ["Anna", "No, what?"],
+        ["Junky", "“Celery is 95 percent water - 100 percent NOT ice cream. I love the web!”"],
+        ["Healthy", "Anna, you mustn’t eat junk food. Junk food will kill you."],
+        ["Junky", "You are being silly."],
+        ["Healthy", "No, you are!"],
+        ["Junky", "No, you are."],
+        [
+          "Anna",
+          "Will you two please be nice to each other? It is important to eat healthy foods. But, a little junk food will not kill me. Hmm, ice cream. Ice cream does sound good."
+        ],
+        ["Junky", "Take this cart to the frozen food aisle!"],
+        ["Healthy", "No wait, go back! Go back! We forgot fruit. Go back!!"],
+        ["Anna", "Okay, we are in the frozen food aisle!"],
+        ["Junky", "Mmm, ice cream!"],
+        ["Healthy", "Mmm, frozen peas!"],
+        ["Junky", "Nobody says, ‘Mmm, frozen peas.’ They say, ‘Mmm, ice cream!’"],
+        ["Healthy", "Mmm, frozen peas!!"],
+        ["Junky", "Mmm, ice cream!!"],
+        ["Anna", "I am not going to tell you two again! Stop fighting!"],
+        ["Anna", "I smell fresh bread! I love the smells of a bakery!"],
+        ["Healthy", "Oh, Anna, let’s buy a fresh loaf of whole wheat, organic bread!"],
+        ["Junky", "You don’t have to buy bread. Buy some donuts, Anna!"],
+        ["Healthy", "You mustn’t buy donuts. They are only fat and sugar."],
+        ["Junky", "Exactly! You know, you are really no fun at all."],
+        ["Healthy", "And you must think having high cholesterol is fun."],
+        ["Junky", "Everyone likes donuts! That is why you don’t have friends!"],
+        ["Healthy", "And that is why your cholesterol is so high!"],
+        ["Junky", "My cholesterol is none of your business!!"],
+        ["Healthy", "And I have lots of friends!!"],
+        ["Anna", "Stop it! Stop it! Stop it! I am sick and tired of the both of you!!"],
+        ["Anna", "I know what you two need!"],
+        ["Junky", "Anna! What are you doing?"],
+        ["Healthy", "Put me down!"],
+        ["Anna", "You two need to cool off!"],
+        ["Anna", "I am going to go buy my healthy food and my junk food! Good bye!"],
+        ["Anna", "Until next time …"]
+      ],
+      "gist": {
+        "q": "О чём этот ролик?",
+        "opts": [
+          "Анна в супермаркете выбирает между здоровой и вредной едой, а её мысли спорят",
+          "Анна готовит ужин для Эшли",
+          "Анна устраивается работать в пекарню"
+        ],
+        "a": 0,
+        "why": "But I know I should eat healthy food. So, I fight with myself."
+      },
+      "questions": [
+        {
+          "q": "Что хочется есть Анне, когда она голодна?",
+          "opts": ["Только вредную еду", "Только овощи", "Ничего не хочется"],
+          "a": 0,
+          "why": "When I’m hungry, I only want to eat junk food!"
+        },
+        {
+          "q": "Что советует Анне Эшли?",
+          "opts": ["Пойти в супермаркет Giant", "Съесть яблоко", "Пойти в ресторан"],
+          "a": 0,
+          "why": "Well, Anna, go to the Giant supermarket. You should be able to find all kinds of food there."
+        },
+        {
+          "q": "Кто такие Healthy и Junky?",
+          "opts": [
+            "Две стороны самой Анны: одна за здоровую еду, другая за вредную",
+            "Продавцы в супермаркете",
+            "Друзья Эшли"
+          ],
+          "a": 0,
+          "why": "So, I fight with myself. One side says, ‘You should eat healthy food.’ The other side says, ‘But I want to eat junk food!’"
+        },
+        {
+          "q": "Что, по словам Junky, пишут в интернете про сельдерей?",
+          "opts": ["Что он на 95 процентов из воды", "Что он полезнее мороженого", "Что он на 100 процентов из сахара"],
+          "a": 0,
+          "why": "Celery is 95 percent water - 100 percent NOT ice cream."
+        },
+        {
+          "q": "Что радует Healthy в ряду с замороженными продуктами?",
+          "opts": ["Замороженный горошек", "Мороженое", "Пончики"],
+          "a": 0,
+          "why": "Mmm, frozen peas!"
+        },
+        {
+          "q": "Почему Healthy против пончиков?",
+          "opts": ["В них один жир и сахар", "Они слишком дорогие", "Они несвежие"],
+          "a": 0,
+          "why": "You mustn’t buy donuts. They are only fat and sugar."
+        },
+        {
+          "q": "Что Анна решает купить в конце?",
+          "opts": ["И здоровую еду, и вредную", "Только здоровую еду", "Только мороженое"],
+          "a": 0,
+          "why": "I am going to go buy my healthy food and my junk food!"
+        }
+      ],
+      "dictation": [
+        "But I know I should eat healthy food.",
+        "I should eat more vegetables.",
+        "It is important to eat healthy foods.",
+        "I love the smells of a bakery!",
+        "You don't have to buy bread."
+      ],
+      "phrases": [
+        {"en": "What's the matter?", "ru": "Что случилось? Что с тобой?"},
+        {"en": "I've got a headache.", "ru": "У меня болит голова."},
+        {"en": "You should get some rest.", "ru": "Тебе надо отдохнуть."},
+        {"en": "I should eat more vegetables.", "ru": "Мне надо есть больше овощей."},
+        {"en": "You shouldn't eat so much junk food.", "ru": "Тебе не стоит есть столько вредной еды."},
+        {"en": "You'd better see a doctor.", "ru": "Тебе лучше сходить к врачу."},
+        {"en": "I'm sick and tired of it!", "ru": "Как же мне это надоело!"}
+      ],
+      "talk": {
+        "title": "В аптеке",
+        "goal": "Ты в аптеке: со вчерашнего дня болят голова и горло, ты очень устал. Опиши симптомы, ответь на вопросы фармацевта, спроси, что принимать и как часто, и нужно ли идти к врачу: *I've got a headache… · Should I…? · How often should I take it?*",
+        "role": "You are Mr. Lopez, a friendly pharmacist at a drugstore in Washington, D.C. A customer, the student, comes in. Start with 'What's the matter?' and then ask follow-up questions one at a time: what the symptoms are, since when, whether they have a fever, whether they are allergic to any medicine, whether they take other medicine. Then suggest a simple medicine that people can buy without a prescription and explain how to take it, for example 'Take one pill every six hours, with food. No more than four pills a day.' Give two or three pieces of advice with should, shouldn't and You'd better: get some rest, drink lots of water, stay home tomorrow, see a doctor if it doesn't get better in three days. If the student's answer is not clear, ask them to say it in another way. Keep it simple and safe: no real diagnoses. Speak at A2+ level: short sentences, one question at a time.",
+        "opening": "Hi there! What's the matter? How can I help you today?",
+        "opening_ru": "Здравствуйте! Что случилось? Чем могу помочь?",
+        "hints": ["I've got a headache and …", "Should I …?", "How often should I take it?"],
+        "turns": 8
+      },
+      "writing": {
+        "task": "Ответь подруге, которая хочет питаться правильнее, 100 слов: что ей стоит есть, чего лучше не есть, что делать, если очень хочется сладкого, и что будет, если она изменит привычки. Начни так: *Hi …! You should eat more … You shouldn't … If you want something sweet, … You'd better not … If you …, you'll feel …*",
+        "min_words": 100
+      },
+      "final": "Минута голосом: дай советы человеку, который хочет питаться и жить здоровее. Что ему стоит делать, чего не стоит и что будет, если он не изменит привычки: *You should… You shouldn't… You'd better… If you…, you'll…*",
+      "grammar": {
+        "title": "Should, shouldn't, You'd better: советы",
+        "rule": [
+          "Совет — **should** + глагол: *You should eat healthy food. I should eat more vegetables.* Совет «не надо» — **shouldn't** (= *should not*): *You shouldn't eat so much junk food.* *Should* одинаковый для всех: *she should*, без -s.",
+          "Главная ошибка: после *should* глагол идёт **без to** и без -ing. Не *You should to go* и не *You should going*, а **You should go to bed**. Так же после *must, can, will*.",
+          "Спросить совет: **Should I…?** — *Should I call a doctor?* · **What should I do?** Ответить: *Yes, you should. / No, you shouldn't.* Мягче: *I think you should… · Maybe you should…*",
+          "**You'd better** (= *you had better*) + глагол без to — совет с предупреждением «а то будет хуже»: *You'd better see a doctor.* Отрицание — **better not**: *You'd better not go to work today.* Не *You'd better don't…*",
+          "Сильнее совета — **must / mustn't**: правило или запрет. *You mustn't buy donuts!* — кричит Healthy. **Don't have to** — «не обязательно»: *You don't have to buy bread.* Не путай: *mustn't* — нельзя, *don't have to* — можно и не делать.",
+          "У врача: **What's the matter?** — *I've got a headache* (= *I have a headache*). Как давно: *I've had a headache since Monday / for two days*. Ошибка русскоязычных — *I have a headache since Monday*: с **since** и **for** нужно *have had*."
+        ],
+        "examples": [
+          ["I know I should eat healthy food.", "Я знаю, что мне надо есть здоровую еду."],
+          ["You shouldn't eat so much junk food.", "Тебе не стоит есть столько вредной еды."],
+          ["Should I call a doctor?", "Мне вызвать врача?"],
+          ["You'd better see a doctor.", "Тебе лучше сходить к врачу."],
+          ["You'd better not go to work today.", "Сегодня тебе лучше не ходить на работу."],
+          ["You mustn't buy donuts.", "Пончики покупать нельзя."],
+          ["You don't have to buy bread.", "Хлеб покупать не обязательно."],
+          ["I've had a headache since Monday.", "У меня болит голова с понедельника."]
+        ],
+        "tasks": [
+          {
+            "type": "choose",
+            "q": "You should ___ more vegetables.",
+            "opts": ["eat", "to eat", "eating"],
+            "a": 0,
+            "why": "После should — глагол без to и без -ing: should eat. You should to eat — типичная ошибка."
+          },
+          {
+            "type": "choose",
+            "q": "You ___ eat so much junk food. It's bad for you.",
+            "opts": ["shouldn't", "should", "don't should"],
+            "a": 0,
+            "why": "Совет «не надо» — shouldn't. Don't should так не говорят."
+          },
+          {
+            "type": "choose",
+            "q": "___ I call a doctor?",
+            "opts": ["Should", "Do", "Am"],
+            "a": 0,
+            "why": "Вопрос с should — should в начале: Should I call…? Do здесь не нужен."
+          },
+          {
+            "type": "choose",
+            "q": "She ___ get some rest.",
+            "opts": ["should", "shoulds", "should to"],
+            "a": 0,
+            "why": "Should не меняется: she should — без -s и без to."
+          },
+          {
+            "type": "choose",
+            "q": "You look sick. You'd better ___ home.",
+            "opts": ["go", "to go", "going"],
+            "a": 0,
+            "why": "You'd better + глагол без to: you'd better go."
+          },
+          {
+            "type": "choose",
+            "q": "You'd better ___ to work today.",
+            "opts": ["not go", "don't go", "not to go"],
+            "a": 0,
+            "why": "Отрицание — better not + глагол: You'd better not go."
+          },
+          {
+            "type": "choose",
+            "q": "You ___ buy bread. We have some at home.",
+            "opts": ["don't have to", "mustn't", "should to"],
+            "a": 0,
+            "why": "Хлеб дома есть — покупать не обязательно: don't have to. Mustn't — запрет, «нельзя»."
+          },
+          {
+            "type": "choose",
+            "q": "I ___ a headache since Monday.",
+            "opts": ["have had", "have", "am having"],
+            "a": 0,
+            "why": "С since и for — have had (I've had): I've had a headache since Monday. I have a headache since… — частая ошибка русскоязычных."
+          },
+          {
+            "type": "order",
+            "ru": "Тебе надо немного отдохнуть.",
+            "words": ["You", "should", "get", "some", "rest"],
+            "end": ".",
+            "extra": ["to"]
+          },
+          {
+            "type": "order",
+            "ru": "Тебе лучше сходить к врачу.",
+            "words": ["You'd", "better", "see", "a", "doctor"],
+            "end": ".",
+            "extra": ["to"]
+          },
+          {
+            "type": "order",
+            "ru": "Что мне делать?",
+            "words": ["What", "should", "I", "do"],
+            "end": "?",
+            "extra": ["am"]
+          },
+          {
+            "type": "type",
+            "ru": "Тебе не стоит работать так много.",
+            "accept": [
+              "You shouldn't work so much.",
+              "You should not work so much.",
+              "You shouldn't work so hard.",
+              "You should not work so hard.",
+              "You shouldn't work that much.",
+              "You should not work that much.",
+              "You shouldn't work too much.",
+              "You should not work too much."
+            ]
+          },
+          {
+            "type": "type",
+            "ru": "У меня болит голова.",
+            "accept": ["I've got a headache.", "I have got a headache.", "I have a headache.", "My head hurts."]
+          },
+          {
+            "type": "type",
+            "ru": "Тебе лучше остаться дома.",
+            "accept": [
+              "You'd better stay home.",
+              "You had better stay home.",
+              "You'd better stay at home.",
+              "You had better stay at home."
+            ]
+          }
+        ]
+      },
+      "ide": {
+        "title": "Индексы и медленные запросы в SQL",
+        "intro": "Когда страница тормозит, на созвоне говорят: *The query is slow. It takes 2 seconds.* Чтобы понять почему, запускают **EXPLAIN** — база показывает свой план: читать всю таблицу подряд (**Seq Scan**) или идти по **индексу** (**Index Scan**). Совет на ревью: *You should add an index on email. If you add it, the query will be much faster.*",
+        "items": [
+          ["slow query", "медленный запрос", "The query takes 2 seconds — запрос выполняется 2 секунды"],
+          ["index", "индекс", "как алфавитный указатель в книге: база находит строки, не читая всю таблицу"],
+          [
+            "CREATE INDEX idx_users_email ON users (email);",
+            "создать индекс по колонке email",
+            "idx_ — частая приставка в именах индексов"
+          ],
+          [
+            "EXPLAIN SELECT name FROM users WHERE email = 'anna@mail.com';",
+            "показать план запроса",
+            "EXPLAIN не выполняет запрос, а говорит, как база будет искать"
+          ],
+          [
+            "EXPLAIN ANALYZE",
+            "выполнить запрос и показать реальное время",
+            "PostgreSQL; с UPDATE и DELETE осторожно — они выполнятся по-настоящему"
+          ],
+          [
+            "Seq Scan on users",
+            "последовательное чтение всей таблицы users",
+            "sequential scan — строка за строкой; на большой таблице медленно"
+          ],
+          [
+            "Index Scan using idx_users_email on users",
+            "поиск по индексу idx_users_email",
+            "база сразу идёт к нужным строкам"
+          ],
+          ["Execution Time: 2034.512 ms", "время выполнения: около 2 секунд", "ms — milliseconds, миллисекунды"],
+          [
+            "SCAN users · SEARCH users USING INDEX",
+            "то же в SQLite",
+            "так отвечает EXPLAIN QUERY PLAN: SCAN — вся таблица, SEARCH — по индексу"
+          ]
+        ],
+        "tasks": [
+          {
+            "q": "В плане запроса строка Seq Scan on orders. Что делает база?",
+            "opts": [
+              "читает всю таблицу orders строка за строкой",
+              "ищет по индексу",
+              "сообщает об ошибке в таблице orders"
+            ],
+            "a": 0
+          },
+          {
+            "q": "The query takes 2 seconds — это…",
+            "opts": ["запрос выполняется 2 секунды", "запрос возвращает 2 строки", "запрос запустится через 2 секунды"],
+            "a": 0
+          },
+          {
+            "q": "Как попросить базу показать план запроса?",
+            "opts": ["EXPLAIN SELECT …", "INDEX SELECT …", "SLOW SELECT …"],
+            "a": 0
+          },
+          {
+            "q": "If you add an index on email, the query ___ faster.",
+            "opts": ["will be", "will", "is be"],
+            "a": 0,
+            "why": "Will + глагол: will be faster."
+          },
+          {
+            "q": "Index Scan в плане значит…",
+            "opts": ["база идёт по индексу сразу к нужным строкам", "база читает всю таблицу", "индекс сломан"],
+            "a": 0
+          }
+        ],
+        "say": [
+          "The query takes two seconds because of a sequential scan.",
+          "You should add an index on the email column."
+        ],
+        "action": {
+          "title": "Посмотри план запроса",
+          "steps": [
+            "Открой терминал в VS Code и запусти SQLite: *sqlite3 test.db* (если sqlite3 нет — то же самое можно сделать в PostgreSQL через *psql*, там команда *EXPLAIN*).",
+            "Создай таблицу: *CREATE TABLE users (id INTEGER PRIMARY KEY, email TEXT, name TEXT);*",
+            "Спроси план: *EXPLAIN QUERY PLAN SELECT name FROM users WHERE email = 'anna@mail.com';* — SQLite ответит *SCAN users*: читает всю таблицу.",
+            "Добавь индекс: *CREATE INDEX idx_users_email ON users (email);* и повтори EXPLAIN — теперь *SEARCH users USING INDEX idx_users_email (email=?)*.",
+            "Скажи вслух: *Without an index, it's a full table scan. If I add an index, the query will be faster.*"
+          ],
+          "link": {
+            "title": "Как читать EXPLAIN в PostgreSQL (англ.)",
+            "url": "https://www.postgresql.org/docs/current/using-explain.html"
+          }
+        }
+      }
+    },
+    {
+      "id": "w15d3",
+      "kind": "lesson",
+      "title": "This Land is Your Land",
+      "ru": "Поездка через всю Америку",
+      "warmup": "Повтори вчерашнее вслух: дай другу два совета о еде — *You should eat more vegetables. You shouldn't eat so much junk food.* — и один с предупреждением: *You'd better…* Потом карточки ниже.",
+      "voa": {
+        "n": 45,
+        "page": "https://learningenglish.voanews.com/a/lesson-45-this-land-is-your-land/3710209.html",
+        "video": "https://voa-video-ns.akamaized.net/pangeavideo/2021/02/6/64/646ddd6d-a051-4cd9-b694-21a0f69a073a_720p.mp4",
+        "audio": "https://voa-audio.voanews.eu/vle/2017/02/07/1fb535dc-77e2-4e0e-930e-b50fab4e45cd.mp3",
+        "speaking": "https://voa-video-ns.akamaized.net/pangeavideo/2017/02/4/4a/4af59e8f-0317-42e2-86d2-c8f3e43ab9bc.mp4",
+        "pron": "https://voa-video-ns.akamaized.net/pangeavideo/2017/02/0/0a/0af7e922-6d75-48a9-8ffa-d30139cffd86.mp4"
+      },
+      "transcript": [
+        [
+          "Anna",
+          "You know I love Washington, D.C. But I want to see more of the United States. My roommate Marsha and I will be on vacation at the same time. So, we are going on a road trip together! Hi, Marsha!"
+        ],
+        ["Marsha", "Hi!"],
+        ["Anna", "I packed my bags and I am ready to go!"],
+        ["Marsha", "Did you make a list of all the places you want to see?"],
+        ["Anna", "I did. I want to see New York City and the Statue of Liberty!"],
+        ["Marsha", "And I want to see Mount Rushmore!"],
+        ["Anna", "Mount Rushmore."],
+        ["Marsha", "And don’t forget the Grand Canyon!"],
+        ["Anna", "Let’s not forget California’s redwood forest! There are so many places to see!"],
+        ["Marsha", "We will be driving for a long time. So, we might get bored."],
+        ["Anna", "Bored? No way! We can talk."],
+        ["Marsha", "Or not talk."],
+        [
+          "Anna",
+          "We can play word games. We can sing! You know, our trip is like that famous American song. “This land is your land, This land is my land …”"
+        ],
+        ["Marsha", "“…from California to the New York island...”"],
+        [
+          "Anna and Marsha",
+          "“... to the redwood forest to the Gulf stream waters... this land was made for you and me!”"
+        ],
+        ["Marsha", "Will we be stopping soon?"],
+        ["Anna", "We won’t be stopping soon."],
+        ["Marsha", "I’m hungry."],
+        ["Anna", "Marsha, we just left D.C.! We’ll be eating lunch in about 2 hours. Can you wait?"],
+        ["Marsha", "I guess."],
+        ["Anna", "Here, have an apple. It’s organic!"],
+        ["Marsha", "Thanks."],
+        ["Marsha", "Okay, we will be arriving in New York City very soon!"],
+        ["Anna", "I can’t wait to see The Big Apple! Marsha, look! There she is!"],
+        ["Marsha", "The Statue of Liberty!"],
+        ["Anna", "She is awesome!"],
+        ["Anna", "Marsha, in ten minutes, guess what we’ll be seeing?"],
+        ["Marsha", "What?"],
+        ["Anna", "The largest rocking chair in the world!"],
+        ["Marsha", "No, we won’t be seeing that."],
+        ["Anna", "Marsha, it’s on my other list -- Best Roadside Sights."],
+        ["Anna", "Oh no! We littered! And my list is gone. Don't worry. I brought the book."],
+        ["Anna", "… and that is why I am so afraid of sheep."],
+        ["Anna", "Wow, I feel better. Marsha, you are a great listener."],
+        ["Marsha", "Where are we?"],
+        ["Anna", "We will be entering North Dakota any minute now!"],
+        ["Marsha", "North Dakota! We are going in the wrong direction! We want to go to South Dakota!"],
+        [
+          "Anna",
+          "No problem. I will just exit the highway. We will be going south … in just a minute. There. Done! We're going south! Okay, we will be stopping for gas and a bathroom break in about an hour."
+        ],
+        ["Marsha", "Then we will be very near to Mount Rushmore!"],
+        ["Anna", "Yay! Dead presidents’ heads on the side of a mountain!"],
+        ["Anna", "We did it, Marsha! We made it to California! It’s beautiful!"],
+        ["Marsha", "And we saw everything on the list!"],
+        ["Anna", "Well, we saw everything on page 1 of the list."],
+        ["Marsha", "What do you mean “page 1?”"],
+        [
+          "Anna",
+          "Oh. Here are pages 2, 3 and 4! We’ll be very busy driving back to Washington, D.C. Until next time …!"
+        ]
+      ],
+      "gist": {
+        "q": "О чём этот ролик?",
+        "opts": [
+          "Анна и Марша едут на машине через всю Америку",
+          "Анна и Марша летят на самолёте в Нью-Йорк",
+          "Анна пишет книгу о путешествиях"
+        ],
+        "a": 0,
+        "why": "So, we are going on a road trip together!"
+      },
+      "questions": [
+        {
+          "q": "Почему Анна и Марша могут поехать вместе?",
+          "opts": ["Отпуск у них в одно и то же время", "Их отправили в командировку", "Они выиграли поездку"],
+          "a": 0,
+          "why": "My roommate Marsha and I will be on vacation at the same time."
+        },
+        {
+          "q": "Что хочет увидеть Марша?",
+          "opts": ["Гору Рашмор", "Статую Свободы", "Самое большое кресло-качалку в мире"],
+          "a": 0,
+          "why": "And I want to see Mount Rushmore! А статую Свободы хочет увидеть Анна."
+        },
+        {
+          "q": "Что Анна предлагает делать, чтобы в дороге не было скучно?",
+          "opts": ["Разговаривать, играть в игры со словами и петь", "Смотреть фильмы", "Спать по очереди"],
+          "a": 0,
+          "why": "Bored? No way! We can talk. … We can play word games. We can sing!"
+        },
+        {
+          "q": "Когда они будут обедать?",
+          "opts": ["Примерно через 2 часа", "Через 10 минут", "Только вечером в Нью-Йорке"],
+          "a": 0,
+          "why": "We’ll be eating lunch in about 2 hours. Can you wait?"
+        },
+        {
+          "q": "Что Анна хочет увидеть по своему второму списку?",
+          "opts": ["Самое большое кресло-качалку в мире", "Гранд-Каньон", "Секвойный лес"],
+          "a": 0,
+          "why": "The largest rocking chair in the world! … it’s on my other list -- Best Roadside Sights."
+        },
+        {
+          "q": "Почему Марша говорит, что они едут не туда?",
+          "opts": [
+            "Им нужна Южная Дакота, а они въезжают в Северную",
+            "Они повернули обратно в Вашингтон",
+            "Они заехали в Канаду"
+          ],
+          "a": 0,
+          "why": "North Dakota! We are going in the wrong direction! We want to go to South Dakota!"
+        },
+        {
+          "q": "Чем заканчивается поездка?",
+          "opts": [
+            "В Калифорнии выясняется, что они посмотрели только первую страницу списка",
+            "Они возвращаются домой раньше времени",
+            "Они теряют список и едут домой"
+          ],
+          "a": 0,
+          "why": "Well, we saw everything on page 1 of the list. … Here are pages 2, 3 and 4!"
+        }
+      ],
+      "dictation": [
+        "I packed my bags and I am ready to go!",
+        "Did you make a list of all the places you want to see?",
+        "We will be driving for a long time.",
+        "We are going in the wrong direction!",
+        "We made it to California!"
+      ],
+      "phrases": [
+        {"en": "In my country, people usually travel by train.", "ru": "В моей стране люди обычно ездят на поезде."},
+        {"en": "We're going on a road trip!", "ru": "Мы едем в путешествие на машине!"},
+        {"en": "I packed my bags and I'm ready to go!", "ru": "Я собрал вещи и готов ехать!"},
+        {"en": "Don't forget the Grand Canyon!", "ru": "Не забудь про Гранд-Каньон!"},
+        {"en": "We might get bored.", "ru": "Нам может стать скучно."},
+        {"en": "We're going in the wrong direction!", "ru": "Мы едем не в ту сторону!"},
+        {"en": "We made it!", "ru": "Мы добрались! У нас получилось!"}
+      ],
+      "talk": {
+        "title": "В моей стране",
+        "goal": "Подруга из США едет в твою страну. Ответь на её вопросы и дай советы: что посмотреть, когда лучше ехать, как передвигаться, что взять с собой и чего не делать. Используй *In my country… · You should… · If you come in…, you'll… · unless…*",
+        "role": "You are Jess, a friendly American from Chicago. Next summer you are going to visit the student's country for two weeks, maybe on a road trip. Ask the student for advice, one question at a time: which cities and places you should see, what the weather is like in summer and in winter, how people usually travel there, what food you should try, what you shouldn't do, whether you need cash, whether a road trip is a good idea. Ask follow-up questions like 'Why?', 'Is it expensive?' or 'What if it rains?'. React with interest and sometimes compare with the U.S., for example 'In the U.S., we drive everywhere!'. If an answer is not clear, ask the student to explain it in other words. Speak at A2+ level: short sentences, one question at a time.",
+        "opening": "Guess what? I'm going to visit your country next summer! Can you give me some advice?",
+        "opening_ru": "Угадай, что? Следующим летом я еду в твою страну! Дашь пару советов?",
+        "hints": ["In my country, people usually …", "You should see …", "If you come in winter, you'll …"],
+        "turns": 8
+      },
+      "writing": {
+        "task": "Письмо другу из США, который едет в твою страну, 110 слов: что посмотреть, как передвигаться, что взять с собой и чего не делать. Начни так: *In my country, people usually … You should see … If you come in …, you'll … Don't forget … You won't need … unless …*",
+        "min_words": 110
+      },
+      "final": "Минута голосом: расскажи о поездке мечты — по своей стране или по США: куда поедешь, что посмотришь и что сделаешь, если что-то пойдёт не так. *When I get to…, I'll… If we get lost, we'll… We won't stop unless…*",
+      "grammar": {
+        "title": "Unless, when и might: планы в дороге",
+        "rule": [
+          "**Unless** = **if … not**, «если не»: *We won't get there by lunch unless we leave now* = *…if we don't leave now.* После *unless* глагол **утвердительный**: не *unless we don't leave*.",
+          "После **unless**, как и после *if*, — Present Simple, никакого *will*: *I'll come unless it rains* (не *unless it will rain*). В части с результатом — как обычно, *will* или *won't*.",
+          "**When** или **if**: *when* — случится точно, *if* — может быть. *When we get to New York, we'll see the Statue of Liberty* (приедем точно) · *If we have time, we'll see Mount Rushmore* (как получится). После *when* о будущем — тоже Present Simple: не *When we will get there*.",
+          "**Might** — «может быть, возможно»: *We might get bored. It might rain.* Без to и без -s: *she might come*, не *might to come*. Отрицание — **might not**: *We might not have time.*",
+          "Попросить «не забудь» — **Don't forget…!**, предложить «давай не…» — **Let's not…**: *Don't forget the Grand Canyon! Let's not forget the redwood forest!* А рассказать, как принято у вас, — **In my country…**: *In my country, people usually travel by train.*"
+        ],
+        "examples": [
+          ["We won't get there by lunch unless we leave now.", "Мы не доедем к обеду, если не выедем сейчас."],
+          ["I'll come unless it rains.", "Я приду, если не будет дождя."],
+          [
+            "When we get to New York, we'll see the Statue of Liberty.",
+            "Когда приедем в Нью-Йорк, увидим статую Свободы."
+          ],
+          ["If we have time, we'll see Mount Rushmore.", "Если будет время, посмотрим на гору Рашмор."],
+          ["We might get bored.", "Нам может стать скучно."],
+          ["Don't forget the Grand Canyon!", "Не забудь про Гранд-Каньон!"],
+          ["In my country, people usually travel by train.", "В моей стране люди обычно ездят на поезде."]
+        ],
+        "tasks": [
+          {
+            "type": "choose",
+            "q": "We'll miss lunch ___ we stop soon.",
+            "opts": ["unless", "if", "when"],
+            "a": 0,
+            "why": "Unless = if not: пропустим обед, если скоро не остановимся."
+          },
+          {
+            "type": "choose",
+            "q": "I'll drive all night unless you ___ tired.",
+            "opts": ["are", "aren't", "will be"],
+            "a": 0,
+            "why": "После unless — утвердительный глагол в Present Simple: unless you are tired. Unless you aren't — двойное отрицание."
+          },
+          {
+            "type": "choose",
+            "q": "___ we get to New York, we'll see the Statue of Liberty.",
+            "opts": ["When", "Unless", "Will"],
+            "a": 0,
+            "why": "В Нью-Йорк они приедут точно — значит, when."
+          },
+          {
+            "type": "choose",
+            "q": "When we ___ to California, we'll call you.",
+            "opts": ["get", "will get", "got"],
+            "a": 0,
+            "why": "После when о будущем — Present Simple, как после if: when we get."
+          },
+          {
+            "type": "choose",
+            "q": "It's a long drive. We ___ get bored.",
+            "opts": ["might", "might to", "are might"],
+            "a": 0,
+            "why": "Might — «может быть», дальше глагол без to: might get."
+          },
+          {
+            "type": "choose",
+            "q": "___ forget the Grand Canyon!",
+            "opts": ["Don't", "Not", "No"],
+            "a": 0,
+            "why": "Просьба «не делай» — Don't + глагол: Don't forget!"
+          },
+          {
+            "type": "choose",
+            "q": "If we ___ time, we'll see the redwood forest.",
+            "opts": ["have", "will have", "having"],
+            "a": 0,
+            "why": "После if — Present Simple: if we have time."
+          },
+          {
+            "type": "choose",
+            "q": "In my country, people usually ___ by train.",
+            "opts": ["travel", "travels", "are travel"],
+            "a": 0,
+            "why": "People — «они»: travel без -s. Are travel — лишний to be."
+          },
+          {
+            "type": "order",
+            "ru": "Мы не остановимся, если ты не голодна.",
+            "words": ["We", "won't", "stop", "unless", "you're", "hungry"],
+            "end": ".",
+            "extra": ["not"]
+          },
+          {
+            "type": "order",
+            "ru": "Я позвоню тебе, когда мы приедем.",
+            "words": ["I'll", "call", "you", "when", "we", "arrive"],
+            "end": ".",
+            "extra": ["will"]
+          },
+          {
+            "type": "order",
+            "ru": "В моей стране люди обычно ездят на поезде.",
+            "words": ["In", "my", "country,", "people", "usually", "travel", "by", "train"],
+            "end": ".",
+            "extra": ["travels"]
+          },
+          {
+            "type": "type",
+            "ru": "Не забудь свой паспорт!",
+            "accept": ["Don't forget your passport!", "Do not forget your passport!"]
+          },
+          {
+            "type": "type",
+            "ru": "Мы можем опоздать.",
+            "accept": ["We might be late.", "We may be late.", "We could be late."]
+          },
+          {
+            "type": "type",
+            "ru": "Я приду, если не будет дождя.",
+            "accept": [
+              "I'll come unless it rains.",
+              "I will come unless it rains.",
+              "I'll come if it doesn't rain.",
+              "I will come if it doesn't rain.",
+              "Unless it rains, I'll come.",
+              "Unless it rains, I will come.",
+              "If it doesn't rain, I'll come.",
+              "If it doesn't rain, I will come."
+            ]
+          }
+        ]
+      },
+      "ide": {
+        "title": "Безопасность: пароли, токены, секреты",
+        "intro": "В безопасности английские сообщения надо понимать точно. Пароли никогда не хранят как есть (**in plain text**) — только **хеш**: *We hash passwords.* После входа сервер выдаёт **токен**, и у него есть срок жизни: *The token has expired.* А секреты — пароль к базе, ключи API — живут в **.env** и в Git не попадают: *Never commit secrets.*",
+        "items": [
+          [
+            "hash a password",
+            "захешировать пароль",
+            "превратить в строку, из которой пароль не восстановить: bcrypt, Argon2"
+          ],
+          [
+            "plain text",
+            "открытый текст, как есть",
+            "Passwords are stored in plain text — пароли хранятся открыто: серьёзная дыра"
+          ],
+          ["salt", "соль", "случайные байты к паролю: одинаковые пароли дают разные хеши"],
+          [
+            "Invalid credentials",
+            "неверные учётные данные",
+            "не подошли логин или пароль; что именно — не говорят, так безопаснее"
+          ],
+          ["token", "токен", "строка-пропуск после входа; её отправляют в заголовке Authorization"],
+          ["Token expired", "срок действия токена истёк", "expire — истекать; войди заново или обнови токен"],
+          ["401 Unauthorized", "не авторизован", "нет токена, или он неверный, или истёк"],
+          ["403 Forbidden", "доступ запрещён", "ты вошёл, но прав на это действие нет"],
+          [".env", "файл с секретами проекта", "SECRET_KEY=…, DATABASE_URL=…; всегда в .gitignore"],
+          [
+            "Never commit secrets.",
+            "Никогда не коммить секреты.",
+            "если ключ попал в Git — считай, что его украли, и выпусти новый"
+          ],
+          [
+            "Push cannot contain secrets",
+            "в пуше не должно быть секретов",
+            "так GitHub блокирует push, если нашёл в коммите ключ"
+          ]
+        ],
+        "tasks": [
+          {
+            "q": "Passwords are stored in plain text. Это…",
+            "opts": [
+              "пароли хранятся как есть — это опасно",
+              "пароли надёжно захешированы",
+              "пароли хранятся в файле .txt"
+            ],
+            "a": 0
+          },
+          {
+            "q": "Сайт ответил Invalid credentials. Что случилось?",
+            "opts": ["не подошли логин или пароль", "сервер упал", "истёк срок токена"],
+            "a": 0
+          },
+          {
+            "q": "API ответил 401 Unauthorized: Token expired. Что делать?",
+            "opts": ["войти заново или обновить токен", "удалить аккаунт", "сменить пароль к базе"],
+            "a": 0
+          },
+          {
+            "q": "Куда кладут пароль от базы и ключи API?",
+            "opts": ["в .env, который не коммитят", "прямо в код, чтобы все видели", "в README"],
+            "a": 0
+          },
+          {
+            "q": "If you commit your API key, someone ___ it.",
+            "opts": ["might steal", "might to steal", "steals will"],
+            "a": 0,
+            "why": "Might + глагол без to: might steal."
+          }
+        ],
+        "say": ["We never store passwords in plain text.", "Never commit secrets to the repository."],
+        "action": {
+          "title": "Проверь, что секреты в безопасности",
+          "steps": [
+            "В учебном проекте с файлом **.env** выполни *git check-ignore -v .env*. Git должен показать строку из .gitignore; пустой ответ значит, что .env не игнорируется, — добавь его в .gitignore.",
+            "Поищи, не попадал ли секрет в историю: *git log -S SECRET_KEY --oneline* (вместо SECRET_KEY — имя своего ключа). Пустой ответ — в коммитах его не было.",
+            "Посмотри, как выглядит хеш: *python -c \"import hashlib; print(hashlib.sha256(b'qwerty').hexdigest())\"*. Запусти дважды: хеш тот же, а пароль из него не достать. Для паролей в проекте берут медленные bcrypt или Argon2 с солью, но идея та же.",
+            "Введи на любом сайте неверный пароль и прочитай ошибку вслух — например, *Incorrect username or password.*",
+            "Скажи вслух: *We hash passwords, and we never commit secrets.*"
+          ],
+          "link": {
+            "title": "Как хранить пароли — OWASP (англ.)",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+          }
+        }
+      }
+    },
+    {
+      "id": "w15d4",
+      "kind": "review",
+      "title": "Живая речь",
+      "ru": "Три диалога без текста, здоровье в цифрах и письмо другу с советами",
+      "replay": [43, 44, 45],
+      "external": {
+        "title": "Одно задание British Council B1",
+        "url": "https://learnenglish.britishcouncil.org/free-resources/listening/b1"
+      },
+      "questions": [
+        {
+          "q": "Сколько денег Анна просит у Эшли?",
+          "opts": ["20 долларов", "12 долларов", "200 долларов"],
+          "a": 0,
+          "why": "And could you give me $20? — twenty, ударение на первый слог."
+        },
+        {
+          "q": "Через сколько у Марши презентация?",
+          "opts": ["Через час", "Через два часа", "Через десять минут"],
+          "a": 0,
+          "why": "I have to give a big presentation in one hour. А через два часа улетает мама Джонатана."
+        },
+        {
+          "q": "Сколько процентов воды в сельдерее — по словам Junky?",
+          "opts": ["95", "59", "100"],
+          "a": 0,
+          "why": "Celery is 95 percent water - 100 percent NOT ice cream."
+        },
+        {
+          "q": "Что Healthy предлагает купить в пекарне?",
+          "opts": ["Свежий цельнозерновой хлеб", "Пончики", "Торт"],
+          "a": 0,
+          "why": "Oh, Anna, let’s buy a fresh loaf of whole wheat, organic bread!"
+        },
+        {
+          "q": "Когда, по словам Анны, будет остановка на заправке?",
+          "opts": ["Примерно через час", "Через десять минут", "Через два часа"],
+          "a": 0,
+          "why": "Okay, we will be stopping for gas and a bathroom break in about an hour."
+        },
+        {
+          "q": "В какой штат Анна чуть не уехала по ошибке?",
+          "opts": ["В Северную Дакоту", "В Калифорнию", "В Нью-Йорк"],
+          "a": 0,
+          "why": "We will be entering North Dakota any minute now! — We are going in the wrong direction!"
+        }
+      ],
+      "fluency": {
+        "task": "Расскажи историю о том, как ты или кто-то из знакомых заболел или попал в неприятность: что случилось, какие были симптомы или проблемы, что посоветовали врач или друзья, каким был план Б и что ты посоветуешь другим. Говори без длинных пауз: забыл слово — скажи проще.",
+        "seconds": [180, 120, 90]
+      },
+      "talk": {
+        "title": "Здоровые привычки",
+        "goal": "Свободный разговор о здоровье: что ты делаешь, чтобы хорошо себя чувствовать, что помогает, когда болеешь, и какие советы ты дал бы другу. Задай собеседнице хотя бы три своих вопроса и дай ей совет.",
+        "role": "You are Megan, a friendly nurse from Boston who works night shifts. You meet the student in an online English club. Have a free, natural conversation about health habits: sleep, food, sport, stress at work, screens, and what the student does when they get sick. Share a little about your own life too: you drink too much coffee on night shifts, you sleep badly, and you are trying to eat more vegetables. Ask one question at a time and ask follow-up questions like 'Why?', 'How often?' or 'What happens if you don't?'. At some point, ask the student for advice about your coffee habit and react to the advice. If something is not clear, ask the student to say it in other words. Speak at A2+ level: short sentences, one question at a time.",
+        "opening": "Hi! I'm Megan. I'm a nurse, so I'm always curious: what do you do to stay healthy?",
+        "opening_ru": "Привет! Я Меган, медсестра, поэтому мне всегда интересно: что ты делаешь, чтобы не болеть?",
+        "hints": ["I try to …", "If I don't …, I …"],
+        "turns": 10
+      },
+      "writing": {
+        "task": "Письмо другу с советами, 120 слов. Друг пишет: «Я всё время устаю, часто простужаюсь и ем один фастфуд. Что мне делать?» Посочувствуй, дай советы и объясни, что будет, если он им последует. Опора: *Hi …, I'm sorry to hear that you … First, you should … You shouldn't … If you …, you'll feel … You'd better … unless … I hope you feel better soon! Take care, …*",
+        "min_words": 120
+      },
+      "final": "Скажи вслух, какой совет на этой неделе ты дал бы самому себе — про английский, здоровье или учёбу — и что будет, если ты ему последуешь: *I should… If I…, I'll…*",
+      "grammar": {
+        "title": "Повторение недели",
+        "rule": [
+          "Совет: **should / shouldn't** + глагол без to (*You should rest*), с предупреждением — **You'd better (not)…** (*You'd better see a doctor*). Нельзя — **mustn't**, не обязательно — **don't have to**. Как давно болит: *I've had a headache **since** Monday / **for** two days*.",
+          "Условие в будущем: **if + Present Simple, will…** (*If it rains, we'll stay home*) · **unless** = if not (*I'll come unless it rains*) · **when** — точно случится (*When we get there, I'll call you*) · **might** — может быть. После *if, unless, when* — никакого *will*."
+        ],
+        "examples": [
+          ["You'd better see a doctor.", "Тебе лучше сходить к врачу."],
+          ["If it gets worse, call me.", "Если станет хуже, позвони мне."],
+          ["You won't get better unless you rest.", "Ты не поправишься, если не будешь отдыхать."],
+          ["I've had a cough for three days.", "Я кашляю уже три дня."]
+        ],
+        "tasks": [
+          {
+            "type": "choose",
+            "q": "You should ___ a doctor.",
+            "opts": ["see", "to see", "seeing"],
+            "a": 0,
+            "why": "После should — глагол без to: should see."
+          },
+          {
+            "type": "choose",
+            "q": "If it ___ worse, call me.",
+            "opts": ["gets", "will get", "get"],
+            "a": 0,
+            "why": "После if — Present Simple, с it — с -s: if it gets worse."
+          },
+          {
+            "type": "choose",
+            "q": "You won't get better ___ you rest.",
+            "opts": ["unless", "if", "when"],
+            "a": 0,
+            "why": "Unless = if not: не поправишься, если не будешь отдыхать."
+          },
+          {
+            "type": "choose",
+            "q": "I ___ a cough for three days.",
+            "opts": ["have had", "have", "am having"],
+            "a": 0,
+            "why": "С for и since — have had: I've had a cough for three days."
+          },
+          {
+            "type": "choose",
+            "q": "You look tired. You'd better ___ to bed early.",
+            "opts": ["go", "to go", "going"],
+            "a": 0,
+            "why": "You'd better + глагол без to: you'd better go."
+          },
+          {
+            "type": "choose",
+            "q": "When we ___ to the hotel, I'll call you.",
+            "opts": ["get", "will get", "are get"],
+            "a": 0,
+            "why": "После when о будущем — Present Simple: when we get."
+          },
+          {
+            "type": "choose",
+            "q": "You ___ smoke in the hospital. It's the rule.",
+            "opts": ["mustn't", "don't have to", "shouldn't to"],
+            "a": 0,
+            "why": "Правило и запрет — mustn't. Don't have to — «не обязательно»."
+          },
+          {
+            "type": "choose",
+            "q": "Take an umbrella. It ___ rain later.",
+            "opts": ["might", "might to", "is might"],
+            "a": 0,
+            "why": "Might + глагол без to: it might rain."
+          },
+          {
+            "type": "choose",
+            "q": "If you don't sleep, you ___ tired tomorrow.",
+            "opts": ["will be", "are will", "be"],
+            "a": 0,
+            "why": "Результат в будущем — will be."
+          },
+          {
+            "type": "order",
+            "ru": "Если станет хуже, позвони мне.",
+            "words": ["If", "it", "gets", "worse,", "call", "me"],
+            "end": ".",
+            "extra": ["will"]
+          },
+          {
+            "type": "order",
+            "ru": "Тебе не стоит работать по ночам.",
+            "words": ["You", "shouldn't", "work", "at", "night"],
+            "end": ".",
+            "extra": ["to"]
+          },
+          {
+            "type": "type",
+            "ru": "Тебе стоит пить больше воды.",
+            "accept": ["You should drink more water.", "You ought to drink more water."]
+          },
+          {
+            "type": "type",
+            "ru": "Если ты отдохнёшь, тебе станет лучше.",
+            "accept": [
+              "If you rest, you'll feel better.",
+              "If you rest, you will feel better.",
+              "If you get some rest, you'll feel better.",
+              "If you get some rest, you will feel better.",
+              "You'll feel better if you rest.",
+              "You will feel better if you rest.",
+              "You'll feel better if you get some rest.",
+              "You will feel better if you get some rest."
+            ]
+          },
+          {
+            "type": "type",
+            "ru": "У меня болит голова с понедельника.",
+            "accept": [
+              "I've had a headache since Monday.",
+              "I have had a headache since Monday.",
+              "My head has been hurting since Monday.",
+              "My head has hurt since Monday."
+            ]
+          }
+        ]
+      },
+      "numbers": {
+        "rounds": 10,
+        "kinds": ["temp", "time", "teen"],
+        "names": ["RIVERA", "LOPEZ", "MEGAN", "KYLE", "JESSICA", "RACHEL", "MARCUS", "PATEL", "NGUYEN", "BROOKS"],
+        "tip": "Здоровье в цифрах. Температуру в США меряют по Фаренгейту: *98.6 degrees* (ninety-eight point six) — норма, около 37 °C; *101 degrees* (a hundred and one) — это уже *a fever*, около 38,3 °C. Дозы и время: *Take one pill twice a day* — по таблетке два раза в день; *every six hours* — каждые шесть часов; *Take it at eight fifteen* — прими в 8:15. Не путай *fifteen* и *fifty* миллиграммов: *fifTEEN* — ударение на конце, *FIFty* — в начале."
+      }
+    },
+    {
+      "id": "w15d5",
+      "kind": "boss",
+      "title": "Босс: у врача",
+      "ru": "Приём у врача, письмо с советами и новый диалог — без подсказок",
+      "talk": {
+        "title": "На приёме у врача",
+        "goal": "Ты на приёме у врача. Опиши симптомы и ответь на вопросы — с какого дня, какая температура, что уже принимал. Пойми советы врача и обязательно спроси, что делать, если станет хуже. В конце повтори, как принимать лекарство.",
+        "role": "You are Dr. Rivera, a calm and friendly family doctor in Washington, D.C. The student is your patient. Start with 'What's the matter?'. Ask one question at a time and ask follow-up questions like a real doctor: what the symptoms are, how long they have had them, whether they have a fever and how high it is, whether they are allergic to any medicine, what medicine they already took, how they sleep and eat, whether they sit at a computer all day. If an answer is not clear, ask the student to explain it in other words. Then give clear advice with should, shouldn't and You'd better: rest for two days, drink lots of water, take one pill every six hours, no more than four a day, stay home from work. Do not say what to do if it gets worse until the student asks. If they ask, say: 'If it gets worse, or if your temperature goes over 102 degrees, call me or come back.' At the end, ask the student to repeat how to take the medicine. Speak at A2+ level: short sentences, one question at a time. Do not give hints or translations.",
+        "opening": "Hello, come in and have a seat. I'm Dr. Rivera. So, what's the matter?",
+        "opening_ru": "Здравствуйте, проходите, садитесь. Я доктор Ривера. Итак, что вас беспокоит?",
+        "turns": 12
+      },
+      "writing": {
+        "task": "Без подсказок: письмо другу с советами, 120 слов. Друг недавно стал бэкенд-разработчиком: сидит за компьютером по десять часов, мало спит, ест на бегу, и у него болят голова и спина. Посочувствуй, дай четыре-пять советов, объясни, что будет, если он их не послушает, и пожелай удачи. Проверь себя: после should — без to, после if и unless — без will.",
+        "min_words": 120
+      },
+      "listening": {
+        "lines": [
+          ["Rachel", "Hi, Marcus! Are you ready for our hike on Saturday?"],
+          ["Marcus", "Hi, Rachel. I'm not sure. I feel terrible today."],
+          ["Rachel", "Oh no! What's the matter?"],
+          ["Marcus", "I've got a headache and a sore throat. I've had them since Tuesday."],
+          ["Rachel", "Do you have a fever?"],
+          ["Marcus", "Yes. This morning it was 101 degrees."],
+          ["Rachel", "That's a fever! You should see a doctor."],
+          ["Marcus", "I saw one yesterday. She told me to take this medicine twice a day and drink lots of water."],
+          ["Rachel", "Then you'd better stay in bed. You shouldn't go hiking this weekend."],
+          ["Marcus", "I know. If I go, I'll feel even worse."],
+          ["Rachel", "Let's go with plan B. We'll go hiking next Saturday, unless it rains."],
+          ["Marcus", "And what if it rains?"],
+          ["Rachel", "If it rains, we'll watch a movie at my place."],
+          ["Marcus", "Perfect. Thanks, Rachel. You're a good friend."],
+          ["Rachel", "Get some rest, Marcus! And call me if you need anything."]
+        ],
+        "questions": [
+          {"q": "Что Рейчел и Маркус планировали на субботу?", "opts": ["Поход", "Кино", "Визит к врачу"], "a": 0},
+          {
+            "q": "С какого дня у Маркуса болят голова и горло?",
+            "opts": ["Со вторника", "С четверга", "С субботы"],
+            "a": 0
+          },
+          {
+            "q": "Какая утром была температура у Маркуса?",
+            "opts": ["101 градус по Фаренгейту", "110 градусов по Фаренгейту", "98,6 градуса по Фаренгейту"],
+            "a": 0
+          },
+          {
+            "q": "Как часто Маркусу принимать лекарство?",
+            "opts": ["Два раза в день", "Раз в неделю", "Каждый час"],
+            "a": 0
+          },
+          {
+            "q": "Почему Маркусу лучше не идти в поход?",
+            "opts": ["Если он пойдёт, ему станет ещё хуже", "Ему нужно работать", "Поход отменили"],
+            "a": 0
+          },
+          {
+            "q": "Что они сделают, если в следующую субботу пойдёт дождь?",
+            "opts": ["Посмотрят фильм у Рейчел", "Всё равно пойдут в поход", "Пойдут к врачу"],
+            "a": 0
+          }
+        ],
+        "dictation": [
+          "What's the matter?",
+          "I've got a headache and a sore throat.",
+          "You should see a doctor.",
+          "If I go, I'll feel even worse.",
+          "Let's go with plan B.",
+          "If it rains, we'll watch a movie at my place."
+        ]
+      }
+    },
+    {
+      "id": "w15d6",
+      "kind": "light",
+      "title": "Лёгкий день",
+      "ru": "30–40 минут без нагрузки: игра в слова, GitHub Actions по-английски, голосовой дневник",
+      "external": {
+        "title": "Уличные интервью Easy English с субтитрами",
+        "url": "https://easy-languages.org/easy-english"
+      },
+      "final": "Минута голосового дневника: как ты себя чувствовал на этой неделе, что делал для здоровья и какой совет дашь себе на следующую неделю: *This week I… Next week I should… If I…, I'll…*",
+      "game": {
+        "xp": 100,
+        "text": "Сыграй в слова: набери 100 очков за день. Игра сама подберёт новые слова недели — кошелёк и план Б, здоровая еда, поездка на машине, набор «Здоровье» — и те, что пора повторить."
+      },
+      "ide": {
+        "title": "GitHub Actions: проверки CI",
+        "intro": "**CI** (continuous integration) — сервер сам запускает тесты на каждый push и пул-реквест. На GitHub это **GitHub Actions**: файл-**workflow** в *.github/workflows/*, в нём **jobs** (задания), в каждом — **steps** (шаги). Итог виден прямо в пул-реквесте: *All checks have passed* — всё зелёное, *Some checks were not successful* — что-то упало.",
+        "items": [
+          ["workflow", "сценарий CI", "YAML-файл в .github/workflows/, например ci.yml"],
+          ["on: [push, pull_request]", "когда запускать", "на каждый push и пул-реквест"],
+          ["job", "задание", "набор шагов на одной машине: например, test или lint"],
+          ["step", "шаг", "одна команда или действие: uses: actions/checkout@v4, run: pytest"],
+          ["runs-on: ubuntu-latest", "на какой машине", "GitHub даёт свежую виртуальную машину с Ubuntu"],
+          ["All checks have passed", "все проверки прошли", "зелёная галочка — можно вливать"],
+          [
+            "Some checks were not successful",
+            "не все проверки прошли",
+            "красный крестик — открой Details и прочитай лог"
+          ],
+          ["Details", "подробности", "ссылка из пул-реквеста на лог проверки"],
+          [
+            "Error: Process completed with exit code 1.",
+            "процесс завершился с кодом 1",
+            "команда в шаге упала — например, не прошёл тест"
+          ],
+          ["Re-run jobs", "перезапустить задания", "Re-run failed jobs — только упавшие, Re-run all jobs — все"]
+        ],
+        "tasks": [
+          {
+            "q": "All checks have passed значит…",
+            "opts": ["все проверки прошли", "все проверки пропущены", "проверки ещё идут"],
+            "a": 0
+          },
+          {
+            "q": "Где лежит workflow GitHub Actions?",
+            "opts": [".github/workflows/ci.yml", "src/workflow.py", ".git/hooks/ci"],
+            "a": 0
+          },
+          {
+            "q": "Some checks were not successful. Что сделать первым делом?",
+            "opts": ["нажать Details и прочитать лог", "удалить ветку", "всё равно влить пул-реквест"],
+            "a": 0
+          },
+          {
+            "q": "Re-run failed jobs — это…",
+            "opts": [
+              "перезапустить только упавшие задания",
+              "удалить упавшие задания",
+              "запустить всё на своём компьютере"
+            ],
+            "a": 0
+          },
+          {
+            "q": "If a test fails, the check ___ red.",
+            "opts": ["will be", "is will", "be"],
+            "a": 0,
+            "why": "If + Present Simple, will + глагол: will be red."
+          }
+        ],
+        "say": ["All checks have passed, so we can merge.", "If a check fails, I'll read the logs and re-run the job."],
+        "action": {
+          "title": "Первый workflow на GitHub",
+          "steps": [
+            "Открой на GitHub учебный репозиторий с Python-кодом → вкладка **Actions**. Среди шаблонов найди **Python application** и нажми **Configure** (если workflow уже есть — сначала **New workflow**).",
+            "Посмотри на файл: *on:* — когда запускать, *jobs:* — задания, *steps:* — шаги (*uses: actions/checkout*, *run: pytest*). Нажми **Commit changes…** — файл ляжет в *.github/workflows/*.",
+            "Открой вкладку **Actions**: workflow запустился сам. Открой запуск и посмотри, как идут шаги.",
+            "Если стоит красный крестик — открой упавший шаг и найди строку *Error: Process completed with exit code …*. Шаблон запускает pytest: если тестов нет, он завершится с кодом 5 — добавь хотя бы один тест.",
+            "Перезапусти проверку: **Re-run all jobs** (если что-то упало — **Re-run jobs → Re-run failed jobs**) и скажи вслух итог: *All checks have passed.* или *Some checks were not successful.*"
+          ],
+          "link": {
+            "title": "Быстрый старт GitHub Actions (англ.)",
+            "url": "https://docs.github.com/en/actions/get-started/quickstart"
+          }
+        }
+      }
+    }
+  ]
+}

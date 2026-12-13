@@ -521,7 +521,50 @@
        "v": "*-ed*: *walked* [t], *played* [d], *wanted* [ɪd]"
       }
      ],
-     "ready": false
+     "ready": true,
+     "days": [
+      {
+       "id": "w8d1",
+       "kind": "lesson",
+       "title": "Next Summer…"
+      },
+      {
+       "id": "w8d2",
+       "kind": "lesson",
+       "title": "What Do You Want?"
+      },
+      {
+       "id": "w8d3",
+       "kind": "lesson",
+       "title": "Yesterday Was Amazing!"
+      },
+      {
+       "id": "w8d4",
+       "kind": "review",
+       "title": "Живая речь"
+      },
+      {
+       "id": "w8d5",
+       "kind": "boss",
+       "title": "Босс: лето и выходные"
+      },
+      {
+       "id": "w8d6",
+       "kind": "light",
+       "title": "Лёгкий день"
+      }
+     ],
+     "topics": [
+      "Be going to: планы",
+      "Сообщения коммитов: Add, Fix, feat:",
+      "Want to · I'd like · What do you want?",
+      "JSON в Python",
+      "Was / were и прошедшее на -ed",
+      "Сообщения линтера: ruff и flake8",
+      "Повторение недели",
+      "Отмена в Git: restore, amend, revert"
+     ],
+     "sound": "Окончание -ed: [t], [d], [ɪd]"
     },
     {
      "n": 9,
@@ -552,7 +595,50 @@
        "v": "звонкие на конце не оглушаются: *bad ≠ bat, dog ≠ dock*"
       }
      ],
-     "ready": false
+     "ready": true,
+     "days": [
+      {
+       "id": "w9d1",
+       "kind": "lesson",
+       "title": "Watch Out!"
+      },
+      {
+       "id": "w9d2",
+       "kind": "lesson",
+       "title": "This Game Is Fun!"
+      },
+      {
+       "id": "w9d3",
+       "kind": "lesson",
+       "title": "I Can't Come In"
+      },
+      {
+       "id": "w9d4",
+       "kind": "review",
+       "title": "Живая речь"
+      },
+      {
+       "id": "w9d5",
+       "kind": "boss",
+       "title": "Босс: пропущенное занятие"
+      },
+      {
+       "id": "w9d6",
+       "kind": "light",
+       "title": "Лёгкий день"
+      }
+     ],
+     "topics": [
+      "Past Simple: -ed и неправильные глаголы",
+      "Логи: что случилось и когда",
+      "Did you…? · I didn't…: вопросы и отрицания",
+      "Исключения: try, except, else, finally",
+      "because и so · couldn't: объясняю почему",
+      "Читаю вывод pytest",
+      "Повторение недели",
+      "GitHub Issues: сообщаю, что случилось"
+     ],
+     "sound": "Звонкие на конце не оглушаются"
     },
     {
      "n": 10,
@@ -583,7 +669,50 @@
        "v": "ударение меняет слово: *REcord* (запись) и *reCORD* (записывать)"
       }
      ],
-     "ready": false
+     "ready": true,
+     "days": [
+      {
+       "id": "w10d1",
+       "kind": "lesson",
+       "title": "I Passed It!"
+      },
+      {
+       "id": "w10d2",
+       "kind": "lesson",
+       "title": "A Long Time Ago"
+      },
+      {
+       "id": "w10d3",
+       "kind": "lesson",
+       "title": "Rolling on the River"
+      },
+      {
+       "id": "w10d4",
+       "kind": "review",
+       "title": "Живая речь"
+      },
+      {
+       "id": "w10d5",
+       "kind": "boss",
+       "title": "Босс: история из детства"
+      },
+      {
+       "id": "w10d6",
+       "kind": "light",
+       "title": "Лёгкий день"
+      }
+     ],
+     "topics": [
+      "Did you…? — Yes, I did. Вопросы в прошлом",
+      "Когда сломалось? git bisect и git blame",
+      "Ago и when: When I was a kid…",
+      "Форматтеры: black и ruff format",
+      "Where did you grow up? Вопросы со словом в прошлом",
+      "Подсказки типов и mypy",
+      "Повторение недели",
+      "GitHub: pull request"
+     ],
+     "sound": "Ударение меняет слово"
     },
     {
      "n": 11,
@@ -614,7 +743,50 @@
        "v": "слабые формы: *than* [ðən], *of* [əv], *to* [tə]"
       }
      ],
-     "ready": false
+     "ready": true,
+     "days": [
+      {
+       "id": "w11d1",
+       "kind": "lesson",
+       "title": "Take Me Out to the Ball Game"
+      },
+      {
+       "id": "w11d2",
+       "kind": "lesson",
+       "title": "Welcome to the Treehouse!"
+      },
+      {
+       "id": "w11d3",
+       "kind": "lesson",
+       "title": "Learning America's Sport"
+      },
+      {
+       "id": "w11d4",
+       "kind": "review",
+       "title": "Живая речь"
+      },
+      {
+       "id": "w11d5",
+       "kind": "boss",
+       "title": "Босс: объясни игру"
+      },
+      {
+       "id": "w11d6",
+       "kind": "light",
+       "title": "Лёгкий день"
+      }
+     ],
+     "topics": [
+      "Сравнение: faster than, more exciting than, better",
+      "Структуры данных: что быстрее и что гибче",
+      "Have to / don't have to · need to · how to",
+      "Зависимости и версии пакетов",
+      "The best, the most popular · as … as",
+      "Переменные окружения",
+      "Повторение недели",
+      "Ревью кода на GitHub: вежливые фразы"
+     ],
+     "sound": "Слабые формы: than, of, to, and"
     },
     {
      "n": 12,
@@ -645,7 +817,50 @@
        "v": "слитная речь: *Can I get a…* звучит почти как одно слово"
       }
      ],
-     "ready": false
+     "ready": true,
+     "days": [
+      {
+       "id": "w12d1",
+       "kind": "lesson",
+       "title": "What Will I Do?"
+      },
+      {
+       "id": "w12d2",
+       "kind": "lesson",
+       "title": "Let's Make Dinner!"
+      },
+      {
+       "id": "w12d3",
+       "kind": "lesson",
+       "title": "I Can Fix This!"
+      },
+      {
+       "id": "w12d4",
+       "kind": "review",
+       "title": "Живая речь"
+      },
+      {
+       "id": "w12d5",
+       "kind": "boss",
+       "title": "Босс: ужин в ресторане"
+      },
+      {
+       "id": "w12d6",
+       "kind": "light",
+       "title": "Лёгкий день"
+      }
+     ],
+     "topics": [
+      "Will и might: точно или может быть",
+      "HTTP: методы и коды ответа вслух",
+      "Some, any · how much, how many · a bunch of",
+      "Библиотека requests: ответы и ошибки",
+      "I'll help: решение на ходу, помощь и шаги рецепта",
+      "README: читаю инструкцию к проекту",
+      "Повторение недели",
+      "Теги и релизы Git"
+     ],
+     "sound": "Слитная речь: Can I get a…"
     }
    ],
    "gate": "5 минут разговора (кафе, приглашение, вчерашний день); сообщение на 100–120 слов; диктант — от 75%.",
@@ -686,7 +901,50 @@
        "v": "интонация вопросов и восклицаний"
       }
      ],
-     "ready": false
+     "ready": true,
+     "days": [
+      {
+       "id": "w13d1",
+       "kind": "lesson",
+       "title": "Let's Agree to Disagree"
+      },
+      {
+       "id": "w13d2",
+       "kind": "lesson",
+       "title": "She's My Best Friend!"
+      },
+      {
+       "id": "w13d3",
+       "kind": "lesson",
+       "title": "It's Unbelievable!"
+      },
+      {
+       "id": "w13d4",
+       "kind": "review",
+       "title": "Живая речь"
+      },
+      {
+       "id": "w13d5",
+       "kind": "boss",
+       "title": "Босс: дружеский спор"
+      },
+      {
+       "id": "w13d6",
+       "kind": "light",
+       "title": "Лёгкий день"
+      }
+     ],
+     "topics": [
+      "Мнение: I think · I don't think · In my opinion",
+      "SQL вслух: таблица, строка, столбец",
+      "Согласие и несогласие: I agree · Me too · Me neither",
+      "Мнение о технологиях: SQLite или PostgreSQL",
+      "Связки: because, so, but, although",
+      "Ошибки SQL по-английски",
+      "Повторение недели",
+      "Как задать вопрос онлайн"
+     ],
+     "sound": "Интонация вопросов и восклицаний"
     },
     {
      "n": 14,
@@ -717,7 +975,50 @@
        "v": "schwa [ə], самый частый звук: *about, banana, computer*"
       }
      ],
-     "ready": false
+     "ready": true,
+     "days": [
+      {
+       "id": "w14d1",
+       "kind": "lesson",
+       "title": "The Woods Are Alive"
+      },
+      {
+       "id": "w14d2",
+       "kind": "lesson",
+       "title": "Teamwork Works Best With a Team"
+      },
+      {
+       "id": "w14d3",
+       "kind": "lesson",
+       "title": "I Was Minding My Own Business"
+      },
+      {
+       "id": "w14d4",
+       "kind": "review",
+       "title": "Живая речь"
+      },
+      {
+       "id": "w14d5",
+       "kind": "boss",
+       "title": "Босс: моя история"
+      },
+      {
+       "id": "w14d6",
+       "kind": "light",
+       "title": "Лёгкий день"
+      }
+     ],
+     "topics": [
+      "Past Continuous: I was walking · they were waiting",
+      "История инцидента",
+      "Past Continuous + Past Simple: I was walking when…",
+      "SQL JOIN по-английски",
+      "While, when, during · suddenly, in the end",
+      "Миграции базы данных",
+      "Повторение недели",
+      "Git rebase по-английски"
+     ],
+     "sound": "Schwa [ə] — самый частый звук"
     },
     {
      "n": 15,
@@ -748,7 +1049,50 @@
        "v": "американское r без дрожания языка: *right, car, around*"
       }
      ],
-     "ready": false
+     "ready": true,
+     "days": [
+      {
+       "id": "w15d1",
+       "kind": "lesson",
+       "title": "Time for Plan B"
+      },
+      {
+       "id": "w15d2",
+       "kind": "lesson",
+       "title": "Making Healthy Choices"
+      },
+      {
+       "id": "w15d3",
+       "kind": "lesson",
+       "title": "This Land is Your Land"
+      },
+      {
+       "id": "w15d4",
+       "kind": "review",
+       "title": "Живая речь"
+      },
+      {
+       "id": "w15d5",
+       "kind": "boss",
+       "title": "Босс: у врача"
+      },
+      {
+       "id": "w15d6",
+       "kind": "light",
+       "title": "Лёгкий день"
+      }
+     ],
+     "topics": [
+      "If it rains, we'll…: условие и результат",
+      "Советы в код-ревью",
+      "Should, shouldn't, You'd better: советы",
+      "Индексы и медленные запросы в SQL",
+      "Unless, when и might: планы в дороге",
+      "Безопасность: пароли, токены, секреты",
+      "Повторение недели",
+      "GitHub Actions: проверки CI"
+     ],
+     "sound": "Американское r: right, car, around"
     },
     {
      "n": 16,
@@ -779,7 +1123,50 @@
        "v": "сокращения в вопросе *Have you ever* [həvjə ˈevər]"
       }
      ],
-     "ready": false
+     "ready": true,
+     "days": [
+      {
+       "id": "w16d1",
+       "kind": "lesson",
+       "title": "May I Borrow That?"
+      },
+      {
+       "id": "w16d2",
+       "kind": "lesson",
+       "title": "How Can I Help?"
+      },
+      {
+       "id": "w16d3",
+       "kind": "lesson",
+       "title": "Have You Ever…?"
+      },
+      {
+       "id": "w16d4",
+       "kind": "review",
+       "title": "Живая речь"
+      },
+      {
+       "id": "w16d5",
+       "kind": "boss",
+       "title": "Босс: помочь туристу"
+      },
+      {
+       "id": "w16d6",
+       "kind": "light",
+       "title": "Лёгкий день"
+      }
+     ],
+     "topics": [
+      "May I…? Could you…? · borrow или lend",
+      "Мой опыт с технологиями",
+      "Present Perfect: I've fixed · she's watched · Have you…?",
+      "Вежливая просьба в рабочем чате",
+      "Present Perfect или Past Simple · ever, never, been to",
+      "Docker: образ, контейнер, порт",
+      "Повторение недели",
+      "Cherry-pick и hotfix в Git"
+     ],
+     "sound": "Сокращения: Have you ever… · I've · she's"
     },
     {
      "n": 17,
@@ -810,7 +1197,43 @@
        "v": "связка согласной с гласной: *pick it up* → pi-ki-tup"
       }
      ],
-     "ready": false
+     "ready": true,
+     "days": [
+      {
+       "id": "w17d1",
+       "kind": "lesson",
+       "title": "Operation Spy!"
+      },
+      {
+       "id": "w17d2",
+       "kind": "lesson",
+       "title": "Back to School"
+      },
+      {
+       "id": "w17d3",
+       "kind": "review",
+       "title": "Живая речь"
+      },
+      {
+       "id": "w17d4",
+       "kind": "boss",
+       "title": "Босс: отчёт за неделю"
+      },
+      {
+       "id": "w17d5",
+       "kind": "light",
+       "title": "Лёгкий день"
+      }
+     ],
+     "topics": [
+      "Present Perfect: already, yet, just",
+      "Статус задачи: already, yet, just",
+      "For и since · I've been studying…",
+      "Dockerfile: инструкции по-английски",
+      "Повторение недели",
+      "Доска задач на GitHub"
+     ],
+     "sound": "Связка: согласный + гласный — pick it up"
     },
     {
      "n": 18,
@@ -841,7 +1264,43 @@
        "v": "все звуки трёх миров; новая запись для сравнения"
       }
      ],
-     "ready": false
+     "ready": true,
+     "days": [
+      {
+       "id": "w18d1",
+       "kind": "lesson",
+       "title": "A Good Habit"
+      },
+      {
+       "id": "w18d2",
+       "kind": "lesson",
+       "title": "Taking Chances"
+      },
+      {
+       "id": "w18d3",
+       "kind": "review",
+       "title": "Живая речь"
+      },
+      {
+       "id": "w18d4",
+       "kind": "boss",
+       "title": "Босс: привычки и цели"
+      },
+      {
+       "id": "w18d5",
+       "kind": "light",
+       "title": "Лёгкий день"
+      }
+     ],
+     "topics": [
+      "Фразовые глаголы: give up, take up, find out, look for",
+      "Фразовые глаголы в работе разработчика",
+      "Одна история — все времена",
+      "Docker Compose по-английски",
+      "Повторение недели",
+      "Git: вернуть потерянный коммит"
+     ],
+     "sound": "Все звуки трёх миров"
     }
    ],
    "gate": "8 минут разговора с историей и мнением; текст на 150 слов; второй замер EF SET.",
@@ -946,7 +1405,50 @@
        "v": "«мягкое» американское t: *water, better, get it*"
       }
      ],
-     "ready": false
+     "ready": true,
+     "days": [
+      {
+       "id": "w21d1",
+       "kind": "lesson",
+       "title": "Tip Your Tour Guide"
+      },
+      {
+       "id": "w21d2",
+       "kind": "lesson",
+       "title": "The Best Barbecue"
+      },
+      {
+       "id": "w21d3",
+       "kind": "lesson",
+       "title": "Pets Are Family, Too!"
+      },
+      {
+       "id": "w21d4",
+       "kind": "review",
+       "title": "Live speech"
+      },
+      {
+       "id": "w21d5",
+       "kind": "boss",
+       "title": "Boss: a tour full of mistakes"
+      },
+      {
+       "id": "w21d6",
+       "kind": "light",
+       "title": "Easy day"
+      }
+     ],
+     "topics": [
+      "Verb + -ing or verb + to: enjoy riding, want to know",
+      "Async words: async, await, event loop",
+      "Stop, remember, forget: -ing or to? · can't help laughing",
+      "Testing an API: TestClient and fixtures",
+      "Used to: I used to be afraid of dogs",
+      "Logging: levels, handlers, formatters",
+      "Week review",
+      "Comments and docstrings"
+     ],
+     "sound": "The soft American t: water, better, get it"
     },
     {
      "n": 22,
