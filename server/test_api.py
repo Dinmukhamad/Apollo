@@ -55,6 +55,7 @@ def test_everything_but_login_needs_a_session(anon):
     assert anon.get("/api/state", headers={"Authorization": "Bearer pbq_nope"}).status_code == 401
     assert anon.get("/health").json() == {"ok": True}
     assert anon.head("/health").status_code == 200 and anon.head("/").status_code == 200
+    assert anon.get("/health/db").json() == {"ok": True, "db": True}
 
 
 def test_register_needs_the_invite_code(anon, monkeypatch):
@@ -257,7 +258,8 @@ def test_without_database_the_api_explains_what_is_missing(monkeypatch):
     with TestClient(app) as c:
         res = c.post("/api/auth/login", json={"login": "me", "password": PASSWORD})
         assert res.status_code == 503 and "DATABASE_URL" in res.json()["detail"]
-        assert c.get("/health").status_code == 503
+        assert c.get("/health/db").status_code == 503
+        assert c.get("/health").json() == {"ok": True}  # пинг сервиса в базу не ходит
 
 
 def test_notes_only_saves_update_the_newest_version(client):
