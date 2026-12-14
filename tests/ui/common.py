@@ -25,10 +25,11 @@ def fake_fab(v):
 
 class FakeAPI:
     """server/main.py + server/auth.py in memory, with /api/prefs, /api/focus (server/focus.py) and the English records (/api/en/state)"""
-    def __init__(s): s.sessions = {}; s.states = {}; s.prefs = {}; s.focus = {}; s.en = {}; s.log = []
+    TUTOR = "Смотри: `format` подставляет значения **по порядку**.\n\n```python\nprint('{} и {}'.format(1, 2))\n```\n\n- первый `{}` — первое значение\n- второй — второе"
+    def __init__(s): s.sessions = {}; s.states = {}; s.prefs = {}; s.focus = {}; s.en = {}; s.log = []; s.tutor = {}; s.tutor_fail = None; s.tutor_used = 0
     def handle(s, route):
         rq = route.request; path = urlparse(rq.url).path; m = rq.method
-        cors = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization,content-type', 'Access-Control-Allow-Methods': 'GET,PUT,POST,OPTIONS'}
+        cors = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization,content-type', 'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,OPTIONS'}
         def out(code, body=None): route.fulfill(status=code, headers={**cors, 'Content-Type': 'application/json'}, body=json.dumps(body) if body is not None else '')
         if m == 'OPTIONS': return route.fulfill(status=204, headers=cors)
         user = s.sessions.get((rq.headers.get('authorization') or '')[7:])
@@ -59,6 +60,17 @@ class FakeAPI:
             s.en[user] = {'state': body['state'], 'revision': cur['revision'] + 1}
             return out(200, s.en[user])
         if path == '/api/en/audio': return out(200, {'items': [], 'used': 0, 'quota': 1})
+        if path == '/api/tutor':  # the AI mentor's chat (server/tutor.py); the answer is scripted, a failure — tutor_fail = (status, detail)
+            cur = s.tutor.setdefault(user, [])
+            if m == 'GET': return out(200, {'messages': cur[-120:]})
+            if m == 'DELETE': cur.clear(); return out(200, {'ok': True})
+            if not (1 <= len(body.get('text', '').strip()) <= 4000) or body.get('course') not in ('py', 'en'): return out(422, {'detail': 'Неверный вопрос.'})
+            s.tutor_used += 1
+            if s.tutor_fail: return out(s.tutor_fail[0], {'detail': s.tutor_fail[1]})
+            q = {'id': len(cur) + 1, 'role': 'user', 'text': body['text'].strip(), 'place': body.get('place', ''), 'at': None}
+            a = {'id': len(cur) + 2, 'role': 'assistant', 'text': s.TUTOR, 'place': body.get('place', ''), 'at': None}
+            cur += [q, a]
+            return out(200, {'messages': [q, a], 'today': {'used': s.tutor_used, 'limit': 150}})
         if path == '/api/state':
             cur = s.states.get(user)
             if m == 'GET': return out(200, cur or {'state': None, 'revision': 0, 'saved_at': None, 'updated_at': None})

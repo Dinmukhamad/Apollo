@@ -1480,6 +1480,7 @@ h2{font-weight:600;letter-spacing:-.02em;font-size:clamp(24px,2.6vw,32px);line-h
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <noscript><div class="page"><h1>StepL · Python Backend, 44 недели</h1><p class="lead">Для интерактивной карты включи JavaScript и открой этот HTML-файл в обычном браузере. Маршрут: базовый Python → Core Python и Git → HTTP → SQL/PostgreSQL → FastAPI и БД → Pulse Lite → DevOps → Flask → защита. Старт: 26.10.2026, ориентир: 29.08.2027; нагрузка 5 × 4 часа.</p></div></noscript>
+<script src="tutor.js"></script>
 <script src="focus.js"></script>
 <script type="application/json" id="embeddedState">null</script>
 
@@ -1808,12 +1809,31 @@ function focusCredit(n,d){
   persist(true)}  /* at once: a minute counted as the page closes or goes to the English course must not wait for a timer */
 function focusInit(){if(!FX)return;
   FX.init({course:'py',today,user:()=>auth?.login||'local',active:()=>booted&&!(authNeeded()&&!auth),online:()=>srvOn()&&!(authNeeded()&&!auth),
-    api:(p,o)=>api(p,o),credit:focusCredit,toast:(m,ic)=>toast(m,ic),sfx,hosts:FOCUS_HOSTS,legacy:()=>state.notes.focus,
+    api:(p,o)=>api(p,o),credit:focusCredit,toast:(m,ic)=>toast(m,ic),sfx,hosts:FOCUS_HOSTS,legacy:()=>state.notes.focus,context:tutorContext,
     /* «Сегодня» shows the day's blocks — re-painted unless one is typing there */
     onChange:()=>{if(view==='today'&&!document.activeElement?.closest?.('input,textarea,select'))render()}})}
+/* the AI mentor in the circle (tutor.js) sees where one is: the course lesson and its step, the day's step, or the section;
+   with full — also the text of the screen and what one typed (code, an answer, the chosen options). */
+function tutorContext(full){
+  const txt=(el,n)=>el?el.innerText.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim().slice(0,n):'';
+  const typed=root=>{if(!root)return'';const out=[];
+    root.querySelectorAll('textarea').forEach(t=>{if(t.value.trim())out.push((t.classList.contains('editor')||t.dataset.lcode!==undefined?'Мой код:\n':'Мой ответ:\n')+t.value)});
+    root.querySelectorAll('input[type=text],input[type=number],input:not([type])').forEach(x=>{if(x.value.trim())out.push('Мой ответ: '+x.value)});
+    const ch=[...root.querySelectorAll('input[type=radio]:checked,input[type=checkbox]:checked')].map(x=>x.closest('label')?.innerText.trim()).filter(Boolean);
+    if(ch.length)out.push('Выбрано: '+ch.join(' | '));
+    return out.join('\n\n').slice(0,8000)};
+  if(view==='lessons'&&RL.id&&RL.lessons?.[RL.id]){const L=RL.lessons[RL.id],k=Math.min(Math.max(RL.step,0),L.steps.length-1),box=$('.ls-step');
+    return{course:'py',kind:'step',place:`Урок ${L.num} «${L.title}» · шаг ${k+1} из ${L.steps.length}`,
+      ...(full?{page:`Курс «Поколение Python», раздел «${L.section}». Шаг: ${L.steps[k].title}\n\n${txt(box,7600)}`,work:typed(box)}:{})}}
+  if(view==='lesson'&&lesson){const{n,i,step}=lesson,st=STEPS(n,i)[step]||[],pane=st[0]?$('#pane-'+st[0]):null;
+    return{course:'py',kind:'step',place:`Занятие ${n}.${i+1} «${W[n-1].days[i].title}»${st[1]&&!lesson.one?` · ${st[1]}`:''}`,
+      ...(full?{page:`Неделя ${n}, занятие ${n}.${i+1}. Шаг: ${st[1]||''}\n\n${txt(pane||$('#lessonPage'),7600)}`,work:typed(pane)}:{})}}
+  const tabs={today:'Сегодня',map:'Карта',log:'Журнал',projects:'Проекты',rules:'Правила',library:'Материалы',review:'Повторение'};
+  return{course:'py',kind:'page',place:`${tabs[view]||'Сайт'} · неделя ${state.activeWeek}`,...(full?{page:txt($('#view'),3000),work:''}:{})};
+}
 /* «Сегодня»: the day's blocks; the block itself is in the circle */
 function focusRow(){if(!FX)return'';const t=today(),done=focusDone(t).length,broken=focusDay(t).filter(x=>x.r==='broken').length;
-  return`<div class="focus-row">${icon('clock')}<span>${done||broken?`Сегодня ${done} ${plural(done,'блок','блока','блоков')}${done?` · ${hm(focusMins(t))}`:''}${broken?` · сорвано ${broken}`:''}`:`Фокус-блок на ${FOCUS_MIN} минут — нажми на кружок с таймером`}</span></div>`}
+  return`<div class="focus-row">${icon('clock')}<span>${done||broken?`Сегодня ${done} ${plural(done,'блок','блока','блоков')}${done?` · ${hm(focusMins(t))}`:''}${broken?` · сорвано ${broken}`:''}`:`Фокус-блок на ${FOCUS_MIN} минут — кружок наставника в углу → «Начать»`}</span></div>`}
 /* the AI mentor writes the journal of every day recorded automatically (one at a time; the record is replaced by its text) */
 const AJ={busy:false,failed:{}};
 async function aiJournals(){
@@ -2291,7 +2311,7 @@ function viewRules(){
   return`<header class="view-head"><span class="eyebrow">${icon('dice')} Режим · помощь · оценка</span><h1>Правила игры</h1><p class="lead">Каждый день начинается с плана: сколько часов учишься сегодня (не меньше ${PLAN_MIN}). Календарь задаёт ориентир, дальше переводят самостоятельное решение, объяснение и подтверждённое повторение.</p></header>
   <div class="grid-2">
     <section class="panel stack plan-rule"><h2>${icon('clock')} План часов на день · обязательно</h2>
-      <ol class="steps"><li><span><b>Каждый учебный день сам решаешь, сколько учишься:</b> 4, 5, 6, 8, 10 часов — сколько выберешь, но <b>не меньше ${PLAN_MIN} часов</b>.</span></li><li><span><b>Записываешь план до начала:</b> на «Сегодня» выбираешь часы — пока план не выбран, кнопка квеста не появляется. План можно поменять в течение дня.</span></li><li><span><b>В журнале дня — факт:</b> сколько минут реально занимался (без перерывов). «Сегодня» показывает план и сколько уже записано.</span></li><li><span><b>Фокус-блоки</b> — кружок с таймером поверх любого экрана, и Python-курса, и английского (его можно перетащить к левому или правому краю): ${FOCUS_MIN} минут учёбы и ${FOCUS_REST} минут отдыха. Блок один на весь сайт: переход между курсами его не прерывает. Уход с сайта больше чем на минуту срывает блок — он не засчитывается; короткий уход только продлевает его. Ссылка сайта на Stepik или на документацию из «Материалов» даёт ${FOCUS_ALLOW} минут вне сайта. Пока блок идёт, время на сайте считает он: изученные минуты — и сорванного или остановленного блока — идут в день и в журнал занятия, без двойного счёта.</span></li><li><span><b>Не учебный день</b> (болезнь, отъезд) — просто день без плана, а не план меньше ${PLAN_MIN} часов. Пропуск не возмещается двойной нагрузкой.</span></li></ol>
+      <ol class="steps"><li><span><b>Каждый учебный день сам решаешь, сколько учишься:</b> 4, 5, 6, 8, 10 часов — сколько выберешь, но <b>не меньше ${PLAN_MIN} часов</b>.</span></li><li><span><b>Записываешь план до начала:</b> на «Сегодня» выбираешь часы — пока план не выбран, кнопка квеста не появляется. План можно поменять в течение дня.</span></li><li><span><b>В журнале дня — факт:</b> сколько минут реально занимался (без перерывов). «Сегодня» показывает план и сколько уже записано.</span></li><li><span><b>Фокус-блоки и ИИ-наставник</b> — кружок поверх любого экрана, и Python-курса, и английского (его можно перетащить к левому или правому краю). Нажми на него — откроется чат с ИИ-наставником: он видит урок, шаг и твой код, объясняет, но готового решения не даёт. Сверху в чате — фокус-блок: «Начать» — ${FOCUS_MIN} минут учёбы и ${FOCUS_REST} минут отдыха, пока он идёт, кружок показывает время. Блок один на весь сайт: переход между курсами его не прерывает. Уход с сайта больше чем на минуту срывает блок — он не засчитывается; короткий уход только продлевает его. Ссылка сайта на Stepik или на документацию из «Материалов» даёт ${FOCUS_ALLOW} минут вне сайта. Пока блок идёт, время на сайте считает он: изученные минуты — и сорванного или остановленного блока — идут в день и в журнал занятия, без двойного счёта.</span></li><li><span><b>Не учебный день</b> (болезнь, отъезд) — просто день без плана, а не план меньше ${PLAN_MIN} часов. Пропуск не возмещается двойной нагрузкой.</span></li></ol>
       <div class="note">Часы не переводят на следующую неделю и не отмечают будущие темы сами: переход — по результатам проверки недели.</div></section>
     <section class="panel stack"><h2>Как распределить часы</h2><h3>Первые 4 часа</h3>${scheduleHtml()}<p class="formhint">В них 20 минут перерывов; в журнал записывай работу без перерывов. При плане 4 часа в день за 44 недели набирается 880 часов.</p>
       <h3>Если в плане больше 4 часов</h3>${scheduleHtml('more')}<p class="small"><b>+1 час</b> — разбор нерешённых задач дня, <b>+2 часа</b> — следующий урок курса или новый вариант проекта без подсказок, дальше — повторение по памяти и задачи. Перерыв 10–15 минут каждые 45–50 минут.</p><div class="note">Если обязательные задачи не получаются, дополнительное время уходит на их разбор, а не на новые темы.</div></section>
@@ -4059,7 +4079,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&e.target.matches?.('input.qa-text')){e.preventDefault();e.target.closest('.qq')?.querySelector('[data-qcheck]')?.click();return}
   if((e.key!=='ArrowRight'&&e.key!=='ArrowLeft')||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented||e.isComposing)return;
   const t=e.target,fwd=e.key==='ArrowRight';
-  if(t.closest?.('textarea,select,[contenteditable]:not([contenteditable="false"])')||t.matches?.('input:not([type=radio]):not([type=checkbox]):not([type=button])')||document.querySelector('dialog[open]'))return;
+  if(t.closest?.('textarea,select,[contenteditable]:not([contenteditable="false"]),#focusFab')||t.matches?.('input:not([type=radio]):not([type=checkbox]):not([type=button])')||document.querySelector('dialog[open]'))return;
   if(view==='lessons'&&RL.id&&$('.ls-nav')){const b=$(fwd?'.ls-nav .btn-primary':'.ls-nav [data-ls-step]:not(.btn-primary)');if(!b||b.disabled)return;e.preventDefault();b.click();return}
   if(view!=='lesson'||!lesson||!$('#lessonPage'))return;
   e.preventDefault();

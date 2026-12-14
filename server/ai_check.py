@@ -12,6 +12,7 @@ POST /api/ai/hint     подсказка по ступеням — к задач
                       H4 — подробный разбор решения без готовой программы. Сначала ИИ понимает задачу и, если ученик
                       написал, что непонятно, а из этого неясно что именно, — задаёт уточняющие вопросы (ступень не тратится).
 Готовое решение и эталон ученику не показываются (кроме экзамена: эталон нужен сайту, чтобы получить ответы тестов).
+Чат наставника в кружке (/api/tutor) — в server/tutor.py: роль tutor того же промта, ответ текстом через talk().
 
 Переменные окружения сервиса API на Render:
     ANTHROPIC_API_KEY  ключ Anthropic (console.anthropic.com). Без него проверка отвечает 503.
@@ -24,6 +25,7 @@ POST /api/ai/hint     подсказка по ступеням — к задач
 """
 import os
 import re
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Callable, Literal
 
@@ -241,19 +243,11 @@ def client() -> anthropic.Anthropic:
     return _client
 
 
-def ask(system: str, user: str, schema: type[BaseModel], *, model: str | None = None, effort: str = "low",
-        max_tokens: int = MAX_TOKENS, thinking: dict | None = None):
-    """Один запрос к модели с ответом по схеме. Ошибки Anthropic превращаются в понятные ответы API."""
+@contextmanager
+def anthropic_errors():
+    """Ошибки Anthropic — понятными ответами API."""
     try:
-        response = client().messages.parse(
-            model=model or os.environ.get("AI_MODEL", MODEL_DEFAULT),
-            max_tokens=max_tokens,
-            system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
-            messages=[{"role": "user", "content": user}],
-            output_format=schema,
-            output_config={"effort": effort},  # проверка и журнал — low; экзамен — medium
-            **({"thinking": thinking} if thinking else {}),  # разговор по-английски отвечает без обдумывания
-        )
+        yield
     except anthropic.AuthenticationError:
         raise HTTPException(503, "Ключ Anthropic не подходит: проверь ANTHROPIC_API_KEY в настройках Render.")
     except anthropic.PermissionDeniedError:
@@ -268,14 +262,52 @@ def ask(system: str, user: str, schema: type[BaseModel], *, model: str | None = 
     except anthropic.APIConnectionError:
         raise HTTPException(502, "Нет связи с Anthropic. Попробуй позже.")
 
+
+def usage_of(response) -> dict:
+    u = response.usage
+    return {"input": u.input_tokens, "cache_read": u.cache_read_input_tokens or 0,
+            "cache_write": u.cache_creation_input_tokens or 0, "output": u.output_tokens}
+
+
+def ask(system: str, user: str, schema: type[BaseModel], *, model: str | None = None, effort: str = "low",
+        max_tokens: int = MAX_TOKENS, thinking: dict | None = None):
+    """Один запрос к модели с ответом по схеме. Ошибки Anthropic превращаются в понятные ответы API."""
+    with anthropic_errors():
+        response = client().messages.parse(
+            model=model or os.environ.get("AI_MODEL", MODEL_DEFAULT),
+            max_tokens=max_tokens,
+            system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
+            messages=[{"role": "user", "content": user}],
+            output_format=schema,
+            output_config={"effort": effort},  # проверка и журнал — low; экзамен — medium
+            **({"thinking": thinking} if thinking else {}),  # разговор по-английски отвечает без обдумывания
+        )
     if response.stop_reason == "refusal":
         raise HTTPException(422, "Модель отказалась отвечать на этот запрос. Переформулируй и попробуй ещё раз.")
     if response.stop_reason == "max_tokens" or response.parsed_output is None:
         raise HTTPException(502, "Модель не успела закончить ответ. Попробуй ещё раз.")
-    u = response.usage
-    usage = {"input": u.input_tokens, "cache_read": u.cache_read_input_tokens or 0,
-             "cache_write": u.cache_creation_input_tokens or 0, "output": u.output_tokens}
-    return response.parsed_output, response.model, usage
+    return response.parsed_output, response.model, usage_of(response)
+
+
+def talk(system: str, messages: list[dict], *, model: str | None = None, effort: str = "low",
+         max_tokens: int = MAX_TOKENS) -> tuple[str, str, dict]:
+    """Свободный ответ текстом — чат наставника (server/tutor.py): переписка целиком в messages."""
+    with anthropic_errors():
+        response = client().messages.create(
+            model=model or os.environ.get("AI_MODEL", MODEL_DEFAULT),
+            max_tokens=max_tokens,
+            system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
+            messages=messages,
+            output_config={"effort": effort},
+        )
+    if response.stop_reason == "refusal":
+        raise HTTPException(422, "Модель отказалась отвечать на этот запрос. Переформулируй и попробуй ещё раз.")
+    text = "".join(b.text for b in response.content if getattr(b, "type", "") == "text").strip()
+    if not text:
+        raise HTTPException(502, "Модель не успела ответить. Попробуй ещё раз.")
+    if response.stop_reason == "max_tokens":
+        text += "\n\n…(ответ оборвался — спроси «продолжи»)"
+    return text, response.model, usage_of(response)
 
 
 def review(req: CheckRequest) -> dict:

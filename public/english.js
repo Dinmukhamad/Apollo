@@ -637,6 +637,32 @@ function focusCredit(n, d) {
   checkDayGoal();
   paintStreak();
 }
+/* ИИ-наставник в кружке (public/tutor.js) видит, где ты: неделя, день и часть урока, до которой прокручен экран, или раздел;
+   с full — ещё текст этой части и то, что ты ввёл. В неделях «только английский» он отвечает по-английски. */
+function tutorContext(full) {
+  const txt = (el, n) => (el ? el.innerText.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim().slice(0, n) : '');
+  const typed = root => {
+    if (!root) return '';
+    const out = [];
+    $$('textarea', root).forEach(t => { if (t.value.trim()) out.push('Мой ответ:\n' + t.value); });
+    $$('input[type=text], input:not([type])', root).forEach(x => { if (x.value.trim()) out.push('Мой ответ: ' + x.value); });
+    const picked = $$('input[type=radio]:checked, input[type=checkbox]:checked', root).map(x => x.closest('label')?.innerText.trim()).filter(Boolean);
+    if (picked.length) out.push('Выбрано: ' + picked.join(' | '));
+    return out.join('\n\n').slice(0, 8000);
+  };
+  const route = location.hash.slice(1) || 'today', main = byId('main'), day = route.match(/^w(\d+)d(\d)$/);
+  if (day && ctx?.day) {
+    const parts = $$('section.step', main), mid = innerHeight * 0.4;
+    const cur = parts.filter(x => x.getBoundingClientRect().top < mid).pop() || parts[0];
+    const part = cur?.querySelector('h2')?.textContent.trim() || '';
+    return { course: 'en', kind: 'step', lang: enOnly() ? 'en' : 'ru', place: `Неделя ${day[1]} · день ${day[2]} «${ctx.day.title}»${part ? ` · ${part}` : ''}`,
+      ...(full ? { page: `Курс английского, неделя ${day[1]}${ctx.week?.title ? ` «${ctx.week.title}»` : ''}, день ${day[2]} «${ctx.day.title}»${ctx.day.ru ? ` (${ctx.day.ru})` : ''}. Часть: ${part}\n\n${txt(cur || main, 7000)}`, work: typed(cur) } : {}) };
+  }
+  const names = { today: 'Сегодня', map: 'Карта', program: 'Карта', words: 'Слова', cards: 'Карточки', progress: 'Прогресс', play: 'Игра «Слова»', blitz: 'Игра «Слова»', pairs: 'Игра «Слова»', start: 'Неделя 0' };
+  const where = names[route] || (/^week\d+$/.test(route) ? `Неделя ${route.slice(4)}` : route.startsWith('practice-') ? 'Практика' : route.startsWith('pack-') ? 'Игра «Слова»' : 'Курс');
+  return { course: 'en', kind: route === 'start' || route.startsWith('practice-') ? 'step' : 'page', lang: 'ru', place: `Английский · ${where}`,
+    ...(full ? { page: txt(main, 3000), work: typed(main) } : {}) };
+}
 /* сайты из материалов курса: отлучка на них по ссылке страницы (до 10 минут) — учёба, а не уход */
 const FOCUS_HOSTS = ['stepik.org', 'learningenglish.voanews.com', 'learnenglish.britishcouncil.org', 'easy-languages.org',
   'www.youtube.com', 'youtube.com',  // мир 5: живая речь — канал Corey Schafer
@@ -2531,7 +2557,7 @@ function boot() {
   });
   /* игра с клавиатуры: 1–4 — варианты, Enter — дальше */
   document.addEventListener('keydown', e => {
-    if (!game || game.over || !byId('game') || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea')) return;
+    if (!game || game.over || !byId('game') || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea, #focusFab')) return;
     const t = game.queue?.[game.i];
     if (/^[1-4]$/.test(e.key) && t?.opts && !game.answered) { e.preventDefault(); pickGame(Number(e.key) - 1); }
     else if (e.key === 'Enter' && !e.target.closest('button, a') && game.answered && !game.answered.ok && game.mode !== 'blitz') { e.preventDefault(); nextGame(); }
@@ -2543,7 +2569,7 @@ function boot() {
   getProgram().catch(() => {}); // «где я» для карточки на «Моих курсах» (summary) — не дожидаясь «Сегодня»
   render();
   window.StepFocus?.init({ course: 'en', today, user: () => LOGIN, online: () => REMOTE && !!AUTH?.token,
-    api: (path, o) => api(path, o), credit: focusCredit, toast: text => toast(text), hosts: FOCUS_HOSTS });
+    api: (path, o) => api(path, o), credit: focusCredit, toast: text => toast(text), hosts: FOCUS_HOSTS, context: tutorContext });
   applyTheme(readUi().theme); // строка состояния телефона — в цвет темы, как на главной
   prefsSync();
   pull().then(flushAudio); // голосовые, которые не успели уйти на сервер, — после записей курса

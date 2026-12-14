@@ -381,3 +381,31 @@ def test_focus_needs_a_session_refuses_bad_blocks_and_belongs_to_the_account(ano
     assert anon.put("/api/focus", json={"days": {day: [focus_block(1_765_500_000_000)]}}, headers=first).status_code == 200
     assert anon.get("/api/focus", headers=second).json() == {"days": {}}
     assert len(anon.get("/api/focus", headers=first).json()["days"][day]) == 1
+
+
+# ---- чат ИИ-наставника (модель — заглушка, база — настоящая) ----
+def test_tutor_chat_is_kept_in_order_trimmed_and_cleared(client, monkeypatch):
+    from types import SimpleNamespace
+    import server.ai_check as ai_check
+    import server.tutor as tutor
+    calls = []
+
+    def create(**kw):
+        calls.append(kw)
+        usage = SimpleNamespace(input_tokens=1, cache_read_input_tokens=0, cache_creation_input_tokens=0, output_tokens=1)
+        return SimpleNamespace(stop_reason="end_turn", content=[SimpleNamespace(type="text", text=f"ответ {len(calls)}")], usage=usage, model=kw["model"])
+
+    monkeypatch.setattr(ai_check, "client", lambda: SimpleNamespace(messages=SimpleNamespace(create=create)))
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
+    monkeypatch.setenv("AI_DAILY_LIMIT", "100000")
+    monkeypatch.setattr(tutor, "KEEP", 4)
+    assert client.get("/api/tutor").json() == {"messages": []}
+    for k in range(3):
+        r = client.post("/api/tutor", json={"text": f"вопрос {k}", "place": "Урок 9.6"})
+        assert r.status_code == 200, r.text
+    msgs = client.get("/api/tutor").json()["messages"]
+    assert [m["text"] for m in msgs] == ["вопрос 1", "ответ 2", "вопрос 2", "ответ 3"]
+    assert msgs[0]["place"] == "Урок 9.6" and msgs[0]["at"] and msgs[0]["id"] < msgs[-1]["id"]
+    assert [m["role"] for m in calls[-1]["messages"]] == ["user", "assistant", "user", "assistant", "user"]
+    assert client.delete("/api/tutor").json() == {"ok": True}
+    assert client.get("/api/tutor").json() == {"messages": []}

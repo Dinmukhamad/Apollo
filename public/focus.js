@@ -16,7 +16,12 @@
    уже начисленные курсам. Копия — в localStorage, общая для вкладок и страниц сайта; две копии одного блока
    объединяются (у чисел — большее, законченный блок остаётся законченным), так же объединяет и сервер.
 
-   Подключение: <script src="focus.js"></script> до кода страницы, потом StepFocus.init({...}) — см. init. */
+   Кружок — ещё и ИИ-наставник (public/tutor.js, если он подключён до focus.js): нажатие открывает окно наставника,
+   таймер в нём — полоской сверху («Начать», «Остановить»). Пока блок идёт, кружок показывает время, как без наставника.
+   Без tutor.js нажатие сразу запускает блок, а окно — только таймер.
+
+   Подключение: <script src="tutor.js"></script><script src="focus.js"></script> до кода страницы, потом
+   StepFocus.init({...}) — см. init. */
 (() => {
   'use strict';
   const MIN = 25, REST = 5, GRACE = 60, ALLOW = 10, SKIP = 5, HEART = 30, STALE = 3, KEEP_DAYS = 400;
@@ -24,7 +29,7 @@
   const KNOWN = ['run', 'stop', 'broken', 'done'];
   let cfg = null, user = null, key = '', doc = { days: {}, dirty: {} };
   let here = false, lastTick = 0, restWas = false, panel = false, asking = false;
-  let el = null, pushTimer = 0, busy = false, again = false, painted = '';
+  let el = null, pushTimer = 0, busy = false, again = false, painted = '', tutor = null, unread = false;
 
   /* ---------- мелочи ---------- */
   const num = v => (typeof v === 'number' && isFinite(v) && v >= 0 ? v : 0);
@@ -145,13 +150,13 @@
     if (current()) return;
     const now = Date.now(), d = today();
     (doc.days[d] ||= []).push({ s: now, m: MIN, f: 0, a: 0, n: 0, r: 'run', t: now, w: 0, ok: 0, c: {}, k: {} });
-    doc.dirty[d] = true; here = true; lastTick = now; asking = false; panel = false;
+    doc.dirty[d] = true; here = true; lastTick = now; asking = false; if (!tutor) panel = false;  // с наставником окно остаётся
     write(); later(); paint(true); changed();
     say(`Фокус-блок: ${MIN} минут. Уход с сайта больше чем на минуту сорвёт его.`, 'clock');
   }
   function stop() {
     const e = edit((b, now) => { if (here && !b.w) bank(b, now); b.r = 'stop'; });
-    asking = false; panel = false; paint(true); changed();
+    asking = false; if (!tutor) panel = false; paint(true); changed();
     if (e) { const m = Math.round(e.b.f / 60); say(`Блок остановлен.${m ? ` Изученные ${m} мин — во времени на сайте.` : ''}`); }
   }
   function leave(at = Date.now()) {
@@ -179,7 +184,7 @@
   function complete() {
     const e = edit((b, now) => { bank(b, now); b.f = b.m * 60; b.r = 'done'; b.t = now; });
     if (!e) return;
-    panel = false; asking = false; paint(true); changed();
+    if (!tutor) panel = false; asking = false; paint(true); changed();
     try { cfg.sfx?.('level'); } catch (err) { /* звук — не главное */ }
     say(`Блок засчитан: ${e.b.m} минут. Отдых ${REST} минут.`, 'check');
   }
@@ -257,8 +262,9 @@
   function switchUser() {
     user = cfg.user();
     key = 'stepl_focus_v1:' + (user || 'local');
-    doc = read(); here = false; panel = false; asking = false;
+    doc = read(); here = false; panel = false; asking = false; unread = false;
     readPos(); syncPos();  // место кружка: копия сразу, база — следом
+    try { tutor?.user(user); } catch (e) { /* чат — своё дело */ }
     /* блоки, записанные до общего кружка (Python-курс хранил их в своих записях), — сюда */
     const old = cfg.legacy?.();
     if (obj(old)) for (const [d, l] of Object.entries(old)) {
@@ -338,20 +344,64 @@ html:not(.focus-on) .focus-space,html.focus-up .focus-space{display:none}
   .focus-panel{animation:focusIn .18s ease both}@keyframes focusIn{from{opacity:0;transform:translateY(6px) scale(.98)}}}
 @media (max-width:640px){html.focus-on:not(.focus-up) .toasts{bottom:calc(var(--focus-top,140px) + 10px)}}
 html.focus-open:not(.focus-up) .toasts{bottom:calc(var(--focus-top,140px) + 10px)}
+/* с наставником (public/tutor.js): кружок без блока — значок наставника, окно — голова, полоска таймера и чат */
+.focus-spark{display:none;width:26px;height:26px}
+.focus-fab.chat .focus-ico{display:none}
+.focus-fab.chat.idle .focus-spark,.fp-ava .focus-spark{display:block}
+.focus-fab.chat.idle .focus-txt{display:none}
+.focus-fab.chat.idle .focus-btn{background:var(--accent);color:var(--on-accent);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 10px 30px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.1)}
+.focus-fab.unread .focus-btn::after{content:'';position:absolute;top:2px;right:2px;width:13px;height:13px;border-radius:50%;background:var(--bad,#e5484d);box-shadow:0 0 0 2.5px var(--surface)}
+.focus-fab.chat .focus-panel{width:min(384px,calc(100vw - 24px));height:min(600px,var(--fp-max,600px));padding:0;gap:0;display:flex;flex-direction:column;overflow:hidden}
+.focus-fab.chat .focus-panel[hidden]{display:none}
+.fp-head{flex:none;display:flex;align-items:center;gap:10px;padding:12px 10px 10px 14px}
+.fp-ava{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--on-accent)}
+.fp-ava svg{width:18px;height:18px}
+.fp-name{flex:1;min-width:0;display:grid;gap:1px;line-height:1.25}
+.fp-name b{font-size:15px;font-weight:650;letter-spacing:-.01em}
+.fp-name small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fp-tools{flex:none;display:flex;align-items:center;gap:2px}
+.fp-tools .focus-x{margin:0}
+.fp-ib{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;font:inherit}
+.fp-ib svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fp-ib:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+@media (hover:hover){.fp-ib:hover{background:var(--btn2);color:var(--ink)}}
+.fp-timer{--fc:var(--accent);flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 12px 6px;padding:9px 9px 9px 12px;border-radius:16px;background:var(--surface-2,var(--btn2))}
+.fp-timer.rest{--fc:var(--ok)}
+.fp-timer.away{--fc:var(--warn,var(--muted))}
+.fp-timer .focus-ico{display:block;width:20px;height:20px;flex:none;color:var(--muted)}
+.fp-dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--fc);box-shadow:0 0 0 4px color-mix(in srgb,var(--fc) 18%,transparent)}
+.fp-timer.away .fp-dot{animation:focusAway 1.6s ease-in-out infinite}
+.fp-tt{flex:1;min-width:0;display:grid;gap:5px}
+.fp-tt b{font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.fp-tt small{font-size:12px;line-height:1.35;color:var(--muted)}
+.fp-timer .focus-bar{height:4px}
+.fp-timer .focus-bar span{background:var(--fc)}
+.fp-timer.ask .fp-tt{flex-basis:100%}
+.fp-timer button{flex:none;min-height:32px;padding:0 13px;border:0;border-radius:980px;background:var(--btn2);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.fp-timer button.main{background:var(--accent);color:var(--on-accent)}
+.fp-timer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fp-chat{flex:1;min-height:0;display:flex;flex-direction:column}
 @media print{.focus-fab{display:none}}`;
   const ICON = '<svg class="focus-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M10 2.5h4M18.5 6.5l1.5-1.5"/></svg>';
   const X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  /* наставник: искра — как у ИИ-подсказок сайта */
+  const SPARK = '<svg class="focus-spark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5c.4 0 .7.3.8.7l.9 3.6a6 6 0 0 0 4.4 4.4l3.6.9a.8.8 0 0 1 0 1.6l-3.6.9a6 6 0 0 0-4.4 4.4l-.9 3.6a.8.8 0 0 1-1.6 0l-.9-3.6a6 6 0 0 0-4.4-4.4l-3.6-.9a.8.8 0 0 1 0-1.6l3.6-.9a6 6 0 0 0 4.4-4.4l.9-3.6c.1-.4.4-.7.8-.7Z"/><path fill="currentColor" d="M19 2.2c.2 0 .4.1.4.3l.3 1.1c.1.6.6 1 1.2 1.2l1.1.3a.4.4 0 0 1 0 .8l-1.1.3c-.6.1-1 .6-1.2 1.2l-.3 1.1a.4.4 0 0 1-.8 0l-.3-1.1c-.1-.6-.6-1-1.2-1.2l-1.1-.3a.4.4 0 0 1 0-.8l1.1-.3c.6-.1 1-.6 1.2-1.2l.3-1.1c0-.2.2-.3.4-.3Z" opacity=".7"/></svg>';
+  const HOME_I = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg>';
   const btnEl = () => el.querySelector('.focus-btn');
   function build() {
     const style = document.createElement('style');
     style.textContent = CSS;
     document.head.append(style);
+    tutor = window.StepTutor || null;
     el = document.createElement('div');
-    el.className = 'focus-fab idle'; el.id = 'focusFab'; el.hidden = true;
+    el.className = `focus-fab idle${tutor ? ' chat' : ''}`; el.id = 'focusFab'; el.hidden = true;
     el.innerHTML = `<button class="focus-btn" type="button" aria-controls="focusPanel" aria-expanded="false">
         <svg class="focus-ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="tr" cx="32" cy="32" r="28"/><circle class="arc" cx="32" cy="32" r="28" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg>
-        ${ICON}<span class="focus-txt" aria-hidden="true"><span class="focus-num"></span><span class="focus-sub"></span></span></button>
-      <div class="focus-panel" id="focusPanel" role="dialog" aria-label="Фокус-блок" hidden></div>`;
+        ${ICON}${SPARK}<span class="focus-txt" aria-hidden="true"><span class="focus-num"></span><span class="focus-sub"></span></span></button>
+      <div class="focus-panel" id="focusPanel" role="dialog" aria-label="${tutor ? 'ИИ-наставник и фокус-блок' : 'Фокус-блок'}" hidden>${tutor ? `
+        <div class="fp-head"><span class="fp-ava" aria-hidden="true">${SPARK}</span><div class="fp-name"><b>ИИ-наставник</b><small data-fp-where></small></div>
+          <div class="fp-tools"><span data-fp-home></span><span data-fp-tools></span><button class="fp-ib focus-x" type="button" data-focus="close" aria-label="Закрыть" title="Закрыть (Esc)">${X}</button></div></div>
+        <div class="fp-timer" data-fp-timer></div><div class="fp-chat"></div>` : ''}</div>`;
     /* место в конце страницы: её последние кнопки прокручиваются выше кружка, он их не закрывает (кружок внизу) */
     const space = document.createElement('div');
     space.className = 'focus-space'; space.setAttribute('aria-hidden', 'true');
@@ -360,9 +410,18 @@ html.focus-open:not(.focus-up) .toasts{bottom:calc(var(--focus-top,140px) + 10px
     const dock = document.querySelector('.dock');
     if (dock && window.ResizeObserver) new ResizeObserver(() => paint()).observe(dock);
     const btn = btnEl();
+    if (tutor) {
+      try {
+        tutor.mount(el.querySelector('.fp-chat'), {
+          cfg: () => cfg, tools: el.querySelector('[data-fp-tools]'), where: el.querySelector('[data-fp-where]'),
+          open: () => panel, badge: on => { unread = !!on && !panel; paint(); }
+        });
+      } catch (e) { console.error(e); }
+    }
     btn.addEventListener('click', () => {
       if (dragged) { dragged = false; return; }  // это было перетаскивание, а не нажатие
-      if (current() || restLeft(Date.now()) > 0) { panel = !panel; asking = false; paint(true); }
+      if (tutor) setPanel(!panel);  // с наставником кружок открывает его окно, блок начинается там
+      else if (current() || restLeft(Date.now()) > 0) setPanel(!panel);
       else start();
     });
     btn.addEventListener('pointerdown', dragStart);
@@ -371,13 +430,20 @@ html.focus-open:not(.focus-up) .toasts{bottom:calc(var(--focus-top,140px) + 10px
     btn.addEventListener('pointercancel', dragEnd);
     el.querySelector('.focus-panel').addEventListener('click', e => {
       const a = e.target.closest('[data-focus]')?.dataset.focus;
-      if (a === 'close') { panel = false; asking = false; paint(true); btn.focus(); }
+      if (a === 'close') { setPanel(false); btn.focus(); }
       else if (a === 'stop') { asking = true; paint(true); el.querySelector('[data-focus="keep"]')?.focus(); }
       else if (a === 'keep') { asking = false; paint(true); }
       else if (a === 'stop-yes') stop();
       else if (a === 'start') start();
       else if (a === 'home') { movePos(HOME); paint(true); btn.focus(); }
     });
+  }
+  /* окно открыть или закрыть; наставнику — знать об этом (загрузить переписку, поставить курсор в поле) */
+  function setPanel(on) {
+    panel = !!on; asking = false;
+    if (panel) unread = false;
+    paint(true);
+    try { panel ? tutor?.open() : tutor?.close(); } catch (e) { console.error(e); }
   }
 
   /* ---------- место кружка: перетаскивается и прилипает к левому или правому краю ----------
@@ -420,7 +486,7 @@ html.focus-open:not(.focus-up) .toasts{bottom:calc(var(--focus-top,140px) + 10px
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (!drag.on) {
       if (Math.hypot(dx, dy) < 6) return;  // меньше — это нажатие, а не перетаскивание
-      drag.on = true; panel = false; asking = false; paint(true);
+      drag.on = true; if (panel) setPanel(false);
       try { btnEl().setPointerCapture(e.pointerId); } catch (err) { /* без захвата — по событиям на кнопке */ }
       el.classList.add('drag');
     }
@@ -460,6 +526,24 @@ html.focus-open:not(.focus-up) .toasts{bottom:calc(var(--focus-top,140px) + 10px
     return `<p>Сегодня ${s.done} ${plural(s.done, 'блок', 'блока', 'блоков')}${s.done ? ` · ${hm(s.minutes)}` : ''}${s.broken ? ` · сорвано ${s.broken}` : ''}</p>`;
   }
   const homeBtn = () => (samePos(pos, HOME) ? '' : '<button class="link" type="button" data-focus="home">Кружок — в правый нижний угол</button>');
+  const homeIco = () => (samePos(pos, HOME) ? '' : `<button class="fp-ib" type="button" data-focus="home" aria-label="Кружок — в правый нижний угол" title="Кружок — в правый нижний угол">${HOME_I}</button>`);
+  /* полоска таймера в окне наставника: без блока — «Начать», во время блока — остаток и «Остановить», на отдыхе — отдых */
+  function stripHtml(cur, rest, now, away) {
+    if (cur) {
+      const b = cur[1], m = Math.round(studied(b, now) / 60);
+      if (asking) return `<div class="fp-tt"><b>Остановить блок?</b><small>Он не засчитается${m ? `, а изученные ${m} мин останутся во времени на сайте` : ''}.</small></div>
+        <button class="main" type="button" data-focus="keep">Продолжить</button><button type="button" data-focus="stop-yes">Остановить</button>`;
+      return `<span class="fp-dot" aria-hidden="true"></span><div class="fp-tt"><b><span data-focus-left>${mmss(b.m * 60 - studied(b, now))}</span> · ${away ? 'пауза — ты не на сайте' : 'фокус'}</b>
+        <div class="focus-bar" aria-hidden="true"><span data-focus-bar style="width:${(100 * studied(b, now) / (b.m * 60)).toFixed(1)}%"></span></div></div>
+        <button type="button" data-focus="stop">Остановить</button>`;
+    }
+    if (rest) return `<span class="fp-dot" aria-hidden="true"></span><div class="fp-tt"><b><span data-focus-left>${mmss(rest)}</span> · отдых</b>
+        <div class="focus-bar" aria-hidden="true"><span data-focus-bar style="width:${(100 * (1 - rest / (REST * 60))).toFixed(1)}%"></span></div></div>
+        <button class="main" type="button" data-focus="start">Начать блок</button>`;
+    const s = stats(today());
+    return `${ICON}<div class="fp-tt"><b>Фокус-блок · ${MIN} мин</b><small>${s.done || s.broken ? `Сегодня ${s.done} ${plural(s.done, 'блок', 'блока', 'блоков')}${s.done ? ` · ${hm(s.minutes)}` : ''}${s.broken ? ` · сорвано ${s.broken}` : ''}` : `${MIN} минут учёбы, потом ${REST} отдыха`}</small></div>
+      <button class="main" type="button" data-focus="start">Начать</button>`;
+  }
   function panelHtml(cur, rest, now) {
     const head = t => `<div class="focus-head"><span class="focus-tag"><i aria-hidden="true"></i>${t}</span><button class="focus-x" type="button" data-focus="close" aria-label="Закрыть">${X}</button></div>`;
     if (cur) {
@@ -489,6 +573,9 @@ html.focus-open:not(.focus-up) .toasts{bottom:calc(var(--focus-top,140px) + 10px
     const maxTop = innerHeight - (dockH ? dockH + 14 : 20) - size, minTop = Math.min(Math.max(12, hudB + 10), maxTop);
     const top = Math.round(Math.min(maxTop, Math.max(minTop, pos.y * innerHeight - size / 2)));
     const up = top + size / 2 < innerHeight / 2;
+    /* окно наставника — во всю свободную высоту: над кружком до шапки или под ним до нижней панели */
+    const room = Math.max(260, Math.round(up ? innerHeight - top - size - 12 - (dockH ? dockH + 14 : 16) : top - 12 - Math.max(12, hudB + 8)));
+    if (el.style.getPropertyValue('--fp-max') !== `${room}px`) el.style.setProperty('--fp-max', `${room}px`);
     el.classList.toggle('left', pos.side === 'left');
     el.classList.toggle('up', up);
     el.style.left = ''; el.style.right = '';
@@ -504,21 +591,39 @@ html.focus-open:not(.focus-up) .toasts{bottom:calc(var(--focus-top,140px) + 10px
     if (el.hidden === on) { el.hidden = !on; document.documentElement.classList.toggle('focus-on', on); }
     if (!on) { document.documentElement.classList.remove('focus-open', 'focus-up'); return; }
     const now = Date.now(), cur = current(), rest = cur ? 0 : restLeft(now);
-    if (!cur && !rest && panel) { panel = false; asking = false; full = true; }
+    if (!cur && !rest && panel && !tutor) { panel = false; asking = false; full = true; }  // окно одного таймера — не нужно
     const state = cur ? 'run' : rest ? 'rest' : 'idle', away = !!(cur && (cur[1].w || !here));
     const left = cur ? cur[1].m * 60 - studied(cur[1], now) : rest;
     const remain = cur ? left / (cur[1].m * 60) : rest ? rest / (REST * 60) : 0;  // кольцо — сколько осталось: тает к нулю
-    const cls = `focus-fab ${state}${away ? ' away' : ''}${pos.side === 'left' ? ' left' : ''}${el.classList.contains('up') ? ' up' : ''}${el.classList.contains('drag') ? ' drag' : ''}`;
+    const cls = `focus-fab ${state}${away ? ' away' : ''}${tutor ? ' chat' : ''}${unread && !panel ? ' unread' : ''}${pos.side === 'left' ? ' left' : ''}${el.classList.contains('up') ? ' up' : ''}${el.classList.contains('drag') ? ' drag' : ''}`;
     if (el.className !== cls) el.className = cls;
     el.querySelector('.focus-num').textContent = state === 'idle' ? '' : mmss(left);
     el.querySelector('.focus-sub').textContent = state === 'idle' ? `${MIN} мин` : state === 'rest' ? 'отдых' : away ? 'пауза' : 'фокус';
     el.querySelector('.arc').setAttribute('stroke-dashoffset', String(Math.round((1 - remain) * 1000) / 10));
     const btn = btnEl();
-    const label = cur ? `Фокус-блок: осталось ${mmss(left)}` : rest ? `Отдых: осталось ${mmss(rest)}` : `Начать фокус-блок на ${MIN} минут`;
-    if (btn.getAttribute('aria-label') !== label) { btn.setAttribute('aria-label', label); btn.title = `${cur || rest ? label : `Фокус-блок · ${MIN} мин`}. Кружок можно перетащить`; }
+    const label = tutor ? `ИИ-наставник${cur ? ` · фокус-блок: осталось ${mmss(left)}` : rest ? ` · отдых: осталось ${mmss(rest)}` : ''}${unread && !panel ? ' · новый ответ' : ''}`
+      : cur ? `Фокус-блок: осталось ${mmss(left)}` : rest ? `Отдых: осталось ${mmss(rest)}` : `Начать фокус-блок на ${MIN} минут`;
+    if (btn.getAttribute('aria-label') !== label) {
+      btn.setAttribute('aria-label', label);
+      btn.title = `${tutor ? `ИИ-наставник и фокус-блок${cur || rest ? ` · ${mmss(left)}` : ''}` : cur || rest ? label : `Фокус-блок · ${MIN} мин`}. Кружок можно перетащить`;
+    }
     btn.setAttribute('aria-expanded', String(panel));
-    const box = el.querySelector('.focus-panel'), key2 = `${panel}|${state}|${asking}|${cur?.[1].s || ''}|${stats(today()).done}|${stats(today()).broken}|${pos.side}${pos.y}`;
-    if (full || key2 !== painted) {
+    const box = el.querySelector('.focus-panel'), key2 = `${panel}|${state}|${away}|${asking}|${cur?.[1].s || ''}|${stats(today()).done}|${stats(today()).broken}|${pos.side}${pos.y}`;
+    if (tutor) {  // окно наставника: перерисовывается только полоска таймера, чат — свой (tutor.js)
+      if (box.hidden === panel) box.hidden = !panel;
+      if (panel && (full || key2 !== painted)) {
+        painted = key2;
+        const strip = el.querySelector('[data-fp-timer]');
+        strip.className = `fp-timer ${state}${away ? ' away' : ''}${asking ? ' ask' : ''}`;
+        strip.title = cur ? 'Уход с сайта больше чем на минуту сорвёт блок; Stepik и материалы по ссылкам сайта — можно.' : '';
+        strip.innerHTML = stripHtml(cur, rest, now, away);
+        el.querySelector('[data-fp-home]').innerHTML = homeIco();
+      } else if (panel) {
+        const big = box.querySelector('[data-focus-left]'), bar = box.querySelector('[data-focus-bar]');
+        if (big) big.textContent = mmss(left);
+        if (bar) bar.style.width = `${(100 * (1 - remain)).toFixed(1)}%`;
+      } else painted = '';
+    } else if (full || key2 !== painted) {
       painted = key2; box.hidden = !panel;
       box.innerHTML = panel ? panelHtml(cur, rest, now) : '';
     } else if (panel) {
@@ -554,8 +659,12 @@ html.focus-open:not(.focus-up) .toasts{bottom:calc(var(--focus-top,140px) + 10px
       if (JSON.stringify(current()?.[1].r || '') + JSON.stringify(stats(today())) !== before) changed();
     });
     document.addEventListener('click', e => { if (cfg?.active()) linkClick(e); }, true);
-    document.addEventListener('click', e => { if (panel && el && !e.composedPath().includes(el)) { panel = false; asking = false; paint(true); } });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel) { panel = false; asking = false; paint(true); el.querySelector('.focus-btn').focus(); } });
+    /* окно таймера закрывается нажатием мимо; окно наставника — нет: с ним читают урок и кликают по странице */
+    document.addEventListener('click', e => { if (panel && el && !tutor && !e.composedPath().includes(el)) setPanel(false); });
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || !panel || (tutor && !el.contains(document.activeElement))) return;
+      setPanel(false); el.querySelector('.focus-btn').focus();
+    });
     addEventListener('resize', () => paint());
   }
 
@@ -578,6 +687,8 @@ html.focus-open:not(.focus-up) .toasts{bottom:calc(var(--focus-top,140px) + 10px
     day: d => (cfg ? (doc.days[d] || []).map(b => ({ ...b })) : []),
     stats: d => (cfg ? stats(d) : { done: 0, minutes: 0, broken: 0, stopped: 0 }),
     start: () => { if (cfg?.active()) start(); },
+    open: () => { if (cfg?.active() && !panel) setPanel(true); },  // окно наставника (или таймера) — например, со страницы
+    isOpen: () => panel,
     MIN, REST, ALLOW, GRACE,
     _merge: mergeDay  // для тестов
   };

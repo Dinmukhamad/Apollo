@@ -1,5 +1,5 @@
 """Кружок фокус-блока: перетаскивается, прилипает к левому или правому краю, не заходит на шапку и нижнюю панель,
-нажатие после перетаскивания не запускает блок, место переживает перезагрузку и уходит в настройки аккаунта
+нажатие после перетаскивания не открывает окно наставника, место переживает перезагрузку и уходит в настройки аккаунта
 (/api/prefs: fab); кнопка «Кружок — в правый нижний угол» возвращает его. Перетаскивание — событиями указателя
 (dispatch_event): реальные клики WebKit без активного экрана не проходят."""
 import json, sys
@@ -16,7 +16,7 @@ def fake(route):
         return route.fulfill(status=200, content_type='application/json', body=(ROOT / 'protected' / 'english' / path.rsplit('/', 1)[1]).read_text(encoding='utf-8'))
     if path == '/api/prefs' and req.method == 'PUT':
         body = json.loads(req.post_data); puts.append(body); prefs.update(body['prefs'])
-    body = {'/api/en/state': {'state': None, 'revision': 0}, '/api/prefs': {'prefs': prefs}, '/api/focus': {'days': {}}, '/api/en/audio': {'items': [], 'used': 0, 'quota': 1}}.get(path, {})
+    body = {'/api/en/state': {'state': None, 'revision': 0}, '/api/prefs': {'prefs': prefs}, '/api/focus': {'days': {}}, '/api/tutor': {'messages': []}, '/api/en/audio': {'items': [], 'used': 0, 'quota': 1}}.get(path, {})
     return route.fulfill(status=200, content_type='application/json', body=json.dumps(body))
 DRAG = """([dx,dy])=>{const b=document.querySelector('.focus-btn'),r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
   const ev=(t,cx,cy)=>b.dispatchEvent(new PointerEvent(t,{pointerId:7,isPrimary:true,button:0,clientX:cx,clientY:cy,bubbles:true,cancelable:true}));
@@ -39,12 +39,13 @@ with sync_playwright() as p:
         l, t, r, bt, W, H = pg.evaluate(RECT)
         cls = pg.get_attribute('#focusFab', 'class')
         check(f"{E}: отпустил — кружок прилип к левому краю на той же высоте", l < 40 and abs((t + bt) / 2 - 300) < 40 and 'left' in cls and 'up' in cls, f"{[round(l), round(t)]} {cls}")
-        check(f"{E}: нажатие после перетаскивания не запускает блок", pg.evaluate("StepFocus.running()") is False)
+        check(f"{E}: нажатие после перетаскивания не открывает окно и не запускает блок", pg.evaluate("StepFocus.running()") is False and pg.evaluate("StepFocus.isOpen()") is False)
         pg.wait_for_timeout(500)
         check(f"{E}: место ушло в настройки аккаунта (PUT /api/prefs fab)", any(x['prefs'].get('fab', {}).get('side') == 'left' for x in puts), str(puts[-1:]))
-        pg.locator('.focus-btn').dispatch_event('click')
-        check(f"{E}: обычное нажатие запускает блок", pg.evaluate("StepFocus.running()") is True)
         pg.locator('.focus-btn').dispatch_event('click'); pg.wait_for_selector('.focus-panel:not([hidden])')
+        check(f"{E}: обычное нажатие открывает окно наставника", pg.evaluate("StepFocus.isOpen()") is True and pg.evaluate("StepFocus.running()") is False)
+        pg.locator('.focus-panel [data-focus="start"]').dispatch_event('click')
+        check(f"{E}: «Начать» в окне запускает блок, окно остаётся", pg.evaluate("StepFocus.running()") is True and pg.locator('.focus-panel').is_visible())
         pb, bb = pg.evaluate("[document.querySelector('.focus-panel').getBoundingClientRect().top, document.querySelector('.focus-btn').getBoundingClientRect().bottom]")
         check(f"{E}: кружок сверху — панель открывается под ним", pb > bb, f"{pb} {bb}")
         pg.reload(); pg.wait_for_selector('#focusFab:not([hidden])'); pg.wait_for_timeout(400)

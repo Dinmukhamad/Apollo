@@ -1,4 +1,5 @@
 """Focus blocks (public/focus.js): the circle in the corner of every screen — 25 minutes of study and 5 of rest (fake clock).
+The circle is also the AI mentor (public/tutor.js): a tap opens its window, the block starts from the timer strip there.
 Leaving the site for over a minute breaks a block; while a block runs, the page's own minute counter rests and the block's
 minutes are the time on the site (no double count); the blocks are the account's (/api/focus), one block for both courses."""
 from common import *
@@ -12,6 +13,13 @@ num = lambda pg: pg.locator('.focus-num').inner_text().strip()
 tday = lambda pg: pg.evaluate("state.notes.tday[today()]||0")
 toasts = lambda pg: pg.locator('#toasts').inner_text()
 tap = lambda pg, sel: pg.locator(sel).dispatch_event('click')  # headless WebKit here does not take real clicks
+
+
+def start_block(pg):
+    """the circle opens the mentor's window, «Начать» in its timer strip starts the block; the window is closed again"""
+    if pg.locator('.focus-panel').is_hidden(): tap(pg, '.focus-btn')
+    pg.wait_for_selector('.focus-panel:not([hidden]) [data-focus="start"]'); tap(pg, '.focus-panel [data-focus="start"]')
+    pg.wait_for_selector('#focusFab.run'); tap(pg, '.focus-panel .focus-x'); pg.wait_for_selector('.focus-panel', state='hidden')
 
 
 # what can be clicked and lies under the circle (the end of a page scrolled to the bottom)
@@ -46,7 +54,7 @@ with sync_playwright() as p:
         pg.evaluate(f"state.plan[today()]=5;state.notes.focus['{y}']=[{{s:Date.now()-864e5,m:25,f:1500,a:0,n:0,r:'done',t:Date.now()-864e5+1500000}}];persist()")
         pg.reload(); pg.wait_for_selector('.quest'); pg.wait_for_selector('#focusFab:not([hidden])')
         check(f"{E}: кружок виден, блок не идёт; на «Сегодня» — подсказка, без кнопки запуска",
-              'idle' in fab(pg) and 'нажми на кружок с таймером' in pg.locator('.focus-row').inner_text() and pg.locator('[data-focus="start"], .focus-pill').count() == 0)
+              'idle' in fab(pg) and 'кружок наставника в углу → «Начать»' in pg.locator('.focus-row').inner_text() and pg.locator('[data-focus="start"], .focus-pill').count() == 0)
         seen = []
         for v in ('map', 'journal', 'rules', 'courses', 'today'):
             pg.evaluate(f"go('{v}')"); pg.wait_for_timeout(150); seen.append(pg.locator('#focusFab:not([hidden]) .focus-btn').count() == 1)
@@ -54,8 +62,8 @@ with sync_playwright() as p:
         check(f"{E}: прежний блок вчерашнего дня — среди блоков аккаунта", [x['r'] for x in pg.evaluate(f"StepFocus.day('{y}')")] == ['done'])
         # the block starts from the circle
         t0, k = tday(pg), pg.evaluate("timeDay()"); j0 = pg.evaluate(f"state.notes.time['{k}']||0")
-        tap(pg, '.focus-btn'); pg.wait_for_selector('#focusFab.run')
-        check(f"{E}: нажал на кружок — блок идёт, 25:00", num(pg) == '25:00' and pg.evaluate('StepFocus.running()') and 'Фокус-блок: 25 минут' in toasts(pg))
+        start_block(pg)
+        check(f"{E}: кружок → «Начать» — блок идёт, 25:00", num(pg) == '25:00' and pg.evaluate('StepFocus.running()') and 'Фокус-блок: 25 минут' in toasts(pg))
         minutes(pg, 10); pg.clock.run_for(1100)  # and a second: the tick of the 600th second may fall just before it
         check(f"{E}: через 10 минут осталось 15:00", num(pg) in ('15:00', '14:59'), num(pg))
         check(f"{E}: время на сайте +10 мин — минуты блока, без двойного счёта", tday(pg) - t0 == 10, tday(pg) - t0)
@@ -77,23 +85,23 @@ with sync_playwright() as p:
         check(f"{E}: изученные минуты сорванного блока — во времени на сайте", r['k'].get('py') == round(r['f'] / 60) and tday(pg) - t0 == r['k'].get('py'), (r['k'], tday(pg) - t0))
         check(f"{E}: на «Сегодня» — «сорвано 1»", 'сорвано 1' in pg.locator('.focus-row').inner_text(), pg.locator('.focus-row').inner_text())
         # a whole block, then the rest
-        tap(pg, '.focus-btn'); pg.wait_for_selector('#focusFab.run')
+        start_block(pg)
         pg.clock.run_for('25:01'); pg.wait_for_timeout(200)
         check(f"{E}: 25 минут — блок засчитан, кружок показывает отдых", cur(pg)['r'] == 'done' and 'rest' in fab(pg) and 'засчитан' in toasts(pg), (cur(pg), fab(pg)))
         check(f"{E}: в плане дня — «фокус 25 мин»", 'фокус 25 мин' in pg.locator('.plan-line').inner_text(), pg.locator('.plan-line').inner_text())
         check(f"{E}: на «Сегодня» — «Сегодня 1 блок · 25 мин · сорвано 1»", 'Сегодня 1 блок · 25 мин · сорвано 1' in pg.locator('.focus-row').inner_text(), pg.locator('.focus-row').inner_text())
         tap(pg, '.focus-btn'); pg.wait_for_selector('.focus-panel:not([hidden])')
-        check(f"{E}: на отдыхе кружок открывает панель «Отдых» с «Начать блок сейчас»", 'Отдых' in pg.locator('.focus-panel').inner_text() and pg.locator('[data-focus="start"]').count() == 1)
-        pg.evaluate("document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))"); pg.wait_for_timeout(100)
-        check(f"{E}: Esc закрывает панель", pg.locator('.focus-panel').is_hidden())
+        check(f"{E}: на отдыхе в окне наставника — полоска «отдых» с «Начать блок»", 'отдых' in pg.locator('.fp-timer').inner_text() and pg.locator('.fp-timer [data-focus="start"]').count() == 1, pg.locator('.fp-timer').inner_text())
+        pg.focus('.tu-field textarea'); pg.evaluate("document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))"); pg.wait_for_timeout(100)
+        check(f"{E}: Esc закрывает окно", pg.locator('.focus-panel').is_hidden())
         pg.clock.run_for('05:01'); pg.wait_for_timeout(200)
         check(f"{E}: отдых окончен — сообщение, кружок снова пуст", 'Отдых окончен' in toasts(pg) and 'idle' in fab(pg))
         # the panel of a running block: the time left and a stop that asks first
-        tap(pg, '.focus-btn'); pg.wait_for_selector('#focusFab.run'); minutes(pg, 3)
+        start_block(pg); minutes(pg, 3)
         tap(pg, '.focus-btn'); pg.wait_for_selector('.focus-panel:not([hidden])')
-        check(f"{E}: нажал на идущий кружок — панель с остатком", pg.locator('[data-focus-left]').inner_text() in ('22:00', '21:59'), pg.locator('.focus-panel').inner_text())
+        check(f"{E}: нажал на идущий кружок — в окне остаток блока", pg.locator('[data-focus-left]').inner_text() in ('22:00', '21:59'), pg.locator('.focus-panel').inner_text())
         tap(pg, '[data-focus="stop"]'); pg.wait_for_selector('[data-focus="stop-yes"]')
-        first = pg.locator('.focus-acts button').first.inner_text()
+        first = pg.locator('.fp-timer button').first.inner_text()
         check(f"{E}: «Остановить» сначала спрашивает, первая кнопка — «Продолжить»", first == 'Продолжить' and '3 мин' in pg.locator('.focus-panel').inner_text(), first)
         tap(pg, '[data-focus="stop-yes"]'); pg.wait_for_timeout(150)
         check(f"{E}: блок остановлен, 3 минуты — во времени на сайте", cur(pg)['r'] == 'stop' and 'Изученные 3 мин' in toasts(pg) and 'idle' in fab(pg), toasts(pg))
@@ -103,15 +111,15 @@ with sync_playwright() as p:
         pg.evaluate(f"STK.sel='{t}';openStreak()"); pg.wait_for_selector('#streakDialog[open]')
         check(f"{E}: в календаре серии — фокус-блоки дня", 'фокус-блоков 1 (25 мин), сорвано 1' in pg.locator('#streakDialog').inner_text())
         pg.evaluate("closeDlg('streakDialog');go('rules')"); pg.wait_for_selector('#view')
-        check(f"{E}: в правилах — кружок и время на сайте", 'кружок с таймером поверх любого экрана' in pg.locator('#view').inner_text() and 'без двойного счёта' in pg.locator('#view').inner_text())
+        check(f"{E}: в правилах — кружок наставника, фокус-блок и время на сайте", 'Фокус-блоки и ИИ-наставник' in pg.locator('#view').inner_text() and 'без двойного счёта' in pg.locator('#view').inner_text())
         # a reload continues the block; two minutes with the page closed break it
-        pg.evaluate("go('today')"); pg.wait_for_selector('.quest'); tap(pg, '.focus-btn'); pg.wait_for_selector('#focusFab.run')
+        pg.evaluate("go('today')"); pg.wait_for_selector('.quest'); start_block(pg)
         pg.clock.run_for('00:30'); pg.reload(); pg.wait_for_selector('.quest'); pg.wait_for_selector('#focusFab.run', timeout=8000)
         check(f"{E}: после перезагрузки блок продолжается", cur(pg)['r'] == 'run' and cur(pg)['f'] >= 29, cur(pg))
         pg.evaluate(LEAVE); pg.clock.fast_forward('02:00'); pg.reload(); pg.wait_for_selector('.quest'); pg.wait_for_timeout(800)
         check(f"{E}: вкладка закрыта на 2 минуты — блок сорван", cur(pg)['r'] == 'broken' and 'idle' in fab(pg), cur(pg))
         # one block for both courses: the English page goes on with it and takes the minutes studied there
-        pg.evaluate("go('today')"); pg.wait_for_selector('.quest'); tap(pg, '.focus-btn'); pg.wait_for_selector('#focusFab.run')
+        pg.evaluate("go('today')"); pg.wait_for_selector('.quest'); start_block(pg)
         py0 = tday(pg); minutes(pg, 2); pg.clock.run_for(1100)
         pg.goto('http://127.0.0.1:8765/english.html'); pg.wait_for_selector('#focusFab.run', timeout=10000)
         en0 = pg.evaluate("state.time[today()]||0")
