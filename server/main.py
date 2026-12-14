@@ -104,7 +104,10 @@ async def lifespan(app: FastAPI):
     global pool
     url = os.environ.get("DATABASE_URL", "").strip()
     if url:
-        pool = ConnectionPool(url, min_size=1, max_size=4, open=True)
+        # check: перед выдачей соединение проверяется пустым запросом. Neon засыпает через 5 минут без запросов
+        # и рвёт соединения; без проверки первый запрос после сна получал бы мёртвое соединение и отвечал 500.
+        # Проверка идёт только при запросе к API, сама по себе базу не будит.
+        pool = ConnectionPool(url, min_size=1, max_size=4, open=True, check=ConnectionPool.check_connection)
         with db() as conn:
             for statement in SCHEMA + AUTH_SCHEMA + PREFS_SCHEMA + FOCUS_SCHEMA + TUTOR_SCHEMA:
                 conn.execute(statement)
@@ -202,11 +205,20 @@ def root():
     return {"service": "python-backend-quest-api", "docs": "/docs"}
 
 
+# /health — для внешнего пинга, который не даёт бесплатному сервису на Render уснуть.
+# В базу он не ходит: иначе пинг раз в 5 минут будит Neon круглые сутки и съедает бесплатный лимит
+# (100 часов работы базы в месяц). База просыпается сама, когда приходит настоящий запрос.
 @app.api_route("/health", methods=["GET", "HEAD"])
 def health():
+    return {"ok": True}
+
+
+# /health/db — проверка базы вручную. Каждый вызов будит Neon, поэтому мониторинг сюда не направлять.
+@app.api_route("/health/db", methods=["GET", "HEAD"])
+def health_db():
     with db() as conn:
         conn.execute("select 1")
-    return {"ok": True}
+    return {"ok": True, "db": True}
 
 
 @app.get("/api/state")
