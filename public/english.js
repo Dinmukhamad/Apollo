@@ -187,11 +187,44 @@ function say(text, { slow = false, who = 0, onend, dialog = false } = {}) {
   if (onend) { u.onend = onend; u.onerror = onend; }
   const started = Date.now(); // слушание — сколько звучала фраза (для счётчиков)
   u.addEventListener('end', () => addStat('listen', Math.min(60, (Date.now() - started) / 1000)));
+  const off = () => { if (utterance === u) loud(false); }; // фраза, прерванная новой, режим не выключает
+  u.addEventListener('end', off); u.addEventListener('error', off);
   utterance = u;
+  loud(true);
   synth.speak(u);
 }
-/* iPhone разрешает голос только после касания: если касание ничего не озвучило, оно «будит» озвучку для ответа ИИ */
-function unlockSpeech() { if (unlocked || !synth) return; unlocked = true; synth.speak(new SpeechSynthesisUtterance(' ')); }
+/* iPhone разрешает голос только после касания: если касание ничего не озвучило, оно «будит» озвучку для ответа ИИ
+   (и тихий звук режима «воспроизведение» — см. loud) */
+function unlockSpeech() {
+  if (unlocked || !synth) return;
+  unlocked = true;
+  const u = new SpeechSynthesisUtterance(' ');
+  const off = () => { if (utterance === u) loud(false); };
+  u.addEventListener('end', off); u.addEventListener('error', off);
+  utterance = u;
+  loud(true);
+  synth.speak(u);
+}
+/* iPhone: переключатель «Без звука» глушит голос в Safari — синтезатор речи там звучит как «фоновый» звук игр и сайтов,
+   а видео и музыка (<audio>) звучат и без звонка. Пока звучит фраза, страница просит у iOS режим «воспроизведение»:
+   navigator.audioSession (iOS 17+) и тихий звук через <audio> (он включает этот режим и на старых iOS). После фразы —
+   снова обычный режим: в нём работают запись голоса и распознавание речи. */
+const SILENCE = 'data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
+let hush = null, loudTimer = 0;
+function loud(on) {
+  if (!IOS) return;
+  clearTimeout(loudTimer);
+  if (!on) { loudTimer = setTimeout(quiet, 1500); return; } // пауза между фразами диалога — без переключений
+  try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) { /* iOS до 17 */ }
+  if (!hush) { hush = new Audio(SILENCE); hush.loop = true; hush.setAttribute('playsinline', ''); }
+  if (hush.paused) hush.play().catch(() => { /* без касания iOS не даст — остаётся audioSession */ });
+}
+function quiet() {
+  clearTimeout(loudTimer);
+  if (!IOS) return;
+  hush?.pause();
+  try { if (navigator.audioSession && navigator.audioSession.type !== 'auto') navigator.audioSession.type = 'auto'; } catch (e) { /* iOS до 17 */ }
+}
 function playDialog(lines, slow) {
   const names = [...new Set(lines.map(l => l[0]))], run = ++dialogRun;
   let i = 0;
@@ -216,6 +249,7 @@ const MIC_ERRORS = { 'not-allowed': 'Нет доступа к микрофону
 function dictate(field, button) {
   if (listening) { listening.stop = true; listening.r.stop(); return; }
   let kept = field.value.trim(), now = '', heard = false, restarts = 0; // kept — текст до этого сеанса распознавания
+  quiet(); // микрофону — обычный режим звука (см. loud)
   const r = new SR();
   r.lang = 'en-US'; r.interimResults = true; r.continuous = !ANDROID;
   const watchdog = setTimeout(() => {
@@ -378,6 +412,7 @@ const SPLIT = 'stepl_en_mic_split'; // на этом устройстве зап
 const canBoth = () => CAN_LISTEN && localStorage.getItem(SPLIT) !== '1';
 function hearStart() {
   let r;
+  quiet(); // микрофону — обычный режим звука (см. loud)
   try { r = new SR(); } catch (e) { return null; }
   const h = { r, text: '', now: '', error: '', stop: false, ended: false, restarts: 0, wait: null };
   r.lang = 'en-US'; r.interimResults = false; r.continuous = !ANDROID;
@@ -444,7 +479,7 @@ async function record(key, button, seconds, onDone) {
   if (opening) return; // второе касание, пока браузер спрашивает микрофон, не начинает вторую запись
   if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { toast('Этот браузер не умеет записывать звук.'); return; }
   if (listening) { listening.stop = true; listening.r.abort(); }
-  dialogRun++; synth?.cancel(); // образец не должен попасть в запись
+  dialogRun++; synth?.cancel(); quiet(); // образец не должен попасть в запись; микрофону — обычный режим звука
   let stream;
   opening = true;
   try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
@@ -1712,6 +1747,7 @@ function speakGame() {
   const g = game, t = g?.queue[g.i];
   if (!t || g.answered || !SR) return;
   if (g.rec) { try { g.rec.stop(); } catch (e) { /* уже остановлено */ } return; }
+  quiet(); // микрофону — обычный режим звука (см. loud)
   const w = g.b.all.get(t.id), r = new SR();
   let got = null;
   r.lang = 'en-US'; r.interimResults = false; r.maxAlternatives = 5;
@@ -2300,7 +2336,7 @@ function viewPractice(main, id) {
 let view = 0;
 function stopAll() {
   dialogRun++;
-  synth?.cancel();
+  synth?.cancel(); quiet();
   if (listening) { listening.stop = true; listening.r.abort(); }
   if (recorder?.state === 'recording') recorder.stop();
   if (game?.timer) clearInterval(game.timer);
