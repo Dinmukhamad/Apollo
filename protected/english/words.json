@@ -3755,6 +3755,114 @@
           "За прогулку на лодке — доплата."
         ]
       ]
+    },
+    {
+      "id": "c1",
+      "day": "c1",
+      "core": true,
+      "title": "Формула 1 · Я есть",
+      "words": [
+        ["student", "студент", "I'm a student.", "Я студент."],
+        ["teacher", "учитель", "She's a teacher.", "Она учитель."],
+        ["developer", "разработчик", "I'm a developer.", "Я разработчик."],
+        ["tired", "уставший", "I'm tired today.", "Я сегодня устал."],
+        ["hungry", "голодный", "I'm not hungry.", "Я не голоден."],
+        ["ready", "готовый", "We're ready.", "Мы готовы."],
+        ["sorry", "извините; мне жаль", "I'm sorry.", "Мне жаль."],
+        ["at home", "дома", "I'm at home.", "Я дома."],
+        ["at work", "на работе", "He's at work.", "Он на работе."],
+        ["in a hurry", "в спешке", "I'm in a hurry.", "Я спешу."]
+      ]
+    },
+    {
+      "id": "c2",
+      "day": "c2",
+      "core": true,
+      "title": "Формула 2 · Я делаю",
+      "words": [
+        ["need", "нуждаться; нужно", "I need help.", "Мне нужна помощь."],
+        ["want", "хотеть", "I want tea.", "Я хочу чай."],
+        ["like", "любить; нравиться", "I like music.", "Я люблю музыку."],
+        ["work", "работать", "I work at home.", "Я работаю дома."],
+        ["live", "жить", "We live here.", "Мы живём здесь."],
+        ["speak", "говорить (на языке)", "I speak English.", "Я говорю по-английски."],
+        ["drink", "пить", "I drink coffee.", "Я пью кофе."],
+        ["understand", "понимать", "I understand.", "Я понимаю."],
+        ["a little", "немного", "I speak a little English.", "Я немного говорю по-английски."],
+        ["every day", "каждый день", "I work every day.", "Я работаю каждый день."]
+      ]
+    },
+    {
+      "id": "c3",
+      "day": "c3",
+      "core": true,
+      "title": "Формула 3 · Хочу, нужно, могу",
+      "words": [
+        ["learn", "учить; учиться", "I want to learn English.", "Я хочу выучить английский."],
+        ["come", "приходить", "I can come tomorrow.", "Я могу прийти завтра."],
+        ["help", "помогать; помощь", "I can help you.", "Я могу вам помочь."],
+        ["buy", "покупать", "I need to buy milk.", "Мне нужно купить молоко."],
+        ["eat", "есть (кушать)", "I want to eat.", "Я хочу есть."],
+        ["call", "звонить", "I want to call you.", "Я хочу тебе позвонить."],
+        ["today", "сегодня", "I can't come today.", "Я не могу прийти сегодня."],
+        ["tomorrow", "завтра", "I can come tomorrow.", "Я могу прийти завтра."],
+        ["now", "сейчас", "I need to go now.", "Мне нужно идти сейчас."],
+        ["soon", "скоро", "I want to call you soon.", "Я хочу скоро тебе позвонить."]
+      ]
+    },
+    {
+      "id": "c4",
+      "day": "c4",
+      "core": true,
+      "title": "Формула 4 · Не",
+      "words": [
+        ["know", "знать", "I don't know.", "Я не знаю."],
+        ["remember", "помнить", "I don't remember.", "Я не помню."],
+        ["think", "думать", "I don't think so.", "Я так не думаю."],
+        ["mind", "возражать; ум", "I don't mind.", "Я не против."],
+        ["sure", "уверенный", "I'm not sure.", "Я не уверен."],
+        ["enough", "достаточно", "I don't have enough time.", "Мне не хватает времени."],
+        ["Sunday", "воскресенье", "We don't work on Sunday.", "Мы не работаем в воскресенье."],
+        ["never", "никогда", "I never drink tea.", "Я никогда не пью чай."],
+        ["really", "на самом деле; очень", "I don't really like it.", "Мне это не очень нравится."],
+        ["anymore", "больше (не)", "I don't live here anymore.", "Я здесь больше не живу."]
+      ]
+    },
+    {
+      "id": "c5",
+      "day": "c5",
+      "core": true,
+      "title": "Формула 5 · Вопрос",
+      "words": [
+        ["what", "что; какой", "What do you want?", "Что ты хочешь?"],
+        ["where", "где; куда", "Where do you work?", "Где ты работаешь?"],
+        ["when", "когда", "When do you work?", "Когда ты работаешь?"],
+        ["why", "почему", "Why are you tired?", "Почему ты устал?"],
+        ["who", "кто", "Who are you?", "Кто ты?"],
+        ["which", "который; какой (из)", "Which do you want?", "Какой ты хочешь?"],
+        ["please", "пожалуйста", "Can you help me, please?", "Ты можешь помочь мне, пожалуйста?"],
+        ["tell", "сказать; рассказать", "Can you tell me?", "Ты можешь мне сказать?"],
+        ["again", "ещё раз", "Can you say that again?", "Ты можешь повторить?"],
+        ["slowly", "медленно", "Can you speak slowly?", "Ты можешь говорить медленнее?"]
+      ]
+    },
+    {
+      "id": "c6",
+      "day": "c6",
+      "core": true,
+      "title": "Формула 6 · Сборка",
+      "words": [
+        ["maybe", "может быть", "Maybe tomorrow.", "Может быть, завтра."],
+        ["always", "всегда", "I always drink coffee.", "Я всегда пью кофе."],
+        ["sometimes", "иногда", "I sometimes work at home.", "Я иногда работаю дома."],
+        ["often", "часто", "We often work together.", "Мы часто работаем вместе."],
+        ["also", "тоже; также", "I also speak Russian.", "Я тоже говорю по-русски."],
+        ["very", "очень", "I'm very tired.", "Я очень устал."],
+        ["only", "только", "I only need a minute.", "Мне нужна только минута."],
+        ["together", "вместе", "We work together.", "Мы работаем вместе."],
+        ["right now", "прямо сейчас", "I can't talk right now.", "Я не могу говорить прямо сейчас."],
+        ["too", "тоже; слишком", "I'm tired too.", "Я тоже устал."]
+      ]
     }
   ]
 }

@@ -397,7 +397,7 @@ def test_pg_store_keeps_voice_within_the_space():
 def test_site_api_serves_the_course_and_its_routes():
     from server.main import CONTENT_RE, app
 
-    for path in ("english/program.json", "english/w00.json", "english/w01.json", "content/w01.json", "lessons/index.json"):
+    for path in ("english/program.json", "english/core.json", "english/w00.json", "english/w01.json", "content/w01.json", "lessons/index.json"):
         assert CONTENT_RE.match(path), path
     for path in ("english/w1.json", "english/../auth.py", "english/PLAN.md"):
         assert not CONTENT_RE.match(path), path

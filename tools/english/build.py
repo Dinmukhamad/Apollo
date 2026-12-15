@@ -99,6 +99,9 @@ def merge_packs(weeks: dict[str, dict], write: bool = True) -> dict:
     path = OUT / "words.json"
     data = json.loads(path.read_text(encoding="utf-8"))
     from_weeks = [p for stem in sorted(weeks) for p in weeks[stem].get("packs", [])]
+    core = OUT / "core.json"
+    if core.exists():  # «Основа»: наборы слов формул идут в ту же игру
+        from_weeks += json.loads(core.read_text(encoding="utf-8")).get("packs", [])
     ids = {p["id"] for p in from_weeks}
     data["packs"] = [p for p in data["packs"] if p["id"] not in ids] + from_weeks
     text = dump_words(data)
@@ -177,7 +180,7 @@ def check_ide(problems: list, where: str, x: dict) -> None:
 def check_words(data: dict, weeks: dict[str, dict]) -> list[str]:
     """Слова игры: у каждого — перевод и пример, слова не повторяются, у каждого урока свой набор."""
     problems = []
-    seen, packs = {}, set()
+    seen, seen_core, packs = {}, {}, set()
     for pack in data["packs"]:
         if pack["id"] in packs or not pack.get("title") or len(pack.get("words", [])) < 5:
             problems.append(f"words.json: набор {pack['id']}: повтор, нет названия или меньше 5 слов")
@@ -187,10 +190,16 @@ def check_words(data: dict, weeks: dict[str, dict]) -> list[str]:
                 problems.append(f"words.json: {pack['id']}: нужно [слово, перевод, пример, перевод примера]: {w}")
                 continue
             key = w[0].lower()
+            if pack.get("core"):  # базовые слова встречаются и в «Основе», и в уроках VOA: прогресс слова общий
+                if key in seen_core:
+                    problems.append(f"words.json: «{w[0]}» повторяется в «Основе»: {seen_core[key]} и {pack['id']}")
+                seen_core[key] = pack["id"]
+                continue
             if key in seen:
                 problems.append(f"words.json: «{w[0]}» и в {seen[key]}, и в {pack['id']}")
             seen[key] = pack["id"]
     lesson_days = {d["id"] for week in weeks.values() for d in week.get("days", []) if d.get("kind") == "lesson"}
+    lesson_days |= {d["id"] for d in weeks.get("core", {}).get("lessons", [])}
     with_pack = {p.get("day") for p in data["packs"] if p.get("day")}
     for day in sorted(lesson_days - with_pack):
         problems.append(f"words.json: у урока {day} нет набора слов (pack с day)")
@@ -285,6 +294,47 @@ def check_week(path: Path, program: dict) -> list[str]:
     return problems
 
 
+def check_core(core: dict) -> list[str]:
+    """«Основа»: формула, лестница из 16 заданий по четырём ступеням, фразы вслух, разговор, письмо и слова."""
+    problems, where = [], "core.json"
+    ids = [d["id"] for d in core["lessons"]]
+    if ids != [f"c{i}" for i in range(1, len(ids) + 1)]:
+        problems.append(f"{where}: формулы должны идти c1, c2, … по порядку: {ids}")
+    pack_days = {p.get("day") for p in core["packs"]}
+    for d in core["lessons"]:
+        at = d["id"]
+        f = d.get("formula", {})
+        if not f.get("line") or len(f.get("rule", [])) < 3 or len(f.get("examples", [])) < 5 or not f.get("trap") or not f.get("slots"):
+            problems.append(f"{at}: у формулы нет строки, правила (3+ абзаца), 5+ примеров, ловушки или слотов")
+        for ex in f.get("examples", []):
+            if len(ex) != 2 or not all(ex):
+                problems.append(f"{at}: пример без перевода: {ex}")
+        tasks = d.get("ladder", {}).get("tasks", [])
+        hints = d.get("ladder", {}).get("hints", {})
+        lv = [t.get("lvl") for t in tasks]
+        if lv != sorted(lv) or set(lv) != {1, 2, 3, 4}:
+            problems.append(f"{at}: задания лестницы должны идти по ступеням 1–4: {lv}")
+        if set(hints) != {"1", "2", "3", "4"}:
+            problems.append(f"{at}: нужна подсказка к каждой ступени (hints 1–4)")
+        least(problems, at, "заданий лестницы", tasks, 16)
+        check_grammar(problems, at, {"title": "лестница", "rule": ["-"], "tasks": tasks})
+        for t in tasks:
+            kind = {"choose": 1, "order": 3, "type": 4}[t["type"]]
+            if t["type"] == "choose" and t["lvl"] not in (1, 2) or t["type"] != "choose" and t["lvl"] != kind:
+                problems.append(f"{at}: задание «{t.get('q') or t.get('ru')}» стоит не на своей ступени")
+            if t["type"] == "choose" and not t.get("why"):
+                problems.append(f"{at}: у задания «{t['q']}» нет пояснения (why)")
+        least(problems, at, "фраз вслух", d.get("phrases"), 6)
+        if not all(p.get("en") and p.get("ru") for p in d.get("phrases", [])):
+            problems.append(f"{at}: фраза без перевода")
+        check_talk(problems, at, d.get("talk", {}))
+        if not (d.get("writing", {}).get("task") and d["writing"].get("min_words", 0) > 0):
+            problems.append(f"{at}: у письма нет задания или объёма")
+        if at not in pack_days:
+            problems.append(f"{at}: нет набора слов (pack с day)")
+    return problems
+
+
 def media_urls(data: dict) -> list[str]:
     return [url for day in data.get("days", []) for key, url in day.get("voa", {}).items() if key not in ("n", "page")]
 
@@ -364,6 +414,10 @@ def main() -> None:
         (OUT / "program.json").write_text(json.dumps(program, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     words = merge_packs({k: v for k, v in data.items() if k != "w00"}, write=not dry)
     problems = []
+    core_file = OUT / "core.json"
+    if core_file.exists():
+        data["core"] = json.loads(core_file.read_text(encoding="utf-8"))
+        problems += check_core(data["core"])
     for path in weeks:
         problems += check_week(path, program)
         if "--links" in sys.argv:

@@ -702,7 +702,15 @@ function tutorContext(full) {
     return { course: 'en', kind: 'step', lang: enOnly() ? 'en' : 'ru', place: `Неделя ${day[1]} · день ${day[2]} «${ctx.day.title}»${part ? ` · ${part}` : ''}`,
       ...(full ? { page: `Курс английского, неделя ${day[1]}${ctx.week?.title ? ` «${ctx.week.title}»` : ''}, день ${day[2]} «${ctx.day.title}»${ctx.day.ru ? ` (${ctx.day.ru})` : ''}. Часть: ${part}\n\n${txt(cur || main, 7000)}`, work: typed(cur) } : {}) };
   }
-  const names = { today: 'Сегодня', map: 'Карта', program: 'Карта', words: 'Слова', cards: 'Карточки', progress: 'Прогресс', play: 'Игра «Слова»', blitz: 'Игра «Слова»', pairs: 'Игра «Слова»', start: 'Неделя 0' };
+  const core = route.match(/^c(\d+)$/);
+  if (core && ctx?.day) {
+    const parts = $$('section.step', main), mid = innerHeight * 0.4;
+    const cur = parts.filter(x => x.getBoundingClientRect().top < mid).pop() || parts[0];
+    const part = cur?.querySelector('h2')?.textContent.trim() || '';
+    return { course: 'en', kind: 'step', lang: 'ru', place: `Основа · формула ${core[1]} «${ctx.day.title}»${part ? ` · ${part}` : ''}`,
+      ...(full ? { page: `Курс английского, «Основа», формула ${core[1]} «${ctx.day.title}» (${ctx.day.ru}). Часть: ${part}\n\n${txt(cur || main, 7000)}`, work: typed(cur) } : {}) };
+  }
+  const names = { today: 'Сегодня', core: 'Основа', map: 'Карта', program: 'Карта', words: 'Слова', cards: 'Карточки', progress: 'Прогресс', play: 'Игра «Слова»', blitz: 'Игра «Слова»', pairs: 'Игра «Слова»', start: 'Неделя 0' };
   const where = names[route] || (/^week\d+$/.test(route) ? `Неделя ${route.slice(4)}` : route.startsWith('practice-') ? 'Практика' : route.startsWith('pack-') ? 'Игра «Слова»' : 'Курс');
   return { course: 'en', kind: route === 'start' || route.startsWith('practice-') ? 'step' : 'page', lang: 'ru', place: `Английский · ${where}`,
     ...(full ? { page: txt(main, 3000), work: typed(main) } : {}) };
@@ -962,15 +970,19 @@ const REQUIRED = {
   lesson: ['warm', 'words', 'listen', 'grammar', 'speak', 'talk', 'ide', 'write', 'final'],
   review: ['replay', 'quiz', 'numbers', 'grammar', 'fluency', 'talk', 'write', 'final'],
   boss: ['talk', 'write', 'listen', 'grade'],
-  light: ['game', 'ide', 'final']
+  light: ['game', 'ide', 'final'],
+  core: ['warm', 'formula', 'words', 'ladder', 'sayit', 'talk', 'write'] // «Основа»: формула → слова → лестница заданий → речь (около 40 минут)
 };
 const STEP = {
   warm: ['Повторение', 5], words: ['Слова дня', 10], listen: ['Слушаю', 15], grammar: ['Грамматика', 10], speak: ['Произношу', 12],
   talk: ['Говорю', 15], ide: ['English в IDE', 8], write: ['Пишу', 10], final: ['Итог голосом', 5],
   replay: ['Слушаю без текста', 15], quiz: ['Вопросы по неделе', 5], numbers: ['Числа и буквы на слух', 8],
-  fluency: ['Беглость: 90 → 60 → 45', 10], grade: ['Оценка', 2], game: ['Игра в слова', 15]
+  fluency: ['Беглость: 90 → 60 → 45', 10], grade: ['Оценка', 2], game: ['Игра в слова', 15],
+  formula: ['Формула', 6], ladder: ['Тренажёр', 12], sayit: ['Фразы вслух', 6]
 };
-const KIND = { lesson: 'Урок', review: 'Живая речь', boss: 'Босс', light: 'Лёгкий день' };
+const CORE_MIN = { warm: 4, formula: 6, words: 6, ladder: 12, sayit: 6, talk: 6, write: 5 }; // у «Основы» шаги короче: занятие около 45 минут
+const stepMin = (d, s) => d.kind === 'core' ? CORE_MIN[s] : STEP[s][1];
+const KIND = { lesson: 'Урок', review: 'Живая речь', boss: 'Босс', light: 'Лёгкий день', core: 'Формула' };
 const doneSteps = d => REQUIRED[d.kind].filter(s => rec(`${d.id}:${s}`).done).length;
 const dayDone = d => doneSteps(d) === REQUIRED[d.kind].length;
 let ctx = null; // открытое занятие
@@ -1088,6 +1100,7 @@ function tilesFor(t, seed) {
   if (out.every(([, i], k) => i === k)) out.reverse();
   return out;
 }
+const gramTasks = {}; // задания открытого блока: грамматика и лестница «Основы» — «ключ шага» → список
 const orders = {}; // собираемая фраза: «ключ:номер задания» → номера выбранных плиток
 function orderHtml(key, i, t, a) {
   const id = `${key}:${i}`, tiles = tilesFor(t, id), answer = t.words.join(' ') + (t.end || '.');
@@ -1104,6 +1117,7 @@ function typeHtml(key, i, t, a) {
 }
 const gramRight = (key, tasks) => tasks.filter((t, i) => { const a = (rec(key).ans || {})[i]; return t.type === 'choose' ? a === t.a : !!a?.ok; }).length;
 function paintGrammar(key, tasks) {
+  gramTasks[key] = tasks;
   const el = byId('gram-' + key), sum = byId('gram-sum-' + key);
   if (!el) return;
   const ans = rec(key).ans || {};
@@ -1113,6 +1127,47 @@ function paintGrammar(key, tasks) {
     <div class="row"><button class="btn btn-sm" data-act="gramAgain" data-key="${esc(key)}">Пройти ещё раз</button></div>` : '';
   if (done && !rec(key).done) markDone(key);
 }
+/* ---------- «Основа»: формулы, лестница заданий ---------- */
+/* строка формулы «I'm + [кто / какой / где]»: слова вне скобок — неизменные, в скобках — слот, куда подставляется слово */
+function formulaHtml(line) {
+  return line.split(' + ').map(part => {
+    const m = part.match(/^\[(.*?)\](.*)$/);
+    return m ? `<span class="slot">${esc(m[1])}</span>${m[2].trim() ? `<span class="fix">${esc(m[2].trim())}</span>` : ''}` : `<span class="fix">${esc(part)}</span>`;
+  }).join('<span class="plus">+</span>');
+}
+const rightAns = (t, a) => t.type === 'choose' ? a === t.a : !!a?.ok;
+/* неверный ответ лестницы — в банк ошибок и в карточки: «было → как правильно» */
+function ladderMiss(key, i) {
+  const t = gramTasks[key]?.[i], a = rec(key).ans?.[i];
+  if (!key.endsWith(':ladder') || !t || a === undefined || rightAns(t, a)) return;
+  if (t.type === 'choose') {
+    const fill = o => t.q.includes('___') ? t.q.replace('___', o) : o;
+    addError({ said: fill(t.opts[a]), better: fill(t.opts[t.a]), why: t.why, kind: 'Основа' }, key);
+  } else addError({ said: a.text, better: t.type === 'type' ? t.accept[0] : t.words.join(' ') + (t.end || '.'), why: '', kind: 'Основа' }, key);
+}
+function paintLadder(key, L, rungs) {
+  gramTasks[key] = L.tasks;
+  const el = byId('lad-' + key), sum = byId('lad-sum-' + key);
+  if (!el) return;
+  const ans = rec(key).ans || {};
+  let html = '', last = 0;
+  L.tasks.forEach((t, i) => {
+    if (t.lvl !== last) {
+      last = t.lvl;
+      const own = L.tasks.map((x, j) => [x, j]).filter(([x]) => x.lvl === last), got = own.filter(([x, j]) => ans[j] !== undefined && rightAns(x, ans[j])).length;
+      html += `<h3 class="rung"><span class="rung-n">${last}</span> ${esc(rungs[last])}<span class="spacer"></span><span class="small muted">${got} из ${own.length}</span></h3>`;
+    }
+    html += t.type === 'choose' ? choiceHtml(key, i, t, ans[i]) : t.type === 'order' ? orderHtml(key, i, t, ans[i]) : typeHtml(key, i, t, ans[i]);
+    if (ans[i] === undefined && L.hints[t.lvl]) html += `<details class="hint"><summary>Подсказка</summary><p class="small">${md(L.hints[t.lvl])}</p></details>`;
+  });
+  repaint(el, html);
+  const done = L.tasks.every((_, i) => ans[i] !== undefined), right = L.tasks.filter((t, i) => rightAns(t, ans[i])).length, good = right >= L.tasks.length * 0.8;
+  if (sum) sum.innerHTML = done ? `<div class="note ${good ? 'ok' : 'warn'}">Верно ${right} из ${L.tasks.length}. ${good
+      ? 'Формула усвоена. Ошибки (если были) — в карточках: они вернутся через день.' : 'Нужно хотя бы 80%, чтобы идти дальше. Перечитай формулу и переделай только ошибки — верные ответы останутся.'}</div>
+    ${right < L.tasks.length ? `<div class="row"><button class="btn ${good ? 'btn-sm' : 'btn-main'}" data-act="ladderRetry" data-key="${esc(key)}">Переделать ошибки</button></div>` : ''}` : '';
+  if (done && good && !rec(key).done) markDone(key);
+}
+
 /* числа и буквы на слух: каждый раз новые */
 const DIGITS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
 const TEENS = [[13, 'thirteen', 30, 'thirty'], [14, 'fourteen', 40, 'forty'], [15, 'fifteen', 50, 'fifty'], [16, 'sixteen', 60, 'sixty'],
@@ -1392,7 +1447,7 @@ const BUILD = {
     wordBank().then(b => {
       const pack = b.packs.find(p => p.day === d.id);
       if (!pack || !el.isConnected) return;
-      el.innerHTML = `<p class="small muted">Слова диалога. Игра сначала спросит, знаешь ли слово: знакомые пролетят быстро, новые она покажет и закрепит. Шаг засчитан, когда на каждое слово есть верный ответ.</p>
+      el.innerHTML = `<p class="small muted">${d.kind === 'core' ? 'Слова этой формулы: сразу ставь их в слоты.' : 'Слова диалога.'} Игра сначала спросит, знаешь ли слово: знакомые пролетят быстро, новые она покажет и закрепит. Шаг засчитан, когда на каждое слово есть верный ответ.</p>
         <div id="words-head"></div>
         <details><summary>Все слова дня</summary><div class="stack">${pack.ids.map(id => wordLine(b.all.get(id))).join('')}</div></details>
         <div id="game" class="game-host"><div class="row"><button class="btn btn-main" data-act="gStart" data-mode="lesson" data-pack="${esc(pack.id)}" data-step="${esc(key)}">${icon('bolt')} Учить слова дня</button></div></div>`;
@@ -1493,6 +1548,30 @@ const BUILD = {
     }));
     drills.drill = { pairs: week.sound.pairs, round: 0, ok: 0 };
     paintDrill('drill');
+    paintVoices(el);
+  },
+  formula(d, week, el, key) {
+    const f = d.formula;
+    el.innerHTML = `<div class="formula" aria-label="Формула">${formulaHtml(f.line)}</div>
+      <div class="note">${f.rule.map(p => `<p>${md(p)}</p>`).join('')}</div>
+      <div class="stack">${f.examples.map(([en, ru]) => `<div class="line">${sayLine(en.replace(/ · /g, '. '))}<span>${esc(en)} <span class="muted">— ${esc(ru)}</span></span></div>`).join('')}</div>
+      <div class="trap"><span class="eyebrow">Так ошибаются русскоязычные</span><p><s>${esc(f.trap.bad)}</s></p><p><b>${esc(f.trap.good)}</b></p><p class="small">${md(f.trap.why)}</p></div>
+      <h3>Слова встают на места</h3><div class="slots">${f.slots.map(([k, v]) => `<div class="slot-row"><span class="slot">${esc(k)}</span><span>${esc(v)}</span></div>`).join('')}</div>
+      <p class="small muted">Прочитай примеры вслух — кнопка со звуком даёт образец. Потом слова и тренажёр.</p>${doneButton(key, 'Понятно, дальше')}`;
+  },
+  ladder(d, week, el, key) {
+    el.innerHTML = `<p class="small muted">Четыре ступени: узнать → подставить → собрать → сказать самому. Чтобы формула засчиталась, нужно 80% верных. Кнопка «Подсказка» ведёт к нужному месту в правиле, но ответа не даёт.</p>
+      <div class="stack" id="lad-${esc(key)}"></div><div class="stack" id="lad-sum-${esc(key)}"></div>`;
+    painters[key] = () => paintLadder(key, d.ladder, coreData?.rungs || {});
+    painters[key]();
+  },
+  sayit(d, week, el, key) {
+    const after = () => { if (d.phrases.every((_, i) => voiceMeta(`${d.id}:say:${i}`)?.check)) markDone(key); };
+    el.innerHTML = `<p class="small muted">Русская фраза — ты говоришь по-английски. Не получилось — открой образец, послушай и повтори. ИИ проверит.</p>
+      ${d.phrases.map((p, i) => `<div class="stack phrase"><div class="line">${sayLine(p.en)}<button class="btn btn-sm" data-act="say" data-text="${esc(p.en)}" data-slow="1">Медленно</button><span><b>${esc(p.ru)}</b></span></div>
+        <details><summary>Образец</summary><p><b>${esc(p.en)}</b></p></details>
+        ${voiceHtml(`${d.id}:say:${i}`, { kind: 'phrase', target: p.en, seconds: 10, label: 'Сказать', after })}</div>`).join('')}
+      ${doneButton(key)}`;
     paintVoices(el);
   },
   talk(d, week, el, key) { (d.talk.standup ? standupShell : talkShell)(el, key, d.talk, { boss: d.kind === 'boss', lvl: level() }); },
@@ -1954,9 +2033,9 @@ async function standupShell(el, key, talk, opts) {
 }
 
 /* ---------- страницы ---------- */
-const TABS = [['today', 'Сегодня', 'tent'], ['map', 'Карта', 'map'], ['words', 'Слова', 'bolt'], ['cards', 'Карточки', 'recall'], ['progress', 'Прогресс', 'chart']];
+const TABS = [['today', 'Сегодня', 'tent'], ['core', 'Основа', 'book'], ['map', 'Карта', 'map'], ['words', 'Слова', 'bolt'], ['cards', 'Карточки', 'recall'], ['progress', 'Прогресс', 'chart']];
 function drawTabs(route) {
-  const r = /^(play|blitz|pairs|pack-)/.test(route) ? 'words' : route === 'program' ? 'map' : route;
+  const r = /^(play|blitz|pairs|pack-)/.test(route) ? 'words' : route === 'program' ? 'map' : /^c\d+$/.test(route) ? 'core' : route;
   const current = TABS.some(t => t[0] === r) ? r : 'today';
   const html = TABS.map(([id, name, ic]) => `<a class="tab" href="#${id}"${current === id ? ' aria-current="page"' : ''} aria-label="${name}">${icon(ic)}<span>${name}</span></a>`).join('');
   byId('tabs').innerHTML = html;
@@ -1976,8 +2055,15 @@ async function viewToday(main, token) {
   // темп: новое занятие — одно в календарный день; следующий можно открыть, но «Сегодня» советует отдохнуть
   const rested = next && !doneSteps(next) && lessonOn(today());
   const after = at.last?.n || 0; // все собранные недели закрыты: дальше — следующая, когда её соберу
+  const core = await getCore().catch(() => null), cnext = core ? coreNext(core) : null;
+  if (token !== view) return;
   main.innerHTML = `<div class="head">${crumbs('./#courses', 'Мои курсы')}<h1>English</h1>
-      <p class="lead">Сегодня <b class="clock" id="clock">${minutes}</b>&nbsp;мин из&nbsp;60–120</p></div>
+      <p class="lead">Сегодня <b class="clock" id="clock">${minutes}</b>&nbsp;мин. Цель дня — ${streakGoal()}: этого хватает, чтобы огонёк горел.</p></div>
+    ${core ? `<section class="tile core-tile"><span class="eyebrow now">Основа${cnext ? ` · формула ${cnext.n} из ${core.lessons.length}` : ''}</span>
+      ${cnext ? `<h2>${esc(cnext.title)}</h2><p class="muted">${esc(cnext.ru)}</p>${stepsBar(cnext)}
+      <p class="small muted">${REQUIRED.core.map(s => `${rec(`${cnext.id}:${s}`).done ? '✓ ' : ''}${STEP[s][0]}`).join(' · ')}</p>
+      <div class="row"><a class="btn btn-main" href="#${cnext.id}">${doneSteps(cnext) ? 'Продолжить' : 'Начать'}</a><a class="btn" href="#core">Все формулы</a></div>`
+      : `<h2>Формулы пройдены</h2><p class="muted">Новые появятся, когда будут собраны. Пока — карточки, игра в слова и недели ниже.</p><div class="row"><a class="btn" href="#core">Все формулы</a></div>`}</section>` : ''}
     ${!placed && !started ? `<section class="tile"><span class="eyebrow now">Начни отсюда</span><h2>Неделя 0 · Точка отсчёта</h2>
       <p>Тест, три записи голоса, короткий текст и 40 слов. Так будет видно, откуда начинаешь и насколько вырастешь.</p>
       <div class="row"><a class="btn btn-main" href="#start">Замерить уровень</a><a class="btn" href="#w1d1">Сразу к неделе 1</a></div></section>` : ''}
@@ -2037,6 +2123,49 @@ async function viewDay(main, token, n, i) {
     ${REQUIRED[d.kind].map((s, k) => `<section class="tile step" id="st-${s}"><div class="step-head"><span class="step-num">${k + 1}</span><h2>${STEP[s][0]}</h2><span class="spacer"></span><span class="small muted">${STEP[s][1]} мин</span></div><div class="stack" id="body-${s}"></div></section>`).join('')}
     <div class="row">${i > 1 ? `<a class="btn" href="#w${n}d${i - 1}">Предыдущий день</a>` : n > 1 && weekReady(n - 1) ? `<a class="btn" href="#week${n - 1}">Неделя ${n - 1}</a>` : ''}<span class="spacer"></span>${i < week.days.length ? `<a class="btn btn-main" href="#w${n}d${i + 1}">Следующий день</a>` : weekReady(n + 1) ? `<a class="btn btn-main" href="#w${n + 1}d1">Неделя ${n + 1} ${icon('right')}</a>` : ''}</div>`;
   for (const s of REQUIRED[d.kind]) BUILD[d.kind === 'boss' && s === 'listen' ? 'bossListen' : s](d, week, byId('body-' + s), `${d.id}:${s}`);
+  paintProgress();
+}
+
+/* ---------- «Основа»: формулы по одной в день, с лестницей заданий ---------- */
+let coreData = null;
+const getCore = () => content('core').then(c => (coreData = c));
+const coreDone = c => c.lessons.filter(dayDone).length;
+const coreNext = c => c.lessons.find(d => !dayDone(d)) || null;
+async function viewCore(main, token) {
+  const core = await getCore();
+  if (token !== view) return;
+  const next = coreNext(core);
+  main.innerHTML = `<div class="head">${crumbs('#today', 'Сегодня')}<span class="eyebrow">Свой метод</span><h1>Основа</h1>
+      <p class="lead">${esc(core.lead)}</p></div>
+    <section class="tile"><h2>Как это работает</h2>
+      <ol class="how"><li><b>Формула.</b> Одно правило речи по-русски — со схемой, где слова встают на места.</li>
+        <li><b>Слова.</b> Десять слов, которые сразу ставишь в формулу. Без списков «на потом».</li>
+        <li><b>Лестница.</b> Узнать → подставить → собрать → сказать самому. Нужно 80%, иначе формула не засчитывается. Ошибки сами идут в карточки.</li>
+        <li><b>Речь.</b> Фразы вслух, разговор с ИИ, который говорит только тем, что ты уже знаешь, и пара своих предложений.</li></ol>
+      <p class="small muted">Одно занятие — около 45 минут. Пропуск ничего не ломает: открой следующую формулу, когда будет время.</p></section>
+    <section class="tile"><div class="row"><h2>Формулы</h2><span class="spacer"></span><span class="badge ${coreDone(core) === core.lessons.length ? 'ok' : ''}">пройдено ${coreDone(core)} из ${core.lessons.length}</span></div>
+      <div class="stack">${core.lessons.map((d, i) => {
+        const finished = dayDone(d), steps = doneSteps(d), prev = core.lessons[i - 1], locked = prev && !dayDone(prev) && !steps;
+        return `<a class="core-row${finished ? ' done' : ''}${d === next ? ' now' : ''}${locked ? ' locked' : ''}" href="#${d.id}"><span class="core-n">${finished ? icon('check') : d.n}</span>
+          <span class="core-t"><b>${esc(d.title)}</b><span class="small muted">${esc(d.ru)}</span></span>
+          <span class="small muted">${finished ? 'сделано' : steps ? `${steps} из ${REQUIRED.core.length}` : ''}</span></a>`;
+      }).join('')}</div>
+      <p class="small muted">Дальше формулы появятся по мере того, как ты проходишь эти: сначала — как выйдет у тебя, потом — следующие.</p></section>
+    ${next ? `<div class="row"><a class="btn btn-main" href="#${next.id}">${doneSteps(next) ? 'Продолжить' : 'Начать'} · формула ${next.n}</a></div>` : ''}`;
+}
+async function viewCoreDay(main, token, n) {
+  const core = await getCore();
+  if (token !== view) return;
+  const d = core.lessons.find(x => x.n === n);
+  if (!d) { location.hash = 'core'; return; }
+  ctx = { week: { title: core.title, lang: 'ru', credit: '' }, day: d };
+  const prev = core.lessons[n - 2], next = core.lessons[n], minutes = REQUIRED.core.reduce((sum, s) => sum + stepMin(d, s), 0);
+  main.innerHTML = `<div class="head">${crumbs('#core', 'Основа')}<span class="eyebrow">Формула ${n} из ${core.lessons.length} · около ${minutes} минут</span><h1>${esc(d.title)}</h1>
+      <p class="lead">${tx(d.ru)}</p><div class="steps-bar" id="bar"></div></div>
+    ${prev && !dayDone(prev) ? `<div class="note warn">Сначала закончи <a href="#${prev.id}">формулу ${n - 1}</a>: эта опирается на неё.</div>` : ''}
+    ${REQUIRED.core.map((s, k) => `<section class="tile step" id="st-${s}"><div class="step-head"><span class="step-num">${k + 1}</span><h2>${STEP[s][0]}</h2><span class="spacer"></span><span class="small muted">${stepMin(d, s)} мин</span></div><div class="stack" id="body-${s}"></div></section>`).join('')}
+    <div class="row">${prev ? `<a class="btn" href="#${prev.id}">Предыдущая формула</a>` : `<a class="btn" href="#core">Все формулы</a>`}<span class="spacer"></span>${next ? `<a class="btn btn-main" href="#${next.id}">Следующая формула</a>` : ''}</div>`;
+  for (const s of REQUIRED.core) BUILD[s](d, ctx.week, byId('body-' + s), `${d.id}:${s}`);
   paintProgress();
 }
 
@@ -2357,10 +2486,12 @@ async function render() {
   stopAll();
   drawTabs(route);
   // занятия и тексты — колонкой для чтения, как разбор дня у Python-курса; обзорные страницы — во всю ширину
-  main.classList.toggle('reading', /^(w\d+d\d|start|practice-.+|week\d+|cards)$/.test(route));
-  const day = route.match(/^w(\d+)d(\d)$/);
+  main.classList.toggle('reading', /^(w\d+d\d|c\d+|start|practice-.+|week\d+|cards)$/.test(route));
+  const day = route.match(/^w(\d+)d(\d)$/), coreDay = route.match(/^c(\d+)$/);
   try {
     if (day) await viewDay(main, token, +day[1], +day[2]);
+    else if (coreDay) await viewCoreDay(main, token, +coreDay[1]);
+    else if (route === 'core') await viewCore(main, token);
     else if (route === 'start') await viewStart(main, token);
     else if (route === 'map' || route === 'program') await viewMap(main, token);
     else if (route === 'cards') viewCards(main);
@@ -2385,7 +2516,7 @@ const ACTS = {
   toRu: el => translateTask(el),
   jump: el => byId('st-' + el.dataset.step)?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
   done: el => { markDone(el.dataset.key); painters[el.dataset.key]?.(); if (ctx?.day?.kind === 'boss') painters[ctx.day.id + ':grade']?.(); },
-  choose: el => { const k = el.dataset.key; setRec(k, { ans: { ...(rec(k).ans || {}), [el.dataset.i]: Number(el.dataset.j) } }); painters[k]?.(); bossReady(); },
+  choose: el => { const k = el.dataset.key; setRec(k, { ans: { ...(rec(k).ans || {}), [el.dataset.i]: Number(el.dataset.j) } }); ladderMiss(k, Number(el.dataset.i)); painters[k]?.(); bossReady(); },
   checkDict: el => {
     const k = el.dataset.key, input = byId(`d-${k}-${el.dataset.i}`);
     if (!input.value.trim()) { toast('Напиши, что слышишь.'); return; }
@@ -2439,13 +2570,14 @@ const ACTS = {
     paintRecordings();
   },
   gramTile: el => {
-    const k = el.dataset.key, i = Number(el.dataset.i), t = ctx.day.grammar.tasks[i], id = `${k}:${i}`;
+    const k = el.dataset.key, i = Number(el.dataset.i), t = (gramTasks[k] || ctx.day.grammar.tasks)[i], id = `${k}:${i}`;
     const picked = [...(orders[id] || []), Number(el.dataset.k)];
     if (picked.length < t.words.length) { orders[id] = picked; painters[k]?.(); return; }
     const tiles = tilesFor(t, id), words = picked.map(n => tiles[n][0]), ok = words.join(' ').toLowerCase() === t.words.join(' ').toLowerCase();
     delete orders[id];
     setRec(k, { ans: { ...(rec(k).ans || {}), [i]: { text: words.join(' ') + (t.end || '.'), ok } } });
     beep(ok);
+    ladderMiss(k, i);
     painters[k]?.();
   },
   gramUntile: el => {
@@ -2455,11 +2587,18 @@ const ACTS = {
     painters[id.split(':').slice(0, 2).join(':')]?.();
   },
   gramType: el => {
-    const k = el.dataset.key, i = Number(el.dataset.i), t = ctx.day.grammar.tasks[i], text = byId(`g-${k}-${i}`)?.value.trim();
+    const k = el.dataset.key, i = Number(el.dataset.i), t = (gramTasks[k] || ctx.day.grammar.tasks)[i], text = byId(`g-${k}-${i}`)?.value.trim();
     if (!text) { toast('Напиши перевод по-английски.'); return; }
     const ok = t.accept.some(x => normEn(x) === normEn(text));
     setRec(k, { ans: { ...(rec(k).ans || {}), [i]: { text, ok } } });
     beep(ok);
+    ladderMiss(k, i);
+    painters[k]?.();
+  },
+  ladderRetry: el => { // переделать только ошибки: верные ответы остаются
+    const k = el.dataset.key, tasks = gramTasks[k] || [], ans = { ...(rec(k).ans || {}) };
+    tasks.forEach((t, i) => { const a = ans[i]; if (t.type === 'choose' ? a !== t.a : !a?.ok) delete ans[i]; });
+    setRec(k, { ans });
     painters[k]?.();
   },
   gramAgain: el => { setRec(el.dataset.key, { ans: {} }); painters[el.dataset.key]?.(); },

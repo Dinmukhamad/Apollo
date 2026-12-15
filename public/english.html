@@ -447,7 +447,7 @@ main.reading{max-width:968px}
 .streak.today .i{color:var(--now)}
 @media (prefers-reduced-motion:no-preference){.streak.pop{animation:bump .5s cubic-bezier(.2,.8,.2,1)}}
 .tab{text-decoration:none}
-@media (max-width:1023px){.dock{grid-template-columns:repeat(5,1fr)}}
+@media (max-width:1023px){.dock{grid-template-columns:repeat(6,1fr)}}
 .rt-node{text-decoration:none}
 .plan-dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:15px}.plan-dl dt{color:var(--muted)}.plan-dl dd{margin:0}
 @media (max-width:520px){.hide-s{display:none!important}}
@@ -624,6 +624,29 @@ p.risk{color:var(--now);font-weight:600}
 /* как у Python-курса: подзаголовки и надзаголовки */
 .lead{font-size:21px;line-height:1.38;letter-spacing:-.012em}
 .eyebrow{font:600 14px/1.3 var(--font-body);letter-spacing:0}
+/* «Основа»: формула со слотами, ступени лестницы, список формул */
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:16px 18px;border-radius:16px;background:var(--bg);font-size:clamp(20px,3.2vw,26px);font-weight:600;letter-spacing:-.02em}
+.formula .fix{padding:4px 2px}
+.formula .plus{color:var(--muted);font-weight:400}
+.slot{display:inline-flex;align-items:center;padding:5px 12px;border-radius:12px;background:var(--blue-soft);color:var(--blue-ink);font-weight:600;font-size:.82em;letter-spacing:0}
+.slots{display:grid;gap:8px}
+.slot-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;font-size:15px}
+.slot-row .slot{min-width:92px;justify-content:center;font-size:13px}
+.trap{display:grid;gap:4px;padding:12px 14px;border-radius:14px;background:var(--warn-soft)}
+.trap s{color:var(--muted)}
+.rung{display:flex;align-items:center;gap:10px;margin-top:10px}
+.rung-n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--surface);font-size:14px;font-weight:600}
+details.hint{margin:-6px 0 4px 2px;font-size:14px}
+details.hint summary{cursor:pointer;color:var(--muted);width:max-content}
+.how{margin:0;padding-left:1.3em;display:grid;gap:8px}
+.core-row{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;background:var(--bg);text-decoration:none;color:var(--ink)}
+.core-row:hover{background:var(--surface-2)}
+.core-row.now{box-shadow:inset 0 0 0 2px var(--accent)}
+.core-row.locked{opacity:.7}
+.core-row.done .core-n{background:var(--ok);color:var(--on-ok)}
+.core-n{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--surface);font-weight:600;font-size:15px}
+.core-n .i{width:16px;height:16px;stroke-width:3}
+.core-t{display:grid;gap:2px;flex:1;min-width:0}
 </style>
 </head>
 <body>
