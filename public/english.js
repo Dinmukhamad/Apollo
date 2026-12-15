@@ -239,12 +239,20 @@ function playDialog(lines, slow) {
 /* ---------- распознавание речи ---------- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const STANDALONE = navigator.standalone === true || window.matchMedia?.('(display-mode: standalone)').matches;
 const ANDROID = /Android/i.test(navigator.userAgent);
-const CAN_LISTEN = !!SR && !(IOS && STANDALONE);
+/* распознавание пробуется везде, где браузер его объявляет, и в приложении на экране «Домой» на iPhone; если служба
+   распознавания отказала (service-not-allowed — так iOS отвечал в таких приложениях), это запоминается, и дальше —
+   диктовка через микрофон клавиатуры */
+const NO_SR = 'stepl_en_no_sr';
+const canListen = () => !!SR && localStorage.getItem(NO_SR) !== '1';
+function srRefused(error) {
+  if (error !== 'service-not-allowed') return false;
+  try { localStorage.setItem(NO_SR, '1'); } catch (e) { /* не запомнилось — спросим ещё раз */ }
+  return true;
+}
 const KEYBOARD = 'Нажми на поле и говори через микрофон на клавиатуре (нужна клавиатура English).';
 let listening = null;
-const MIC_ERRORS = { 'not-allowed': 'Нет доступа к микрофону.', 'service-not-allowed': 'Нет доступа к микрофону.',
+const MIC_ERRORS = { 'not-allowed': 'Нет доступа к микрофону.', 'service-not-allowed': 'Здесь браузер не распознаёт речь.',
   'audio-capture': 'Микрофон не найден.', network: 'Распознаванию речи нужен интернет.' };
 function dictate(field, button) {
   if (listening) { listening.stop = true; listening.r.stop(); return; }
@@ -270,6 +278,7 @@ function dictate(field, button) {
   r.onerror = e => {
     const why = MIC_ERRORS[e.error];
     if (!why) return; // no-speech и aborted — сеанс просто закончится
+    srRefused(e.error);
     heard = true;
     if (listening?.r === r) listening.stop = true;
     toast(why + ' ' + KEYBOARD);
@@ -409,7 +418,7 @@ async function fetchAudio(key) {
 
 /* распознавание во время записи: из него — текст для проверки ИИ */
 const SPLIT = 'stepl_en_mic_split'; // на этом устройстве запись и распознавание мешают друг другу — проверка отдельно
-const canBoth = () => CAN_LISTEN && localStorage.getItem(SPLIT) !== '1';
+const canBoth = () => canListen() && localStorage.getItem(SPLIT) !== '1';
 function hearStart() {
   let r;
   quiet(); // микрофону — обычный режим звука (см. loud)
@@ -421,7 +430,7 @@ function hearStart() {
     for (let i = 0; i < e.results.length; i++) if (e.results[i].isFinal) t += e.results[i][0].transcript + ' ';
     h.now = t.trim();
   };
-  r.onerror = e => { if (!['no-speech', 'aborted'].includes(e.error)) h.error = e.error; };
+  r.onerror = e => { if (!['no-speech', 'aborted'].includes(e.error)) { h.error = e.error; srRefused(e.error); } };
   r.onend = () => {
     h.text = [h.text, h.now].filter(Boolean).join(' '); h.now = '';
     if (!h.stop && !h.error && h.restarts++ < 30) { try { r.start(); return; } catch (e) { /* закончить */ } }
@@ -556,9 +565,9 @@ async function paintVoice(key) {
     if (checking[key]) html += '<p class="small muted">ИИ проверяет…</p>';
     else if (meta.check) html += checkHtml(meta.check, v.kind);
     else if (meta.heard) html += `<p class="small">Распознано: «${esc(meta.heard)}»</p><div class="row"><button class="btn btn-sm btn-main" data-act="checkVoice" data-key="${esc(key)}">Проверить ИИ</button></div>`;
-    else html += `<div class="note">${CAN_LISTEN ? 'Распознавание не расслышало речь в записи. Скажи то же ещё раз — для проверки:' : 'Здесь браузер не распознаёт речь. Продиктуй то же самое через микрофон на клавиатуре — для проверки:'}</div>
+    else html += `<div class="note">${canListen() ? 'Распознавание не расслышало речь в записи. Скажи то же ещё раз — для проверки:' : 'Здесь браузер не распознаёт речь. Продиктуй то же самое через микрофон на клавиатуре — для проверки:'}</div>
       <textarea id="vt-${esc(key)}" rows="2" lang="en" spellcheck="false" placeholder="Здесь появится сказанное">${esc(typed)}</textarea>
-      <div class="row">${CAN_LISTEN ? `<button class="btn btn-sm" data-act="mic" data-field="vt-${esc(key)}">${icon('mic')} Сказать</button>` : ''}<button class="btn btn-sm btn-main" data-act="typeVoice" data-key="${esc(key)}">Проверить ИИ</button></div>`;
+      <div class="row">${canListen() ? `<button class="btn btn-sm" data-act="mic" data-field="vt-${esc(key)}">${icon('mic')} Сказать</button>` : ''}<button class="btn btn-sm btn-main" data-act="typeVoice" data-key="${esc(key)}">Проверить ИИ</button></div>`;
   }
   el.innerHTML = html;
 }
@@ -1206,10 +1215,10 @@ function talkShell(el, key, talk, { boss = false, lvl = level() } = {}) {
     ${talk.hints && !boss ? `<details><summary>Фразы-подсказки</summary><div class="chips">${talk.hints.map(h => `<button class="chip" data-act="hint" data-key="${esc(key)}" data-text="${esc(h)}">${esc(h)}</button>`).join('')}</div></details>` : ''}
     <div class="chat" id="chat-${esc(key)}"></div>
     <div class="compose"><textarea id="say-${esc(key)}" rows="2" maxlength="500" data-enter="send" data-key="${esc(key)}" lang="en" placeholder="Ответь по-английски"></textarea>
-      <div class="row">${CAN_LISTEN ? `<button class="btn" data-act="mic" data-key="${esc(key)}">${icon('mic')} Сказать</button>` : ''}
+      <div class="row">${canListen() ? `<button class="btn" data-act="mic" data-key="${esc(key)}">${icon('mic')} Сказать</button>` : ''}
         <button class="btn btn-main" data-act="send" data-key="${esc(key)}">Отправить</button><span class="spacer"></span>
         <button class="btn btn-link" data-act="restartTalk" data-key="${esc(key)}">Начать заново</button></div>
-      ${CAN_LISTEN ? '' : `<p class="small muted">${KEYBOARD}</p>`}</div>
+      ${canListen() ? '' : `<p class="small muted">${KEYBOARD}</p>`}</div>
     <div id="after-${esc(key)}" class="stack"></div>`;
   painters[key] = () => paintTalk(key);
   paintTalk(key);
@@ -1657,7 +1666,7 @@ function taskType(w) {
   if (m === 2) return 'listen';
   if (m === 3) return LETTERS.test(w.en) ? 'build' : 'listen';
   if (m === 4) return 'type';
-  return CAN_LISTEN ? pickOne(['say', 'type', 'listen']) : pickOne(['type', 'listen', 'pick-en']);
+  return canListen() ? pickOne(['say', 'type', 'listen']) : pickOne(['type', 'listen', 'pick-en']);
 }
 function makeTask(b, id, type) {
   const w = b.all.get(id), t = { id, type: type || taskType(w) };
@@ -1752,7 +1761,7 @@ function speakGame() {
   let got = null;
   r.lang = 'en-US'; r.interimResults = false; r.maxAlternatives = 5;
   r.onresult = e => { got = [...e.results[0]].map(x => x.transcript); };
-  r.onerror = e => { if (MIC_ERRORS[e.error]) toast(MIC_ERRORS[e.error]); };
+  r.onerror = e => { if (MIC_ERRORS[e.error]) toast(MIC_ERRORS[e.error] + (srRefused(e.error) ? ' ' + KEYBOARD : '')); };
   r.onend = () => {
     g.rec = null;
     if (game !== g || g.answered) return;
@@ -2413,7 +2422,7 @@ const ACTS = {
   checkVoice: el => checkVoice(el.dataset.key, el),
   typeVoice: el => {
     const k = el.dataset.key, text = byId('vt-' + k)?.value.trim();
-    if (!text) { toast(CAN_LISTEN ? 'Нажми «Сказать» и повтори то же самое.' : 'Продиктуй то же самое в поле через микрофон клавиатуры.'); return; }
+    if (!text) { toast(canListen() ? 'Нажми «Сказать» и повтори то же самое.' : 'Продиктуй то же самое в поле через микрофон клавиатуры.'); return; }
     if (listening) { listening.stop = true; listening.r.stop(); }
     setVoice(k, { heard: text.slice(0, 4000), check: null });
     checkVoice(k, el);
