@@ -87,6 +87,35 @@ def add(pg, files, wait_title=None, course=None):
     pg.wait_for_selector('#lbAdd', state='hidden')
 
 
+# ---- читалка листает страницы (public/pages.js): что лежит на открытых страницах ----
+ON_PAGE = """sel=>{const b=StepLibrary._test.book();if(!b)return null;for(const l of b.visible()){const q=l.box.getBoundingClientRect();
+  for(const e of l.box.querySelectorAll(sel)){const r=e.getClientRects()[0];if(r&&r.width&&r.left>=q.left-1&&r.right<=q.right+1&&r.top>=q.top-1&&r.bottom<=q.bottom+1)return [r.left+r.width/2,r.top+r.height/2]}}return null}"""
+SEEN = """()=>{const b=StepLibrary._test.book();let t='';if(b)for(const l of b.visible()){const q=l.box.getBoundingClientRect();
+  for(const e of l.box.querySelectorAll('h1,h2,h3,p,li')){const r=e.getBoundingClientRect();if(r.width&&r.right>q.left+1&&r.left<q.right-1&&r.bottom>q.top+1&&r.top<q.bottom-1)t+=e.textContent+'\\n'}}return t}"""
+SETTLED = "()=>{const b=StepLibrary._test.book();return !!(b&&b.pos&&!b.turn&&!b.planning)}"
+
+
+def at(pg):
+    """[глава, страница], когда лист лёг"""
+    pg.wait_for_function(SETTLED, timeout=10000)
+    return pg.evaluate("(b=>[b.pos.s,b.pos.p])(StepLibrary._test.book())")
+
+
+def lands(pg, want, timeout=6000):
+    """True, когда книга легла на [глава, страница]"""
+    return waits(pg, "()=>{const b=StepLibrary._test.book();return !!(b&&b.pos&&!b.turn&&!b.planning&&b.pos.s===%d&&b.pos.p===%d)}" % tuple(want), timeout)
+
+
+def seek(pg, sel, n=20):
+    """листать вперёд, пока sel не окажется на открытой странице; → его середина на экране"""
+    for _ in range(n):
+        at(pg)
+        xy = pg.evaluate(ON_PAGE, sel)
+        if xy: return xy
+        pg.keyboard.press('ArrowRight')
+    return None
+
+
 def waits(pg, js, timeout=5000):
     """True when the condition comes true in time: the reader's header follows the text one frame later."""
     try:
@@ -128,24 +157,64 @@ with sync_playwright() as p:
         check(f"{E}: EPUB загружен целиком, автор и курс из окна", done(api, 'Тестовая книга EPUB') and it['author'] == 'Анна Автор' and it['course'] == 'english',
               it and {k: it[k] for k in ('author', 'course')})
         check(f"{E}: байты в «базе» — те же, что в файле", api.lib.data(it['files'][0]) == (TMP / 'book.epub').read_bytes())
-        pg.click(f'[data-lib="open"][data-id="{it["id"]}"]'); pg.wait_for_selector('#lbReader[open] .lb-text h1')
+        pg.click(f'[data-lib="open"][data-id="{it["id"]}"]'); pg.wait_for_selector('#lbReader[open] .pv.on .lb-text h1')
         check(f"{E}: книга открылась по адресу #books/ID", pg.evaluate("location.hash") == f'#books/{it["id"]}')
-        txt = pg.locator('.lb-text').inner_html()
+        txt = pg.evaluate("[...document.querySelectorAll('.lb-text')].map(e=>e.innerHTML).join('')")
         check(f"{E}: из книги не попали скрипты, стили, iframe, формы и обработчики", not any(x in txt.lower() for x in ('<script', '<style', '<iframe', '<form', '<input', 'onclick', 'onerror', 'style=', 'class="x"'))
               and pg.evaluate("window.HACKED===undefined"), txt[:300])
         check(f"{E}: картинка из EPUB показана (blob:)", pg.evaluate("document.querySelector('.lb-text img')?.src.startsWith('blob:')"))
         check(f"{E}: внешняя ссылка — в новой вкладке", pg.evaluate("(a=>a&&a.target==='_blank'&&a.rel.includes('noopener'))(document.querySelector('.lb-text a[href^=\"https\"]'))"))
         check(f"{E}: где мы — глава 1 из 2", waits(pg, "()=>document.querySelector('#lbRWhere').innerText.includes('глава 1 из 2')"), pg.inner_text('#lbRWhere'))
-        pg.click('.lb-text a[data-lib="go"]'); pg.wait_for_function("()=>document.querySelector('.lb-text h1')?.textContent==='Глава вторая'")
-        pg.wait_for_timeout(300)
-        check(f"{E}: внутренняя ссылка ведёт в другую главу к нужному месту", pg.evaluate("(()=>{const e=document.getElementById('lbx-end'),m=document.querySelector('#lbRMain');const r=e.getBoundingClientRect(),q=m.getBoundingClientRect();return r.top>=q.top-2&&r.top<q.bottom})()"))
+        sp = pg.evaluate("(b=>[b.spread,b.visible().length,document.querySelectorAll('.pv.on').length])(StepLibrary._test.book())")
+        check(f"{E}: на широком экране — разворот из двух страниц", sp == [True, 2, 2], sp)
+        check(f"{E}: страница — без прокрутки, текст разложен колонками", pg.evaluate("(m=>m.scrollHeight<=m.clientHeight+1)(document.querySelector('#lbRMain'))")
+              and pg.evaluate("getComputedStyle(document.querySelector('.pv.on .lb-text')).columnWidth") != 'auto')
+        waits(pg, "()=>StepLibrary._test.book().total>0", 8000)
+        folios = pg.evaluate("[...document.querySelectorAll('.pv.on .pv-num')].map(e=>e.textContent).sort()")
+        check(f"{E}: номера страниц внизу — 1 и 2, в шапке «стр. 1 из N»", folios == ['1', '2'] and waits(pg, "()=>/стр\\. 1 из \\d+/.test(document.querySelector('#lbRWhere').innerText)"), (folios, pg.inner_text('#lbRWhere')))
+        heads = pg.evaluate("[...document.querySelectorAll('.pv.on')].map(e=>[e.classList.contains('right'),e.querySelector('.pv-head').textContent])")
+        check(f"{E}: колонтитул — над второй страницей, над первой страницей главы пусто", sorted(heads) == [[False, ''], [True, 'Первая глава']], heads)
+        pg.keyboard.press('ArrowRight')
+        check(f"{E}: → — лист загибается", waits(pg, "()=>!!StepLibrary._test.book().turn&&getComputedStyle(document.querySelector('.bk-flapw')).visibility==='visible'&&[...document.querySelectorAll('.pv')].some(e=>e.style.clipPath)"))
+        check(f"{E}: → — следующий разворот (страницы 3–4)", lands(pg, (0, 2)) and pg.evaluate("[...document.querySelectorAll('.pv.on .pv-num')].map(e=>e.textContent).sort().join()") == '3,4')
+        check(f"{E}: после хода слои загиба спрятаны", pg.evaluate("[...document.querySelectorAll('.bk-shade,.bk-flapw,.bk-gloss')].every(e=>getComputedStyle(e).visibility==='hidden')"))
+        pg.keyboard.press('ArrowLeft')
+        check(f"{E}: ← — назад на страницы 1–2", lands(pg, (0, 0)))
+        bk = pg.locator('#lbRMain .bk').bounding_box()
+        pg.mouse.move(bk['x'] + bk['width'] - 6, bk['y'] + bk['height'] - 50); pg.mouse.down()
+        for k in range(1, 9): pg.mouse.move(bk['x'] + bk['width'] - 6 - k * bk['width'] * 0.08, bk['y'] + bk['height'] - 50 - k * 4); pg.wait_for_timeout(16)
+        mid = waits(pg, "()=>{const t=StepLibrary._test.book().turn;return !!t&&t.ok===undefined}", 3000)
+        pg.mouse.up()
+        check(f"{E}: лист тянется мышью за край и переворачивается", mid and lands(pg, (0, 2)))
+        pg.mouse.move(bk['x'] + bk['width'] - 6, bk['y'] + bk['height'] - 50); pg.mouse.down()
+        for k in range(1, 5): pg.mouse.move(bk['x'] + bk['width'] - 6 - k * 12, bk['y'] + bk['height'] - 50); pg.wait_for_timeout(150)
+        pg.mouse.up(); pg.wait_for_timeout(800)
+        check(f"{E}: чуть потянул и отпустил — лист ложится обратно", at(pg) == [0, 2])
+        pg.mouse.click(bk['x'] + bk['width'] * 0.75, bk['y'] + bk['height'] * 0.4); pg.wait_for_timeout(700)
+        check(f"{E}: щелчок по тексту не листает (текст можно выделить)", at(pg) == [0, 2])
+        pg.mouse.click(bk['x'] + bk['width'] - 8, bk['y'] + bk['height'] * 0.5)
+        check(f"{E}: щелчок по полю правой страницы — дальше", lands(pg, (0, 4)))
+        pg.mouse.click(bk['x'] - 30, bk['y'] + bk['height'] * 0.5)
+        check(f"{E}: щелчок по столу слева — назад", lands(pg, (0, 2)))
+        pg.mouse.move(bk['x'] + bk['width'] / 2, bk['y'] + bk['height'] / 2)
+        for _ in range(6): pg.mouse.wheel(0, 30)
+        check(f"{E}: прокрутка колёсиком — ровно один ход", lands(pg, (0, 4)) and (pg.wait_for_timeout(600) or at(pg) == [0, 4]))
+        pg.keyboard.press('ArrowLeft'); lands(pg, (0, 2)); pg.keyboard.press('ArrowLeft'); lands(pg, (0, 0))
+        xy = seek(pg, 'a[data-lib="go"]')
+        check(f"{E}: ссылка на конец книги — на открытой странице", bool(xy), xy)
+        pg.mouse.click(*xy)
+        check(f"{E}: внутренняя ссылка ведёт в другую главу на страницу с нужным местом", waits(pg, "()=>StepLibrary._test.book().pos.s===1") and (at(pg) or True) and bool(pg.evaluate(ON_PAGE, '[data-lbx="end"]')), pg.inner_text('#lbRWhere'))
         pg.click('[data-lib="panel"][data-p="toc"]'); pg.wait_for_selector('#lbRPanel:not([hidden]) .lb-toc')
         check(f"{E}: оглавление из nav, текущая глава отмечена", pg.locator('.lb-toc button').all_inner_texts() == ['Первая глава', 'Вторая глава'] and pg.locator('.lb-toc button[aria-current]').inner_text() == 'Вторая глава')
-        pg.click('.lb-toc button >> nth=0'); pg.wait_for_function("()=>document.querySelector('.lb-text h1')?.textContent==='Глава первая'")
-        pg.evaluate("document.querySelector('#lbRMain').scrollTop=900"); pg.wait_for_timeout(400)
+        pg.click('.lb-toc button >> nth=0')
+        check(f"{E}: оглавление открывает первую страницу главы", lands(pg, (0, 0)))
+        pg.click('[data-lib="step"][data-s="1"]'); at(pg); pg.click('[data-lib="step"][data-s="1"]'); at(pg); pg.click('[data-lib="step"][data-s="1"]')
+        check(f"{E}: кнопка «Дальше» листает — страницы 7–8", lands(pg, (0, 6)), pg.evaluate("StepLibrary._test.book().pos"))
         pg.click('[data-lib="mark"]'); pg.wait_for_timeout(200)
         pg.click('[data-lib="panel"][data-p="font"]'); pg.click('[data-lib="fs"][data-d="1"]'); pg.click('[data-lib="fs"][data-d="1"]'); pg.click('[data-lib="ff"][data-v="sans"]')
-        check(f"{E}: шрифт крупнее и без засечек", pg.evaluate("getComputedStyle(document.querySelector('.lb-text')).fontSize") == '21px' and pg.evaluate("document.querySelector('#lbReader').classList.contains('lb-sans')"))
+        check(f"{E}: шрифт крупнее и без засечек", pg.evaluate("getComputedStyle(document.querySelector('.pv.on .lb-text')).fontSize") == '21px' and pg.evaluate("document.querySelector('#lbReader').classList.contains('lb-sans')"))
+        pg.wait_for_timeout(600); here = at(pg)
+        check(f"{E}: крупный шрифт — страницы сверстались заново, место то же (глава 1, не начало)", here[0] == 0 and here[1] >= 2 and pg.evaluate("StepLibrary._test.book().counts.get(0)") > 0, here)
         pg.keyboard.press('Escape'); pg.wait_for_selector('#lbReader', state='hidden')
         pg.wait_for_function("()=>!document.querySelector('#lbReader[open]')&&location.hash==='#books'")
         pg.wait_for_function(f"()=>true", timeout=1000); pg.wait_for_timeout(2500)
@@ -155,7 +224,7 @@ with sync_playwright() as p:
         check(f"{E}: на карточке — сколько прочитано", 'Прочитано' in pg.inner_text(f'#lb-st-{it["id"]}'))
         links_before = api.lib.links
         pg.click(f'[data-lib="open"][data-id="{it["id"]}"]'); pg.wait_for_selector('#lbReader[open] .lb-text h1'); pg.wait_for_timeout(400)
-        check(f"{E}: повторно книга открывается с того же места и без скачивания", api.lib.links == links_before and pg.evaluate("document.querySelector('#lbRMain').scrollTop") > 300)
+        check(f"{E}: повторно книга открывается с той же страницы и без скачивания", api.lib.links == links_before and at(pg) == here, (at(pg), here))
         pg.click('[data-lib="panel"][data-p="toc"]')
         check(f"{E}: закладка в списке", pg.locator('.lb-marks li').count() == 1)
         pg.go_back(); pg.wait_for_selector('#lbReader', state='hidden')
@@ -166,9 +235,12 @@ with sync_playwright() as p:
         pg.wait_for_function("()=>!document.querySelector('[data-lib=\"cancel\"]')", timeout=15000)
         it2 = item(api, 'Повесть FB2')
         check(f"{E}: FB2 — название и автор из description", it2 and it2['author'] == 'Лев Толстой', it2 and it2['author'])
-        pg.click(f'[data-lib="open"][data-id="{it2["id"]}"]'); pg.wait_for_selector('#lbReader[open] .lb-text')
-        check(f"{E}: FB2 — кириллица из cp1251, глава 1 из 4", 'Текст главы 1, абзац 0.' in pg.inner_text('.lb-text') and waits(pg, "()=>document.querySelector('#lbRWhere').innerText.includes('глава 1 из 4')"), pg.inner_text('#lbRWhere'))
-        pg.click('.lb-text a[data-lib="go"]'); pg.wait_for_function("()=>document.querySelector('.lb-text').innerText.includes('Это текст сноски')")
+        pg.click(f'[data-lib="open"][data-id="{it2["id"]}"]'); pg.wait_for_selector('#lbReader[open] .pv.on .lb-text')
+        check(f"{E}: FB2 — кириллица из cp1251, глава 1 из 4", 'Текст главы 1, абзац 0.' in pg.evaluate(SEEN) and waits(pg, "()=>document.querySelector('#lbRWhere').innerText.includes('глава 1 из 4')"), pg.inner_text('#lbRWhere'))
+        xy = seek(pg, 'a[data-lib="go"]')
+        check(f"{E}: FB2 — до сноски листается вперёд", bool(xy))
+        pg.mouse.click(*xy)
+        check(f"{E}: текст сноски — на открытой странице", waits(pg, "()=>(" + SEEN + ")().includes('Это текст сноски')"))
         check(f"{E}: сноска открывает «Примечания»", waits(pg, "()=>document.querySelector('#lbRWhere').innerText.includes('Примечания')"), pg.inner_text('#lbRWhere'))
         pg.click('[data-lib="close"]'); pg.wait_for_selector('#lbReader', state='hidden')
 
@@ -176,26 +248,31 @@ with sync_playwright() as p:
         add(pg, [TMP / 'zametki.txt'], wait_title='zametki')
         pg.wait_for_function("()=>!document.querySelector('[data-lib=\"cancel\"]')", timeout=15000)
         it3 = item(api, 'zametki')
-        pg.click(f'[data-lib="open"][data-id="{it3["id"]}"]'); pg.wait_for_selector('#lbReader[open] .lb-text p')
+        pg.click(f'[data-lib="open"][data-id="{it3["id"]}"]'); pg.wait_for_selector('#lbReader[open] .pv.on .lb-text p')
         pg.click('[data-lib="panel"][data-p="toc"]')
         toc = pg.locator('.lb-toc button').all_inner_texts()
-        check(f"{E}: TXT — главы «Начало», «Глава 1…», «Глава 2…», кириллица цела", toc == ['Начало', 'Глава 1. Название главы', 'Глава 2. Название главы'] and 'Несколько слов от автора.' in pg.inner_text('.lb-text'), toc)
+        check(f"{E}: TXT — главы «Начало», «Глава 1…», «Глава 2…», кириллица цела", toc == ['Начало', 'Глава 1. Название главы', 'Глава 2. Название главы'] and 'Несколько слов от автора.' in pg.evaluate(SEEN), toc)
         pg.click('[data-lib="close"]')
 
-        # 4) PDF: pdf.js, страницы по мере прокрутки, место — номер страницы
+        # 4) PDF: pdf.js, страницы листаются разворотом, место — номер страницы
         add(pg, [TMP / 'slides.pdf'], wait_title='slides')
         pg.wait_for_function("()=>!document.querySelector('[data-lib=\"cancel\"]')", timeout=15000)
         it4 = item(api, 'slides')
-        pg.click(f'[data-lib="open"][data-id="{it4["id"]}"]'); pg.wait_for_selector('#lbReader[open] .lb-pg canvas', timeout=30000)
+        pg.click(f'[data-lib="open"][data-id="{it4["id"]}"]'); pg.wait_for_selector('#lbReader[open] .pv.on canvas[data-p="1"]', timeout=30000)
         check(f"{E}: PDF — страница нарисована, «Страница 1 из 3»", waits(pg, "()=>document.querySelector('#lbRWhere').innerText==='Страница 1 из 3'"), pg.inner_text('#lbRWhere'))
-        drawn = pg.evaluate("(()=>{const c=document.querySelector('.lb-pg canvas');const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let dark=0;for(let i=0;i<d.length;i+=4)if(d[i]<100&&d[i+1]<100)dark++;return dark})()")
+        check(f"{E}: PDF — разворот: страницы 1 и 2", pg.evaluate("[...document.querySelectorAll('.pv.on canvas')].map(c=>c.dataset.p).sort().join()") == '1,2')
+        drawn = pg.evaluate("(()=>{const c=document.querySelector('.pv.on canvas[data-p=\"1\"]');const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let dark=0;for(let i=0;i<d.length;i+=4)if(d[i]<100&&d[i+1]<100)dark++;return dark})()")
         check(f"{E}: на странице PDF есть текст и рисунок", drawn > 200, drawn)
         pg.screenshot(path=str(SHOTS / 'library_pdf.png'))
-        pg.click('[data-lib="step"][data-s="1"]'); pg.click('[data-lib="step"][data-s="1"]'); pg.wait_for_timeout(900)
-        pg.evaluate("document.querySelector('#lbRMain').scrollTop=1e6"); pg.wait_for_timeout(500)
-        check(f"{E}: PDF — в конце «Страница 3 из 3»", waits(pg, "()=>document.querySelector('#lbRWhere').innerText==='Страница 3 из 3'"), pg.inner_text('#lbRWhere'))
-        pg.click('[data-lib="zoom"][data-z="1"]'); pg.wait_for_timeout(500)
-        check(f"{E}: PDF — крупнее: страница шире окна", pg.evaluate("document.querySelector('#lbPdf').scrollWidth>document.querySelector('#lbRMain').clientWidth+20"))
+        pg.click('[data-lib="step"][data-s="1"]')
+        check(f"{E}: PDF — «Дальше»: страница 3, справа пусто, «Страница 3 из 3»", lands(pg, (0, 2)) and waits(pg, "()=>document.querySelector('#lbRWhere').innerText==='Страница 3 из 3'")
+              and pg.evaluate("(b=>b.roles.R.blank&&b.roles.L.cv.dataset.p==='3')(StepLibrary._test.book())"), pg.inner_text('#lbRWhere'))
+        pg.click('[data-lib="step"][data-s="1"]')
+        check(f"{E}: PDF — дальше некуда: так и говорит", waits(pg, "()=>document.body.innerText.includes('Это последняя страница.')") and at(pg) == [0, 2])
+        pg.click('[data-lib="zoom"][data-z="1"]')
+        check(f"{E}: PDF — крупнее: страницу можно двигать, листание мышью выключено", waits(pg, "()=>{const b=StepLibrary._test.book();return b.pan&&!b.turn&&b.visible().some(l=>l.box.scrollWidth>l.box.clientWidth+20)}"))
+        pg.click('[data-lib="zoom"][data-z="-1"]')
+        check(f"{E}: PDF — обратно к целой странице", waits(pg, "()=>{const b=StepLibrary._test.book();return !b.pan&&b.visible().every(l=>l.box.scrollWidth<=l.box.clientWidth+1)}"))
         pg.click('[data-lib="close"]'); pg.wait_for_timeout(1500)
         check(f"{E}: PDF — место: страница 3 из 3", api.lib.items[it4['id']]['state'].get('page') == 3 and api.lib.items[it4['id']]['state'].get('pages') == 3, api.lib.items[it4['id']]['state'])
 
@@ -297,8 +374,25 @@ with sync_playwright() as p:
         check(f"{E} телефон: «Мои курсы» — из нижней панели, плеер играет дальше", pg.is_visible('#lbMini') and pg.locator('#dock [data-view="courses"][aria-current="page"]').count() == 1)
         pg.screenshot(path=str(SHOTS / 'library_phone_courses.png'))
         pg.click('#dock [data-view="books"]'); pg.wait_for_selector('#lbGrid .lb-item')
-        pg.click(f'[data-lib="open"][data-id="{it["id"]}"]'); pg.wait_for_selector('#lbReader[open] .lb-text h1'); pg.wait_for_timeout(500)
-        check(f"{E} телефон: книга открылась на том же месте (другое устройство)", pg.evaluate("document.querySelector('#lbRMain').scrollTop") > 300)
+        pg.click(f'[data-lib="open"][data-id="{it["id"]}"]'); pg.wait_for_selector('#lbReader[open] .pv.on .lb-text')
+        ph = at(pg); one = pg.evaluate("(b=>[b.spread,b.visible().length])(StepLibrary._test.book())")
+        check(f"{E} телефон: одна страница на экран, книга открылась там же (глава 1, не начало)", one == [False, 1] and ph[0] == 0 and ph[1] > 0, (one, ph))
+        box = pg.locator('#lbRMain .bk').bounding_box()
+        pg.touchscreen.tap(box['x'] + box['width'] * 0.9, box['y'] + box['height'] * 0.5)
+        check(f"{E} телефон: касание справа — следующая страница", lands(pg, (0, ph[1] + 1)))
+        pg.touchscreen.tap(box['x'] + box['width'] * 0.1, box['y'] + box['height'] * 0.5)
+        check(f"{E} телефон: касание слева — назад", lands(pg, tuple(ph)))
+        pg.touchscreen.tap(box['x'] + box['width'] * 0.5, box['y'] + box['height'] * 0.5); pg.wait_for_timeout(700)
+        check(f"{E} телефон: касание посередине не листает", at(pg) == ph)
+        cdp = c.new_cdp_session(pg)
+        def touch(kind, pts): cdp.send('Input.dispatchTouchEvent', {'type': kind, 'touchPoints': [{'x': x, 'y': y} for x, y in pts]})
+        x0, y0 = box['x'] + box['width'] * 0.8, box['y'] + box['height'] * 0.6
+        touch('touchStart', [(x0, y0)])
+        for k in range(1, 9): touch('touchMove', [(x0 - k * 30, y0 - k * 3)]); pg.wait_for_timeout(16)
+        swiping = pg.evaluate("(b=>!!b.turn)(StepLibrary._test.book())")
+        touch('touchEnd', [])
+        check(f"{E} телефон: свайп тянет лист и переворачивает страницу", swiping and lands(pg, (0, ph[1] + 1)))
+        check(f"{E} телефон: страница не вылезает за экран", pg.evaluate("document.documentElement.scrollWidth<=innerWidth+1&&document.querySelector('#lbRMain').scrollWidth<=document.querySelector('#lbRMain').clientWidth+1"))
         check(f"{E} телефон: мини-плеер прячется, пока открыта книга", not pg.is_visible('#lbMini'))
         pg.screenshot(path=str(SHOTS / 'library_phone_reader.png'))
         check(f"{E} телефон: нет ошибок JS", not errs, errs[:3]); c.close()

@@ -576,9 +576,9 @@
   }
   function applyFont() {
     const d = R?.d; if (!d) return;
-    const f = T ? T.frac() : null;
+    const was = d.style.getPropertyValue('--lb-fs') + d.classList.contains('lb-sans');
     d.style.setProperty('--lb-fs', RP.fs + 'px'); d.classList.toggle('lb-sans', RP.ff === 'sans');
-    if (T && f !== null) T.to(f);
+    if (T?.relayout && was !== d.style.getPropertyValue('--lb-fs') + d.classList.contains('lb-sans')) T.relayout();   // страницы заново, место то же
     const p = $('#lbFontVal'); if (p) p.textContent = RP.fs;
     d.querySelectorAll('[data-lib="ff"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === RP.ff)));
   }
@@ -668,7 +668,11 @@
     if (!$('#lbRPanel').hidden) { $('#lbRPanel').hidden = true; panel('toc'); }
   }
 
-  /* ----- PDF: pdf.js, страницы рисуются, когда подходят к экрану ----- */
+  /* ----- книга листается страницами: public/pages.js (StepPages) ----- */
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pagesOn = (it) => ({ moved: () => readerMoved(), pages: () => readerMoved(), end: () => { if (R?.item === it) toast('Это последняя страница.'); } });
+
+  /* ----- PDF: pdf.js рисует страницу в холст, страница книги — копия холста ----- */
   let pdfjsP = null;
   function pdfjs() {
     if (!pdfjsP) pdfjsP = import(new URL(PDFJS + 'pdf.min.mjs', location.href).href).then(m => { m.GlobalWorkerOptions.workerSrc = new URL(PDFJS + 'pdf.worker.min.mjs', location.href).href; return m; });
@@ -678,114 +682,128 @@
     const lib = await pdfjs(), it = R.item;
     const doc = await lib.getDocument({ data: new Uint8Array(await blob.arrayBuffer()), standardFontDataUrl: new URL(PDFJS + 'standard_fonts/', location.href).href, isEvalSupported: false }).promise;
     if (R?.item !== it) { doc.destroy(); return; }
-    const n = doc.numPages, first = await doc.getPage(1), vp = first.getViewport({ scale: 1 }), main = $('#lbRMain');
+    const n = doc.numPages, v1 = (await doc.getPage(1)).getViewport({ scale: 1 }), main = $('#lbRMain');
     let zoom = 1;
-    main.innerHTML = `<div class="lb-pdf" id="lbPdf">${Array.from({ length: n }, (_, i) => `<div class="lb-pg" data-pg="${i}" style="aspect-ratio:${vp.width}/${vp.height}"><span class="lb-pg-n">${i + 1}</span></div>`).join('')}</div>`;
-    const pages = [...main.querySelectorAll('.lb-pg')], drawn = new Map(), tasks = new Map();
-    let gen = 0;
-    async function draw(i) {
-      if (drawn.has(i) || tasks.has(i)) return;
-      const g = gen, el = pages[i];
+    const made = new Map(), jobs = new Map(), dpr = () => Math.min(2, devicePixelRatio || 1);
+    // страница p под набор w×h: готовый холст (последние 12 — в памяти)
+    function render(p, w, h) {
+      const key = `${p}:${w}x${h}:${zoom}`;
+      if (made.has(key)) { const c = made.get(key); made.delete(key); made.set(key, c); return Promise.resolve(c); }
+      if (jobs.has(key)) return jobs.get(key);
       const job = (async () => {
-        const page = await doc.getPage(i + 1), v1 = page.getViewport({ scale: 1 });
-        el.style.aspectRatio = `${v1.width}/${v1.height}`;
-        const scale = el.clientWidth / v1.width * Math.min(2, devicePixelRatio || 1), v = page.getViewport({ scale });
-        const c = document.createElement('canvas'); c.width = Math.floor(v.width); c.height = Math.floor(v.height);
-        await page.render({ canvasContext: c.getContext('2d'), viewport: v }).promise;
-        if (g !== gen || !R) return;
-        el.querySelector('canvas')?.remove(); el.appendChild(c); drawn.set(i, c);
-        // далеко от экрана — стереть, чтобы большая книга не съела память
-        if (drawn.size > 14) { const cur = curPage(); for (const [k, cv] of drawn) if (Math.abs(k - cur) > 6) { cv.width = cv.height = 0; cv.remove(); drawn.delete(k); } }
-      })().catch(() => {}).finally(() => tasks.delete(i));
-      tasks.set(i, job);
+        const page = await doc.getPage(p + 1), v = page.getViewport({ scale: 1 }), fit = Math.min(w / v.width, h / v.height) * zoom, vp = page.getViewport({ scale: fit * dpr() });
+        const c = document.createElement('canvas'); c.width = Math.floor(vp.width); c.height = Math.floor(vp.height); c.css = [v.width * fit, v.height * fit];
+        await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+        made.set(key, c); while (made.size > 12) made.delete(made.keys().next().value);
+        return c;
+      })().finally(() => jobs.delete(key));
+      jobs.set(key, job); return job;
     }
-    const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) draw(Number(e.target.dataset.pg)); }, { root: main, rootMargin: '120% 0px' });
-    pages.forEach(p => io.observe(p));
-    const curPage = () => { const top = main.scrollTop + main.clientHeight * 0.3; let i = 0; for (; i < n - 1 && pages[i + 1].offsetTop <= top; i++); return i; };
-    const pageFrac = i => Math.max(0, Math.min(1, (main.scrollTop + main.clientHeight * 0.3 - pages[i].offsetTop) / pages[i].offsetHeight));
-    const goPage = (i, f = 0) => { i = Math.max(0, Math.min(n - 1, i)); main.scrollTop = pages[i].offsetTop + pages[i].offsetHeight * f - main.clientHeight * 0.3 + (f ? 0 : main.clientHeight * 0.3 - 8); };
-    const redraw = () => { gen++; for (const c of drawn.values()) { c.width = c.height = 0; c.remove(); } drawn.clear(); pages.forEach(p => { io.unobserve(p); io.observe(p); }); };
+    const src = {
+      kind: 'pdf', count: 1, furniture: false,
+      async load(l) { l.box.innerHTML = '<canvas class="pv-cv"></canvas>'; l.cv = l.box.firstChild; return n; },
+      async show(l, p) {
+        const t = (l.pt = (l.pt || 0) + 1), c = await render(p, l.w, l.h);
+        if (l.pt !== t || !l.cv) return;
+        l.cv.width = c.width; l.cv.height = c.height; l.cv.getContext('2d').drawImage(c, 0, 0);
+        l.cv.style.width = c.css[0] + 'px'; l.cv.style.height = c.css[1] + 'px'; l.cv.dataset.p = p + 1;
+      },
+      warm(nx, two) { const l = bk.leaves[0]; if (!nx || !l.w) return; render(nx.p, l.w, l.h).catch(() => {}); if (two && nx.p + 1 < n) render(nx.p + 1, l.w, l.h).catch(() => {}); },
+    };
     let toc = [];
     try {
       const out = await doc.getOutline(), flat = [];
       const walk = async (list, depth) => { for (const o of list || []) { let page = null; try { const dest = typeof o.dest === 'string' ? await doc.getDestination(o.dest) : o.dest; if (dest) page = typeof dest[0] === 'number' ? dest[0] : await doc.getPageIndex(dest[0]); } catch (e) { /* */ } if (page !== null) flat.push({ title: o.title || '…', page, depth }); if (flat.length < 600) await walk(o.items, depth + 1); } };
       await walk(out, 0); toc = flat;
     } catch (e) { /* без оглавления */ }
-    const st = it.state || {};
+    if (R?.item !== it) { doc.destroy(); return; }
+    const bk = R.book = StepPages.Book({ stage: main, src, aspect: v1.width / v1.height, reduced: reduced(), on: pagesOn(it) });
+    const p0 = () => bk.pos?.p || 0;
     T = {
-      toc,
-      frac: () => { const i = curPage(); return Math.min(1, (i + pageFrac(i)) / n); },
-      to: f => { const x = Math.max(0, Math.min(1, f)) * n, i = Math.min(n - 1, Math.floor(x)); goPage(i, x - i); },
-      step: d => { main.scrollBy({ top: d * main.clientHeight * 0.9, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); },
-      where: () => `Страница ${curPage() + 1} из ${n}`,
-      save: () => { const i = curPage(), f = T.frac(); setState(it, { page: i + 1, pages: n, pf: Math.round(pageFrac(i) * 1000) / 1000, pct: f, done: i === n - 1 && f > 0.98 || !!it.state?.done && i === n - 1 }, 5000); },
-      mark: () => { const i = curPage(); return { page: i + 1, pf: pageFrac(i), label: `Страница ${i + 1}`, where: `${Math.floor(T.frac() * 100)}%` }; },
-      goMark: m => goPage((m.page || 1) - 1, m.pf || 0),
-      goToc: x => goPage(x.page),
-      zoom: dz => { const f = T.frac(); zoom = Math.max(1, Math.min(3, zoom + dz * 0.25)); const el = $('#lbPdf'); el.style.width = zoom * 100 + '%'; el.style.maxWidth = zoom > 1 ? 'none' : ''; redraw(); requestAnimationFrame(() => T.to(f)); },
-      destroy: () => { io.disconnect(); gen++; doc.destroy(); },
+      toc: toc.map(x => ({ ...x, cur: false })),
+      relayout: () => bk.relayout(),
+      frac: () => (!bk.pos ? 0 : p0() + bk.step >= n ? 1 : p0() / n),
+      to: f => bk.jump({ s: 0, p: Math.min(n - 1, Math.floor(Math.max(0, Math.min(1, f)) * n)) }),
+      step: d => bk.flip(d > 0),
+      where: () => `Страница ${p0() + 1} из ${n}`,
+      save: () => { if (!bk.pos) return; const f = T.frac(); setState(it, { page: p0() + 1, pages: n, pct: f, done: f >= 0.999 || (!!it.state?.done && p0() + bk.step >= n) }, 5000); },
+      mark: () => ({ page: p0() + 1, label: `Страница ${p0() + 1}`, where: `${Math.floor(T.frac() * 100)}%` }),
+      goMark: m => bk.jump({ s: 0, p: (m.page || 1) - 1 }),
+      goToc: x => bk.jump({ s: 0, p: x.page }),
+      zoom: dz => { zoom = Math.max(1, Math.min(3, zoom + dz * 0.5)); made.clear(); bk.setPan(zoom > 1); bk.relayout(); },
+      destroy: () => { bk.destroy(); doc.destroy(); },
     };
-    for (const x of toc) x.cur = false;
-    main.addEventListener('scroll', readerMoved, { passive: true });
-    let rw = main.clientWidth;
-    new ResizeObserver(() => { if (Math.abs(main.clientWidth - rw) > 20 && T) { rw = main.clientWidth; const f = T.frac(); redraw(); requestAnimationFrame(() => T?.to(f)); } }).observe(main);
-    requestAnimationFrame(() => { if (st.page) goPage(st.page - 1, st.pf || 0); readerMoved(); main.focus({ preventScroll: true }); });
+    const st = it.state || {};
+    await bk.open({ s: 0, p: Math.max(0, Math.min(n - 1, (st.page || 1) - 1)) });
+    main.focus({ preventScroll: true });
   }
 
-  /* ----- EPUB, FB2, TXT: главы своей вёрсткой ----- */
+  /* ----- EPUB, FB2, TXT: глава — колонки шириной в страницу, свой набор ----- */
   async function openText(blob, kind) {
     const it = R.item, buf = await blob.arrayBuffer();
     const book = kind === 'epub' ? await epubBook(buf) : kind === 'fb2' ? fb2Book(new Uint8Array(buf)) : txtBook(new Uint8Array(buf));
     if (R?.item !== it) { book.destroy?.(); return; }
     if (!book.chapters.length) throw Error('в книге не нашлось текста');
-    const main = $('#lbRMain'), total = book.chapters.reduce((s, c) => s + c.len, 0) || 1;
+    const N = book.chapters.length, total = book.chapters.reduce((s, c) => s + c.len, 0) || 1;
     const before = []; let acc = 0; for (const c of book.chapters) { before.push(acc); acc += c.len; }
-    let ch = -1, busy = 0;
-    const chFrac = () => { const max = main.scrollHeight - main.clientHeight; return max > 0 ? Math.max(0, Math.min(1, main.scrollTop / max)) : 0; };
-    async function show(i, f = 0, anchor = null) {
-      i = Math.max(0, Math.min(book.chapters.length - 1, i));
-      const t = ++busy;
-      if (i !== ch) {
-        const c = book.chapters[i], body = await c.html();
-        if (t !== busy || R?.item !== it) return;
-        main.innerHTML = `<article class="lb-text" lang="${esc(book.lang || '')}">${body}</article>
-          <nav class="lb-ch-nav" aria-label="Главы">${i > 0 ? `<button class="btn" type="button" data-lib="chapter" data-c="${i - 1}">${ico('left')} ${esc(short(book.chapters[i - 1].title))}</button>` : '<span></span>'}
-          ${i < book.chapters.length - 1 ? `<button class="btn btn-gold" type="button" data-lib="chapter" data-c="${i + 1}">${esc(short(book.chapters[i + 1].title))} ${ico('right')}</button>` : `<span class="small muted">Конец книги</span>`}</nav>`;
-        ch = i;
-      }
-      requestAnimationFrame(() => {
-        const a = anchor && main.querySelector('#' + CSS.escape('lbx-' + anchor));
-        if (a) a.scrollIntoView({ block: 'start' }); else main.scrollTop = f * (main.scrollHeight - main.clientHeight);
-        readerMoved();
-      });
+    // глава — разметка один раз; в каждой странице своя копия, поэтому id → data-lbx (id на странице не повторяются)
+    const frags = new Map();
+    async function frag(s) {
+      if (frags.has(s)) return frags.get(s);
+      const t = document.createElement('template'); t.innerHTML = await book.chapters[s].html();
+      for (const e of t.content.querySelectorAll('[id]')) { if (e.id.startsWith('lbx-')) e.dataset.lbx = e.id.slice(4); e.removeAttribute('id'); }
+      for (const e of t.content.querySelectorAll('img[loading]')) e.removeAttribute('loading');   // в соседней колонке «ленивая» картинка не грузилась бы
+      frags.set(s, t.content); if (frags.size > 10) frags.delete(frags.keys().next().value);
+      return t.content;
     }
-    const short = s => (s.length > 32 ? s.slice(0, 30) + '…' : s);
-    const frac = () => ch < 0 ? 0 : Math.min(1, (before[ch] + chFrac() * book.chapters[ch].len) / total);
-    const firstVisible = () => { const top = main.getBoundingClientRect().top; for (const p of main.querySelectorAll('.lb-text p, .lb-text h1, .lb-text h2, .lb-text h3, .lb-text li')) { const r = p.getBoundingClientRect(); if (r.bottom > top + 10 && p.textContent.trim()) return p.textContent.trim(); } return ''; };
-    const st = it.state || {};
-    T = {
-      toc: book.toc,
-      frac,
-      to: f => { f = Math.max(0, Math.min(1, f)) * total; let i = 0; while (i < book.chapters.length - 1 && before[i + 1] <= f) i++; show(i, (f - before[i]) / (book.chapters[i].len || 1)); },
-      step: d => {
-        const max = main.scrollHeight - main.clientHeight;
-        if (d > 0 && main.scrollTop >= max - 4) { if (ch < book.chapters.length - 1) show(ch + 1, 0); return; }
-        if (d < 0 && main.scrollTop <= 4) { if (ch > 0) show(ch - 1, 1); return; }
-        main.scrollBy({ top: d * (main.clientHeight - 60), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const images = root => Promise.all([...root.querySelectorAll('img')].map(i => i.complete ? 0 : new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); setTimeout(r, 2500); })));
+    const src = {
+      kind: 'text', count: N, furniture: true,
+      async load(l, s) {
+        const f = (await frag(s)).cloneNode(true), flow = document.createElement('div');
+        flow.className = 'lb-text pv-flow'; if (book.lang) flow.lang = book.lang;
+        flow.style.cssText = `--pv-w:${l.w}px;--pv-h:${l.h}px;--pv-gap:${l.gap}px`;
+        flow.append(f); l.box.replaceChildren(flow); l.flow = flow;
+        await images(flow);
+        return Math.max(1, Math.round((flow.scrollWidth + l.gap) / (l.w + l.gap)));
       },
-      where: () => ch < 0 ? '' : `${book.chapters[ch].title}${book.chapters.length > 1 ? ` · глава ${ch + 1} из ${book.chapters.length}` : ''}`,
-      save: () => { if (ch < 0) return; const f = frac(); setState(it, { ch, f: Math.round(chFrac() * 10000) / 10000, chs: book.chapters.length, pct: f, done: f > 0.995 || (!!it.state?.done && f > 0.98) }, 5000); },
-      mark: () => ({ ch, f: chFrac(), label: (firstVisible() || book.chapters[ch].title).slice(0, 90), where: `${book.chapters[ch].title} · ${Math.floor(frac() * 100)}%` }),
-      goMark: m => show(m.ch || 0, m.f || 0),
-      goToc: x => show(x.ch, 0, x.anchor || null),
-      go: (i, anchor) => show(i, 0, anchor),
-      chapter: i => show(i, 0),
-      destroy: () => book.destroy?.(),
+      show(l, p) { if (l.flow) l.flow.style.transform = `translate3d(${-p * (l.w + l.gap)}px,0,0)`; },
+      head: (s, side) => (side === 'left' ? it.title : book.chapters[s].title),
+      anchor(l, a) {
+        const e = l.flow?.querySelector(`[data-lbx="${CSS.escape(a)}"]`); if (!e) return 0;
+        const x = e.getBoundingClientRect().left - l.flow.getBoundingClientRect().left;
+        return Math.max(0, Math.min(l.n - 1, Math.floor((x + 2) / (l.w + l.gap))));
+      },
     };
-    Object.defineProperty(T, 'toc', { get: () => book.toc.map(x => ({ ...x, cur: x.ch === ch })) });
-    main.addEventListener('scroll', readerMoved, { passive: true });
-    await show(st.ch && st.ch < book.chapters.length ? st.ch : 0, st.ch !== undefined ? st.f || 0 : 0);
-    main.focus({ preventScroll: true });
+    const bk = R.book = StepPages.Book({ stage: $('#lbRMain'), src, reduced: reduced(), on: pagesOn(it) });
+    const pos = () => bk.pos || { s: 0, p: 0 }, nIn = s => bk.counts.get(s) || 1;
+    const atEnd = () => pos().s === N - 1 && pos().p + bk.step >= nIn(pos().s);
+    const frac = () => (!bk.pos ? 0 : atEnd() ? 1 : Math.min(1, (before[pos().s] + pos().p / nIn(pos().s) * book.chapters[pos().s].len) / total));
+    // первая строка страницы — подпись закладки
+    const firstLine = () => {
+      const l = bk.visible()[0]; if (!l?.flow) return '';
+      const r = l.box.getBoundingClientRect();
+      for (const e of l.flow.querySelectorAll('p, h1, h2, h3, li')) { for (const q of e.getClientRects()) if (q.right > r.left + 2 && q.left < r.right - 2 && q.bottom > r.top && q.top < r.bottom && e.textContent.trim()) return e.textContent.trim(); }
+      return '';
+    };
+    T = {
+      relayout: () => bk.relayout(),
+      frac,
+      to: f => { f = Math.max(0, Math.min(1, f)) * total; let i = 0; while (i < N - 1 && before[i + 1] <= f) i++; bk.jump({ s: i, f: (f - before[i]) / (book.chapters[i].len || 1) }); },
+      step: d => bk.flip(d > 0),
+      where: () => { if (!bk.pos) return ''; const s = pos().s, k = bk.folio(); return `${book.chapters[s].title}${N > 1 ? ` · глава ${s + 1} из ${N}` : ''}${k && bk.total ? ` · стр. ${k} из ${bk.total}` : ''}`; },
+      save: () => { if (!bk.pos) return; const f = frac(); setState(it, { ch: pos().s, f: Math.round(pos().p / nIn(pos().s) * 10000) / 10000, chs: N, pct: f, done: f >= 0.999 || (!!it.state?.done && f > 0.98) }, 5000); },
+      mark: () => ({ ch: pos().s, f: pos().p / nIn(pos().s), label: (firstLine() || book.chapters[pos().s].title).slice(0, 90), where: `${book.chapters[pos().s].title} · ${Math.floor(frac() * 100)}%` }),
+      goMark: m => bk.jump({ s: m.ch || 0, f: m.f || 0 }),
+      goToc: x => bk.jump({ s: x.ch, anchor: x.anchor || null }),
+      go: (i, anchor) => bk.jump({ s: i, anchor }),
+      chapter: i => bk.jump({ s: i, p: 0 }),
+      destroy: () => { bk.destroy(); book.destroy?.(); },
+    };
+    Object.defineProperty(T, 'toc', { get: () => book.toc.map(x => ({ ...x, cur: x.ch === pos().s })) });
+    const st = it.state || {};
+    await bk.open(st.ch !== undefined && st.ch < N ? { s: st.ch, f: st.f || 0 } : { s: 0, p: 0 });
+    $('#lbRMain')?.focus({ preventScroll: true });
   }
 
   /* белый список: из файла книги на страницу попадают только эти теги и атрибуты */
@@ -1373,13 +1391,20 @@ dialog.lb-full[open]{display:flex;flex-direction:column}
 .lb-text :is(td,th){border:1px solid var(--line);padding:4px 8px}
 .lb-text pre{white-space:pre-wrap;font-size:.85em;font-family:var(--font-mono)}
 .lb-text hr{border:0;border-top:1px solid var(--line);margin:1.5em 20%}
-.lb-ch-nav{max-width:38em;margin:0 auto;padding:10px 22px calc(48px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.lb-ch-nav .btn{max-width:100%}
-.lb-pdf{display:grid;gap:12px;padding:14px;width:100%;min-width:100%;box-sizing:border-box;margin:0 auto;max-width:1100px}
-.lb-pg{position:relative;width:100%;background:#fff;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.15);overflow:hidden}
-.lb-pg canvas{position:absolute;inset:0;width:100%;height:100%}
-.lb-pg-n{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:600 14px var(--font-mono);color:#999}
-@media (max-width:560px){.hide-xs{display:none}.lb-pdf{padding:6px;gap:6px}}
+.pv-flow{position:absolute;left:0;top:0;max-width:none;margin:0;padding:0;width:var(--pv-w);height:var(--pv-h);column-width:var(--pv-w);column-gap:var(--pv-gap);column-fill:auto;
+  color:var(--bk-ink);line-height:1.58;text-align:justify;-webkit-hyphens:auto;hyphens:auto;widows:2;orphans:2;will-change:transform;font-kerning:normal;text-wrap:pretty}
+.pv-flow p{margin:0}
+.pv-flow :is(h1,h2,h3,h4,h5,h6){break-after:avoid;-webkit-hyphens:manual;hyphens:manual}
+.pv-flow>:is(h1,h2,h3):first-child,.pv-flow>:is(section,div):first-child>:is(h1,h2,h3):first-child{margin-top:calc(var(--pv-h) * .1)}
+.pv-flow :is(img,.fb-cover){max-height:calc(var(--pv-h) - 16px);object-fit:contain;break-inside:avoid}
+.pv-flow table{display:table;width:100%;table-layout:fixed;overflow:visible}
+.pv-flow :is(td,th,pre,code){overflow-wrap:anywhere}
+.pv-flow pre{text-align:left}
+.pv-flow :is(.fb-v,.fb-author,.fb-subtitle,h1,h2,h3,h4,h5,h6){text-align:inherit}
+.pv-flow :is(h1,h2,h3,h4,h5,h6,.fb-subtitle){text-align:center}
+.pv-flow .fb-v{text-align:left}.pv-flow .fb-author{text-align:right}
+.pv-cv{display:block;max-width:none}
+@media (max-width:560px){.hide-xs{display:none}}
 /* плеер */
 .lb-player .sheet-head h2{font-size:20px}
 .lb-p{gap:18px}
@@ -1471,6 +1496,6 @@ body.lb-has-mini .page{padding-bottom:96px}
       return [b ? `${b} ${plural(b, 'книга', 'книги', 'книг')}` : '', au ? `${au} ${plural(au, 'аудиокнига', 'аудиокниги', 'аудиокниг')}` : ''].filter(Boolean).join(', ') + (L.quota ? ` · ${sizeText(L.used)} из ${sizeText(L.quota)}` : '');
     },
     playing: () => A.item ? { id: A.item.id, title: A.item.title, track: A.track, playing: playing() } : null,
-    _test: { L, A, progress, unzip, txtBook, fb2Book, epubBook, commonName, id3text },
+    _test: { L, A, progress, unzip, txtBook, fb2Book, epubBook, commonName, id3text, book: () => R?.book || null },
   };
 })();
