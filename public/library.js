@@ -347,8 +347,8 @@
           <span class="small muted">Книга — один файл PDF, EPUB, FB2 или TXT. Аудиокнига — один или несколько аудиофайлов (MP3, M4A, M4B, AAC, OGG, OPUS, WAV, FLAC): главы встанут по порядку имён.</span></label>
         ${files}
         ${x.files.length ? `<div class="grid-2 lb-form">
-          <label class="field">Название<input id="lbTitle" maxlength="200" value="${esc(x.title)}" autocomplete="off"></label>
-          <label class="field">Автор<input id="lbAuthor" maxlength="200" value="${esc(x.author)}" autocomplete="off"></label>
+          <label class="field">Название<input type="text" id="lbTitle" maxlength="200" value="${esc(x.title)}" autocomplete="off"></label>
+          <label class="field">Автор<input type="text" id="lbAuthor" maxlength="200" value="${esc(x.author)}" autocomplete="off"></label>
           <label class="field">Курс<select id="lbCourseNew" class="select">${[['', 'Без курса'], ['python', COURSES.python], ['english', COURSES.english]].map(([v, t]) => `<option value="${v}"${x.course === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label></div>` : ''}
         ${x.err ? `<div class="note warn" role="alert">${esc(x.err)}</div>` : ''}
       </div>
@@ -505,8 +505,8 @@
     const off = it.files.every(f => local.has(f.id)), job = offJobs.get(it.id);
     d.innerHTML = `<div class="sheet-head"><div class="t"><span class="eyebrow">${it.kind === 'audio' ? SVG.phones + ' Аудиокнига' : ico('book') + ' Книга'} · ${esc(fmtOf(it))} · ${sizeText(it.size)}</span><h2 id="lbEditT">${esc(it.title)}</h2></div><button class="icon-btn" type="button" data-close="lbEdit" aria-label="Закрыть">${ico('x')}</button></div>
       <div class="sheet-body">
-        <div class="grid-2 lb-form"><label class="field">Название<input id="lbETitle" maxlength="200" value="${esc(it.title)}" autocomplete="off"></label>
-          <label class="field">Автор<input id="lbEAuthor" maxlength="200" value="${esc(it.author)}" autocomplete="off"></label>
+        <div class="grid-2 lb-form"><label class="field">Название<input type="text" id="lbETitle" maxlength="200" value="${esc(it.title)}" autocomplete="off"></label>
+          <label class="field">Автор<input type="text" id="lbEAuthor" maxlength="200" value="${esc(it.author)}" autocomplete="off"></label>
           <label class="field">Курс<select id="lbECourse" class="select">${[['', 'Без курса'], ['python', COURSES.python], ['english', COURSES.english]].map(([v, t]) => `<option value="${v}"${(it.course || '') === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label></div>
         ${it.complete ? `<div class="block"><h3>${ico('download')} Файлы</h3>
           ${it.kind === 'audio' ? `<p class="small muted">${job ? `Скачиваю для прослушивания без интернета: ${Math.floor(job.p * 100)}%` : off ? 'Аудиокнигу можно слушать без интернета.' : 'Скачай аудиокнигу, чтобы слушать её без интернета — в дороге и в самолёте.'}</p>
@@ -1458,7 +1458,7 @@ dialog.lb-full[open]{display:flex;flex-direction:column}
 .lb-mini.no-fab{right:calc(12px + env(safe-area-inset-right,0px))}
 .lb-mini[hidden]{display:none}
 .lb-mini-main{flex:1;min-width:0;display:flex;gap:10px;align-items:center;border:0;background:transparent;padding:0;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
-.lb-mini .lb-cover{width:44px;height:44px;padding:5px;border-radius:10px;flex:none;box-shadow:none}
+.lb-mini .lb-cover,.lb-mini .lb-cover.audio{width:44px;height:44px;padding:5px;border-radius:10px;flex:none;box-shadow:none}
 .lb-mini .lb-cover-t,.lb-mini .lb-fmt{display:none}
 .lb-mini .lb-cover-ico{display:grid;place-items:center;height:100%}
 .lb-mini .lb-cover-ico .i{width:18px;height:18px}
