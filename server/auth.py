@@ -313,7 +313,7 @@ def make_auth(db: Callable) -> tuple[APIRouter, Callable]:
 
     @router.get("/api/auth/me")
     def me(user: dict = Depends(require_user)):
-        # дата регистрации — для карточки аккаунта («В StepL с …»)
+        # дата регистрации — для карточки аккаунта («В Apollo с …»)
         with db() as conn:
             row = conn.execute("select created_at from users where id = %s", (user["id"],)).fetchone()
         return {"login": user["login"], "created_at": row[0].isoformat() if row and row[0] else None}

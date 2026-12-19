@@ -9,7 +9,7 @@ from common import FakeAPI, FORBIDDEN, check, page, res, sync_playwright
 
 URL = 'http://127.0.0.1:8765/'
 SHOTS = Path(__file__).resolve().parent / 'shots'; SHOTS.mkdir(exist_ok=True)
-TMP = Path(tempfile.mkdtemp(prefix='stepl-lib-'))
+TMP = Path(tempfile.mkdtemp(prefix='apollo-lib-'))
 
 
 # ---- файлы для проверки ----
@@ -88,22 +88,22 @@ def add(pg, files, wait_title=None, course=None):
 
 
 # ---- читалка листает страницы (public/pages.js): что лежит на открытых страницах ----
-ON_PAGE = """sel=>{const b=StepLibrary._test.book();if(!b)return null;for(const l of b.visible()){const q=l.box.getBoundingClientRect();
+ON_PAGE = """sel=>{const b=ApolloLibrary._test.book();if(!b)return null;for(const l of b.visible()){const q=l.box.getBoundingClientRect();
   for(const e of l.box.querySelectorAll(sel)){const r=e.getClientRects()[0];if(r&&r.width&&r.left>=q.left-1&&r.right<=q.right+1&&r.top>=q.top-1&&r.bottom<=q.bottom+1)return [r.left+r.width/2,r.top+r.height/2]}}return null}"""
-SEEN = """()=>{const b=StepLibrary._test.book();let t='';if(b)for(const l of b.visible()){const q=l.box.getBoundingClientRect();
+SEEN = """()=>{const b=ApolloLibrary._test.book();let t='';if(b)for(const l of b.visible()){const q=l.box.getBoundingClientRect();
   for(const e of l.box.querySelectorAll('h1,h2,h3,p,li')){const r=e.getBoundingClientRect();if(r.width&&r.right>q.left+1&&r.left<q.right-1&&r.bottom>q.top+1&&r.top<q.bottom-1)t+=e.textContent+'\\n'}}return t}"""
-SETTLED = "()=>{const b=StepLibrary._test.book();return !!(b&&b.pos&&!b.turn&&!b.planning)}"
+SETTLED = "()=>{const b=ApolloLibrary._test.book();return !!(b&&b.pos&&!b.turn&&!b.planning)}"
 
 
 def at(pg):
     """[глава, страница], когда лист лёг"""
     pg.wait_for_function(SETTLED, timeout=10000)
-    return pg.evaluate("(b=>[b.pos.s,b.pos.p])(StepLibrary._test.book())")
+    return pg.evaluate("(b=>[b.pos.s,b.pos.p])(ApolloLibrary._test.book())")
 
 
 def lands(pg, want, timeout=6000):
     """True, когда книга легла на [глава, страница]"""
-    return waits(pg, "()=>{const b=StepLibrary._test.book();return !!(b&&b.pos&&!b.turn&&!b.planning&&b.pos.s===%d&&b.pos.p===%d)}" % tuple(want), timeout)
+    return waits(pg, "()=>{const b=ApolloLibrary._test.book();return !!(b&&b.pos&&!b.turn&&!b.planning&&b.pos.s===%d&&b.pos.p===%d)}" % tuple(want), timeout)
 
 
 def seek(pg, sel, n=20):
@@ -165,17 +165,17 @@ with sync_playwright() as p:
         check(f"{E}: картинка из EPUB показана (blob:)", pg.evaluate("document.querySelector('.lb-text img')?.src.startsWith('blob:')"))
         check(f"{E}: внешняя ссылка — в новой вкладке", pg.evaluate("(a=>a&&a.target==='_blank'&&a.rel.includes('noopener'))(document.querySelector('.lb-text a[href^=\"https\"]'))"))
         check(f"{E}: где мы — глава 1 из 2", waits(pg, "()=>document.querySelector('#lbRWhere').innerText.includes('глава 1 из 2')"), pg.inner_text('#lbRWhere'))
-        sp = pg.evaluate("(b=>[b.spread,b.visible().length,document.querySelectorAll('.pv.on').length])(StepLibrary._test.book())")
+        sp = pg.evaluate("(b=>[b.spread,b.visible().length,document.querySelectorAll('.pv.on').length])(ApolloLibrary._test.book())")
         check(f"{E}: на широком экране — разворот из двух страниц", sp == [True, 2, 2], sp)
         check(f"{E}: страница — без прокрутки, текст разложен колонками", pg.evaluate("(m=>m.scrollHeight<=m.clientHeight+1)(document.querySelector('#lbRMain'))")
               and pg.evaluate("getComputedStyle(document.querySelector('.pv.on .lb-text')).columnWidth") != 'auto')
-        waits(pg, "()=>StepLibrary._test.book().total>0", 8000)
+        waits(pg, "()=>ApolloLibrary._test.book().total>0", 8000)
         folios = pg.evaluate("[...document.querySelectorAll('.pv.on .pv-num')].map(e=>e.textContent).sort()")
         check(f"{E}: номера страниц внизу — 1 и 2, в шапке «стр. 1 из N»", folios == ['1', '2'] and waits(pg, "()=>/стр\\. 1 из \\d+/.test(document.querySelector('#lbRWhere').innerText)"), (folios, pg.inner_text('#lbRWhere')))
         heads = pg.evaluate("[...document.querySelectorAll('.pv.on')].map(e=>[e.classList.contains('right'),e.querySelector('.pv-head').textContent])")
         check(f"{E}: колонтитул — над второй страницей, над первой страницей главы пусто", sorted(heads) == [[False, ''], [True, 'Первая глава']], heads)
         pg.keyboard.press('ArrowRight')
-        check(f"{E}: → — лист загибается", waits(pg, "()=>!!StepLibrary._test.book().turn&&getComputedStyle(document.querySelector('.bk-flapw')).visibility==='visible'&&[...document.querySelectorAll('.pv')].some(e=>e.style.clipPath)"))
+        check(f"{E}: → — лист загибается", waits(pg, "()=>!!ApolloLibrary._test.book().turn&&getComputedStyle(document.querySelector('.bk-flapw')).visibility==='visible'&&[...document.querySelectorAll('.pv')].some(e=>e.style.clipPath)"))
         check(f"{E}: → — следующий разворот (страницы 3–4)", lands(pg, (0, 2)) and pg.evaluate("[...document.querySelectorAll('.pv.on .pv-num')].map(e=>e.textContent).sort().join()") == '3,4')
         check(f"{E}: после хода слои загиба спрятаны", pg.evaluate("[...document.querySelectorAll('.bk-shade,.bk-flapw,.bk-gloss')].every(e=>getComputedStyle(e).visibility==='hidden')"))
         pg.keyboard.press('ArrowLeft')
@@ -183,7 +183,7 @@ with sync_playwright() as p:
         bk = pg.locator('#lbRMain .bk').bounding_box()
         pg.mouse.move(bk['x'] + bk['width'] - 6, bk['y'] + bk['height'] - 50); pg.mouse.down()
         for k in range(1, 9): pg.mouse.move(bk['x'] + bk['width'] - 6 - k * bk['width'] * 0.08, bk['y'] + bk['height'] - 50 - k * 4); pg.wait_for_timeout(16)
-        mid = waits(pg, "()=>{const t=StepLibrary._test.book().turn;return !!t&&t.ok===undefined}", 3000)
+        mid = waits(pg, "()=>{const t=ApolloLibrary._test.book().turn;return !!t&&t.ok===undefined}", 3000)
         pg.mouse.up()
         check(f"{E}: лист тянется мышью за край и переворачивается", mid and lands(pg, (0, 2)))
         pg.mouse.move(bk['x'] + bk['width'] - 6, bk['y'] + bk['height'] - 50); pg.mouse.down()
@@ -203,18 +203,18 @@ with sync_playwright() as p:
         xy = seek(pg, 'a[data-lib="go"]')
         check(f"{E}: ссылка на конец книги — на открытой странице", bool(xy), xy)
         pg.mouse.click(*xy)
-        check(f"{E}: внутренняя ссылка ведёт в другую главу на страницу с нужным местом", waits(pg, "()=>StepLibrary._test.book().pos.s===1") and (at(pg) or True) and bool(pg.evaluate(ON_PAGE, '[data-lbx="end"]')), pg.inner_text('#lbRWhere'))
+        check(f"{E}: внутренняя ссылка ведёт в другую главу на страницу с нужным местом", waits(pg, "()=>ApolloLibrary._test.book().pos.s===1") and (at(pg) or True) and bool(pg.evaluate(ON_PAGE, '[data-lbx="end"]')), pg.inner_text('#lbRWhere'))
         pg.click('[data-lib="panel"][data-p="toc"]'); pg.wait_for_selector('#lbRPanel:not([hidden]) .lb-toc')
         check(f"{E}: оглавление из nav, текущая глава отмечена", pg.locator('.lb-toc button').all_inner_texts() == ['Первая глава', 'Вторая глава'] and pg.locator('.lb-toc button[aria-current]').inner_text() == 'Вторая глава')
         pg.click('.lb-toc button >> nth=0')
         check(f"{E}: оглавление открывает первую страницу главы", lands(pg, (0, 0)))
         pg.click('[data-lib="step"][data-s="1"]'); at(pg); pg.click('[data-lib="step"][data-s="1"]'); at(pg); pg.click('[data-lib="step"][data-s="1"]')
-        check(f"{E}: кнопка «Дальше» листает — страницы 7–8", lands(pg, (0, 6)), pg.evaluate("StepLibrary._test.book().pos"))
+        check(f"{E}: кнопка «Дальше» листает — страницы 7–8", lands(pg, (0, 6)), pg.evaluate("ApolloLibrary._test.book().pos"))
         pg.click('[data-lib="mark"]'); pg.wait_for_timeout(200)
         pg.click('[data-lib="panel"][data-p="font"]'); pg.click('[data-lib="fs"][data-d="1"]'); pg.click('[data-lib="fs"][data-d="1"]'); pg.click('[data-lib="ff"][data-v="sans"]')
         check(f"{E}: шрифт крупнее и без засечек", pg.evaluate("getComputedStyle(document.querySelector('.pv.on .lb-text')).fontSize") == '21px' and pg.evaluate("document.querySelector('#lbReader').classList.contains('lb-sans')"))
         pg.wait_for_timeout(600); here = at(pg)
-        check(f"{E}: крупный шрифт — страницы сверстались заново, место то же (глава 1, не начало)", here[0] == 0 and here[1] >= 2 and pg.evaluate("StepLibrary._test.book().counts.get(0)") > 0, here)
+        check(f"{E}: крупный шрифт — страницы сверстались заново, место то же (глава 1, не начало)", here[0] == 0 and here[1] >= 2 and pg.evaluate("ApolloLibrary._test.book().counts.get(0)") > 0, here)
         pg.keyboard.press('Escape'); pg.wait_for_selector('#lbReader', state='hidden')
         pg.wait_for_function("()=>!document.querySelector('#lbReader[open]')&&location.hash==='#books'")
         pg.wait_for_function(f"()=>true", timeout=1000); pg.wait_for_timeout(2500)
@@ -266,13 +266,13 @@ with sync_playwright() as p:
         pg.screenshot(path=str(SHOTS / 'library_pdf.png'))
         pg.click('[data-lib="step"][data-s="1"]')
         check(f"{E}: PDF — «Дальше»: страница 3, справа пусто, «Страница 3 из 3»", lands(pg, (0, 2)) and waits(pg, "()=>document.querySelector('#lbRWhere').innerText==='Страница 3 из 3'")
-              and pg.evaluate("(b=>b.roles.R.blank&&b.roles.L.cv.dataset.p==='3')(StepLibrary._test.book())"), pg.inner_text('#lbRWhere'))
+              and pg.evaluate("(b=>b.roles.R.blank&&b.roles.L.cv.dataset.p==='3')(ApolloLibrary._test.book())"), pg.inner_text('#lbRWhere'))
         pg.click('[data-lib="step"][data-s="1"]')
         check(f"{E}: PDF — дальше некуда: так и говорит", waits(pg, "()=>document.body.innerText.includes('Это последняя страница.')") and at(pg) == [0, 2])
         pg.click('[data-lib="zoom"][data-z="1"]')
-        check(f"{E}: PDF — крупнее: страницу можно двигать, листание мышью выключено", waits(pg, "()=>{const b=StepLibrary._test.book();return b.pan&&!b.turn&&b.visible().some(l=>l.box.scrollWidth>l.box.clientWidth+20)}"))
+        check(f"{E}: PDF — крупнее: страницу можно двигать, листание мышью выключено", waits(pg, "()=>{const b=ApolloLibrary._test.book();return b.pan&&!b.turn&&b.visible().some(l=>l.box.scrollWidth>l.box.clientWidth+20)}"))
         pg.click('[data-lib="zoom"][data-z="-1"]')
-        check(f"{E}: PDF — обратно к целой странице", waits(pg, "()=>{const b=StepLibrary._test.book();return !b.pan&&b.visible().every(l=>l.box.scrollWidth<=l.box.clientWidth+1)}"))
+        check(f"{E}: PDF — обратно к целой странице", waits(pg, "()=>{const b=ApolloLibrary._test.book();return !b.pan&&b.visible().every(l=>l.box.scrollWidth<=l.box.clientWidth+1)}"))
         pg.click('[data-lib="close"]'); pg.wait_for_timeout(1500)
         check(f"{E}: PDF — место: страница 3 из 3", api.lib.items[it4['id']]['state'].get('page') == 3 and api.lib.items[it4['id']]['state'].get('pages') == 3, api.lib.items[it4['id']]['state'])
 
@@ -283,13 +283,13 @@ with sync_playwright() as p:
         check(f"{E}: аудиокнига — главы по порядку имён и с длительностью", [f['name'] for f in fs] == ['Сказка 01.wav', 'Сказка 02.wav'] and all(abs(f['seconds'] - 3) < 0.3 for f in fs), [(f['name'], f['seconds']) for f in fs])
         check(f"{E}: на карточке — «Аудиокнига · 2 главы»", 'Аудиокнига · 2 главы' in pg.inner_text(f'#lb-it-{it5["id"]}'))
         pg.click(f'[data-lib="open"][data-id="{it5["id"]}"]'); pg.wait_for_selector('#lbPlayer[open]')
-        pg.wait_for_function("()=>StepLibrary.playing()?.playing&&StepLibrary._test.A.el.currentTime>0.3", timeout=15000)
-        check(f"{E}: плеер играет первую главу (Range-ответ подменного API)", pg.evaluate("StepLibrary.playing().track") == 0)
+        pg.wait_for_function("()=>ApolloLibrary.playing()?.playing&&ApolloLibrary._test.A.el.currentTime>0.3", timeout=15000)
+        check(f"{E}: плеер играет первую главу (Range-ответ подменного API)", pg.evaluate("ApolloLibrary.playing().track") == 0)
         pg.click('#lbRateBtn')
-        check(f"{E}: скорость 1,25×", pg.inner_text('#lbRateBtn') == '1,25×' and pg.evaluate("StepLibrary._test.A.el.playbackRate") == 1.25)
+        check(f"{E}: скорость 1,25×", pg.inner_text('#lbRateBtn') == '1,25×' and pg.evaluate("ApolloLibrary._test.A.el.playbackRate") == 1.25)
         pg.click('[data-lib="jump"][data-s="30"] >> nth=0')
-        pg.wait_for_function("()=>StepLibrary.playing()?.track===1", timeout=10000)
-        check(f"{E}: +30 с в конце главы — следующая глава, скорость сохранилась", pg.evaluate("StepLibrary._test.A.el.playbackRate") == 1.25)
+        pg.wait_for_function("()=>ApolloLibrary.playing()?.track===1", timeout=10000)
+        check(f"{E}: +30 с в конце главы — следующая глава, скорость сохранилась", pg.evaluate("ApolloLibrary._test.A.el.playbackRate") == 1.25)
         pg.click('[data-lib="amark"]')
         pg.click('[data-lib="pclose"]'); pg.wait_for_selector('#lbPlayer', state='hidden')
         check(f"{E}: свёрнутый плеер — мини-плеер внизу", pg.is_visible('#lbMini'))
@@ -297,7 +297,7 @@ with sync_playwright() as p:
         check(f"{E}: мини-плеер остаётся на странице курса", pg.is_visible('#lbMini') and 'Сказка' in pg.inner_text('#lbMini'))
         mini, fab = pg.locator('#lbMini').bounding_box(), pg.locator('.focus-fab').bounding_box()
         check(f"{E}: мини-плеер не под кружком фокус-блока", not fab or mini['x'] + mini['width'] <= fab['x'] + 4 or mini['y'] + mini['height'] <= fab['y'], (mini, fab))
-        pg.click('#lbMini [data-lib="toggle"]'); pg.wait_for_function("()=>!StepLibrary.playing().playing"); pg.wait_for_timeout(1500)
+        pg.click('#lbMini [data-lib="toggle"]'); pg.wait_for_function("()=>!ApolloLibrary.playing().playing"); pg.wait_for_timeout(1500)
         st5 = api.lib.items[it5['id']]['state']
         check(f"{E}: пауза — место (глава 2, секунда), скорость и закладка в записях", st5.get('track') == 1 and st5.get('rate') == 1.25 and len(st5.get('marks', [])) == 1, json.dumps(st5, ensure_ascii=False)[:300])
         pg.click('#lbMini [data-lib="stop"]'); pg.wait_for_selector('#lbMini', state='hidden')
@@ -310,13 +310,13 @@ with sync_playwright() as p:
         check(f"{E}: файл 5 МБ — три части, байты совпадают", f6['chunks'] == 3 and f6['complete'] and api.lib.data(f6['id']) == big.read_bytes())
 
         # 7) место кончилось: окно говорит, книга не добавляется
-        api.lib.quota = api.lib.used('reader') + 1000; pg.evaluate("StepLibrary._test.L.quota=%d" % api.lib.quota)
+        api.lib.quota = api.lib.used('reader') + 1000; pg.evaluate("ApolloLibrary._test.L.quota=%d" % api.lib.quota)
         pg.click('#lbPage [data-lib="add"]'); pg.set_input_files('#lbFiles', [str(TMP / 'slides.pdf'), ])
         pg.wait_for_selector('#lbAdd .note.warn')
         check(f"{E}: не хватает места — понятное сообщение, кнопка выключена", 'Не хватает места' in pg.inner_text('#lbAdd .note') and pg.is_disabled('#lbAdd [data-lib="create"]'))
         pg.set_input_files('#lbFiles', [str(TMP / 'book.epub'), str(TMP / 'slides.pdf')])
         check(f"{E}: две книги сразу — нельзя", 'Книга — один файл' in pg.inner_text('#lbAdd .note'))
-        pg.click('#lbAdd [data-close="lbAdd"]'); api.lib.quota = 50 * 1024 * 1024; pg.evaluate("StepLibrary._test.L.quota=%d" % api.lib.quota)
+        pg.click('#lbAdd [data-close="lbAdd"]'); api.lib.quota = 50 * 1024 * 1024; pg.evaluate("ApolloLibrary._test.L.quota=%d" % api.lib.quota)
 
         # 8) фильтры, поиск, правка, удаление
         pg.click('[data-lib="kind"][data-k="audio"]')
@@ -340,7 +340,7 @@ with sync_playwright() as p:
         check(f"{E}: у кнопок и полей есть названия", unnamed == 0, unnamed)
         pg.screenshot(path=str(SHOTS / 'library_desk.png'), full_page=True)
         order = pg.evaluate("[...document.querySelectorAll('#lbGrid .lb-item')].map(e=>e.id)")
-        want = pg.evaluate("[...StepLibrary._test.L.items].map(x=>[x.state?.at||Date.parse(x.created_at)||0,'lb-it-'+x.id]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])")
+        want = pg.evaluate("[...ApolloLibrary._test.L.items].map(x=>[x.state?.at||Date.parse(x.created_at)||0,'lb-it-'+x.id]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])")
         check(f"{E}: сверху библиотеки — то, что открывали или добавили последним", len(order) >= 2 and order == want, (order, want))
         pg.evaluate("location.hash='#courses'"); pg.wait_for_selector('.course-card')
         check(f"{E}: на «Моих курсах» по-прежнему нет книг", pg.locator('#view [data-lib], #view .lb-item').count() == 0)
@@ -362,7 +362,7 @@ with sync_playwright() as p:
         check(f"{E} телефон: библиотека без вылезания за экран", not over)
         pg.screenshot(path=str(SHOTS / 'library_phone.png'), full_page=True)
         pg.click(f'[data-lib="open"][data-id="{it5["id"]}"]'); pg.wait_for_selector('#lbPlayer[open]')
-        pg.wait_for_function("()=>StepLibrary.playing()?.track===1", timeout=10000)
+        pg.wait_for_function("()=>ApolloLibrary.playing()?.track===1", timeout=10000)
         check(f"{E} телефон: аудиокнига продолжается со второй главы", True)
         pg.wait_for_timeout(500); pg.screenshot(path=str(SHOTS / 'library_phone_player.png'))
         pg.click('[data-lib="pclose"]'); pg.wait_for_selector('#lbMini', state='visible')
@@ -375,7 +375,7 @@ with sync_playwright() as p:
         pg.screenshot(path=str(SHOTS / 'library_phone_courses.png'))
         pg.click('#dock [data-view="books"]'); pg.wait_for_selector('#lbGrid .lb-item')
         pg.click(f'[data-lib="open"][data-id="{it["id"]}"]'); pg.wait_for_selector('#lbReader[open] .pv.on .lb-text')
-        ph = at(pg); one = pg.evaluate("(b=>[b.spread,b.visible().length])(StepLibrary._test.book())")
+        ph = at(pg); one = pg.evaluate("(b=>[b.spread,b.visible().length])(ApolloLibrary._test.book())")
         check(f"{E} телефон: одна страница на экран, книга открылась там же (глава 1, не начало)", one == [False, 1] and ph[0] == 0 and ph[1] > 0, (one, ph))
         box = pg.locator('#lbRMain .bk').bounding_box()
         pg.touchscreen.tap(box['x'] + box['width'] * 0.9, box['y'] + box['height'] * 0.5)
@@ -389,7 +389,7 @@ with sync_playwright() as p:
         x0, y0 = box['x'] + box['width'] * 0.8, box['y'] + box['height'] * 0.6
         touch('touchStart', [(x0, y0)])
         for k in range(1, 9): touch('touchMove', [(x0 - k * 30, y0 - k * 3)]); pg.wait_for_timeout(16)
-        swiping = pg.evaluate("(b=>!!b.turn)(StepLibrary._test.book())")
+        swiping = pg.evaluate("(b=>!!b.turn)(ApolloLibrary._test.book())")
         touch('touchEnd', [])
         check(f"{E} телефон: свайп тянет лист и переворачивает страницу", swiping and lands(pg, (0, ph[1] + 1)))
         check(f"{E} телефон: страница не вылезает за экран", pg.evaluate("document.documentElement.scrollWidth<=innerWidth+1&&document.querySelector('#lbRMain').scrollWidth<=document.querySelector('#lbRMain').clientWidth+1"))

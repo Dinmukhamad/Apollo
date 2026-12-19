@@ -1,9 +1,9 @@
-/* StepL: offline support.
+/* Apollo: offline support.
    The page is network-first (a new deploy shows up on the next open), with the cached copy as the
    offline fallback; icons and the manifest are cache-first; Google Fonts are stale-while-revalidate.
    Course materials come from the API after login (/api/content/…): network-first, the last copy is kept
    for offline in CONTENT and removed by the page on logout. */
-const VERSION = 'pbq-shell-v36-pages';
+const VERSION = 'pbq-shell-v37-apollo-dawn';
 const CONTENT = 'pbq-content-v1';
 const FONTS = 'pbq-fonts-v1';
 const PYODIDE = 'pbq-pyodide-0.26.4';
@@ -12,13 +12,13 @@ const SHELL = [
   './',
   'manifest.webmanifest',
   'favicon.ico',
-  'icons/stepl.ico',
-  'icons/stepl.svg',
-  'icons/stepl-32.png',
-  'icons/stepl-180.png',
-  'icons/stepl-192.png',
-  'icons/stepl-512.png',
-  'icons/stepl-maskable-512.png',
+  'icons/apollo-dawn.ico',
+  'icons/apollo-dawn.svg',
+  'icons/apollo-dawn-32.png',
+  'icons/apollo-dawn-180.png',
+  'icons/apollo-dawn-192.png',
+  'icons/apollo-dawn-512.png',
+  'icons/apollo-dawn-maskable-512.png',
   'icons/terminal-192.png',
   'english.html',
   'english.js',

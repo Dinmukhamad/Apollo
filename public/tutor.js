@@ -1,4 +1,4 @@
-/* StepL · ИИ-наставник: чат в окне кружка (public/focus.js) на обеих страницах — Python-курс и английский.
+/* Apollo · ИИ-наставник: чат в окне кружка (public/focus.js) на обеих страницах — Python-курс и английский.
 
    Переписка одна на аккаунт и лежит в базе (server/tutor.py: GET, POST, DELETE /api/tutor). С каждым вопросом уходит,
    где ученик сейчас, — это даёт страница через StepFocus.init({context}): context(full) → {course, place, kind, lang,

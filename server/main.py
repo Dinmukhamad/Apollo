@@ -1,4 +1,4 @@
-"""StepL — API: вход, записи каждого аккаунта и закрытые материалы.
+"""Apollo — API: вход, записи каждого аккаунта и закрытые материалы.
 
 У каждого аккаунта свои записи (тот же JSON, что сайт экспортирует в резервную копию) и своя история
 последних сохранений: последние 200 версий и последняя версия каждого дня. Всё, кроме входа и регистрации,
@@ -139,7 +139,7 @@ class GZipExceptMedia(GZipMiddleware):
         await super().__call__(scope, receive, send)
 
 
-app = FastAPI(title="StepL API", lifespan=lifespan)
+app = FastAPI(title="Apollo API", lifespan=lifespan)
 # Cookie не используются (сессия — токен в заголовке Authorization), поэтому любой origin безопасен:
 # без токена закрытые маршруты всё равно отвечают 401.
 app.add_middleware(GZipExceptMedia, minimum_size=1024)
