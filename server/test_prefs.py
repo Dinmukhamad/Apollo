@@ -10,7 +10,8 @@ import server.main as m
 
 
 def test_known_settings_pass_as_they_are():
-    prefs = {"theme": "dark", "sound": False, "map": "list", "install": True, "fab": {"side": "left", "y": 0.42}}
+    prefs = {"theme": "dark", "sound": False, "map": "list", "install": True, "fab": {"side": "left", "y": 0.42},
+             "read": {"fs": 19, "ff": "serif"}}
     assert m.clean_prefs(prefs) == prefs
     assert m.clean_prefs({}) == {}
 
@@ -27,6 +28,8 @@ def test_the_focus_circle_place_is_kept_to_three_digits():
     {"fab": {"side": "left", "y": 1.5}}, {"fab": {"side": "left", "y": -0.1}}, {"fab": {"side": "left", "y": True}},
     {"fab": {"side": "left", "y": "0.5"}}, {"fab": {"side": "left", "y": float("nan")}},
     {"fab": {"side": "left", "y": 0.5, "x": 1}},
+    {"read": {"fs": 13, "ff": "serif"}}, {"read": {"fs": 31, "ff": "sans"}}, {"read": {"fs": 18.5, "ff": "sans"}},
+    {"read": {"fs": 18, "ff": "mono"}}, {"read": {"fs": 18}}, {"read": {"fs": True, "ff": "sans"}}, {"read": "big"},
 ])
 def test_unknown_settings_and_values_are_refused(bad):
     with pytest.raises(HTTPException) as e:

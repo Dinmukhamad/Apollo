@@ -33,7 +33,7 @@ with sync_playwright() as p:
         # 4) no word about devices or syncing anywhere
         bad = []
         for js, sel in (("go('today')", '.quest'), ("go('map')", '#rtTree'), ("go('log')", '#view'), ("go('projects')", '.pl-stage'), ("go('rules')", '#view'),
-                        ("go('library')", '#view'), ("location.hash='#courses'", '.course-card'), ("location.hash='#w4d1'", '#view'),
+                        ("go('library')", '#view'), ("location.hash='#courses'", '.course-card'), ("location.hash='#books'", '#lbPage'), ("location.hash='#w4d1'", '#view'),
                         ("go('today');openAccount();document.querySelector('#pwDetails').open=true", '#accountDialog[open]'),
                         ("closeDlg('accountDialog');installApp()", '#confirmDialog[open]')):
             pg.evaluate(js); pg.wait_for_selector(sel, timeout=20000); pg.wait_for_timeout(500)

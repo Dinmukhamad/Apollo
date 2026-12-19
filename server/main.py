@@ -11,17 +11,19 @@
 не добавляет новую версию в историю, а обновляет последнюю. Прежние версии сайта
 не знают про notes и присылают записи без этого раздела — тогда notes в базе остаются как были.
 
-Настройки аккаунта — тема, звуки, вид карты, скрытый баннер установки, место кружка фокус-блока — общие для всех курсов и тоже лежат
+Настройки аккаунта — тема, звуки, вид карты, скрытый баннер установки, место кружка фокус-блока, шрифт читалки библиотеки — общие для всех курсов и тоже лежат
 в базе (таблица user_prefs, GET/PUT /api/prefs); на устройстве остаётся только их копия.
 
 Фокус-блоки — тоже аккаунта, один блок на оба курса: таблица user_focus, GET/PUT /api/focus (см. server/focus.py).
 Чат ИИ-наставника (кружок в углу) — одна переписка аккаунта на оба курса: таблица tutor_messages, GET/POST/DELETE /api/tutor
 (см. server/tutor.py).
+Библиотека — свои книги и аудиокниги аккаунта, одна на все курсы: таблицы library_*, /api/library (см. server/library.py).
 
 Переменные окружения:
     DATABASE_URL  строка подключения к PostgreSQL.
     INVITE_CODE   код приглашения для регистрации; без него регистрация закрыта.
     ИИ-проверка заданий (POST /api/ai/check): ANTHROPIC_API_KEY, AI_CHECK_KEY, AI_DAILY_LIMIT — см. server/ai_check.py.
+    LIBRARY_QUOTA_MB  место под библиотеку одного аккаунта (по умолчанию 300 МБ) — см. server/library.py.
 """
 import math
 import os
@@ -42,6 +44,7 @@ from server.ai_check import make_router
 from server.auth import SCHEMA as AUTH_SCHEMA, make_auth
 from server.english import PgStore, make_english_router
 from server.focus import FOCUS_SCHEMA, make_focus_router
+from server.library import LIBRARY_SCHEMA, make_library_router
 from server.tutor import TUTOR_SCHEMA, make_tutor_router
 
 MAX_BODY_BYTES = 3 * 1024 * 1024
@@ -95,6 +98,7 @@ PREFS_SCHEMA = [
 PREFS_CHOICES = {"theme": ("system", "light", "dark"), "map": ("map", "list")}
 PREFS_FLAGS = ("sound", "install")
 FAB_SIDES = ("left", "right")  # fab — место кружка фокус-блока (public/focus.js): край экрана и доля высоты для его центра
+READ_FONTS = ("serif", "sans")  # read — шрифт читалки библиотеки (public/library.js): размер fs и вид ff
 
 pool: ConnectionPool | None = None
 
@@ -109,7 +113,7 @@ async def lifespan(app: FastAPI):
         # Проверка идёт только при запросе к API, сама по себе базу не будит.
         pool = ConnectionPool(url, min_size=1, max_size=4, open=True, check=ConnectionPool.check_connection)
         with db() as conn:
-            for statement in SCHEMA + AUTH_SCHEMA + PREFS_SCHEMA + FOCUS_SCHEMA + TUTOR_SCHEMA:
+            for statement in SCHEMA + AUTH_SCHEMA + PREFS_SCHEMA + FOCUS_SCHEMA + TUTOR_SCHEMA + LIBRARY_SCHEMA:
                 conn.execute(statement)
     else:
         print("DATABASE_URL не задан: API отвечает 503, пока базу не подключат.", flush=True)
@@ -125,14 +129,24 @@ def db():
     return pool.connection()
 
 
+class GZipExceptMedia(GZipMiddleware):
+    """Сжатие ответов, кроме файлов библиотеки: аудио и книги уже сжаты, а сжатый ответ ломает Range и Content-Length."""
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] == "http" and scope["path"].startswith("/api/library/media/"):
+            await self.app(scope, receive, send)
+            return
+        await super().__call__(scope, receive, send)
+
+
 app = FastAPI(title="StepL API", lifespan=lifespan)
 # Cookie не используются (сессия — токен в заголовке Authorization), поэтому любой origin безопасен:
 # без токена закрытые маршруты всё равно отвечают 401.
-app.add_middleware(GZipMiddleware, minimum_size=1024)
+app.add_middleware(GZipExceptMedia, minimum_size=1024)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_methods=["GET", "PUT", "POST", "DELETE", "OPTIONS"],  # DELETE — голосовые английского
+    allow_methods=["GET", "HEAD", "PUT", "POST", "DELETE", "OPTIONS"],  # DELETE — голосовые английского и книги
     allow_headers=["Authorization", "Content-Type", "X-AI-Key"],
     max_age=86400,
 )
@@ -156,6 +170,7 @@ app.include_router(make_router(reserve_ai_check, require_user))
 app.include_router(make_english_router(PgStore(db), require_user))  # свои таблицы — при первом обращении
 app.include_router(make_focus_router(lambda: db(), require_user))  # db — через имя модуля: тесты подменяют server.main.db
 app.include_router(make_tutor_router(lambda: db(), lambda limit: reserve_ai_check(limit), require_user))  # чат наставника
+app.include_router(make_library_router(lambda: db(), require_user))  # книги и аудиокниги
 
 
 @app.middleware("http")
@@ -341,6 +356,16 @@ def clean_fab(value) -> dict | None:
     return {"side": value["side"], "y": round(float(y), 3)}
 
 
+def clean_read(value) -> dict | None:
+    """{"fs": 14..30, "ff": "serif" | "sans"}; другого вида — None."""
+    if not (isinstance(value, dict) and set(value) == {"fs", "ff"} and value["ff"] in READ_FONTS):
+        return None
+    fs = value["fs"]
+    if isinstance(fs, bool) or not isinstance(fs, int) or not 14 <= fs <= 30:
+        return None
+    return {"fs": fs, "ff": value["ff"]}
+
+
 def clean_prefs(raw: dict) -> dict:
     """Только известные настройки с допустимыми значениями; остальное — ошибка 422."""
     out = {}
@@ -351,6 +376,8 @@ def clean_prefs(raw: dict) -> dict:
             out[key] = value
         elif key == "fab" and (fab := clean_fab(value)) is not None:
             out[key] = fab
+        elif key == "read" and (read := clean_read(value)) is not None:
+            out[key] = read
         else:
             raise HTTPException(422, f"Неверная настройка: {key}.")
     return out

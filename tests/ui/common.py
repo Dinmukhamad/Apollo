@@ -26,13 +26,16 @@ def fake_fab(v):
 class FakeAPI:
     """server/main.py + server/auth.py in memory, with /api/prefs, /api/focus (server/focus.py) and the English records (/api/en/state)"""
     TUTOR = "Смотри: `format` подставляет значения **по порядку**.\n\n```python\nprint('{} и {}'.format(1, 2))\n```\n\n- первый `{}` — первое значение\n- второй — второе"
-    def __init__(s): s.sessions = {}; s.states = {}; s.prefs = {}; s.focus = {}; s.en = {}; s.log = []; s.tutor = {}; s.tutor_fail = None; s.tutor_used = 0
+    def __init__(s): s.sessions = {}; s.states = {}; s.prefs = {}; s.focus = {}; s.en = {}; s.log = []; s.tutor = {}; s.tutor_fail = None; s.tutor_used = 0; s.lib = FakeLibrary()
     def handle(s, route):
         rq = route.request; path = urlparse(rq.url).path; m = rq.method
         cors = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization,content-type', 'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,OPTIONS'}
         def out(code, body=None): route.fulfill(status=code, headers={**cors, 'Content-Type': 'application/json'}, body=json.dumps(body) if body is not None else '')
         if m == 'OPTIONS': return route.fulfill(status=204, headers=cors)
         user = s.sessions.get((rq.headers.get('authorization') or '')[7:])
+        if path.startswith('/api/library'):  # books and audiobooks (server/library.py): parts of files are bytes, not JSON
+            s.log.append((m, path, None))
+            return s.lib.handle(route, user, cors)
         body = json.loads(rq.post_data) if rq.post_data else {}
         s.log.append((m, path, body))
         if not user: return out(401, {'detail': 'Нужно войти.'})
@@ -42,7 +45,9 @@ class FakeAPI:
             if m == 'PUT':
                 p = body['prefs']
                 ok = all((k == 'theme' and v in ('system', 'light', 'dark')) or (k == 'map' and v in ('map', 'list')) or (k in ('sound', 'install') and isinstance(v, bool))
-                         or (k == 'fab' and fake_fab(v) is not None) for k, v in p.items())
+                         or (k == 'fab' and fake_fab(v) is not None)
+                         or (k == 'read' and isinstance(v, dict) and set(v) == {'fs', 'ff'} and v['ff'] in ('serif', 'sans') and type(v['fs']) is int and 14 <= v['fs'] <= 30)
+                         for k, v in p.items())
                 if not ok: return out(422, {'detail': 'Неверная настройка.'})
                 cur.update({k: fake_fab(v) if k == 'fab' else v for k, v in p.items()})
             return out(200, {'prefs': cur})
@@ -82,6 +87,90 @@ class FakeAPI:
         if path.startswith('/api/content/'):
             f = PROT / path[len('/api/content/'):]
             return route.fulfill(status=200, headers={**cors, 'Content-Type': 'application/json'}, body=f.read_bytes()) if f.is_file() else out(404, {'detail': 'нет'})
+        return out(404, {'detail': 'нет'})
+
+class FakeLibrary:
+    """server/library.py in memory: books, parts of files, the quota, reading places, signed links and Range"""
+    CHUNK = 2 * 1024 * 1024
+    BOOK = ('application/pdf', 'application/epub+zip', 'application/x-fictionbook+xml', 'text/plain')
+    def __init__(s): s.items = {}; s.files = {}; s.parts = {}; s.next = 1; s.quota = 50 * 1024 * 1024; s.links = 0
+    def used(s, user): return sum(f['size'] for f in s.files.values() if f['user'] == user)
+    def view(s, it):
+        fs = [{k: f[k] for k in ('id', 'name', 'mime', 'size', 'seconds', 'chunks', 'received', 'complete')} for f in sorted((s.files[i] for i in it['files']), key=lambda f: f['pos'])]
+        return {**{k: it[k] for k in ('id', 'kind', 'title', 'author', 'course', 'state', 'created_at', 'updated_at')}, 'files': fs,
+                'size': sum(f['size'] for f in fs), 'seconds': sum(f['seconds'] for f in fs), 'complete': all(f['complete'] for f in fs)}
+    def data(s, fid): f = s.files[fid]; return b''.join(s.parts[(fid, n)] for n in range(f['chunks']))
+    def handle(s, route, user, cors):
+        rq = route.request; u = urlparse(rq.url); path, m = u.path, rq.method
+        def out(code, body=None): route.fulfill(status=code, headers={**cors, 'Content-Type': 'application/json'}, body=json.dumps(body) if body is not None else '')
+        mm = re.match(r'^/api/library/media/(\d+)$', path)
+        if mm:  # no session: the signature in the address
+            from urllib.parse import parse_qs
+            q = {k: v[0] for k, v in parse_qs(u.query).items()}; f = s.files.get(int(mm.group(1)))
+            if not f or q.get('s') != f'sig{f["id"]}' or not f['complete']: return out(403, {'detail': 'Неверная ссылка.'})
+            data = s.data(f['id']); size = len(data); rng = rq.headers.get('range'); hd = {**cors, 'Content-Type': f['mime'], 'Accept-Ranges': 'bytes'}
+            r = re.match(r'^bytes=(\d*)-(\d*)$', rng or '')
+            if r and (r.group(1) or r.group(2)):
+                a = int(r.group(1)) if r.group(1) else size - int(r.group(2)); b = min(int(r.group(2)), size - 1) if r.group(1) and r.group(2) else size - 1
+                if a >= size: return route.fulfill(status=416, headers={**hd, 'Content-Range': f'bytes */{size}'}, body=b'')
+                return route.fulfill(status=206, headers={**hd, 'Content-Range': f'bytes {a}-{b}/{size}', 'Content-Length': str(b - a + 1)}, body=data[a:b + 1])
+            return route.fulfill(status=200, headers={**hd, 'Content-Length': str(size)}, body=data)
+        if not user: return out(401, {'detail': 'Нужно войти.'})
+        mine = {i: it for i, it in s.items.items() if it['user'] == user}
+        if path == '/api/library' and m == 'GET':
+            return out(200, {'items': [s.view(it) for it in sorted(mine.values(), key=lambda x: -x['id'])], 'used': s.used(user), 'quota': s.quota, 'chunk': s.CHUNK})
+        if path == '/api/library' and m == 'POST':
+            b = json.loads(rq.post_data); total = sum(f['size'] for f in b['files'])
+            if b['kind'] not in ('book', 'audio') or not b['title'].strip() or not b['files']: return out(422, {'detail': 'Неверная книга.'})
+            if b['kind'] == 'book' and (len(b['files']) != 1 or b['files'][0]['mime'] not in s.BOOK): return out(415, {'detail': 'Книга — файл PDF, EPUB, FB2 или TXT.'})
+            if s.used(user) + total > s.quota: return out(413, {'detail': 'Не хватает места в библиотеке.'})
+            iid = s.next; s.next += 1
+            s.items[iid] = {'id': iid, 'user': user, 'kind': b['kind'], 'title': ' '.join(b['title'].split()), 'author': b.get('author', ''), 'course': b.get('course'), 'state': {},
+                            'created_at': datetime.now().isoformat(), 'updated_at': datetime.now().isoformat(), 'files': []}
+            for pos, f in enumerate(b['files']):
+                fid = s.next; s.next += 1
+                s.files[fid] = {'id': fid, 'item': iid, 'user': user, 'pos': pos, 'name': f['name'], 'mime': f['mime'], 'size': f['size'], 'seconds': f.get('seconds', 0),
+                                'chunks': max(1, -(-f['size'] // s.CHUNK)), 'received': 0, 'complete': False}
+                s.items[iid]['files'].append(fid)
+            return out(200, {'item': s.view(s.items[iid]), 'used': s.used(user), 'quota': s.quota, 'chunk': s.CHUNK})
+        mi = re.match(r'^/api/library/(\d+)(/state)?$', path)
+        if mi:
+            it = mine.get(int(mi.group(1)))
+            if m == 'DELETE':
+                if it:
+                    for fid in it['files']:
+                        for n in range(s.files[fid]['chunks']): s.parts.pop((fid, n), None)
+                        del s.files[fid]
+                    del s.items[it['id']]
+                return out(200, {'deleted': bool(it), 'used': s.used(user), 'quota': s.quota})
+            if not it: return out(404, {'detail': 'Такой книги нет в библиотеке.'})
+            b = json.loads(rq.post_data)
+            if mi.group(2):
+                st = b['state']
+                if not isinstance(st.get('at'), (int, float)): return out(422, {'detail': 'нет at'})
+                if st['at'] >= it['state'].get('at', 0): it['state'] = st; return out(200, {'state': st, 'saved': True})
+                return out(200, {'state': it['state'], 'saved': False})
+            for k in ('title', 'author'):
+                if b.get(k) is not None: it[k] = ' '.join(b[k].split())
+            if b.get('course') is not None: it['course'] = b['course'] or None
+            return out(200, s.view(it))
+        mf = re.match(r'^/api/library/files/(\d+)(?:/chunks/(\d+)|/(link))?$', path)
+        if mf:
+            f = s.files.get(int(mf.group(1)))
+            if not f or f['user'] != user: return out(404, {'detail': 'Такого файла нет в библиотеке.'})
+            if mf.group(3):
+                if not f['complete']: return out(409, {'detail': 'Файл ещё не загружен до конца.'})
+                s.links += 1
+                return out(200, {'url': f'/api/library/media/{f["id"]}?u=1&e=9999999999&s=sig{f["id"]}', 'expires': 9999999999, 'size': f['size'], 'mime': f['mime'], 'name': f['name']})
+            if mf.group(2) is not None:
+                n = int(mf.group(2)); data = rq.post_data_buffer or b''
+                want = s.CHUNK if n < f['chunks'] - 1 else f['size'] - s.CHUNK * (f['chunks'] - 1)
+                if not 0 <= n < f['chunks'] or len(data) != want: return out(422, {'detail': f'В части {n} должно быть {want} байт, пришло {len(data)}.'})
+                s.parts[(f['id'], n)] = data
+                f['received'] = sum(1 for k in range(f['chunks']) if (f['id'], k) in s.parts); f['complete'] = f['received'] == f['chunks']
+                return out(200, {'id': f['id'], 'received': f['received'], 'chunks': f['chunks'], 'complete': f['complete']})
+            return out(200, {'id': f['id'], 'name': f['name'], 'mime': f['mime'], 'size': f['size'], 'chunks': f['chunks'], 'complete': f['complete'],
+                             'missing': [k for k in range(f['chunks']) if (f['id'], k) not in s.parts]})
         return out(404, {'detail': 'нет'})
 
 FORBIDDEN = re.compile(r'(?<!со)хранится|(?<!со)хранятся|в базе|в базу|базой|из базы|с базой|синхрониз|на этом устройстве|в этом браузере|с этого устройства|другого устройства|не отправлен', re.I)

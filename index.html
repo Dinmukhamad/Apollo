@@ -1482,6 +1482,7 @@ h2{font-weight:600;letter-spacing:-.02em;font-size:clamp(24px,2.6vw,32px);line-h
 <noscript><div class="page"><h1>StepL · Python Backend, 44 недели</h1><p class="lead">Для интерактивной карты включи JavaScript и открой этот HTML-файл в обычном браузере. Маршрут: базовый Python → Core Python и Git → HTTP → SQL/PostgreSQL → FastAPI и БД → Pulse Lite → DevOps → Flask → защита. Старт: 26.10.2026, ориентир: 29.08.2027; нагрузка 5 × 4 часа.</p></div></noscript>
 <script src="tutor.js"></script>
 <script src="focus.js"></script>
+<script src="library.js"></script>
 <script type="application/json" id="embeddedState">null</script>
 
 <script>
@@ -1975,7 +1976,7 @@ const realm=p=>WORLDS[p-1].realm;
 /* ---------- HUD & navigation ---------- */
 function hud(){
   /* «Мои курсы»: the level and the streak belong to each course and are shown on its card */
-  if(view==='courses'){$('#hudStats').innerHTML=`<button class="icon-btn hide-s" data-action="theme" aria-label="${isDark()?'Включить светлую тему':'Включить тёмную тему'}">${icon(isDark()?'sun':'moon')}</button>${acctBtn()}`;return}
+  if(SITE_VIEWS.has(view)){$('#hudStats').innerHTML=`<button class="icon-btn hide-s" data-action="theme" aria-label="${isDark()?'Включить светлую тему':'Включить тёмную тему'}">${icon(isDark()?'sun':'moon')}</button>${acctBtn()}`;return}
   const x=xpParts().total,lv=levelInfo(x),sk=streaks(),st=sk.cur,stTip=`Учебных дней подряд: ${st}. День засчитывается, когда решено ${STREAK_GOAL} задач на код (тестовые вопросы не считаются); выходные серию не сбрасывают. Сегодня решено: ${Math.min(sk.today,99)} из ${STREAK_GOAL}.`;
   $('#hudStats').innerHTML=`<button class="lvl" data-view="log" data-anchor="achievements" aria-label="Уровень ${lv.L}, ${x} XP, звание «${esc(rank())}». Открыть достижения">
       <span class="lvl-gem" id="lvlGem">${gem()}<b>${lv.L}</b></span>
@@ -1985,10 +1986,14 @@ function hud(){
     ${acctBtn()}`;
 }
 function nav(){
-  const home=view==='courses';document.body.classList.toggle('at-home',home);
-  const sub=$('#brandSub');if(sub)sub.textContent=home?'Мои курсы':COURSE.title;document.title=home?`Мои курсы · ${SITE}`:`${COURSE.title} · ${SITE}`;
+  const home=SITE_VIEWS.has(view),place=view==='books'?'Библиотека':'Мои курсы';document.body.classList.toggle('at-home',home);
+  const sub=$('#brandSub');if(sub)sub.textContent=home?place:COURSE.title;document.title=home?`${place} · ${SITE}`:`${COURSE.title} · ${SITE}`;
   const html=home?'':VIEWS.map(([id,t,ic,short])=>`<button class="tab" data-view="${id}" ${view===id||(view==='lessons'||view==='review')&&id==='today'?'aria-current="page"':''} aria-label="${t}">${icon(ic)}<span class="${short?'full':''}">${t}</span>${short?`<span class="short">${short}</span>`:''}</button>`).join('');$('#tabs').innerHTML=html;$('#dock').innerHTML=html}
-const VIEW_FN={courses:viewCourses,today:viewToday,lessons:viewLessons,review:viewReview,map:viewMap,log:viewLog,projects:viewProjects,rules:viewRules,library:viewLibrary};
+const VIEW_FN={courses:viewCourses,books:viewBooks,today:viewToday,lessons:viewLessons,review:viewReview,map:viewMap,log:viewLog,projects:viewProjects,rules:viewRules,library:viewLibrary};
+/* the site's pages outside a course: «Мои курсы» and the library of books and audiobooks (public/library.js) */
+const SITE_VIEWS=new Set(['courses','books']);
+const LIB=window.StepLibrary||null;
+function viewBooks(){return LIB?LIB.html():`<header class="view-head"><h1>Библиотека</h1></header><div class="note warn">Библиотека не загрузилась. Обнови страницу.</div>`}
 function render(enter=false){
   if(authNeeded()&&(!auth||authView.recovery)){document.body.classList.add('locked');document.title=`${authView.recovery?'Аккаунт создан':AUTH_TAB[authView.tab]||'Вход'} · ${SITE}`;$('#view').innerHTML=`<div class="view">${viewAuth()}</div>`;return}
   document.body.classList.remove('locked');
@@ -2005,6 +2010,7 @@ function render(enter=false){
   const v=$('#view');v.innerHTML=`<div class="view" style="${enter?'':'animation:none'}">${html}</div>`;
   if(view==='map')requestAnimationFrame(rmDraw);
   if(view==='lessons')lsMarkRead();
+  LIB?.mounted();
 }
 /* the way back from a course to «Мои курсы» */
 const crumbsHtml=()=>`<nav class="crumbs" aria-label="Где ты"><a href="#courses">${icon('left')} Мои курсы</a><span aria-hidden="true">/</span><span aria-current="page">${COURSE.title}</span></nav>`;
@@ -2028,7 +2034,8 @@ function viewCourses(){
     </article>
     ${IN_CLAUDE?'':englishCard()}
     <article class="course-card soon"><span class="course-plus" aria-hidden="true">+</span><b>Новые курсы появятся здесь</b><p class="small muted">У каждого будут свои уроки, журнал, повторения, уровень и серия дней.</p></article>
-  </div>`;
+  </div>
+  ${IN_CLAUDE||!LIB?'':LIB.homeHtml()}`;
 }
 /* course 2 lives on its own page (public/english.html) with its own records; the card shows the newer of this device's copy
    and the database's (asked once per visit): on a device where English was never opened the copy is empty */
@@ -2051,6 +2058,7 @@ function paintAccount(){
     <div class="block"><h3>${icon('book')} Мои курсы</h3>
       <div class="acct-row"><span><b>${COURSE.title}</b><small>Неделя ${state.activeWeek} · пройдено ${done} из 220 · уровень ${lv.L}</small></span><button class="btn btn-sm" type="button" data-view="today">Открыть</button></div>
       ${IN_CLAUDE?'':`<div class="acct-row"><span><b>English</b><small>${en.started?`Неделя ${en.next?.week||1} · пройдено ${en.done} из ${en.total} · уровень ${levelInfo(en.xp).L}`:'Ещё не начат'}</small></span><a class="btn btn-sm" href="english.html">Открыть</a></div>`}
+      ${IN_CLAUDE||!LIB?'':`<div class="acct-row"><span><b>Библиотека</b><small>${esc(LIB.summary())}</small></span><button class="btn btn-sm" type="button" data-view="books">Открыть</button></div>`}
     </div>
     <details class="block more" id="pwDetails"${pwOpen?' open':''}><summary>${icon('shield')} Сменить пароль</summary><div><form id="passwordForm" class="stack" novalidate><label class="field">Текущий пароль<input name="old" type="password" autocomplete="current-password" required></label><label class="field">Новый пароль (от 10 символов)<input name="new" type="password" autocomplete="new-password" minlength="10" required></label><label class="field">Новый пароль ещё раз<input name="new2" type="password" autocomplete="new-password" minlength="10" required></label><div class="row"><button class="btn btn-sm">Сменить пароль</button></div><p class="xs muted">После смены пароля другие входы в аккаунт закроются.</p><div class="error" id="passwordError" role="alert"></div></form></div></details>
   </div>
@@ -2907,6 +2915,7 @@ function route(){
   const u=lsParse(h);
   if(h==='lessons'){go('map');return}
   if(h==='account'){try{history.replaceState(null,'','#courses')}catch(e){}if(view!=='courses'){leaveLesson();view='courses';render(true)}openAccount();return}
+  if(LIB?.route(h))return;  /* #books/ID — a book of the library opens over the page */
   if(u){const entering=view!=='lessons',other=RL.id!==(u?.id||'');
     RL.id=u?u.id:'';RL.step=u?u.step:0;RL.err='';leaveLesson();view='lessons';render(entering);
     if(entering||other)window.scrollTo({top:0,behavior:'instant'});return}
@@ -3757,6 +3766,7 @@ async function logout(){
   if(srvOn()&&ui.srv.dirty)await srvPush();
   await api('/api/auth/logout',{method:'POST'});
   saveAuth(null);ui.authLogin=null;resetLocal();try{await caches?.delete(CONTENT_CACHE)}catch(e){}
+  try{await LIB?.clear()}catch(e){}
   try{for(const k of Object.keys(localStorage))if(k.startsWith('stepl_en_v1:')&&!JSON.parse(localStorage.getItem(k))?.dirty)localStorage.removeItem(k)}catch(e){} // English records are in the database too; unsent ones stay
   closeAllDialogs();authView={tab:'login',msg:'',recovery:null,busy:false};render();toast('Ты вышел из аккаунта.');
 }
@@ -4756,7 +4766,7 @@ function boot(data){
   data=data&&typeof data==='object'?data:{};
   const h=location.hash.slice(1),hv=LEGACY[h]||h,m=parseLesson(h),u=lsParse(h);
   if(u){RL.id=u.id;RL.step=u.step}
-  view=u?'lessons':hv!=='lessons'&&VIEW_FN[hv]?hv:data.view!=='lessons'&&VIEW_FN[data.view]?data.view:'courses';
+  view=u?'lessons':/^books\/\d+$/.test(h)?'books':hv!=='lessons'&&VIEW_FN[hv]?hv:data.view!=='lessons'&&VIEW_FN[data.view]?data.view:'courses';
   if(h==='lessons'){history.replaceState(null,'','#map');view='map'}
   reconcilePassed();render(true);
   if(authNeeded()&&!auth)return;  /* the login screen; startApp runs after signing in */
@@ -4765,11 +4775,19 @@ function boot(data){
   if(Number.isFinite(data.scrollY))requestAnimationFrame(()=>window.scrollTo(0,data.scrollY));
   if(h==='account'){try{history.replaceState(null,'','#courses')}catch(e){}requestAnimationFrame(openAccount)}
   startApp(m);
+  if(/^books\/\d+$/.test(h))LIB?.route(h);
 }
 function startApp(m=null){
   /* the weeks with material: their lessons know their steps and checks */
   if(location.protocol!=='file:')for(const n of new Set([state.activeWeek,m?.n].filter(n=>hasContent(n))))loadContent(n).then(()=>{if(view==='today')render();else lessonChrome()}).catch(()=>{});
-  cloudInit();srvInit();lsIndexLoad();focusInit();
+  cloudInit();srvInit();lsIndexLoad();focusInit();libInit();
+}
+/* the library: its files and reading places live in the database (server/library.py); the page only gives it the session */
+function libInit(){
+  if(!LIB||IN_CLAUDE)return;
+  LIB.init({base:()=>SRV_AUTO&&auth?API_DEFAULT:'',token:()=>auth?.token||'',login:()=>auth?.login||null,inClaude:IN_CLAUDE,
+    icon,toast,confirm:askConfirm,view:()=>view,enter:v=>{closeAllDialogs();leaveLesson();view=v;render(true);window.scrollTo({top:0,behavior:'instant'})},
+    rerender:()=>render(),authLost});
 }
 const hot=window.claude&&window.claude.hot;
 try{hot?.snapshot?.(()=>({view,lesson:lesson?{n:lesson.n,i:lesson.i,step:lesson.step}:null,scrollY:window.scrollY}))}catch(e){}
