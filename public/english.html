@@ -406,6 +406,64 @@ h2{font-weight:600;letter-spacing:-.02em;font-size:clamp(24px,2.6vw,32px);line-h
 .op-n.part{color:var(--on-now)}
 /* the course outline is light now: hover underlines the module instead of turning it white */
 .toc-module:hover{color:var(--st-text)}
+
+/* phones: the action buttons of a group (two or more, one of them full size) line up instead of stepping down in pills of
+   different widths — they share a line in equal parts, one that does not fit takes the whole line, the main action stays
+   first; a row of small buttons only (a list to choose from) keeps its pills. Filters and dialog buttons fill the width;
+   a course card shows its level, streak and reviews as tiles; a journal entry is a compact card. */
+@media (max-width:640px){
+  .lead{font-size:18px;line-height:1.42}
+  .btn{padding-inline:14px;gap:6px}
+  .btn .i{width:18px;height:18px}
+  .btn-big{font-size:16px;padding-inline:16px}
+  .row:has(>.btn:not(.btn-ghost,.btn-link,.btn-sm)):has(>.btn:not(.btn-ghost,.btn-link)~.btn:not(.btn-ghost,.btn-link)){align-items:stretch;gap:8px}
+  .row:has(>.btn:not(.btn-ghost,.btn-link,.btn-sm)):has(>.btn:not(.btn-ghost,.btn-link)~.btn:not(.btn-ghost,.btn-link))>.btn:not(.btn-ghost,.btn-link){flex:1 1 0;min-height:46px;white-space:nowrap}
+  .row:has(>.btn:not(.btn-ghost,.btn-link,.btn-sm)):has(>.btn:not(.btn-ghost,.btn-link)~.btn:not(.btn-ghost,.btn-link))>:not(.btn){align-self:center}
+  .row:has(>.btn:not(.btn-ghost,.btn-link,.btn-sm)):has(>.btn:not(.btn-ghost,.btn-link)~.btn:not(.btn-ghost,.btn-link))>.spacer{display:none}
+  .task-actions .hint-btns{margin-left:auto}
+  .tabs-mini>.btn{flex:1 1 auto}
+  .sheet-foot>.btn{flex:1 1 0;min-height:46px;white-space:nowrap}
+  .sheet-foot>.spacer{display:none}
+  .sheet-head .t>.row.small{display:block}
+  .sheet-head .t>.row.small>.i{width:16px;height:16px;margin:-3px 4px 0 0}
+  .sheet-head .t>.row.small>.badge{margin-left:4px}
+
+  .quest-cta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quest-cta>.btn{min-width:0;padding-inline:12px}
+  .quest-cta>.btn:first-child,.quest-cta>.btn:nth-child(2):last-child{grid-column:1/-1}
+
+  .course-card{padding:18px;gap:16px;border-radius:24px}
+  .course-top{gap:14px}
+  .course-mark,.course-mark svg{width:48px;height:48px}
+  .course-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .course-stat{gap:10px;padding:12px;border-radius:16px;background:var(--bg)}
+  .course-stat:first-child{grid-column:1/-1}
+  .course-stat>.i,.course-stat .course-gem{width:26px;height:26px}
+  .course-gem b{font-size:12px}
+  .course-stat b{font-size:14.5px}
+  .course-stat small{font-size:12px;line-height:1.3}
+
+  .pl-week{display:grid}
+  .pl-week>.btn{justify-content:flex-start;white-space:normal;text-align:left;min-height:44px;border-radius:16px}
+
+  .map-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .map-tools>.search,.map-tools>.seg{grid-column:1/-1}
+  .map-tools>.select{width:100%;min-width:0}
+  .map-tools>.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .map-tools>.seg button{justify-content:center}
+
+  table.log tr:has(>td+td){display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:6px 8px;align-items:center;padding:16px 0}
+  table.log tr:has(>td+td)>td{width:auto;padding:0}
+  table.log tr:has(>td+td)>td:first-child{display:contents}
+  table.log td:first-child>.btn{grid-row:1;grid-column:1/3;justify-self:start;min-height:0;padding:0;font-size:15px;font-weight:600}
+  table.log td:first-child>div{grid-column:1/-1}
+  table.log td:first-child>div:last-child{font-weight:600;line-height:1.35}
+  table.log td:nth-child(5){grid-row:1;grid-column:3;justify-self:end}
+  table.log td:nth-child(2),table.log td:nth-child(3){display:inline-flex;align-items:center;gap:6px;justify-self:start;padding:3px 10px;border-radius:980px;background:var(--bg);font-size:13px}
+  table.log td:nth-child(3) br{display:none}
+  table.log td:nth-child(3) .small{font-size:13px}
+  table.log td:nth-child(4){grid-column:1/-1;min-width:0!important;font-size:14.5px}
+}
 /* <<< стили Python-курса */
 :root{--font:var(--font-body)}
 *,*::before,*::after{box-sizing:border-box}
@@ -466,6 +524,8 @@ main.reading{max-width:968px}
 .stack{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .spacer{flex:1}
+/* phones: the situations of «Второй час» — a grid of equal tiles in two columns instead of pills of every width */
+@media (max-width:640px){.sit-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sit-list .btn{justify-content:flex-start;text-align:left;min-height:52px;padding:8px 14px;border-radius:16px;line-height:1.25}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border:0;border-radius:980px;background:var(--btn2);color:var(--ink);font-size:15px;line-height:1.2;text-decoration:none;touch-action:manipulation}
 .btn:hover{background:var(--btn2-h)}
 .btn[disabled]{opacity:.45;cursor:default}

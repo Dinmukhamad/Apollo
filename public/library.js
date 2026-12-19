@@ -1456,6 +1456,7 @@ dialog.lb-full[open]{display:flex;flex-direction:column}
 .lb-mini-p span{display:block;height:100%;width:0;background:var(--ink);opacity:.55}
 body.lb-has-mini .page{padding-bottom:96px}
 @media (max-width:480px){.lb-mini [data-s="-15"]{display:none}}
+@media (max-width:560px){.lb-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lb-bar>.seg,.lb-bar>.lb-search{grid-column:1/-1}.lb-bar>.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.lb-bar>.seg button{justify-content:center}.lb-bar>.select{width:100%;min-width:0}}
 @media (max-width:560px){.lb-item{grid-template-columns:auto minmax(0,1fr);padding:14px;gap:14px}.lb-more{position:absolute;right:8px;top:8px}.lb-info{padding-right:24px}.lb-cover{width:78px;height:110px}.lb-cover.audio{width:92px;height:92px}}
 `;
   function styles() { if ($('#lbStyle')) return; const s = document.createElement('style'); s.id = 'lbStyle'; s.textContent = CSSTEXT; document.head.appendChild(s); }
