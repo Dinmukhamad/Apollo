@@ -679,8 +679,8 @@ details.iv[open]>summary{border-bottom:1px solid var(--line);background:var(--su
 .crumbs a:hover{text-decoration:underline}
 .crumbs .i{width:15px;height:15px}
 .crumbs [aria-current]{color:var(--ink);font-weight:650}
-.at-home .tabs{visibility:hidden}
-.at-home .dock{display:none!important}
+.at-home .dock{grid-template-columns:repeat(2,minmax(0,180px));justify-content:center}
+.site-solo .dock{display:none!important}
 .course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:20px;align-items:stretch}
 .course-card{position:relative;display:grid;gap:18px;align-content:start;padding:24px;border-radius:var(--r-l);background:var(--surface);border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,30,60,.05)}
 .course-card::before{content:"";position:absolute;inset:0 0 auto;height:6px;border-radius:var(--r-l) var(--r-l) 0 0;background:var(--wc,var(--blue))}
@@ -1400,6 +1400,7 @@ h2{font-weight:600;letter-spacing:-.02em;font-size:clamp(24px,2.6vw,32px);line-h
 <symbol id="i-journal" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></symbol>
 <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10"/></symbol>
 <symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.3" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.3" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.3v4.5c0 1.6 2.7 3.2 6 3.2s6-1.6 6-3.2v-4.5M22 9.5V15"/></symbol>
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5V5.5M20 18v3H6.5M8.5 7.5h7"/></symbol>
 <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
@@ -1609,7 +1610,7 @@ const COURSE={id:'python',n:1,title:'Python Backend',size:'44 недели · 9 
   about:'От первых строк на Python до своего бэкенда: SQL, HTTP, FastAPI, тесты, Docker и учебный проект Pulse Lite.'};
 /* the views inside a course; «Мои курсы» (#courses) is the site's home page */
 const COURSE_VIEWS=new Set(['today','map','log','projects','rules','library','review']);
-const VIEWS=[['today','Сегодня','tent'],['map','Карта','map'],['log','Журнал','journal'],['projects','Проекты','cube'],['rules','Правила','dice'],['library','Материалы','book','Книги']];
+const VIEWS=[['today','Сегодня','tent'],['map','Карта','map'],['log','Журнал','journal'],['projects','Проекты','cube'],['rules','Правила','dice'],['library','Материалы','list']];
 const LEGACY={roadmap:'map',overview:'today',plan:'map',progress:'log',method:'rules',resources:'library'};
 
 /* ---------- state: same format and rules as the original file ---------- */
@@ -1988,10 +1989,13 @@ function hud(){
 function nav(){
   const home=SITE_VIEWS.has(view),place=view==='books'?'Библиотека':'Мои курсы';document.body.classList.toggle('at-home',home);
   const sub=$('#brandSub');if(sub)sub.textContent=home?place:COURSE.title;document.title=home?`${place} · ${SITE}`:`${COURSE.title} · ${SITE}`;
-  const html=home?'':VIEWS.map(([id,t,ic,short])=>`<button class="tab" data-view="${id}" ${view===id||(view==='lessons'||view==='review')&&id==='today'?'aria-current="page"':''} aria-label="${t}">${icon(ic)}<span class="${short?'full':''}">${t}</span>${short?`<span class="short">${short}</span>`:''}</button>`).join('');$('#tabs').innerHTML=html;$('#dock').innerHTML=html}
+  const solo=home&&(IN_CLAUDE||!LIB);document.body.classList.toggle('site-solo',solo);  /* no library here (claude.ai): no switch of sections */
+  const html=solo?'':home?SITE_TABS.map(([id,t,ic])=>`<button class="tab" data-view="${id}" ${view===id?'aria-current="page"':''}>${icon(ic)}<span>${t}</span></button>`).join(''):VIEWS.map(([id,t,ic,short])=>`<button class="tab" data-view="${id}" ${view===id||(view==='lessons'||view==='review')&&id==='today'?'aria-current="page"':''} aria-label="${t}">${icon(ic)}<span class="${short?'full':''}">${t}</span>${short?`<span class="short">${short}</span>`:''}</button>`).join('');$('#tabs').innerHTML=html;$('#dock').innerHTML=html}
 const VIEW_FN={courses:viewCourses,books:viewBooks,today:viewToday,lessons:viewLessons,review:viewReview,map:viewMap,log:viewLog,projects:viewProjects,rules:viewRules,library:viewLibrary};
-/* the site's pages outside a course: «Мои курсы» and the library of books and audiobooks (public/library.js) */
+/* the site's own sections, apart from any course: «Мои курсы» and the library of books and audiobooks (public/library.js).
+   They have their own tabs (in the header, on phones at the bottom); inside a course the tabs are the course's */
 const SITE_VIEWS=new Set(['courses','books']);
+const SITE_TABS=[['courses','Мои курсы','cap'],['books','Библиотека','book']];
 const LIB=window.StepLibrary||null;
 function viewBooks(){return LIB?LIB.html():`<header class="view-head"><h1>Библиотека</h1></header><div class="note warn">Библиотека не загрузилась. Обнови страницу.</div>`}
 function render(enter=false){
@@ -2018,7 +2022,7 @@ const crumbsHtml=()=>`<nav class="crumbs" aria-label="Где ты"><a href="#cou
 function viewCourses(){
   const done=completed().length,pct=Math.round(done/220*100),q=nextQuest(),w=q.w,lv=levelInfo(xpParts().total),sk=streaks(),due=rvQueue().length,started=done>0||Object.keys(state.days).length>0;
   const now=q.allDone?`Неделя ${w.n}: все занятия пройдены — впереди проверка недели`:`${w.n}.${q.i+1} ${esc(w.days[q.i].title)}`;
-  return`<header class="view-head"><span class="eyebrow">${icon('book')} ${SITE}</span><h1>Мои курсы</h1><p class="lead">У каждого курса свой маршрут, журнал, повторения, уровень и серия дней.</p></header>
+  return`<header class="view-head"><span class="eyebrow">${icon('cap')} ${SITE}</span><h1>Мои курсы</h1><p class="lead">У каждого курса свой маршрут, журнал, повторения, уровень и серия дней.</p></header>
   <div class="course-grid">
     <article class="course-card" style="${wc(w.phase)}" aria-labelledby="course-${COURSE.id}-title">
       <div class="course-top"><span class="course-mark"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#course-python"/></svg></span>
@@ -2034,8 +2038,7 @@ function viewCourses(){
     </article>
     ${IN_CLAUDE?'':englishCard()}
     <article class="course-card soon"><span class="course-plus" aria-hidden="true">+</span><b>Новые курсы появятся здесь</b><p class="small muted">У каждого будут свои уроки, журнал, повторения, уровень и серия дней.</p></article>
-  </div>
-  ${IN_CLAUDE||!LIB?'':LIB.homeHtml()}`;
+  </div>`;
 }
 /* course 2 lives on its own page (public/english.html) with its own records; the card shows the newer of this device's copy
    and the database's (asked once per visit): on a device where English was never opened the copy is empty */
@@ -2055,11 +2058,11 @@ function paintAccount(){
   $('#accountDialog').innerHTML=`<div class="sheet-head"><div class="t"><span class="eyebrow">${icon('shield')} Аккаунт ${SITE}</span><h2 id="accountTitle">${esc(auth.login)}</h2></div>${closeBtn('accountDialog')}</div>
   <div class="sheet-body stack">
     <div class="acct-id"><span class="acct acct-big" aria-hidden="true">${esc(acctInitials(auth.login))}</span><div><b>${esc(auth.login)}</b><small>${dateValid(since)?`В ${SITE} с ${fmt(since)}`:`Аккаунт ${SITE}`}</small></div><span class="badge">${icon('check')} вход выполнен</span></div>
-    <div class="block"><h3>${icon('book')} Мои курсы</h3>
+    <div class="block"><h3>${icon('cap')} Мои курсы</h3>
       <div class="acct-row"><span><b>${COURSE.title}</b><small>Неделя ${state.activeWeek} · пройдено ${done} из 220 · уровень ${lv.L}</small></span><button class="btn btn-sm" type="button" data-view="today">Открыть</button></div>
       ${IN_CLAUDE?'':`<div class="acct-row"><span><b>English</b><small>${en.started?`Неделя ${en.next?.week||1} · пройдено ${en.done} из ${en.total} · уровень ${levelInfo(en.xp).L}`:'Ещё не начат'}</small></span><a class="btn btn-sm" href="english.html">Открыть</a></div>`}
-      ${IN_CLAUDE||!LIB?'':`<div class="acct-row"><span><b>Библиотека</b><small>${esc(LIB.summary())}</small></span><button class="btn btn-sm" type="button" data-view="books">Открыть</button></div>`}
     </div>
+    ${IN_CLAUDE||!LIB?'':`<div class="block"><h3>${icon('book')} Библиотека</h3><div class="acct-row"><span><b>Книги и аудиокниги</b><small>${esc(LIB.summary())}</small></span><button class="btn btn-sm" type="button" data-view="books">Открыть</button></div></div>`}
     <details class="block more" id="pwDetails"${pwOpen?' open':''}><summary>${icon('shield')} Сменить пароль</summary><div><form id="passwordForm" class="stack" novalidate><label class="field">Текущий пароль<input name="old" type="password" autocomplete="current-password" required></label><label class="field">Новый пароль (от 10 символов)<input name="new" type="password" autocomplete="new-password" minlength="10" required></label><label class="field">Новый пароль ещё раз<input name="new2" type="password" autocomplete="new-password" minlength="10" required></label><div class="row"><button class="btn btn-sm">Сменить пароль</button></div><p class="xs muted">После смены пароля другие входы в аккаунт закроются.</p><div class="error" id="passwordError" role="alert"></div></form></div></details>
   </div>
   <div class="sheet-foot"><span class="spacer"></span><button class="btn" type="button" data-action="logout">${icon('out')} Выйти</button></div>`;

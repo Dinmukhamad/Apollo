@@ -3,7 +3,7 @@
    offline fallback; icons and the manifest are cache-first; Google Fonts are stale-while-revalidate.
    Course materials come from the API after login (/api/content/…): network-first, the last copy is kept
    for offline in CONTENT and removed by the page on logout. */
-const VERSION = 'pbq-shell-v34-library';
+const VERSION = 'pbq-shell-v35-sections';
 const CONTENT = 'pbq-content-v1';
 const FONTS = 'pbq-fonts-v1';
 const PYODIDE = 'pbq-pyodide-0.26.4';

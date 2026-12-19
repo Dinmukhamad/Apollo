@@ -1,4 +1,4 @@
-/* StepL · Библиотека: свои книги и аудиокниги аккаунта, одна на все курсы (страница #books, вход — с «Моих курсов»).
+/* StepL · Библиотека: свои книги и аудиокниги аккаунта — свой раздел сайта рядом с «Моими курсами» (страница #books).
 
    Файлы лежат в базе (server/library.py). Сайт отправляет их частями (по L.chunk, 2 МБ) и умеет догрузить прерванное;
    место аккаунта ограничено квотой. Плеер и читалка берут файл по ссылке с подписью (/api/library/files/{id}/link):
@@ -16,7 +16,7 @@
    всё это удаляется (clear).
 
    Подключение (index.html): <script src="library.js"></script>; StepLibrary.init(cfg) после входа; страница —
-   StepLibrary.html(), её кусок на «Моих курсах» — StepLibrary.homeHtml(); адрес #books/ID открывает книгу (route).
+   StepLibrary.html() — свой раздел сайта рядом с «Моими курсами», не часть курса; адрес #books/ID открывает книгу (route).
    cfg: {base(), token(), login(), icon(id), toast(text, icon), confirm({title, text, ok, danger}), view(), enter(view),
          rerender(), authLost()} */
 (() => {
@@ -199,13 +199,12 @@
 
   /* ---------- страница ---------- */
   function available() { return !!cfg && !cfg.inClaude && !!cfg.base(); }
-  const crumbs = () => `<nav class="crumbs" aria-label="Где ты"><a href="#courses">${ico('left')} Мои курсы</a><span aria-hidden="true">/</span><span aria-current="page">Библиотека</span></nav>`;
   function html() {
-    const head = `<header class="view-head"><span class="eyebrow">${ico('book')} StepL</span><h1>Библиотека</h1><p class="lead">Свои книги и аудиокниги — одна библиотека для всех курсов. Открывай с того места, где остановился.</p></header>`;
-    if (!available()) return crumbs() + head + `<div class="note">Библиотека открывается на сайте StepL после входа в аккаунт.</div>`;
+    const head = `<header class="view-head"><span class="eyebrow">${ico('book')} StepL</span><h1>Библиотека</h1><p class="lead">Свои книги и аудиокниги. Открывай с того места, где остановился.</p></header>`;
+    if (!available()) return head + `<div class="note">Библиотека открывается на сайте StepL после входа в аккаунт.</div>`;
     adoptLogin();
     if (!L.ready && !L.busy && !L.err) load();
-    return `${crumbs()}${head}<div class="lb-page" id="lbPage">${barHtml()}<div id="lbGrid">${gridHtml()}</div></div>`;
+    return `${head}<div class="lb-page" id="lbPage">${barHtml()}<div id="lbGrid">${gridHtml()}</div></div>`;
   }
   function barHtml() {
     const n = k => L.items.filter(it => k === 'all' || it.kind === k).length;
@@ -285,7 +284,6 @@
   function paintItem(id) {
     const box = $('#lb-st-' + id), it = byId(id);
     if (box && it) box.innerHTML = statusHtml(it);
-    const h = $('#lb-hst-' + id); if (h && it) h.innerHTML = homeStatus(it);
   }
   function paint() {
     if (!cfg) return;
@@ -294,31 +292,8 @@
       const page = $('#lbPage');
       if (!page) cfg.rerender();
       else { const bar = page.querySelector('.lb-bar .seg'); if (bar) bar.outerHTML = barHtml().match(/<div class="seg"[\s\S]*?<\/div>/)[0]; $('#lbGrid').innerHTML = gridHtml(); }
-    } else if (v === 'courses') { const h = $('#lbHome'); if (h) h.outerHTML = homeHtml(); else if (available()) cfg.rerender(); }
+    }
     paintMini();
-  }
-
-  /* на «Моих курсах»: последние открытые книги */
-  function homeStatus(it) {
-    if (ups.has(it.id) && !ups.get(it.id).err) { const up = ups.get(it.id); return `Загрузка ${Math.floor(up.total ? up.sent / up.total * 100 : 0)}%`; }
-    if (!it.complete) return 'Загрузка прервалась';
-    const p = progress(it);
-    return it.state?.done || p >= 0.999 ? (it.kind === 'audio' ? 'Прослушана' : 'Прочитана') : p ? `${Math.floor(p * 100)}%${where(it) ? ' · ' + where(it) : ''}` : 'Не начата';
-  }
-  function homeHtml() {
-    if (!available()) return '';
-    adoptLogin();
-    if (!L.ready && !L.busy && !L.err) load();
-    const recent = [...L.items].sort((a, b) => lastOpened(b) - lastOpened(a)).slice(0, 4);
-    const body = !L.ready ? `<div class="lb-row" aria-busy="true">${'<div class="lb-mini-tile lb-skel"></div>'.repeat(2)}</div>`
-      : recent.length ? `<div class="lb-row">${recent.map(it => `<button class="lb-mini-tile" type="button" data-lib="open" data-id="${it.id}"${it.complete ? '' : ' disabled'} aria-label="${it.kind === 'audio' ? 'Слушать' : 'Читать'} «${esc(it.title)}»">${coverHtml(it)}
-          <span class="lb-mt"><b>${esc(it.title)}</b>${it.author ? `<small>${esc(it.author)}</small>` : ''}<small class="lb-mt-st" id="lb-hst-${it.id}">${homeStatus(it)}</small>
-          <span class="meter"><span style="width:${(progress(it) * 100).toFixed(1)}%"></span></span></span></button>`).join('')}</div>`
-        : `<button class="lb-drop small-drop" type="button" data-lib="add"><span class="lb-drop-ico">${SVG.plus}</span><b>Добавь книгу или аудиокнигу</b><span class="small muted">PDF, EPUB, FB2, TXT, MP3, M4B… Читай и слушай с того места, где остановился.</span></button>`;
-    return `<section class="lb-home" id="lbHome" aria-labelledby="lbHomeT">
-      <div class="lb-home-head"><div class="stack" style="gap:4px"><span class="eyebrow">${ico('book')} Библиотека</span><h2 id="lbHomeT">Книги и аудиокниги</h2></div>
-        <div class="row"><button class="btn" type="button" data-lib="add">${SVG.plus} Добавить</button><button class="btn" type="button" data-view="books">Вся библиотека ${ico('right')}</button></div></div>
-      ${body}</section>`;
   }
 
   /* ---------- добавление: окно, разбор файлов, загрузка частями ---------- */
@@ -1336,23 +1311,6 @@
 .lb-dl li span{overflow-wrap:anywhere}
 .lb-danger{color:var(--bad)}
 .lb-danger .i{width:16px;height:16px}
-/* на «Моих курсах» */
-.lb-home{display:grid;gap:16px;margin-top:34px}
-.lb-home-head{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
-.lb-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
-.lb-mini-tile{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:14px;border-radius:20px;border:0;background:var(--surface);text-align:left;font:inherit;color:var(--ink);cursor:pointer;min-height:104px}
-.lb-mini-tile:hover{background:var(--surface-2)}
-.lb-mini-tile:disabled{cursor:default}
-.lb-mini-tile .lb-cover{width:58px;height:80px;padding:7px 6px}
-.lb-mini-tile .lb-cover.audio{width:72px;height:72px}
-.lb-mini-tile .lb-cover-t{font-size:9px;-webkit-line-clamp:2}
-.lb-mini-tile .lb-fmt{font-size:8px;right:4px;top:5px}
-.lb-mini-tile .lb-cover-ico .i{width:16px;height:16px}
-.lb-mt{display:grid;gap:3px;min-width:0}
-.lb-mt b{font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.lb-mt small{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lb-mt .meter{height:5px;margin-top:4px}
-.small-drop{padding:22px}
 /* читалка */
 dialog.lb-full{width:100vw;height:100vh;height:100dvh;max-width:100vw;max-height:100dvh;margin:0;padding:0;border:0;border-radius:0;background:var(--bg);color:var(--ink);overflow:hidden}
 dialog.lb-full[open]{display:flex;flex-direction:column}
@@ -1481,11 +1439,10 @@ body.lb-has-mini .page{padding-bottom:96px}
   window.StepLibrary = {
     init(c) {
       cfg = c; styles(); adoptLogin();
-      if (['courses', 'books'].includes(cfg.view())) cfg.rerender();  // страница нарисована до init — теперь с библиотекой
+      if (cfg.view() === 'books') cfg.rerender();  // страница нарисована до init — теперь с библиотекой
       if (online()) load();
     },
     html: () => { styles(); return html(); },
-    homeHtml: () => { styles(); return homeHtml(); },
     mounted() { paintMini(); },
     /* адрес #books/ID — открыть книгу; #books при открытой книге (кнопка «Назад») — закрыть её. true — адрес наш */
     route(h) {
@@ -1508,7 +1465,7 @@ body.lb-has-mini .page{padding-bottom:96px}
     },
     /* строка для карточки аккаунта: сколько книг и аудиокниг */
     summary() {
-      if (!L.ready) return 'Книги и аудиокниги';
+      if (!L.ready) return L.err ? 'Список не открылся, попробуй ещё раз' : 'Открываю список…';
       const b = L.items.filter(x => x.kind === 'book').length, au = L.items.length - b;
       if (!L.items.length) return 'Пока пусто — добавь книгу или аудиокнигу';
       return [b ? `${b} ${plural(b, 'книга', 'книги', 'книг')}` : '', au ? `${au} ${plural(au, 'аудиокнига', 'аудиокниги', 'аудиокниг')}` : ''].filter(Boolean).join(', ') + (L.quota ? ` · ${sizeText(L.used)} из ${sizeText(L.quota)}` : '');
