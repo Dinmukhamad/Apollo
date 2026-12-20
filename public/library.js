@@ -1,4 +1,4 @@
-/* StepL · Библиотека: свои книги и аудиокниги аккаунта — свой раздел сайта рядом с «Моими курсами» (страница #books).
+/* Apollo · Библиотека: свои книги и аудиокниги аккаунта — свой раздел сайта рядом с «Моими курсами» (страница #books).
 
    Файлы лежат в базе (server/library.py). Сайт отправляет их частями (по L.chunk, 2 МБ) и умеет догрузить прерванное;
    место аккаунта ограничено квотой. Плеер и читалка берут файл по ссылке с подписью (/api/library/files/{id}/link):
@@ -15,8 +15,8 @@
    побеждает. Копия списка и неотправленных мест — в localStorage, файлы — в IndexedDB; при выходе из аккаунта
    всё это удаляется (clear).
 
-   Подключение (index.html): <script src="library.js"></script>; StepLibrary.init(cfg) после входа; страница —
-   StepLibrary.html() — свой раздел сайта рядом с «Моими курсами», не часть курса; адрес #books/ID открывает книгу (route).
+   Подключение (index.html): <script src="library.js"></script>; ApolloLibrary.init(cfg) после входа; страница —
+   ApolloLibrary.html() — свой раздел сайта рядом с «Моими курсами», не часть курса; адрес #books/ID открывает книгу (route).
    cfg: {base(), token(), login(), icon(id), toast(text, icon), confirm({title, text, ok, danger}), view(), enter(view),
          rerender(), authLost()} */
 (() => {
@@ -200,8 +200,8 @@
   /* ---------- страница ---------- */
   function available() { return !!cfg && !cfg.inClaude && !!cfg.base(); }
   function html() {
-    const head = `<header class="view-head"><span class="eyebrow">${ico('book')} StepL</span><h1>Библиотека</h1><p class="lead">Свои книги и аудиокниги. Открывай с того места, где остановился.</p></header>`;
-    if (!available()) return head + `<div class="note">Библиотека открывается на сайте StepL после входа в аккаунт.</div>`;
+    const head = `<header class="view-head"><span class="eyebrow">${ico('book')} Apollo</span><h1>Библиотека</h1><p class="lead">Свои книги и аудиокниги. Открывай с того места, где остановился.</p></header>`;
+    if (!available()) return head + `<div class="note">Библиотека открывается на сайте Apollo после входа в аккаунт.</div>`;
     adoptLogin();
     if (!L.ready && !L.busy && !L.err) load();
     return `${head}<div class="lb-page" id="lbPage">${barHtml()}<div id="lbGrid">${gridHtml()}</div></div>`;
@@ -1176,7 +1176,7 @@
   function session() {
     const ms = navigator.mediaSession, it = A.item; if (!ms || !it) return;
     try {
-      ms.metadata = new MediaMetadata({ title: it.files.length > 1 ? `${trackName(it, A.track)}` : it.title, artist: it.author || 'StepL', album: it.title, artwork: [{ src: new URL('icons/stepl-512.png', location.href).href, sizes: '512x512', type: 'image/png' }] });
+      ms.metadata = new MediaMetadata({ title: it.files.length > 1 ? `${trackName(it, A.track)}` : it.title, artist: it.author || 'Apollo', album: it.title, artwork: [{ src: new URL('icons/apollo-dawn-512.png', location.href).href, sizes: '512x512', type: 'image/png' }] });
       ms.playbackState = playing() ? 'playing' : 'paused';
       const h = { play: () => A.el?.play(), pause: () => A.el?.pause(), seekbackward: e => jump(-(e?.seekOffset || 15)), seekforward: e => jump(e?.seekOffset || 30),
         previoustrack: it.files.length > 1 ? () => A.track > 0 && loadTrack(A.track - 1, 0, true) : null, nexttrack: it.files.length > 1 ? () => A.track < it.files.length - 1 && loadTrack(A.track + 1, 0, true) : null,
@@ -1462,7 +1462,7 @@ body.lb-has-mini .page{padding-bottom:96px}
   function styles() { if ($('#lbStyle')) return; const s = document.createElement('style'); s.id = 'lbStyle'; s.textContent = CSSTEXT; document.head.appendChild(s); }
 
   /* ---------- снаружи ---------- */
-  window.StepLibrary = {
+  window.ApolloLibrary = {
     init(c) {
       cfg = c; styles(); adoptLogin();
       if (cfg.view() === 'books') cfg.rerender();  // страница нарисована до init — теперь с библиотекой

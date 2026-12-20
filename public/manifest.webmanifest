@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "StepL",
-  "short_name": "StepL",
-  "description": "StepL — курсы в формате игры. Первый курс — Python Backend: 9 миров, 44 недели, 220 занятий, журнал, повторения и проверки.",
+  "name": "Apollo",
+  "short_name": "Apollo",
+  "description": "Apollo — курсы в формате игры. Первый курс — Python Backend: 9 миров, 44 недели, 220 занятий, журнал, повторения и проверки.",
   "lang": "ru",
   "dir": "ltr",
   "start_url": "./",
@@ -13,13 +13,13 @@
   "theme_color": "#FAFAFC",
   "categories": ["education", "productivity"],
   "icons": [
-    { "src": "icons/stepl.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "icons/stepl-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/stepl-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/stepl-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icons/apollo-dawn.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/apollo-dawn-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/apollo-dawn-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/apollo-dawn-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Мои курсы", "short_name": "Курсы", "url": "./#courses", "icons": [{ "src": "icons/stepl-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Мои курсы", "short_name": "Курсы", "url": "./#courses", "icons": [{ "src": "icons/apollo-dawn-192.png", "sizes": "192x192", "type": "image/png" }] },
     { "name": "Сегодня", "short_name": "Сегодня", "url": "./#today", "icons": [{ "src": "icons/terminal-192.png", "sizes": "192x192", "type": "image/png" }] },
     { "name": "Карта маршрута", "short_name": "Карта", "url": "./#map", "icons": [{ "src": "icons/terminal-192.png", "sizes": "192x192", "type": "image/png" }] },
     { "name": "Журнал", "short_name": "Журнал", "url": "./#log", "icons": [{ "src": "icons/terminal-192.png", "sizes": "192x192", "type": "image/png" }] }
