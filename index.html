@@ -667,12 +667,6 @@ details.iv[open]>summary{border-bottom:1px solid var(--line);background:var(--su
 .acct-row>span{flex:1;min-width:0}
 .acct-row b{display:block;font-size:15px}
 .acct-row small{display:block;font-size:13px;color:var(--muted)}
-/* login and registration: the StepL logo and name on top */
-.auth-head{display:flex;align-items:center;gap:14px}
-.auth-logo{flex:none;width:60px;height:60px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.18))}
-.auth-head b{display:block;font:700 30px/1.05 var(--font-display);letter-spacing:-.025em}
-.auth-head small{display:block;margin-top:4px;font-size:13.5px;color:var(--muted)}
-.auth-card h1.auth-title{font-size:26px;line-height:1.15}
 /* StepL: the way back to «Мои курсы» and the catalog */
 .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:-12px;font-size:14px;color:var(--muted)}
 .crumbs a{display:inline-flex;align-items:center;gap:6px;font-weight:650;text-decoration:none;color:var(--blue-ink,var(--ink))}
@@ -1135,13 +1129,82 @@ textarea.stdin{font-family:var(--font-mono)!important;font-size:14px!important}
 .hc-q{margin:6px 0 0;padding-left:1.2em;display:grid;gap:4px}
 .hints:empty{display:none}
 .ls-own{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ls-own label{display:grid;gap:4px}.ls-own textarea{width:100%;resize:vertical}@media (max-width:640px){.ls-own{grid-template-columns:1fr}}
-.auth{min-height:calc(100vh - 160px);display:grid;place-items:center;padding:24px 0}
-.auth-card{width:min(440px,100%);padding:26px 24px;border:1.5px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:0 18px 50px -24px rgba(0,0,0,.35)}
-.auth-card h1{font:800 26px/1.15 var(--font-display);margin:0}
-.auth-tabs{display:grid;grid-template-columns:repeat(3,1fr)}
-.auth-card .field input{width:100%}
-.auth-code{font:700 clamp(18px,5vw,24px)/1.3 var(--font-mono);letter-spacing:.06em;text-align:center;padding:14px;border:2px dashed var(--gold-deep);border-radius:14px;background:color-mix(in srgb,var(--gold) 12%,var(--surface));user-select:all}
+/* login and registration: a page of its own, without the header and the footer of the site. On a wide screen what StepL is
+   (a graphite panel with the steps of the logo) stands left of the form; on a phone the form comes first and the panel under it */
 body.locked #tabs,body.locked #dock,body.locked #hudStats{display:none!important}
+body.locked .hud,body.locked .foot{display:none}
+body.locked .page{padding-block:0}
+.auth{min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(28px,5vw,64px);align-items:center;max-width:1080px;margin:0 auto;padding:clamp(20px,5vh,56px) 0}
+.auth-side{position:relative;overflow:hidden;align-self:stretch;display:flex;flex-direction:column;gap:30px;min-height:580px;padding:clamp(28px,4vw,44px);border-radius:32px;background:linear-gradient(160deg,#3A3A3C 0%,#1D1D1F 72%);color:#F5F5F7}
+.auth-side::after{content:"";position:absolute;right:-110px;bottom:-130px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,159,10,.26),transparent 66%);pointer-events:none}
+.auth-steps{position:absolute;right:0;bottom:0;width:250px;height:auto;pointer-events:none}
+.auth-steps rect{fill:rgba(255,255,255,.05)}
+.auth-steps rect:last-child{fill:rgba(255,159,10,.2)}
+.auth-side>*{position:relative;z-index:1}
+.auth-side>.auth-steps{position:absolute;z-index:0}
+.auth-brand{display:flex;align-items:center;gap:12px}
+.auth-logo{flex:none;width:46px;height:46px}
+.auth-brand b{display:block;font:700 22px/1.05 var(--font-display);letter-spacing:-.02em}
+.auth-brand small{display:block;margin-top:3px;font-size:13px;color:var(--muted)}
+.auth-side .auth-brand b{color:#fff}
+.auth-side .auth-brand small{color:rgba(255,255,255,.6)}
+.auth-pitch{margin:auto 0 0;max-width:15ch;font:600 clamp(30px,3.4vw,42px)/1.08 var(--font-display);letter-spacing:-.03em;color:#fff}
+.auth-pitch span{color:#FF9F0A}
+.auth-courses,.auth-points{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.auth-courses li,.auth-points li{margin:0;display:flex;align-items:center;gap:14px}
+.auth-cmark{flex:none;width:42px;height:42px;border-radius:12px}
+.auth-cmark.en{display:grid;place-items:center;background:#F5F5F7;color:#1D1D1F;font:600 17px/1 var(--font-display)}
+.auth-courses b{display:block;font-size:16px;color:#fff}
+.auth-courses small{display:block;font-size:13.5px;line-height:1.35;color:rgba(255,255,255,.62)}
+.auth-points{gap:10px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);max-width:34ch}
+.auth-points li{font-size:15px;line-height:1.35;color:rgba(255,255,255,.84)}
+.auth-points .i{color:#FF9F0A}
+.auth .auth-card{width:100%;display:grid;gap:18px;align-content:start;padding:clamp(24px,3vw,36px);border:0;border-radius:28px;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.04),0 28px 64px -36px rgba(0,0,0,.3)}
+.auth-card>.auth-brand{display:none}
+.auth-card .auth-title{margin:0;font:600 clamp(26px,3vw,32px)/1.1 var(--font-display);letter-spacing:-.025em}
+.auth-sub{margin:-8px 0 0;font-size:15px;line-height:1.45;color:var(--muted)}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}
+.auth-tabs button{justify-content:center;padding:10px 14px;font-size:15px}
+.auth-back{justify-self:start;display:inline-flex;align-items:center;gap:6px;margin:-4px 0 -6px;padding:4px 0;border:0;background:none;color:var(--ink);font-size:15px;font-weight:500}
+.auth-back .i{width:18px;height:18px}
+.auth-form{display:grid;gap:16px}
+.auth-form .field{display:grid;gap:7px;font-weight:400}
+.field-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.field-top label{font-size:14px;font-weight:600;color:var(--ink)}
+.auth-form input[type=text],.auth-form input[type=password]{min-height:50px;padding:12px 14px;border-radius:14px;font-size:16px}
+.auth-form input[aria-invalid="true"]{border-color:var(--bad);box-shadow:0 0 0 4px color-mix(in srgb,var(--bad) 16%,transparent)}
+.pw{position:relative}
+.auth-form .pw input{padding-right:52px}
+.pw-eye{position:absolute;top:50%;right:5px;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:var(--muted)}
+.pw-eye:hover{color:var(--ink);background:var(--bg)}
+.auth-link{padding:0;border:0;background:none;color:var(--ink);font-size:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.auth-hint{margin:0;font-size:13px;line-height:1.4;color:var(--muted)}
+.auth-hint:empty{display:none}
+.auth-hint.ok{color:var(--ok)}
+.auth-hint.ok::before{content:"✓ "}
+.auth-hint.bad{color:var(--bad)}
+.auth-submit{width:100%;margin-top:4px}
+.auth-submit.busy::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:authSpin .8s linear infinite}
+@keyframes authSpin{to{transform:rotate(360deg)}}
+.auth-msg{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--bad-soft);color:var(--bad);font-size:14.5px;font-weight:500;line-height:1.4}
+.auth-msg:empty{display:none}
+.auth-msg::before{content:"!";flex:none;width:20px;height:20px;border-radius:50%;background:var(--bad);color:var(--on-bad);font:700 13px/20px var(--font-body);text-align:center}
+.auth-msg.info{background:var(--bg);color:var(--ink);font-weight:400}
+.auth-msg.info::before{content:"";width:14px;height:14px;margin:2px;border:2px solid var(--muted);border-right-color:transparent;background:none;animation:authSpin .8s linear infinite}
+.auth-ok{display:inline-flex;align-items:center;gap:8px;color:var(--ok);font-size:14.5px;font-weight:600}
+.auth-codebox{display:grid;gap:12px;justify-items:center;padding:20px 16px;border-radius:18px;background:var(--bg)}
+.auth-code{font:600 clamp(15px,4.6vw,22px)/1.2 var(--font-mono);letter-spacing:.04em;white-space:nowrap;text-align:center;color:var(--ink);user-select:all}
+.auth-foot{margin:0;font-size:13px;line-height:1.45;color:var(--muted)}
+@media (max-width:899px){
+  .auth{grid-template-columns:minmax(0,1fr);max-width:480px;min-height:0;align-items:start;gap:16px;padding:16px 0 28px}
+  .auth-card>.auth-brand{display:flex}
+  .auth-side{order:2;min-height:0;gap:20px;padding:24px;border-radius:24px}
+  .auth-side>.auth-brand{display:none}
+  .auth-pitch{margin:0;font-size:26px}
+  .auth-steps{width:150px;opacity:.7}
+  .auth.done .auth-side{display:none}
+}
+@media (max-width:480px){.auth .auth-card{padding:22px 20px;border-radius:24px;gap:16px}}
 .exam{display:grid;gap:12px}.exam-part{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--line)}.exam-part h3{margin:0}
 .exam-ed{width:100%;font:500 14px/1.5 var(--font-mono)!important;min-height:80px;resize:vertical;font-variant-ligatures:none}
 .exam-result{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}@media (max-width:640px){.exam-result{grid-template-columns:1fr}}
@@ -1469,6 +1532,8 @@ h2{font-weight:600;letter-spacing:-.02em;font-size:clamp(24px,2.6vw,32px);line-h
 <symbol id="i-swords" viewBox="0 0 24 24"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="m5 14 4 4M7 17l-3 3M3 19l2 2"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></symbol>
 <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.6A9.7 9.7 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16.4 16.4 0 0 1-3 3.8M6.6 6.7C4 8.5 2.5 12 2.5 12S6 18.5 12 18.5c1.8 0 3.3-.5 4.6-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
@@ -3781,45 +3846,97 @@ function resetLocal(){
   dropBase('srv');ui.srv={url:API_DEFAULT,rev:0,dirty:false};ui.savedAt='';saveUI();
   for(const k of Object.keys(contentData))delete contentData[k];for(const k of Object.keys(contentCache))delete contentCache[k];
 }
-let authView={tab:'login',msg:'',recovery:null,busy:false};
+let authView={tab:'login',msg:'',info:false,recovery:null,busy:false,login:null};
 function authLost(){if(!authNeeded()||!auth)return;saveAuth(null);authView={tab:'login',msg:'Сессия закончилась — войди ещё раз.',recovery:null,busy:false};closeAllDialogs();render()}
 function closeAllDialogs(){$$('dialog[open]').forEach(d=>d.close())}
 const AUTH_TAB={login:'Вход',register:'Регистрация',recover:'Восстановление доступа'};
-const AUTH_H1={login:`Вход в ${SITE}`,register:`Регистрация в ${SITE}`,recover:`Восстановление доступа к ${SITE}`};
-const authHead=()=>`<div class="auth-head"><svg class="auth-logo" viewBox="0 0 512 512" aria-hidden="true"><use href="#brand"/></svg><div><b>${SITE}</b><small>Курсы шаг за шагом</small></div></div>`;
-function viewAuth(){
-  const t=authView.tab,f=(name,label,type='text',extra='')=>`<label class="field">${label}<input name="${name}" type="${type}" ${extra} required></label>`;
-  if(authView.recovery)return`<section class="auth"><div class="auth-card stack">${authHead()}<span class="eyebrow">${icon('check')} ${esc(authView.recovery.title)}</span><h1>Сохрани код восстановления</h1>
-    <p class="small">Писем сайт не отправляет: если забудешь пароль, войти можно только с этим кодом. Он показывается <b>один раз</b> — запиши его или сохрани в менеджере паролей.</p>
-    <div class="auth-code" id="recoveryCode">${esc(authView.recovery.code)}</div>
-    <div class="row"><button class="btn btn-sm" type="button" data-copy="recoveryCode">${icon('copy')} Скопировать</button></div>
-    <label class="checkline"><input type="checkbox" id="recoverySaved"> Я сохранил код восстановления</label>
-    <button class="btn btn-gold btn-big" type="button" data-auth-continue disabled>Продолжить</button></div></section>`;
-  const forms={
-    login:`${f('login','Логин','text','autocomplete="username" autocapitalize="off" spellcheck="false"')}${f('password','Пароль','password','autocomplete="current-password"')}<button class="btn btn-gold btn-big" ${authView.busy?'disabled':''}>Войти в ${SITE}</button>`,
-    register:`${f('login','Логин','text','autocomplete="username" autocapitalize="off" spellcheck="false" minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9_.\\-]{2,31}"')}<p class="xs muted">3–32 символа: латинские буквы, цифры, точка, дефис, подчёркивание.</p>${f('password','Пароль (от 10 символов)','password','autocomplete="new-password" minlength="10"')}${f('password2','Пароль ещё раз','password','autocomplete="new-password" minlength="10"')}${f('invite','Код приглашения','text','autocomplete="off" autocapitalize="off" spellcheck="false"')}<button class="btn btn-gold btn-big" ${authView.busy?'disabled':''}>Создать аккаунт</button>`,
-    recover:`${f('login','Логин','text','autocomplete="username" autocapitalize="off" spellcheck="false"')}${f('recovery','Код восстановления','text','autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX-XXXXX-XXXXX"')}${f('password','Новый пароль (от 10 символов)','password','autocomplete="new-password" minlength="10"')}${f('password2','Новый пароль ещё раз','password','autocomplete="new-password" minlength="10"')}<button class="btn btn-gold btn-big" ${authView.busy?'disabled':''}>Сменить пароль и войти</button>`};
-  return`<section class="auth"><div class="auth-card stack">${authHead()}<h1 class="auth-title">${AUTH_H1[t]}</h1>
-    <p class="small muted">${t==='register'?`Один аккаунт для всех курсов ${SITE}: ${COURSE.title}, English и следующих. Для регистрации нужен код приглашения.`:t==='recover'?'Введи логин и код восстановления, который сайт показал при регистрации, и задай новый пароль.':'Курсы, уроки, задачи и журнал открываются после входа.'}</p>
-    <div class="seg auth-tabs" role="tablist">${[['login','Вход'],['register','Регистрация'],['recover','Забыл пароль']].map(([k,n])=>`<button type="button" role="tab" data-auth-tab="${k}" aria-pressed="${t===k}">${n}</button>`).join('')}</div>
-    <form id="authForm" data-kind="${t}" class="stack" novalidate>${forms[t]}</form>
-    <div class="error" id="authError" role="alert">${esc(authView.msg)}</div></div></section>`;
+const AUTH_H1={login:'С возвращением',register:'Создай аккаунт',recover:'Восстановление доступа'};
+const AUTH_SUB={login:'Войди, чтобы продолжить курсы с того места, где остановился.',register:`Один аккаунт для всех курсов ${SITE}: ${COURSE.title}, English и следующих.`,recover:'Логин, код восстановления, который сайт показал при регистрации, и новый пароль.'};
+const LOGIN_OK=/^[A-Za-z0-9][A-Za-z0-9_.-]{2,31}$/;
+const authBrand=()=>`<div class="auth-brand"><svg class="auth-logo" viewBox="0 0 512 512" aria-hidden="true"><use href="#brand"/></svg><div><b>${SITE}</b><small>Курсы шаг за шагом</small></div></div>`;
+/* what StepL is, next to the form: the courses and what they give */
+const authSide=()=>`<aside class="auth-side" aria-label="О ${SITE}">${authBrand()}
+    <p class="auth-pitch">От первых строк — до своего проекта. <span>Шаг за шагом.</span></p>
+    <ul class="auth-courses">
+      <li><svg class="auth-cmark" viewBox="0 0 512 512" aria-hidden="true"><use href="#course-python"/></svg><div><b>${COURSE.title}</b><small>44 недели: Python, SQL, HTTP, FastAPI и свой учебный проект</small></div></li>
+      <li><span class="auth-cmark en" aria-hidden="true">En</span><div><b>English</b><small>32 недели: понимать, говорить и писать для работы и поездок</small></div></li>
+    </ul>
+    <ul class="auth-points">
+      <li>${icon('map')}<span>Карта маршрута — видно, где ты и что дальше</span></li>
+      <li>${icon('code')}<span>Задачи с автопроверкой и подсказками по ступеням</span></li>
+      <li>${icon('sparkle')}<span>ИИ-наставник объясняет, но не решает за тебя</span></li>
+      <li>${icon('flame')}<span>Серия дней, уровни и повторение тем</span></li>
+    </ul>
+    <svg class="auth-steps" viewBox="0 0 250 190" aria-hidden="true"><rect x="0" y="120" width="76" height="90" rx="12"/><rect x="87" y="66" width="76" height="144" rx="12"/><rect x="174" y="12" width="76" height="198" rx="12"/></svg></aside>`;
+/* one field: a label (and a link on its right), the input — a password one with a button that shows it — and a hint under it */
+function authField(name,label,{type='text',attrs='',hint=null,aside='',value=''}={}){
+  const id='af-'+name,input=`<input id="${id}" name="${name}" type="${type}" ${attrs}${value?` value="${esc(value)}"`:''} required${hint!==null?` aria-describedby="${id}-hint"`:''}>`;
+  return`<div class="field"><div class="field-top"><label for="${id}">${label}</label>${aside}</div>${type==='password'?`<div class="pw">${input}<button type="button" class="pw-eye" data-pw-toggle="${id}" aria-label="Показать пароль" aria-pressed="false">${icon('eye')}</button></div>`:input}${hint!==null?`<p class="auth-hint" id="${id}-hint" data-hint="${name}">${hint}</p>`:''}</div>`;
 }
+function viewAuth(){
+  const t=authView.tab,login=authView.login??ui.authLogin??'',busy=authView.busy?'disabled':'';
+  const L={attrs:'autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next"',value:login};
+  const submit=text=>`<button class="btn btn-gold btn-big auth-submit" type="submit" ${busy}>${text}</button>`;
+  const msg=`<div class="auth-msg${authView.info?' info':''}" id="authError" role="alert">${esc(authView.msg)}</div>`;
+  if(authView.recovery)return`<section class="auth done">${authSide()}<div class="auth-card">${authBrand()}
+    <span class="auth-ok">${icon('check')} ${esc(authView.recovery.title)}</span>
+    <h1 class="auth-title">Сохрани код восстановления</h1>
+    <p class="auth-sub">Писем сайт не отправляет: если забудешь пароль, войти можно только с этим кодом. Он показывается <b>один раз</b> — запиши его или сохрани в менеджере паролей.</p>
+    <div class="auth-codebox"><div class="auth-code" id="recoveryCode">${esc(authView.recovery.code)}</div><button class="btn btn-sm" type="button" data-copy="recoveryCode">${icon('copy')} Скопировать</button></div>
+    <label class="checkline"><input type="checkbox" id="recoverySaved"> Я сохранил код восстановления</label>
+    <button class="btn btn-gold btn-big auth-submit" type="button" data-auth-continue disabled>Продолжить</button></div></section>`;
+  const forms={
+    login:`${authField('login','Логин',L)}
+      ${authField('password','Пароль',{type:'password',attrs:'autocomplete="current-password" enterkeyhint="go"',aside:'<button type="button" class="auth-link" data-auth-tab="recover">Забыли пароль?</button>'})}
+      ${submit('Войти')}`,
+    register:`${authField('login','Логин',{...L,attrs:L.attrs+' minlength="3" maxlength="32"',hint:'3–32 символа: латиница, цифры, точка, дефис, подчёркивание'})}
+      ${authField('password','Пароль',{type:'password',attrs:'autocomplete="new-password" minlength="10" enterkeyhint="next"',hint:'Не короче 10 символов'})}
+      ${authField('password2','Повтори пароль',{type:'password',attrs:'autocomplete="new-password" minlength="10" enterkeyhint="next"',hint:''})}
+      ${authField('invite','Код приглашения',{attrs:'autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"',hint:'Код даёт автор курсов.'})}
+      ${submit('Создать аккаунт')}`,
+    recover:`${authField('login','Логин',L)}
+      ${authField('recovery','Код восстановления',{attrs:'autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXXX-XXXXX-XXXXX-XXXXX" enterkeyhint="next"'})}
+      ${authField('password','Новый пароль',{type:'password',attrs:'autocomplete="new-password" minlength="10" enterkeyhint="next"',hint:'Не короче 10 символов'})}
+      ${authField('password2','Повтори новый пароль',{type:'password',attrs:'autocomplete="new-password" minlength="10" enterkeyhint="go"',hint:''})}
+      ${submit('Сменить пароль и войти')}`};
+  return`<section class="auth">${authSide()}<div class="auth-card">${authBrand()}
+    ${t==='recover'?`<button type="button" class="auth-back" data-auth-tab="login">${icon('left')} Ко входу</button>`:''}
+    <h1 class="auth-title">${AUTH_H1[t]}</h1><p class="auth-sub">${AUTH_SUB[t]}</p>
+    ${t==='recover'?'':`<div class="seg auth-tabs" role="group" aria-label="Вход или регистрация">${[['login','Вход'],['register','Регистрация']].map(([k,n])=>`<button type="button" data-auth-tab="${k}" aria-pressed="${t===k}">${n}</button>`).join('')}</div>`}
+    <form id="authForm" data-kind="${t}" class="auth-form" novalidate>${forms[t]}</form>
+    ${msg}
+    ${t==='register'?'<p class="auth-foot">Писем сайт не отправляет: после регистрации покажет код восстановления на случай, если забудешь пароль.</p>':''}</div></section>`;
+}
+/* hints under the fields follow what is typed: the login's characters, the length of the password, whether the two match */
+function authLive(f){
+  const k=f.dataset.kind,el=n=>f.elements[n],hint=(n,cls,text)=>{const h=f.querySelector(`[data-hint="${n}"]`);if(h){h.className='auth-hint'+(cls?' '+cls:'');h.textContent=text}};
+  if(k==='register'){const v=el('login').value.trim();hint('login',v?(LOGIN_OK.test(v)?'ok':'bad'):'',!v?'3–32 символа: латиница, цифры, точка, дефис, подчёркивание':LOGIN_OK.test(v)?'Логин подходит':'Только латиница, цифры, точка, дефис и подчёркивание; 3–32 символа, первый — буква или цифра')}
+  if(k!=='login'){const p=el('password').value,p2=el('password2').value;
+    hint('password',p.length>=10?'ok':'',p.length>=10?'Длина подходит':p?`Не короче 10 символов — ещё ${10-p.length}`:'Не короче 10 символов');
+    hint('password2',p2?(p2===p?'ok':'bad'):'',p2?(p2===p?'Пароли совпадают':'Пароли не совпадают'):'')}
+}
+function authFocus(){const f=$('#authForm');if(!f)return;([...f.querySelectorAll('input')].find(i=>!i.value)||f.querySelector('input'))?.focus()}
 async function authSubmit(f){
-  const kind=f.dataset.kind,x=Object.fromEntries(new FormData(f)),err=$('#authError'),say=m=>{authView.msg=m;err.textContent=m};
-  if(!x.login?.trim()||!x.password)return say('Заполни логин и пароль.');
-  if(kind!=='login'){if(x.password.length<10)return say('Пароль — не короче 10 символов.');if(x.password!==x.password2)return say('Пароли не совпадают.')}
-  if(kind==='register'&&!x.invite?.trim())return say('Нужен код приглашения.');
-  if(kind==='recover'&&!x.recovery?.trim())return say('Введи код восстановления.');
+  const kind=f.dataset.kind,x=Object.fromEntries(new FormData(f)),err=$('#authError'),btn=f.querySelector('[type=submit]');
+  const say=(m,info=false)=>{authView.msg=m;authView.info=info;err.textContent=m;err.classList.toggle('info',info)};
+  const bad=(name,m)=>{const i=f.elements[name];if(i){i.setAttribute('aria-invalid','true');i.focus()}say(m)};
+  f.querySelectorAll('[aria-invalid]').forEach(i=>i.removeAttribute('aria-invalid'));
+  if(!x.login?.trim())return bad('login','Введи логин.');
+  if(kind==='register'&&!LOGIN_OK.test(x.login.trim()))return bad('login','Логин — 3–32 символа: латиница, цифры, точка, дефис, подчёркивание; первый — буква или цифра.');
+  if(kind==='recover'&&!x.recovery?.trim())return bad('recovery','Введи код восстановления.');
+  if(!x.password)return bad('password',kind==='login'?'Введи пароль.':'Придумай пароль.');
+  if(kind!=='login'){if(x.password.length<10)return bad('password','Пароль — не короче 10 символов.');if(x.password!==x.password2)return bad('password2','Пароли не совпадают.')}
+  if(kind==='register'&&!x.invite?.trim())return bad('invite','Нужен код приглашения.');
   const body=kind==='login'?{login:x.login,password:x.password}:kind==='register'?{login:x.login,password:x.password,invite:x.invite}:{login:x.login,recovery:x.recovery,password:x.password};
-  authView.busy=true;f.querySelector('button').disabled=true;say('Подключаюсь… бесплатный сервер может просыпаться до минуты.');
+  authView.busy=true;btn.disabled=true;btn.classList.add('busy');say('');
+  const slow=setTimeout(()=>say('Подключаюсь… бесплатный сервер может просыпаться до минуты.',true),1500);
   const r=await api('/api/auth/'+kind,{method:'POST',body,conn:{url:API_DEFAULT}});
-  authView.busy=false;
-  if(r.status!==200){f.querySelector('button').disabled=false;return say(typeof r.data?.detail==='string'?r.data.detail:r.status?`Ошибка ${r.status}.`:'Нет связи с сервером. Проверь интернет и попробуй ещё раз.')}
+  clearTimeout(slow);authView.busy=false;btn.disabled=false;btn.classList.remove('busy');
+  if(r.status!==200)return say(typeof r.data?.detail==='string'?r.data.detail:r.status?`Ошибка ${r.status}.`:'Нет связи с сервером. Проверь интернет и попробуй ещё раз.');
   /* the records on this device stay only for the account that took over the records from before login */
   if(!(kind==='register'&&r.data.claimed&&!ui.authLogin)&&ui.authLogin!==r.data.login)resetLocal();
   ui.authLogin=r.data.login;saveUI();saveAuth({token:r.data.token,login:r.data.login});authView.msg='';
-  if(r.data.recovery){authView.recovery={code:r.data.recovery,title:kind==='register'?`Аккаунт ${r.data.login} в ${SITE} создан`:'Пароль изменён'};render();return}
+  if(r.data.recovery){authView.recovery={code:r.data.recovery,title:kind==='register'?`Аккаунт ${r.data.login} создан`:'Пароль изменён'};render();window.scrollTo({top:0,behavior:'instant'});return}
   enterApp();
 }
 function enterApp(){authView={tab:'login',msg:'',recovery:null,busy:false};document.body.classList.remove('locked');render(true);window.scrollTo({top:0,behavior:'instant'});startApp()}
@@ -4034,7 +4151,8 @@ async function aiDraft(id){
 function closeDlg(id){const d=$('#'+id);if(d?.open)d.close()}
 document.addEventListener('click',e=>{
   const skd=e.target.closest('[data-streak-day],[data-streak-month]');if(skd){if(skd.dataset.streakMonth)streakMonth(Number(skd.dataset.streakMonth));else{STK.sel=skd.dataset.streakDay;$('#streakDialog').innerHTML=streakHtml()}return}
-  const at=e.target.closest('[data-auth-tab]');if(at){authView.tab=at.dataset.authTab;authView.msg='';render();$('#authForm input')?.focus();return}
+  const at=e.target.closest('[data-auth-tab]');if(at){authView.tab=at.dataset.authTab;authView.msg='';authView.info=false;render();authFocus();return}
+  const pe=e.target.closest('[data-pw-toggle]');if(pe){const i=document.getElementById(pe.dataset.pwToggle);if(!i)return;const show=i.type==='password';i.type=show?'text':'password';pe.setAttribute('aria-pressed',String(show));pe.setAttribute('aria-label',show?'Скрыть пароль':'Показать пароль');pe.innerHTML=icon(show?'eye-off':'eye');i.focus();return}
   if(e.target.closest('[data-auth-continue]')){enterApp();return}
   if(e.target.closest('.toc-day'))tocToggle(false);
   
@@ -4097,6 +4215,10 @@ document.addEventListener('input',e=>{
   if(t.id==='search'){search=t.value;const body=$('#mapBody');if(body){body.innerHTML=`<div class="stack">${listMode()?weeksList():mapBody()}</div>`;$$('.seg [data-mode]').forEach(x=>x.setAttribute('aria-pressed',String((x.dataset.mode==='list')===listMode())));if(!listMode())requestAnimationFrame(rmDraw)}return}
   if(t.closest('#scoreForm')){$('#scorePreview').innerHTML=gaugeHtml(Object.fromEntries(new FormData(t.closest('form'))));return}
   const f=t.closest('#dayForm');if(f){const data=Object.fromEntries(new FormData(f));data.completed=f.elements.completed.checked;state.notes.journal[f.dataset.id]=data;persistSoon()}
+});
+document.addEventListener('input',e=>{
+  const f=e.target.closest?.('#authForm');if(!f)return;
+  e.target.removeAttribute('aria-invalid');if(e.target.name==='login')authView.login=e.target.value;authLive(f);
 });
 document.addEventListener('submit',e=>{
   const f=e.target;

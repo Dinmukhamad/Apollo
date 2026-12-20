@@ -68,28 +68,37 @@ with sync_playwright() as p:
         pg.goto('http://127.0.0.1:8765/#map'); pg.wait_for_selector('.auth-card')
         check(f"{E}: без входа — только экран входа", pg.locator('#tabs').is_visible()==False and pg.locator('#rtTree').count()==0 and pg.locator('.quest').count()==0)
         check(f"{E}: до входа материалы не запрашиваются", not [x for x in api.log if x[1].startswith('/api/content')] and not static)
+        check(f"{E}: страница входа без шапки и подвала сайта, вкладки «Вход» и «Регистрация», «Забыли пароль?» у пароля",
+              not pg.locator('.hud').is_visible() and not pg.locator('.foot').is_visible() and pg.locator('.auth-tabs [data-auth-tab]').count() == 2
+              and pg.locator('#authForm .field-top [data-auth-tab="recover"]').count() == 1)
         # registration
         pg.locator('[data-auth-tab="register"]').dispatch_event('click'); pg.wait_for_selector('#authForm[data-kind="register"]')
         def fill(**kw):
             for k,v in kw.items(): pg.fill(f'#authForm [name="{k}"]',v)
-        fill(login='me',password='long password 1',password2='long password 2',invite='inv'); pg.locator('#authForm button').dispatch_event('click')
+        fill(login='dina',password='long password 1',password2='long password 2',invite='inv'); pg.locator('#authForm [type=submit]').dispatch_event('click')
         check(f"{E}: пароли не совпадают — ошибка", 'не совпадают' in pg.locator('#authError').inner_text())
-        fill(password2='long password 1',invite='bad'); pg.locator('#authForm button').dispatch_event('click'); pg.wait_for_function("document.querySelector('#authError').innerText.includes('приглашения')")
+        check(f"{E}: поле с ошибкой подсвечено, подсказки под полями по вводу", pg.locator('#af-password2[aria-invalid="true"]').count() == 1
+              and 'bad' in pg.locator('[data-hint="password2"]').get_attribute('class') and 'ok' in pg.locator('[data-hint="password"]').get_attribute('class')
+              and 'ok' in pg.locator('[data-hint="login"]').get_attribute('class'))
+        pg.locator('[data-pw-toggle="af-password"]').dispatch_event('click')
+        shown = pg.locator('#af-password').get_attribute('type'); pg.locator('[data-pw-toggle="af-password"]').dispatch_event('click')
+        check(f"{E}: пароль показывается и прячется кнопкой", shown == 'text' and pg.locator('#af-password').get_attribute('type') == 'password')
+        fill(password2='long password 1',invite='bad'); pg.locator('#authForm [type=submit]').dispatch_event('click'); pg.wait_for_function("document.querySelector('#authError').innerText.includes('приглашения')")
         check(f"{E}: неверный код приглашения — ошибка сервера", 'Неверный код приглашения' in pg.locator('#authError').inner_text())
-        fill(invite='inv'); pg.locator('#authForm button').dispatch_event('click')
+        fill(invite='inv'); pg.locator('#authForm [type=submit]').dispatch_event('click')
         try: pg.wait_for_selector('.auth-code',timeout=8000)
         except Exception: print('DEBUG', pg.evaluate("document.querySelector('#view').innerText.slice(0,400)"), pg.evaluate('JSON.stringify(auth)'), api.log[-3:], errs); raise
         check(f"{E}: после регистрации показан код восстановления", pg.locator('.auth-code').inner_text()=='ABCDE-FGHJK-LMNPQ-RSTUV' and pg.locator('[data-auth-continue]').is_disabled())
         pg.locator('#recoverySaved').check(force=True) if E=='chromium' else pg.evaluate("document.querySelector('#recoverySaved').click()")
         pg.wait_for_function("!document.querySelector('[data-auth-continue]').disabled")
         pg.locator('[data-auth-continue]').dispatch_event('click'); pg.wait_for_selector('#tabs .tab')
-        check(f"{E}: вход выполнен — сайт открыт", pg.locator('#tabs').is_visible() and pg.evaluate("auth.login")=='me')
+        check(f"{E}: вход выполнен — сайт открыт", pg.locator('#tabs').is_visible() and pg.evaluate("auth.login")=='dina')
         pg.wait_for_function("RL.index&&RM.data!==undefined",timeout=20000); pg.evaluate("go('map')"); pg.wait_for_selector('#rtTree [data-rm-open]',timeout=20000)
         got=[x for x in api.log if x[1].startswith('/api/content')]
         check(f"{E}: материалы идут через API и только с сессией", got and all(x[2] for x in got) and not static, f"{len(got)} запросов, статика {len(static)}")
         pg.evaluate("go('today')"); pg.wait_for_selector('.plan-box'); pg.locator('[data-plan="6"]').dispatch_event('click')
         pg.wait_for_function("ui.srv.rev>0&&!ui.srv.dirty",timeout=20000)
-        check(f"{E}: записи сохраняются в базе аккаунта", api.states['me']['state']['plan'] and list(api.states['me']['state']['plan'].values())==[6])
+        check(f"{E}: записи сохраняются в базе аккаунта", api.states['dina']['state']['plan'] and list(api.states['dina']['state']['plan'].values())==[6])
         pg.reload(); pg.wait_for_selector('#tabs .tab')
         check(f"{E}: после перезагрузки вход сохраняется", pg.locator('.auth-card').count()==0)
         # logout
@@ -99,13 +108,13 @@ with sync_playwright() as p:
         pg.evaluate("document.querySelector('#pwDetails').open=true")
         for k,v in (('old','long password 1'),('new','long password 9'),('new2','long password 9')): pg.fill(f'#passwordForm [name="{k}"]',v)
         pg.locator('#passwordForm button').dispatch_event('click'); pg.wait_for_function("!document.querySelector('#pwDetails')?.open",timeout=10000)
-        check(f"{E}: пароль меняется прямо в окне аккаунта", api.users['me']['pw']=='long password 9')
-        api.users['me']['pw']='long password 1'
+        check(f"{E}: пароль меняется прямо в окне аккаунта", api.users['dina']['pw']=='long password 9')
+        api.users['dina']['pw']='long password 1'
         pg.locator('[data-action="logout"]').dispatch_event('click'); pg.wait_for_selector('#confirmDialog[open]')
         pg.locator('#confirmDialog [data-confirm="ok"], #confirmDialog .btn-primary').first.dispatch_event('click'); pg.wait_for_selector('.auth-card')
         check(f"{E}: после выхода — экран входа, записей на устройстве нет, сессия закрыта", pg.evaluate("localStorage.getItem(KEY)") in (None,'null') and pg.evaluate("Object.keys(state.plan).length")==0 and not api.sessions)
         # login again: records come back from the database
-        fill(login='ME',password='long password 1'); pg.locator('#authForm button').dispatch_event('click'); pg.wait_for_selector('#tabs .tab')
+        fill(login='DINA',password='long password 1'); pg.locator('#authForm [type=submit]').dispatch_event('click'); pg.wait_for_selector('#tabs .tab')
         pg.wait_for_function("Object.keys(state.plan).length===1",timeout=20000)
         check(f"{E}: вход снова — записи загружены из базы", pg.evaluate("planOf(today())")==6)
         # session ends on the server
@@ -113,13 +122,13 @@ with sync_playwright() as p:
         check(f"{E}: сессия закончилась — снова экран входа с пояснением", 'Сессия закончилась' in pg.locator('#authError').inner_text())
         # recovery
         pg.locator('[data-auth-tab="recover"]').dispatch_event('click'); pg.wait_for_selector('#authForm[data-kind="recover"]')
-        fill(login='me',recovery='abcde-fghjk-lmnpq-rstuv',password='brand new pass',password2='brand new pass'); pg.locator('#authForm button').dispatch_event('click'); pg.wait_for_selector('.auth-code')
-        check(f"{E}: восстановление — новый пароль и новый код", pg.locator('.auth-code').inner_text()=='WXYZ2-34567-89ABC-DEFGH' and api.users['me']['pw']=='brand new pass')
+        fill(login='dina',recovery='abcde-fghjk-lmnpq-rstuv',password='brand new pass',password2='brand new pass'); pg.locator('#authForm [type=submit]').dispatch_event('click'); pg.wait_for_selector('.auth-code')
+        check(f"{E}: восстановление — новый пароль и новый код", pg.locator('.auth-code').inner_text()=='WXYZ2-34567-89ABC-DEFGH' and api.users['dina']['pw']=='brand new pass')
         pg.evaluate("document.querySelector('#recoverySaved').click()"); pg.locator('[data-auth-continue]').dispatch_event('click'); pg.wait_for_selector('#tabs .tab')
         # another account on this device does not see the first one's records
         api.users['friend']={'pw':'friend password','rec':'x'}
         pg.evaluate("saveAuth(null);render()"); pg.wait_for_selector('.auth-card')
-        fill(login='friend',password='friend password'); pg.locator('#authForm button').dispatch_event('click'); pg.wait_for_selector('#tabs .tab'); pg.wait_for_timeout(800)
+        fill(login='friend',password='friend password'); pg.locator('#authForm [type=submit]').dispatch_event('click'); pg.wait_for_selector('#tabs .tab'); pg.wait_for_timeout(800)
         check(f"{E}: другой аккаунт начинает с чистых записей", pg.evaluate("Object.keys(state.plan).length")==0 and pg.evaluate("auth.login")=='friend')
         pg.set_viewport_size({'width':390,'height':850}); pg.evaluate("saveAuth(null);render()"); pg.wait_for_selector('.auth-card')
         check(f"{E}: экран входа на телефоне без прокрутки вбок, без нижнего меню", not pg.evaluate("document.documentElement.scrollWidth>innerWidth") and not pg.locator('#dock').is_visible())
