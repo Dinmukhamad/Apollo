@@ -2086,7 +2086,7 @@ async function viewToday(main, token) {
       <p class="small muted">Фразы из уроков и твои ошибки возвращаются через 1, 3, 7, 14 и 30 дней.</p>
       <div class="row"><a class="btn" href="#cards">${icon('recall')} Повторить</a></div></section></div>
     <section class="tile"><h2>Второй час: поездка и работа</h2><p class="small muted">Разговор с ИИ по ситуации, после него разбор.</p>
-      ${['Поездка', 'Работа'].map(g => `<div class="stack"><span class="eyebrow">${g}</span><div class="row">${Object.entries(PRACTICE).filter(([, p]) => p.group === g).map(([id, p]) => `<a class="btn btn-sm" href="#practice-${id}">${p.title}</a>`).join('')}</div></div>`).join('')}</section>`;
+      ${['Поездка', 'Работа'].map(g => `<div class="stack"><span class="eyebrow">${g}</span><div class="row sit-list">${Object.entries(PRACTICE).filter(([, p]) => p.group === g).map(([id, p]) => `<a class="btn btn-sm" href="#practice-${id}">${p.title}</a>`).join('')}</div></div>`).join('')}</section>`;
 }
 
 /* неделя из программы, если она собрана; иначе — на карту (там видно, что в ней будет) */
