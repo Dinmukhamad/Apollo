@@ -64,6 +64,7 @@ struct DayView: View {
         .navigationBarTitleDisplayMode(.inline)
         .task { await model.loadWeek(n) }
         .task { if n <= 6 { await model.loadIndex() } }
+        .onAppear { model.place = .day(n, i) }
     }
 }
 
@@ -157,5 +158,6 @@ struct StepPager: View {
         }
         .task { await model.loadWeek(n) }
         .task { if n <= 6 { await model.loadIndex() } }
+        .onAppear { model.place = .day(n, i) }
     }
 }

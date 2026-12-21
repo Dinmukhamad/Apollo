@@ -220,6 +220,10 @@ public struct FocusEngine: Sendable {
         /// the block that changed, after the change
         public var block: FocusBlock?
         public var changed = false
+
+        public init(credit: [(minutes: Int, date: String)] = [], say: String? = nil, block: FocusBlock? = nil, changed: Bool = false) {
+            self.credit = credit; self.say = say; self.block = block; self.changed = changed
+        }
     }
 
     /// edit(): a change of the running block, then the minutes are credited

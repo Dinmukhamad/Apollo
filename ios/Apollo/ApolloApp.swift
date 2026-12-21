@@ -13,6 +13,8 @@ struct ApolloApp: App {
                 .preferredColorScheme(model.theme.scheme)
                 .tint(Palette.accent)
                 .onChange(of: scenePhase) { _, phase in
+                    // the focus block and the study counter: the learner is here while the app is on the screen
+                    model.scene(active: phase == .active)
                     // back in the app: changes from other devices are read, as on the site
                     if phase == .active { Task { await model.refresh() } }
                     // leaving the app: what was changed goes to the database now
@@ -39,7 +41,12 @@ struct RootView: View {
         .overlay(alignment: .top) {
             if model.waking { WakingBanner().transition(.move(edge: .top).combined(with: .opacity)) }
         }
+        .overlay(alignment: .bottom) {
+            if let t = model.toast { ToastView(text: t).padding(.bottom, 64).transition(.move(edge: .bottom).combined(with: .opacity)) }
+        }
+        .background { TouchWatcher { model.lastTouch = Date() }.frame(width: 1, height: 1) }
         .animation(.easeInOut(duration: 0.25), value: model.waking)
+        .animation(.easeInOut(duration: 0.25), value: model.toast)
         .fullScreenCover(isPresented: Binding(get: { model.recoveryToShow != nil }, set: { if !$0 { model.recoveryToShow = nil } })) {
             RecoveryCodeView(code: model.recoveryToShow ?? "") { model.recoveryToShow = nil }
         }

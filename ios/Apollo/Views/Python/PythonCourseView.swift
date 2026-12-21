@@ -6,6 +6,8 @@ enum PyRoute: Hashable {
     case day(Int, Int)
     case step(Int, Int, Int)
     case lesson(String, Int)
+    case review
+    case rules
 }
 
 /// The navigation of «Мои курсы», shared by the course screens and the week window.
@@ -16,9 +18,16 @@ final class Router {
 }
 
 enum PySection: String, CaseIterable, Identifiable {
-    case today, map, log
+    case today, map, log, projects
     var id: String { rawValue }
-    var title: String { self == .today ? "Сегодня" : self == .map ? "Карта" : "Журнал" }
+    var title: String {
+        switch self {
+        case .today: return "Сегодня"
+        case .map: return "Карта"
+        case .log: return "Журнал"
+        case .projects: return "Проекты"
+        }
+    }
 }
 
 /// The Python Backend course: «Сегодня», the map of 9 worlds and 44 weeks, the journal.
@@ -26,7 +35,11 @@ struct PythonCourseView: View {
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
     @State var section: PySection
-    @State private var weekSheet: Int?
+    @State private var sheet: PySheet?
+
+    var weekSheet: Binding<Int?> {
+        Binding(get: { if case .week(let n) = sheet { return n }; return nil }, set: { sheet = $0.map(PySheet.week) })
+    }
 
     var body: some View {
         ScrollView {
@@ -36,9 +49,10 @@ struct PythonCourseView: View {
                 }
                 .pickerStyle(.segmented)
                 switch section {
-                case .today: TodaySection(weekSheet: $weekSheet)
-                case .map: MapSection(weekSheet: $weekSheet)
-                case .log: JournalSection()
+                case .today: TodaySection(sheet: $sheet)
+                case .map: MapSection(weekSheet: weekSheet)
+                case .log: JournalSection(sheet: $sheet)
+                case .projects: ProjectsSection()
                 }
             }
             .padding(16)
@@ -47,12 +61,30 @@ struct PythonCourseView: View {
         .navigationTitle(Site.rules.course.title)
         .navigationBarTitleDisplayMode(.inline)
         .refreshable { await model.refresh() }
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button { router.open(.rules) } label: { Label("Правила", systemImage: "book") }
+            }
+        }
         .task {
             await model.loadIndex()
             await model.loadWeek(model.pythonRules.activeWeek)
         }
-        .sheet(item: Binding(get: { weekSheet.map(WeekID.init) }, set: { weekSheet = $0?.n })) { w in
-            WeekSheet(n: w.n).environment(model).environment(router)
+        .onAppear {
+            model.place = .python
+            openDemoSheet()
+        }
+        .sheet(item: $sheet) { s in
+            Group {
+                switch s {
+                case .week(let n): WeekSheet(n: n)
+                case .score(let n): WeekCheckSheet(n: n)
+                case .gate(let p): GateSheet(id: p)
+                case .streak: StreakSheet()
+                }
+            }
+            .environment(model)
+            .environment(router)
         }
         .alert("Apollo", isPresented: Binding(get: { model.recorded != nil }, set: { if !$0 { model.recorded = nil } })) {
             Button("OK", role: .cancel) {}
@@ -61,6 +93,26 @@ struct PythonCourseView: View {
 }
 
 struct WeekID: Identifiable { let n: Int; var id: Int { n } }
+
+extension PythonCourseView {
+    /// Debug: -ApolloDemoSheet streak|score:7|gate:1|week:7|focus opens that window (simulator screenshots)
+    func openDemoSheet() {
+        #if DEBUG
+        let args = ProcessInfo.processInfo.arguments
+        guard sheet == nil, let k = args.firstIndex(of: "-ApolloDemoSheet"), k + 1 < args.count else { return }
+        let parts = args[k + 1].split(separator: ":").map(String.init)
+        let n = parts.count > 1 ? Int(parts[1]) ?? 1 : 1
+        switch parts[0] {
+        case "streak": sheet = .streak
+        case "score": sheet = .score(n)
+        case "gate": sheet = .gate(n)
+        case "week": sheet = .week(n)
+        case "focus": model.focus.panel = true
+        default: break
+        }
+        #endif
+    }
+}
 
 /// colours of the nine worlds, as --w1…--w9 of the site
 enum WorldColor {
@@ -79,7 +131,7 @@ func realm(_ p: Int) -> String { p >= 1 && p <= Site.rules.worlds.count ? Site.r
 struct TodaySection: View {
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
-    @Binding var weekSheet: Int?
+    @Binding var sheet: PySheet?
     @State private var editPlan = false
     @State private var ownHours = ""
 
@@ -111,7 +163,11 @@ struct TodaySection: View {
                     Label("Босс недели", systemImage: "shield.lefthalf.filled").font(.caption.weight(.semibold)).foregroundStyle(Palette.now)
                     Text("Пять занятий записаны. Пора на экзамен недели").font(.title2.weight(.bold))
                     Text(JS.text(Site.curriculum.weekJSON(w.n)?["exam"])).foregroundStyle(Palette.muted)
-                    Note { Text("Экзамен недели появится в приложении на следующем этапе. Пока его можно сдать на сайте — записи общие.") }
+                    Label("до +\(Int(Site.rules.xp("boss"))) XP за 80+ баллов", systemImage: "star").font(.subheadline).foregroundStyle(Palette.muted)
+                    Button { sheet = .score(w.n) } label: { Label("Записать проверку недели", systemImage: "shield.lefthalf.filled") }
+                        .buttonStyle(PillButtonStyle(primary: true))
+                    Text("Экзамен недели с ИИ-наставником появится в приложении на следующем этапе; его можно сдать и на сайте — записи общие.")
+                        .font(.caption).foregroundStyle(Palette.muted)
                 } else if let score, score >= 80 {
                     Label("Неделя пройдена · \(Int(score))/100", systemImage: "crown").font(.caption.weight(.semibold)).foregroundStyle(Palette.ok)
                     Text("Босс недели \(w.n) повержен").font(.title2.weight(.bold))
@@ -122,18 +178,34 @@ struct TodaySection: View {
                             Label("Перейти к неделе \(w.n + 1)", systemImage: "arrow.right")
                         }
                         .buttonStyle(PillButtonStyle(primary: true))
+                    } else {
+                        Text("Это была последняя неделя маршрута. Осталось испытание финального мира.").foregroundStyle(Palette.muted)
+                        Button { sheet = .gate(9) } label: { Label("Испытание финального мира", systemImage: "crown") }
+                            .buttonStyle(PillButtonStyle(primary: true))
                     }
                 } else if let score {
                     Label("Нужно повторение · \(Int(score))/100", systemImage: "arrow.counterclockwise").font(.caption.weight(.semibold)).foregroundStyle(Palette.bad)
                     Text("Тему недели \(w.n) закрепляем").font(.title2.weight(.bold))
-                    Text(score >= 60 ? "При 60–79 — адресное повторение и новая задача." : "При результате ниже 60 — повторить тему до движения дальше.")
+                    Text((score >= 60 ? "При 60–79 — адресное повторение и новая задача." : "При результате ниже 60 — повторить тему до движения дальше.")
+                         + (JS.text(model.pythonState?["scores"]?[String(w.n)]?["next"]).isEmpty ? "" : " План: " + JS.text(model.pythonState?["scores"]?[String(w.n)]?["next"])))
                         .foregroundStyle(Palette.muted)
+                    Button { sheet = .score(w.n) } label: { Label("Новая попытка проверки", systemImage: "shield.lefthalf.filled") }
+                        .buttonStyle(PillButtonStyle(primary: true))
                 }
-                Button { weekSheet = w.n } label: { Label("Вся неделя \(w.n)", systemImage: "calendar") }
+                if q.allDone { planBox(course: course) }
+                focusRow()
+                Button { sheet = .week(w.n) } label: { Label("Вся неделя \(w.n)", systemImage: "calendar") }
                     .buttonStyle(PillButtonStyle())
             }
             weekPips(rules: rules, w: w, current: q.allDone ? nil : i)
             Text("Неделя выбирается вручную. Дата не переводит тебя на следующий уровень.").font(.caption).foregroundStyle(Palette.muted)
+            ReviewTodayCard()
+            HeroCard(sheet: $sheet)
+            AchievementsStrip()
+            Button { router.path.append(CourseRoute.pythonLog) } label: {
+                Label("Все достижения и журнал", systemImage: "chevron.right")
+            }
+            .buttonStyle(PillButtonStyle())
         }
         .task(id: w.n) { await model.loadWeek(w.n) }
     }
@@ -160,8 +232,12 @@ struct TodaySection: View {
         let h = course.planHours()
         let plan = Site.rules.plan
         if h > 0 && !editPlan {
-            HStack {
-                Label("План на сегодня: \(h) ч", systemImage: "clock").font(.subheadline.weight(.semibold))
+            let rules = model.pythonRules, today = StudyDate.today()
+            let fm = model.focus.engine.doneMinutes(today), f = rules.journalMinutes(today)
+            HStack(alignment: .firstTextBaseline) {
+                Label("План на сегодня: \(h) ч" + (fm > 0 ? " · фокус \(hm(fm))\(fm >= h * 60 ? " ✓" : "")" : "") + (f > 0 ? " · в журнале \(hm(f))\(f >= h * 60 ? " ✓" : "")" : ""),
+                      systemImage: "clock")
+                    .font(.subheadline.weight(.semibold))
                 Spacer()
                 Button("Изменить") { editPlan = true }.font(.subheadline)
             }
@@ -185,6 +261,21 @@ struct TodaySection: View {
             .padding(12)
             .background(Palette.surface2, in: RoundedRectangle(cornerRadius: 12))
         }
+    }
+
+    func focusRow() -> some View {
+        let t = StudyDate.today(), e = model.focus.engine
+        let done = e.done(t).count, broken = e.broken(t)
+        return Button { model.focus.panel = true } label: {
+            Label(done > 0 || broken > 0
+                  ? "Сегодня \(done) \(plural(done, "блок", "блока", "блоков"))" + (done > 0 ? " · \(hm(e.doneMinutes(t)))" : "") + (broken > 0 ? " · сорвано \(broken)" : "")
+                  : "Фокус-блок на \(FocusEngine.minutes) минут — кружок в углу → «Начать»",
+                  systemImage: "timer")
+                .font(.subheadline)
+                .foregroundStyle(Palette.muted)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .buttonStyle(.plain)
     }
 
     func setPlan(_ n: Int) {
@@ -304,6 +395,7 @@ struct WeekSheet: View {
     @Environment(Router.self) private var router
     @Environment(\.dismiss) private var dismiss
     let n: Int
+    @State private var scoreOpen = false
 
     var body: some View {
         let w = Site.curriculum.week(n)!
@@ -378,6 +470,10 @@ struct WeekSheet: View {
                         Text("Критерий перехода").font(.subheadline.weight(.semibold))
                         Text("Результат ≥80 и нет красного пробела в ключевой теме. При 60–79 — адресное повторение и новая задача. При <60 — повторить тему до движения дальше.")
                             .font(.subheadline).foregroundStyle(Palette.muted)
+                        let t = rules.scoreTotal(model.pythonState?["scores"]?[String(n)])
+                        if let t { Text("Проверка: \(Int(t))/100").font(.subheadline.weight(.semibold)).foregroundStyle(scoreColor(t)) }
+                        Button { scoreOpen = true } label: { Label(t == nil ? "Записать проверку недели" : "Открыть проверку недели", systemImage: "shield.lefthalf.filled") }
+                            .buttonStyle(PillButtonStyle())
                     }
                     if rules.activeWeek == n {
                         Label("Текущая учебная неделя", systemImage: "pin.fill").font(.subheadline).foregroundStyle(Palette.muted)
@@ -393,6 +489,7 @@ struct WeekSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Готово") { dismiss() } } }
             .task { await model.loadWeek(n) }
+            .sheet(isPresented: $scoreOpen) { WeekCheckSheet(n: n).environment(model) }
         }
     }
 }
@@ -402,21 +499,48 @@ struct WeekSheet: View {
 struct JournalSection: View {
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
+    @Binding var sheet: PySheet?
 
     var body: some View {
         let rules = model.pythonRules
-        let logs = rules.allLogs().sorted { JS.less(JS.text($1.log["date"]), JS.text($0.log["date"])) }
+        let course = model.pythonCourse
+        let logs = rules.allLogs().stableSorted { JS.less(JS.text($1.log["date"]), JS.text($0.log["date"])) }
         let done = rules.completed().count
-        let minutes = rules.completed().reduce(0.0) { a, x in let m = JS.number(x.log["minutes"]); return a + (m.isNaN ? 0 : m) }
+        let today = StudyDate.today()
+        let pending = rules.reviewItems().filter { !$0.passed }
+        let now = pending.filter { !JS.less(today, $0.due) }
+        let assessed = Site.curriculum.weeks.filter { rules.scoreTotal(model.pythonState?["scores"]?[String($0.n)]) != nil }
         VStack(alignment: .leading, spacing: 12) {
             Text("Журнал героя").font(.title2.weight(.bold))
             Text("План показывает объём, журнал — фактически выполненную работу. Отметка занятия и освоение темы считаются отдельно.")
                 .font(.subheadline).foregroundStyle(Palette.muted)
             HStack(spacing: 8) {
                 Stat(icon: AnyView(Image(systemName: "checkmark.seal").font(.title3)), title: "\(done)/220", caption: "занятий с доказательствами")
-                Stat(icon: AnyView(Image(systemName: "clock").font(.title3)), title: "\(Int((minutes / 60).rounded())) ч", caption: "фактической работы")
-                Stat(icon: AnyView(Image(systemName: "arrow.counterclockwise").font(.title3)), title: "\(rules.dueReviews())", caption: "повторений сегодня")
+                Stat(icon: AnyView(Image(systemName: "clock").font(.title3)), title: "\(Int(rules.hours().rounded())) ч", caption: "фактической работы")
             }
+            HStack(spacing: 8) {
+                Stat(icon: AnyView(Image(systemName: "arrow.counterclockwise").font(.title3)), title: "\(now.count)", caption: "повторений на сегодня")
+                Stat(icon: AnyView(Image(systemName: "shield.lefthalf.filled").font(.title3)), title: "\(assessed.count)/44", caption: "недель с оценкой")
+            }
+            Tile {
+                Text("Повторить сейчас").font(.headline)
+                if now.isEmpty {
+                    Text("Сроков повторения пока нет. После выполнения занятия появятся даты +1, +3, +7 и +14 дней.").font(.subheadline).foregroundStyle(Palette.muted)
+                }
+                ForEach(now.prefix(30), id: \.key) { r in reviewRow(r, course: course, due: true) }
+                if now.count > 30 { Text("Показаны первые 30 из \(now.count); после выполнения появятся следующие.").font(.caption).foregroundStyle(Palette.muted) }
+                if !now.isEmpty {
+                    Button { router.open(.review) } label: { Label("Повторение дня", systemImage: "play.fill") }.buttonStyle(PillButtonStyle(primary: true))
+                }
+            }
+            Tile {
+                Text("Ближайшие повторения").font(.headline)
+                let future = pending.filter { JS.less(today, $0.due) }.prefix(8)
+                if future.isEmpty { Text("Пока нет будущих повторений.").font(.subheadline).foregroundStyle(Palette.muted) }
+                ForEach(Array(future), id: \.key) { r in reviewRow(r, course: course, due: false) }
+                Note { Text("Повторение — «Повторение дня» на «Сегодня»: вопрос, задача и «объясни своими словами» из самого занятия, по памяти. Тема засчитана, если задача решена и ошибок не больше одной, иначе она вернётся на следующий день.") }
+            }
+            Text("Записи занятий").font(.title3.weight(.bold)).padding(.top, 4)
             if logs.isEmpty {
                 Note { Text("Записей пока нет. Журнал дня заполняется на последнем шаге занятия.") }
             }
@@ -433,14 +557,52 @@ struct JournalSection: View {
                         Text(x.week.days[x.index].title).font(.headline).multilineTextAlignment(.leading)
                         let date = JS.text(x.log["date"])
                         let m = JS.number(x.log["minutes"])
-                        Text("\(StudyDate.isValid(date) ? fmtDay(date) : "Дата не указана") · \(m.isNaN ? 0 : Int(m)) мин · помощь \(JS.text(x.log["hint"]).isEmpty ? "не указана" : JS.text(x.log["hint"]))")
+                        let ind = x.log["independence"].map(PythonCourse.plain) ?? ""
+                        Text("\(StudyDate.isValid(date) ? fmtDay(date) : "Дата не указана") · \(m.isNaN ? 0 : Int(m)) мин · помощь \(JS.text(x.log["hint"]).isEmpty ? "не указана" : JS.text(x.log["hint"])) · \(ind.isEmpty ? "нет оценки" : ind + "/4")")
                             .font(.caption).foregroundStyle(Palette.muted)
                         Text(JS.text(x.log["outcome"]).isEmpty ? "Нет результата" : JS.text(x.log["outcome"]))
                             .font(.subheadline).lineLimit(3).multilineTextAlignment(.leading)
+                        if !JS.text(x.log["error"]).isEmpty { Text(JS.text(x.log["error"])).font(.caption).foregroundStyle(Palette.muted).lineLimit(2) }
+                        if !JS.text(x.log["commit"]).isEmpty { Text("Commit: " + JS.text(x.log["commit"])).font(.caption) }
                     }
                 }
                 .buttonStyle(.plain)
             }
+            Tile {
+                Text("Проверки недель").font(.headline)
+                if assessed.isEmpty {
+                    Text("Оценки не выставлены. Записывай проверку после задачи, отладки и объяснения.").font(.subheadline).foregroundStyle(Palette.muted)
+                }
+                ForEach(assessed, id: \.n) { w in
+                    let s = model.pythonState?["scores"]?[String(w.n)]
+                    let t = rules.scoreTotal(s)
+                    Button { sheet = .score(w.n) } label: {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Неделя \(w.n) · \(w.title)").font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading)
+                                Text("\(fmtDay(JS.text(s?["date"]))) · \(JS.text(s?["decision"]).isEmpty ? "Решение не записано" : JS.text(s?["decision"]))")
+                                    .font(.caption).foregroundStyle(Palette.muted)
+                            }
+                            Spacer()
+                            Text(t.map { "\(Int($0))/100" } ?? "—").font(.subheadline.weight(.bold).monospacedDigit()).foregroundStyle(scoreColor(t))
+                        }
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            AchievementsStrip(all: true)
+        }
+    }
+
+    func reviewRow(_ r: PythonRules.ReviewItem, course: PythonCourse, due: Bool) -> some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Н\(r.log.week.n) · \(r.log.week.days[r.log.index].title)").font(.subheadline.weight(.semibold))
+                Text("\(fmtDay(r.due)) · " + (r.record?["outcome"] == .string("repeat") ? "повтор после ошибки" : "интервал +\(r.interval) \(plural(r.interval, "день", "дня", "дней"))") + (r.stepik ? " · пройдено на Stepik" : ""))
+                    .font(.caption).foregroundStyle(due && JS.less(r.due, course.today) ? Palette.bad : Palette.muted)
+            }
+            Spacer()
+            if let cards = r.record?["cards"]?.array { ReviewMarks(cards: cards) }
         }
     }
 }

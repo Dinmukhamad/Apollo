@@ -65,6 +65,7 @@ struct CourseLessonView: View {
         .navigationTitle(L.map { "\(JS.text($0["num"])) · шаг \(k + 1) из \(steps.count)" } ?? "Урок курса")
         .navigationBarTitleDisplayMode(.inline)
         .task { error = await model.loadLesson(id); await model.loadIndex() }
+        .onAppear { model.place = .lesson(id) }
         .task(id: "\(k)-\(steps.count)") {
             guard k < steps.count else { return }
             let lesson = id, step = steps[k]

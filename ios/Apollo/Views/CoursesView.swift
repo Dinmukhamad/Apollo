@@ -4,6 +4,8 @@ import SwiftUI
 enum CourseRoute: Hashable {
     case python
     case pythonMap
+    case pythonLog
+    case pythonProjects
     case english
 }
 
@@ -36,6 +38,8 @@ struct CoursesView: View {
                 switch route {
                 case .python: PythonCourseView(section: .today)
                 case .pythonMap: PythonCourseView(section: .map)
+                case .pythonLog: PythonCourseView(section: .log)
+                case .pythonProjects: PythonCourseView(section: .projects)
                 case .english: CourseComingView(route: route)
                 }
             }
@@ -44,9 +48,17 @@ struct CoursesView: View {
                 case .day(let n, let i): DayView(n: n, i: i)
                 case .step(let n, let i, let k): StepPager(n: n, i: i, index: k)
                 case .lesson(let id, let k): CourseLessonView(id: id, index: k)
+                case .review: ReviewView()
+                case .rules: RulesView()
                 }
             }
-            .onAppear(perform: openDemoRoute)
+            .onAppear {
+                model.place = .courses
+                openDemoRoute()
+            }
+        }
+        .overlay(alignment: .bottomTrailing) {
+            if model.phase == .signedIn { FocusButton().padding(.trailing, 16).padding(.bottom, 12).ignoresSafeArea(.keyboard, edges: .bottom) }
         }
         .environment(router)
     }
@@ -60,7 +72,10 @@ struct CoursesView: View {
         switch parts.first {
         case "today": router.path.append(CourseRoute.python)
         case "map": router.path.append(CourseRoute.pythonMap)
-        case "log": router.path.append(CourseRoute.python)
+        case "log": router.path.append(CourseRoute.pythonLog)
+        case "projects": router.path.append(CourseRoute.pythonProjects)
+        case "review": router.path.append(CourseRoute.python); router.path.append(PyRoute.review)
+        case "rules": router.path.append(CourseRoute.python); router.path.append(PyRoute.rules)
         case "day" where parts.count == 3: router.path.append(PyRoute.day(Int(parts[1]) ?? 7, Int(parts[2]) ?? 0))
         case "step" where parts.count == 4: router.path.append(PyRoute.step(Int(parts[1]) ?? 7, Int(parts[2]) ?? 0, Int(parts[3]) ?? 0))
         case "lesson" where parts.count == 3: router.path.append(PyRoute.lesson(parts[1], Int(parts[2]) ?? 0))

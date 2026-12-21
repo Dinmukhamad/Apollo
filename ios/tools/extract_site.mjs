@@ -32,6 +32,31 @@ const runner = [
   site.run('pyStart.toString()'), site.run('pyReset.toString()'), site.run('pyRun.toString()'),
 ].join('\n');
 fs.writeFileSync(path.join(OUT, 'py_runner.js'), runner + '\n');
+// the texts of «Проекты» and «Правила» that live in the site's code: the chapters of the projects, the steps before a
+// new function and the Definition of Done, the stages of Pulse Lite, the day's schedule, the hint and independence ladders
+const projectsSrc = site.run('viewProjects.toString()');
+const arrayAfter = (src, marker) => {  // the array literal that starts right after `marker`
+  const at = src.indexOf(marker); if (at < 0) throw new Error('index.html: ' + marker + ' not found');
+  let i = src.indexOf('[', at), depth = 0, q = null;
+  for (let j = i; j < src.length; j++) {
+    const c = src[j];
+    if (q) { if (c === '\\') j++; else if (c === q) q = null; continue; }
+    if (c === "'" || c === '"' || c === '`') q = c;
+    else if (c === '[') depth++;
+    else if (c === ']' && --depth === 0) return site.run('(' + src.slice(i, j + 1) + ')');
+  }
+  throw new Error('index.html: unbalanced ' + marker);
+};
+const pages = {
+  projects: arrayAfter(projectsSrc, 'const phases=').map(([n, tag, phase, title, desc, items]) => ({ n, tag, phase, title, desc, items })),
+  hops: arrayAfter(projectsSrc, 'hops='),
+  before: arrayAfter(projectsSrc, 'Перед новой функцией'),
+  dod: arrayAfter(projectsSrc, 'Definition of Done</h2>'),
+  pulse: site.run('PULSE_STAGES'),
+  schedule: { normal: site.run('scheduleBlocks(false,false)'), exam: site.run('scheduleBlocks(false,true)'), more: site.run("scheduleBlocks('more')") },
+  hints: site.run('HINTS'), independence: site.run('INDEP'), help: site.run('HELP_TEMPLATE'),
+};
+fs.writeFileSync(path.join(OUT, 'pages.json'), JSON.stringify(pages, null, 1));
 // the records of a new learner (initial()): the first copy of an account that has none in the database yet
 fs.writeFileSync(path.join(OUT, 'initial_python.json'), JSON.stringify(site.run('initial()')) + '\n');
 console.log('site resources written to', path.relative(process.cwd(), OUT));

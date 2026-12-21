@@ -31,7 +31,7 @@ public struct PythonRules {
     /// world → passed, after reconcilePassed()
     private(set) var passed: [Int: Bool] = [:]
 
-    public struct Log {
+    public struct Log: Sendable {
         public let id: String
         public let week: Curriculum.Week
         public let index: Int
@@ -123,7 +123,7 @@ public struct PythonRules {
 
     // MARK: reviews
 
-    public struct ReviewItem {
+    public struct ReviewItem: Sendable {
         public let key: String
         public let passed: Bool
         public let due: String

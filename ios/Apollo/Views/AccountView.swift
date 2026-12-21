@@ -47,6 +47,7 @@ struct AccountView: View {
                         LabeledContent("English", value: e.started ? "Месяц \(e.next?.month ?? 1) · пройдено \(e.done) из \(e.total) уроков · \(e.rank)" : "Ещё не начат")
                     }
                 }
+                RemindersSection()
                 Section("Оформление") {
                     Picker("Тема", selection: Binding(get: { model.theme }, set: { model.setTheme($0) })) {
                         ForEach(ThemeChoice.allCases) { Text($0.title).tag($0) }
@@ -141,6 +142,53 @@ struct LibraryView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Palette.bg)
             .navigationTitle("Библиотека")
+        }
+    }
+}
+
+/// Reminders on this phone: local notifications, no network and no paid Apple account needed.
+struct RemindersSection: View {
+    @Environment(AppModel.self) private var model
+    @State private var daily = Reminders.daily
+    @State private var evening = Reminders.evening
+    @State private var weekdays = Reminders.weekdaysOnly
+    @State private var time = Calendar.current.date(from: DateComponents(hour: Reminders.hour, minute: Reminders.minute)) ?? Date()
+    @State private var denied = false
+
+    var body: some View {
+        Section {
+            Toggle("Напоминать об учёбе", isOn: $daily)
+            if daily {
+                DatePicker("Время", selection: $time, displayedComponents: .hourAndMinute)
+                Toggle("Только по будням", isOn: $weekdays)
+            }
+            Toggle("Вечером, если серия дня не набрана", isOn: $evening)
+            if denied {
+                Text("Уведомления для Apollo выключены в Настройках iPhone: Настройки → Уведомления → Apollo.").font(.caption).foregroundStyle(Palette.bad)
+            }
+        } header: {
+            Text("Напоминания")
+        } footer: {
+            Text("Утром — квест дня и сколько тем ждёт «Повторение дня», в \(Reminders.eveningHour):00 — сколько задач на код осталось до огонька серии. Напоминания приходят с телефона, без интернета; на сайте их нет.")
+        }
+        .onChange(of: daily) { _, _ in save() }
+        .onChange(of: evening) { _, _ in save() }
+        .onChange(of: weekdays) { _, _ in save() }
+        .onChange(of: time) { _, _ in save() }
+        .task { let ok = await Reminders.allowed(); denied = (daily || evening) && !ok }
+    }
+
+    func save() {
+        Reminders.daily = daily
+        Reminders.evening = evening
+        Reminders.weekdaysOnly = weekdays
+        let c = Calendar.current.dateComponents([.hour, .minute], from: time)
+        Reminders.hour = c.hour ?? 9
+        Reminders.minute = c.minute ?? 0
+        let rules = model.pythonRules
+        Task {
+            if daily || evening { denied = !(await Reminders.ask()) }
+            await Reminders.schedule(rules)
         }
     }
 }

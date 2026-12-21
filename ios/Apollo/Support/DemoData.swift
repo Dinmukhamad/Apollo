@@ -21,7 +21,10 @@ enum DemoData {
         var back = 40
         for w in 1...6 {
             for d in 1...5 {
-                days["w\(w)d\(d)"] = .object(["date": .string(day(back)), "outcome": .string("Уроки курса Stepik решены"),
+                days["w\(w)d\(d)"] = .object(["date": .string(day(back)), "minutes": .string(String(180 + (w * 7 + d) % 5 * 30)),
+                                             "independence": .string(String(2 + (w + d) % 3)), "hint": .string(["H0", "H1", "H0", "H2"][(w + d) % 4]),
+                                             "outcome": .string("Уроки курса Stepik решены"), "evidence": .string("solution.py"),
+                                             "tests": .string("Автопроверка на сайте"), "error": .string(d % 2 == 0 ? "Разобрал ошибку: индекс выходил за границу списка." : ""),
                                              "auto": .bool(true), "completed": .bool(true)])
                 back -= 1
             }
@@ -34,11 +37,37 @@ enum DemoData {
             "w7d2t01": .object(["passed": .bool(true), "attempts": .number(1), "hint": .string("H0"), "code": .string("def f():\n    return 1\n"), "date": .string(day(0)), "lvl": .number(1)]),
             "w7d2t02": .object(["passed": .bool(false), "attempts": .number(2), "hint": .string("H1"), "code": .string(""), "date": .string(day(0))]),
         ]
-        for b in 0..<4 { for t in 1...5 { st["\(10 + b)-1:t\(t)"] = .object(["ok": .bool(true), "n": .number(1), "h": .number(0), "d": .string(day(b))]) } }
+        for b in 0..<9 { for t in 1...(b == 0 ? 3 : 5) { st["\(10 + b % 4)-\(1 + b / 4):t\(t)"] = .object(["ok": .bool(true), "n": .number(1), "h": .number(0), "d": .string(day(b))]) } }
+        // reviews already done, with the cards of the session
+        var reviews: [String: JSONValue] = [:]
+        for w in 1...2 {
+            for d in 1...5 {
+                let date = JS.text(days["w\(w)d\(d)"]?["date"])
+                for iv in [1, 3, 7] {
+                    let key = "w\(w)d\(d)@\(date)+\(iv)", when = StudyDate.add(date, iv) ?? date
+                    let ok = (w + d + iv) % 5 != 0
+                    reviews[key] = .object(["date": .string(when), "outcome": .string(ok ? "passed" : "repeat"), "note": .string("Повторение дня"),
+                                            "attempts": .array([]), "cards": .array([.object(["t": .string("q"), "ok": .bool(true)]), .object(["t": .string("t"), "ok": .bool(ok)])])])
+                }
+            }
+        }
+        let score: (Int, Int, Int, Int, Int) -> JSONValue = { a, b, c, d, e in
+            .object(["date": .string(day(12)), "reviewer": .string("самопроверка"), "theory": .string(String(a)), "practice": .string(String(b)),
+                     "independent": .string(String(c)), "debug": .string(String(d)), "explain": .string(String(e)),
+                     "evidence": .string("Новая задача без подсказок, поиск ошибки и объяснение записаны."), "decision": .string("двигаться дальше"), "next": .string("")])
+        }
+        var gates: [String: JSONValue] = [:], passed: [String: JSONValue] = [:]
+        for p in 1...9 {
+            gates[String(p)] = .object(Dictionary(uniqueKeysWithValues: (0..<4).map { (String($0), JSONValue.bool(p == 1 || (p == 2 && $0 < 2))) }))
+            passed[String(p)] = .bool(p == 1)
+        }
+        var tday: [String: JSONValue] = [:]
+        for b in 0..<9 { tday[day(b)] = .number(Double(60 + b * 23 % 200)) }
         return .object(["version": .number(1), "start": .string("2026-10-26"), "activeWeek": .number(7), "theme": .string("light"),
-                        "pauses": .array([]), "plan": .object([StudyDate.today(): .number(6)]), "days": .object(days), "reviews": .emptyObject, "scores": .emptyObject,
-                        "gates": .emptyObject, "passed": .emptyObject, "quiz": .emptyObject, "tasks": .object(tasks),
-                        "notes": .object(["st": .object(st), "seen": .object(["w7d2:warm": .bool(true), "w7d2:theory": .bool(true)])])])
+                        "pauses": .array([]), "plan": .object([StudyDate.today(): .number(6)]), "days": .object(days), "reviews": .object(reviews),
+                        "scores": .object(["5": score(15, 18, 17, 11, 11), "6": score(18, 22, 21, 13, 14)]),
+                        "gates": .object(gates), "passed": .object(passed), "quiz": .emptyObject, "tasks": .object(tasks),
+                        "notes": .object(["st": .object(st), "tday": .object(tday), "seen": .object(["w7d2:warm": .bool(true), "w7d2:theory": .bool(true)])])])
     }
 
     static func english() -> JSONValue {

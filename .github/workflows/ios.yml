@@ -130,19 +130,17 @@ jobs:
           }
           # the sign-in screen, and the screens of a made-up account without network (-ApolloDemo, Debug only)
           shot login-light light
-          shot login-dark dark
           DEMO="-ApolloDemo -ApolloDemoContent $DATA/Documents/protected"
           shot courses-light light $DEMO
-          shot today-light light $DEMO -ApolloDemoRoute today
-          shot map-dark dark $DEMO -ApolloDemoRoute map
-          shot day-light light $DEMO -ApolloDemoRoute day:7:1
-          shot theory-light light $DEMO -ApolloDemoRoute step:7:1:1
-          shot quiz-dark dark $DEMO -ApolloDemoRoute step:7:1:2
-          shot task-light light $DEMO -ApolloDemoRoute step:7:1:10
-          shot journal-light light $DEMO -ApolloDemoRoute step:7:1:99
-          shot stepik-day-light light $DEMO -ApolloDemoRoute step:2:0:0
-          shot lesson-light light $DEMO -ApolloDemoRoute lesson:2-2:1
-          shot lesson-quiz-dark dark $DEMO -ApolloDemoRoute lesson:2-2:17
+          WAIT=12 shot today-light light $DEMO -ApolloDemoRoute today
+          WAIT=15 shot review-light light $DEMO -ApolloDemoRoute review
+          WAIT=10 shot log-dark dark $DEMO -ApolloDemoRoute log
+          WAIT=10 shot streak-light light $DEMO -ApolloDemoRoute today -ApolloDemoSheet streak
+          WAIT=10 shot score-light light $DEMO -ApolloDemoRoute today -ApolloDemoSheet score:6
+          WAIT=10 shot gate-dark dark $DEMO -ApolloDemoRoute today -ApolloDemoSheet gate:1
+          WAIT=12 shot projects-light light $DEMO -ApolloDemoRoute projects
+          shot rules-dark dark $DEMO -ApolloDemoRoute rules
+          WAIT=10 shot focus-light light $DEMO -ApolloDemoRoute today -ApolloDemoFocus -ApolloDemoSheet focus
           # Python in the app: the site's runner in a hidden web view; tasks of three kinds with their reference solutions
           xcrun simctl terminate "$UDID" kz.dinmukhamad.apollo || true
           rm -f "$DATA/Documents/pyselftest.json"

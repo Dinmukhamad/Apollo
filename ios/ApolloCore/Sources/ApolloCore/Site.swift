@@ -126,6 +126,13 @@ public enum Site {
         catch { fatalError("ApolloCore: curriculum.json не читается: \(error)") }
     }()
 
+    /// the texts of «Проекты» and «Правила» from the site's code (projects, hops, before, dod, pulse, schedule, hints,
+    /// independence, help)
+    public static let pages: JSONValue = {
+        do { return try JSONValue(parsing: resource("pages.json")) }
+        catch { fatalError("ApolloCore: pages.json не читается: \(error)") }
+    }()
+
     /// initial() of the site: the records of a new learner
     public static let initialPython: JSONValue = {
         do { return try JSONValue(parsing: resource("initial_python.json")) }

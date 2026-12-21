@@ -42,6 +42,22 @@ final class AppModel {
 
     /// Python for the tasks (the site's runner in a hidden web view)
     let runner = PythonRunner()
+    /// focus blocks, shared with the site through /api/focus
+    let focus = FocusModel()
+
+    /// where the learner is: study minutes go to the lesson day open now (timeDay() of the site)
+    enum Place: Equatable { case courses, python, review, day(Int, Int), lesson(String), other }
+    var place: Place = .courses
+    /// a short message at the bottom of the screen (the site's toast)
+    private(set) var toast: String?
+    @ObservationIgnored private var toastTask: Task<Void, Never>?
+    /// topics of «Повторение дня» whose material was looked for (RV.tried)
+    var reviewTried: Set<String> = []
+    /// the app is on the screen, and when it was last touched (the site counts minutes only with input in 3 minutes)
+    @ObservationIgnored var appActive = true
+    @ObservationIgnored var lastTouch = Date()
+    @ObservationIgnored private var clock: Task<Void, Never>?
+    @ObservationIgnored private var studied: Double = 0
 
     private(set) var api: APIClient
     private var syncers: [Course: Syncer] = [:]
@@ -93,6 +109,9 @@ final class AppModel {
         syncers = Dictionary(uniqueKeysWithValues: Course.allCases.map { ($0, Syncer(course: $0, api: api, storage: storage)) })
         content = ContentStore(api: api, folder: Self.folder(for: login).appendingPathComponent("content", isDirectory: true))
         phase = .signedIn
+        focus.model = self
+        focus.open(folder: Self.folder(for: login), api: api)
+        startClock()
         Task { await recount() }
     }
 
@@ -139,6 +158,7 @@ final class AppModel {
         syncers = [:]
         python = nil; english = nil; account = nil
         clearCourse()
+        focus.close()
         phase = .signedOut
         notice = "Сессия закончилась: войди ещё раз."
     }
@@ -147,6 +167,7 @@ final class AppModel {
         if let storage { storage.eraseAll() }
         if let content { Task { await content.eraseAll() } }
         clearCourse()
+        focus.close()
         Keychain.delete()
         api.token = nil
         syncers = [:]
@@ -179,6 +200,7 @@ final class AppModel {
             await recount()
             retryDelay = 15
             await loadPrefs()
+            await focus.pull()
             if account == nil { account = try? await api.me() }
         } catch APIError.unauthorized {
             sessionLost()
@@ -214,6 +236,7 @@ final class AppModel {
             pythonStarted = false
         }
         english = EnglishSummary(state: await syncers[.english]?.state, today: today)
+        await Reminders.schedule(pythonRules)
     }
 
     /// The newest version of the records read from the database, as a JSON file to share (the site's backup format).
@@ -234,6 +257,8 @@ final class AppModel {
             content = ContentStore(api: APIClient(baseURL: URL(string: "http://demo.invalid")!, transport: FolderTransport(root: root)), folder: nil)
         }
         phase = .signedIn
+        focus.model = self
+        focus.open(folder: nil, api: nil)
         Task { await recount() }
     }
     #endif
@@ -373,6 +398,7 @@ extension AppModel {
     /// the phone get it in order, and the database a moment later (as the site's save after a pause).
     @discardableResult
     func editPython<T>(_ change: @escaping @Sendable (inout PythonCourse) -> T) -> T {
+        lastTouch = Date()
         var local = pythonCourse
         let result = change(&local)
         let settled = local.settle()
@@ -429,5 +455,63 @@ extension AppModel {
         } catch {
             notice = String(describing: error)
         }
+    }
+}
+
+// MARK: - study time, messages
+
+extension AppModel {
+    func showToast(_ text: String) {
+        toast = text
+        toastTask?.cancel()
+        toastTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 4_300_000_000)
+            guard !Task.isCancelled else { return }
+            self?.toast = nil
+        }
+    }
+
+    /// timeDay(): the lesson day open now (a course lesson — its day), otherwise the current quest day; none on
+    /// «Повторение дня» and «Мои курсы»
+    func timeDay() -> String? {
+        switch place {
+        case .review, .courses: return nil
+        case .day(let n, let i): return PythonCourse.dkey(n, i)
+        case .lesson(let id): return lessonsIndex?.meta[id]?.days.first ?? pythonCourse.questDay()
+        case .python, .other: return pythonCourse.questDay()
+        }
+    }
+
+    /// minutes of study on a date, to the records (notes.tday, and today the lesson day's notes.time)
+    func creditStudy(_ minutes: Int, on date: String) {
+        guard minutes > 0, phase == .signedIn else { return }
+        let day = timeDay()
+        editPython { $0.creditMinutes(minutes, on: date, day: day) }
+    }
+
+    /// the site's counter: a quarter-minute counts while the app is on the screen and was touched in the last
+    /// 3 minutes; not while a focus block runs (its minutes are the time then)
+    func startClock() {
+        clock?.cancel()
+        studied = 0
+        clock = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: 15_000_000_000)
+                guard let self, !Task.isCancelled else { return }
+                guard self.appActive, self.phase == .signedIn, Date().timeIntervalSince(self.lastTouch) <= 180, self.focus.running == nil else { continue }
+                self.studied += 15
+                if self.studied >= 60 {
+                    self.studied -= 60
+                    self.creditStudy(1, on: StudyDate.today())
+                }
+            }
+        }
+    }
+
+    /// the app came to the screen or left it
+    func scene(active: Bool) {
+        appActive = active
+        if active { lastTouch = Date() }
+        focus.scene(active: active)
     }
 }
