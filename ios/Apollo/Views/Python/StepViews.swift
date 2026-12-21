@@ -33,7 +33,7 @@ struct StepTitle: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             if let eyebrow { Text(eyebrow).font(.caption.weight(.semibold)).foregroundStyle(Palette.muted) }
-            Text(text).font(.title2.weight(.bold)).fixedSize(horizontal: false, vertical: true)
+            if !text.isEmpty { Text(text).font(.title2.weight(.bold)).fixedSize(horizontal: false, vertical: true) }
         }
     }
 }
@@ -307,7 +307,8 @@ struct TaskStep: View {
         let hints = (t["hints"]?.array ?? []).map { JS.text($0) }
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 8) {
-                Text(t["id"] == .string("p") ? "Проверка проекта" : name).font(.caption.weight(.semibold)).foregroundStyle(Palette.muted)
+                Text(t["id"] == .string("p") ? "Проверка проекта" : name.components(separatedBy: " · ").first ?? name)
+                    .font(.caption.weight(.semibold)).foregroundStyle(Palette.muted)
                 if let l = t["level"]?.int, let lv = Self.levelNames[l] {
                     Text(lv).font(.caption2.weight(.semibold)).padding(.horizontal, 8).padding(.vertical, 3)
                         .background((l == 3 ? Palette.bad : l == 2 ? Palette.now : Palette.ok).opacity(0.15), in: Capsule())
@@ -544,7 +545,7 @@ struct InterviewList: View {
             .font(.subheadline).foregroundStyle(Palette.muted)
         ForEach(Array((L["interview"]?.array ?? []).enumerated()), id: \.offset) { k, x in
             Tile {
-                Text("\(k + 1). \(JS.text(x["q"]))").font(.headline)
+                MDText(text: "\(k + 1). \(JS.text(x["q"]))", font: .headline)
                 DisclosureGroup("Ответ") { MDText(text: JS.text(x["a"])).padding(.top, 6) }
             }
         }

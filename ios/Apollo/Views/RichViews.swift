@@ -46,16 +46,17 @@ enum CodeColors {
 }
 
 extension Inline {
+    /// The style goes as intents, so a run keeps the size of the text around it (a heading stays a heading).
     var attributed: AttributedString {
         var a = AttributedString(text)
-        var font: Font = code ? Font.system(.body, design: .monospaced) : Font.body
-        if bold { font = font.bold() }
-        if italic { font = font.italic() }
-        if sub || sup { font = code ? Font.system(.caption, design: .monospaced) : Font.caption }
-        a.font = font
-        if code { a.backgroundColor = Palette.fill }
-        if strike { a.strikethroughStyle = Text.LineStyle.single }
-        if let link, let url = URL(string: link) { a.link = url; a.underlineStyle = Text.LineStyle.single }
+        var intent: InlinePresentationIntent = []
+        if bold { intent.insert(.stronglyEmphasized) }
+        if italic { intent.insert(.emphasized) }
+        if code { intent.insert(.code); a.backgroundColor = Palette.fill }
+        if strike { intent.insert(.strikethrough) }
+        if !intent.isEmpty { a.inlinePresentationIntent = intent }
+        if sub || sup { a.font = Font.caption }
+        if let link, let url = URL(string: link) { a.link = url }
         return a
     }
 }

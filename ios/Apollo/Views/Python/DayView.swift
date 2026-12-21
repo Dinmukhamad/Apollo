@@ -156,5 +156,6 @@ struct StepPager: View {
             model.editPython { $0.markSeen(n, i, key) }
         }
         .task { await model.loadWeek(n) }
+        .task { if n <= 6 { await model.loadIndex() } }
     }
 }
