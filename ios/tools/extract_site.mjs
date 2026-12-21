@@ -23,6 +23,15 @@ fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, 'curriculum.json'), JSON.stringify(f.CURRICULUM));
 fs.writeFileSync(path.join(OUT, 'rules.json'), JSON.stringify(rules, null, 1));
 fs.writeFileSync(path.join(OUT, 'py_harness.py'), f.PY_HARNESS);
+// the site's Python runner (pyStart, pyReset, pyRun: a Web Worker with Pyodide and the harness), taken as it is:
+// the app runs it in a hidden web view, so the code is checked exactly as on the site
+const runner = [
+  `const PYODIDE_URL=${JSON.stringify(f.PYODIDE_URL)};`,
+  `const PY_HARNESS=${JSON.stringify(f.PY_HARNESS)};`,
+  (fs.readFileSync(path.join(HERE, '../../index.html'), 'utf8').match(/^const PY=\{[^\n]*\};$/m) || [''])[0],
+  site.run('pyStart.toString()'), site.run('pyReset.toString()'), site.run('pyRun.toString()'),
+].join('\n');
+fs.writeFileSync(path.join(OUT, 'py_runner.js'), runner + '\n');
 // the records of a new learner (initial()): the first copy of an account that has none in the database yet
 fs.writeFileSync(path.join(OUT, 'initial_python.json'), JSON.stringify(site.run('initial()')) + '\n');
 console.log('site resources written to', path.relative(process.cwd(), OUT));

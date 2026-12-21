@@ -88,6 +88,9 @@ struct CourseStepView: View {
     @State private var code = ""
     @State private var loaded = false
     @State private var debounce = Debounce()
+    @State private var ownIn = ""
+    @State private var ownOut = ""
+    @State private var output: RunOutput?
 
     var type: String { s["type"]?.string ?? "" }
     var sid: String { JS.text(s["id"]) }
@@ -119,6 +122,8 @@ struct CourseStepView: View {
         table = saved?.array?.count == rows ? saved!.array!.map { ($0.array ?? []).compactMap(\.int) } : Array(repeating: [], count: rows)
         text = type == "input" || type == "predict" ? JS.text(rec["code"]) : ""
         code = rec["code"]?.string ?? JS.text(s["starter"])
+        let tests = s["tests"]?.array ?? []
+        ownIn = JS.text((tests.first { JS.truthy($0["shown"]) } ?? tests.first)?["in"])
         loaded = true
     }
 
@@ -322,6 +327,32 @@ struct CourseStepView: View {
 
     // MARK: a task of the course
 
+    /// lsCheck(): the tests with the site's harness; the try is recorded as the site records it
+    func checkCourseTask() {
+        let (l, step, src) = (lesson, s, code)
+        let id = sid
+        model.editPython { $0.setCourseCode(l, id, src) }
+        Task {
+            guard let r = await model.runPython(PyJobs.courseTest(step, code: src), limit: PyJobs.courseLimit(step), show: { output = $0 }) else { return }
+            model.editPython { $0.recordCourseRun(l, id, code: src, allPassed: r.allPassed) }
+            if r.timeout { output = .message("Время вышло: скорее всего, бесконечный цикл или лишний input().", ok: false) }
+            else if let f = r.fatal { output = .message(f, ok: false) }
+            else { output = .tests(r, solvedNote: "Задача решена!") }
+        }
+    }
+
+    /// lsRun(): the code with the learner's own input, compared with the expected output when it is given
+    func runCourseTask() {
+        let (l, id, src, input, want) = (lesson, sid, code, ownIn, ownOut)
+        model.editPython { $0.setCourseCode(l, id, src) }
+        Task {
+            guard let r = await model.runPython(PyJobs.courseRun(code: src, stdin: input), limit: PyJobs.courseRunLimit, show: { output = $0 }) else { return }
+            if r.timeout { output = .message("Время вышло: код работает дольше 6 секунд. Возможно, бесконечный цикл или input() ждёт строку, которой нет в своём вводе.", ok: false) }
+            else if let f = r.fatal { output = .message(f, ok: false) }
+            else { output = .run(r, want: want) }
+        }
+    }
+
     @ViewBuilder
     func courseTask(rec: JSONValue, html: String) -> some View {
         let hints = (s["hints"]?.array ?? []).map { JS.text($0) }
@@ -339,8 +370,43 @@ struct CourseStepView: View {
                 let (l, sid) = (lesson, self.sid)
                 debounce.run { model.editPython { $0.setCourseCode(l, sid, v) } }
             }
-        Button("Проверить") {}.buttonStyle(PillButtonStyle(primary: true)).disabled(true)
-        Note { Text("Проверка тестами появится в приложении на следующем этапе (Python на телефоне). Код уже сохраняется в записях — на сайте он откроется в этом же шаге.") }
+        let tests = s["tests"]?.array ?? []
+        if !(html.range(of: "<table", options: .caseInsensitive) != nil) {
+            ForEach(Array(tests.filter { JS.truthy($0["shown"]) }.enumerated()), id: \.offset) { k, x in
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Тест \(k + 1)").font(.caption.weight(.semibold)).foregroundStyle(Palette.muted)
+                    Text("Ввод").font(.caption2).foregroundStyle(Palette.muted)
+                    Text(showIn(JS.text(x["in"]))).font(.system(.footnote, design: .monospaced))
+                    Text("Вывод").font(.caption2).foregroundStyle(Palette.muted)
+                    Text(JS.text(x["out"])).font(.system(.footnote, design: .monospaced))
+                }
+                .padding(10).frame(maxWidth: .infinity, alignment: .leading)
+                .background(Palette.surface2, in: RoundedRectangle(cornerRadius: 10))
+            }
+        }
+        if rec["sp"] == .bool(true) && rec["code"] == nil {
+            Note(tint: Palette.ok) { Text("Засчитано: пройдено на Stepik. Можно решить здесь ещё раз — для практики.") }
+        }
+        DisclosureGroup("Свой ввод для кнопки «Запустить»") {
+            VStack(alignment: .leading, spacing: 6) {
+                TextField("Ввод", text: $ownIn, axis: .vertical).lineLimit(1...6)
+                TextField("Ожидаемый вывод (если заполнить, сравню)", text: $ownOut, axis: .vertical).lineLimit(1...6)
+            }
+            .font(.system(.body, design: .monospaced))
+            .autocorrectionDisabled().textInputAutocapitalization(.never).textFieldStyle(.roundedBorder)
+            .padding(.top, 6)
+        }
+        .font(.subheadline)
+        HStack(spacing: 8) {
+            Button("Отправить на проверку") { checkCourseTask() }.buttonStyle(PillButtonStyle(primary: true))
+            Button { runCourseTask() } label: { Label("Запустить", systemImage: "play") }.buttonStyle(PillButtonStyle())
+        }
+        .disabled(model.runner.busy)
+        if let output {
+            RunOutputView(output: output, tests: tests) { x, r in
+                [("ввод", showIn(JS.text(x["in"]))), ("ожидалось", JS.text(x["out"])), ("получено", r.got.isEmpty ? "(пусто)" : r.got)]
+            }
+        }
         if !hints.isEmpty || JS.truthy(rec["n"]) {
             if h > 0 {
                 ForEach(Array(hints.prefix(min(h, hints.count)).enumerated()), id: \.offset) { k, t in

@@ -52,6 +52,8 @@ struct RootView: View {
 }
 
 struct MainTabs: View {
+    @Environment(AppModel.self) private var model
+
     var body: some View {
         TabView {
             CoursesView()
@@ -61,6 +63,12 @@ struct MainTabs: View {
             AccountView()
                 .tabItem { Label("Аккаунт", systemImage: "person.crop.circle") }
         }
+        .background(alignment: .topLeading) {
+            PythonHost(runner: model.runner).frame(width: 1, height: 1).allowsHitTesting(false).accessibilityHidden(true)
+        }
+        #if DEBUG
+        .task { await model.pythonSelfTest() }
+        #endif
     }
 }
 

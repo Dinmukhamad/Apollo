@@ -291,6 +291,8 @@ struct TaskStep: View {
     @State private var loaded = false
     @State private var verdict: String?
     @State private var debounce = Debounce()
+    @State private var stdin = ""
+    @State private var output: RunOutput?
 
     static let levelNames = [1: "Лёгкая", 2: "Средняя", 3: "Сложная"]
     static let hintNames = PythonCourse.hintNames
@@ -350,11 +352,23 @@ struct TaskStep: View {
                     CodeEditor(text: $code)
                         .frame(minHeight: 220)
                         .onChange(of: code) { _, v in if loaded { saveCode(v) } }
-                    HStack(spacing: 8) {
-                        Button("Отправить на проверку") {}.buttonStyle(PillButtonStyle(primary: true)).disabled(true)
-                        Button { } label: { Label("Запустить", systemImage: "play") }.buttonStyle(PillButtonStyle()).disabled(true)
+                    if kind == "io" {
+                        DisclosureGroup("Свой ввод для кнопки «Запустить»") {
+                            TextField("Каждая строка — один вызов input()", text: $stdin, axis: .vertical)
+                                .lineLimit(2...6).font(.system(.body, design: .monospaced))
+                                .autocorrectionDisabled().textInputAutocapitalization(.never).textFieldStyle(.roundedBorder)
+                                .padding(.top, 6)
+                        }
+                        .font(.subheadline)
                     }
-                    Note { Text("Запуск и проверка кода появятся в приложении на следующем этапе (Python на телефоне). Код уже сохраняется в записях — на сайте он откроется в этой же задаче.") }
+                    HStack(spacing: 8) {
+                        Button("Отправить на проверку") { checkTask() }.buttonStyle(PillButtonStyle(primary: true))
+                        Button { runTask() } label: { Label("Запустить", systemImage: "play") }.buttonStyle(PillButtonStyle())
+                    }
+                    .disabled(model.runner.busy)
+                    if let output {
+                        RunOutputView(output: output, tests: t["tests"]?.array ?? []) { x, res in describe(kind: kind, x, res) }
+                    }
                 }
             }
             hintsView(hints: hints, shown: shown, attempts: attempts, passed: passed)
@@ -366,7 +380,15 @@ struct TaskStep: View {
             let c = model.pythonCourse.code(n, i, t)
             code = c
             answer = model.pythonState?["notes"]?["code"]?[tid]?.string ?? rec?["code"]?.string ?? ""
+            stdin = JS.text(t["tests"]?.array?.first?["in"])
             loaded = true
+            #if DEBUG
+            // simulator screenshots: the reference solution, checked as the learner would check it
+            if model.demo, ProcessInfo.processInfo.arguments.contains("-ApolloDemoCheck"), let sol = t["solution"]?["code"]?.string {
+                code = sol
+                checkTask()
+            }
+            #endif
         }
         .id(tid)
     }
@@ -374,6 +396,48 @@ struct TaskStep: View {
     func saveCode(_ v: String) {
         let tid = PythonCourse.taskId(n, i, t)
         debounce.run { model.editPython { $0.setCode(tid, v) } }
+    }
+
+    /// checkTask(): the tests run with the site's harness; the attempt is recorded as the site records it
+    func checkTask() {
+        let (dn, di, task, src) = (n, i, t, code)
+        let tid = PythonCourse.taskId(n, i, t)
+        model.editPython { $0.setCode(tid, src) }
+        Task {
+            guard let r = await model.runPython(PyJobs.test(task, code: src), limit: PyJobs.testLimit(task), show: { output = $0 }) else { return }
+            model.editPython { $0.recordTaskRun(dn, di, task, code: src, allPassed: r.allPassed) }
+            if r.timeout {
+                output = .message("Время вышло: код работает дольше 8 секунд на всех тестах. Скорее всего, цикл не заканчивается.", ok: false)
+            } else if let f = r.fatal {
+                output = .message(f, ok: false)
+            } else {
+                output = .tests(r, solvedNote: task["id"] == .string("p")
+                    ? "Шаг проекта на сайте ещё проверяет ИИ; в приложении эта проверка появится на этапе с ИИ-наставником."
+                    : "Задача решена!")
+            }
+        }
+    }
+
+    /// runTask(): the code with the learner's own input
+    func runTask() {
+        let (task, src, input) = (t, code, stdin)
+        let tid = PythonCourse.taskId(n, i, t)
+        model.editPython { $0.setCode(tid, src) }
+        Task {
+            guard let r = await model.runPython(PyJobs.run(task, code: src, stdin: input), limit: PyJobs.runLimit(task), show: { output = $0 }) else { return }
+            if r.timeout { output = .message("Время вышло: код работает дольше 6 секунд. Скорее всего, цикл не заканчивается.", ok: false) }
+            else if let f = r.fatal { output = .message(f, ok: false) }
+            else { output = .run(r, want: nil) }
+        }
+    }
+
+    /// what the first failed test shows, by the kind of task
+    func describe(kind: String, _ x: JSONValue, _ r: PyResult.Test) -> [(String, String)] {
+        switch kind {
+        case "sql": return [("ожидалось", JS.text(x["out_view"])), ("получено", r.got.isEmpty ? "—" : r.got)]
+        case "io": return [("ввод", showIn(JS.text(x["in"]))), ("ожидалось", JS.text(x["out"])), ("получено", r.got.isEmpty ? "(пусто)" : r.got)]
+        default: return [("вызов", "\(JS.text(t["fn"]))(\(JS.text(x["args_repr"])))"), ("ожидалось", JS.text(x["out_repr"])), ("получено", r.got.isEmpty ? "—" : r.got)]
+        }
     }
 
     func checkAnswer() {

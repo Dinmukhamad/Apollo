@@ -132,6 +132,11 @@ public enum Site {
         catch { fatalError("ApolloCore: initial_python.json не читается: \(error)") }
     }()
 
+    /// the site's Python runner (pyStart, pyReset, pyRun) with the harness and the Pyodide address
+    public static func pythonRunner() throws -> String {
+        String(decoding: try resource("py_runner.js"), as: UTF8.self)
+    }
+
     public static func pythonHarness() throws -> String {
         String(decoding: try resource("py_harness.py"), as: UTF8.self)
     }

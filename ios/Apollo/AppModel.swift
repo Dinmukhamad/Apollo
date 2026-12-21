@@ -40,6 +40,9 @@ final class AppModel {
     /// changes made on the screens and not yet in the records on the phone
     private var pendingEdits = 0
 
+    /// Python for the tasks (the site's runner in a hidden web view)
+    let runner = PythonRunner()
+
     private(set) var api: APIClient
     private var syncers: [Course: Syncer] = [:]
     private var storage: FileSyncStorage?
@@ -232,6 +235,43 @@ final class AppModel {
         }
         phase = .signedIn
         Task { await recount() }
+    }
+    #endif
+
+    #if DEBUG
+    /// -ApolloPySelfTest (with -ApolloDemo and -ApolloDemoContent): runs tasks of three kinds with their reference
+    /// solutions, a program that never stops and a run after it; writes what happened to Documents/pyselftest.json.
+    func pythonSelfTest() async {
+        guard demo, ProcessInfo.processInfo.arguments.contains("-ApolloPySelfTest") else { return }
+        var report: [String: JSONValue] = [:]
+        for n in [7, 16] { await loadWeek(n) }
+        var picked: [(String, JSONValue)] = []
+        for kind in ["io", "fn", "sql"] {
+            outer: for n in [7, 16] {
+                for (i, d) in (weeks[n]?["days"]?.array ?? []).enumerated() {
+                    if let t = PythonCourse.lessonTasks(d).first(where: { $0["kind"] == .string(kind) && $0["solution"]?["code"] != nil }) {
+                        picked.append(("\(kind) w\(n)d\(i + 1)t\(JS.text(t["id"]))", t)); break outer
+                    }
+                }
+            }
+        }
+        for (name, t) in picked {
+            let started = Date()
+            do {
+                let r = try await runner.run(PyJobs.test(t, code: JS.text(t["solution"]?["code"])), limit: PyJobs.testLimit(t))
+                report[name] = .object(["all": r.allPassed.map(JSONValue.bool) ?? .null, "passed": .number(Double(r.passed)),
+                                        "tests": .number(Double(r.results.count)), "fatal": r.fatal.map(JSONValue.string) ?? .null,
+                                        "seconds": .number((Date().timeIntervalSince(started) * 10).rounded() / 10)])
+            } catch { report[name] = .object(["error": .string("\(error)")]) }
+        }
+        do {
+            let stuck = try await runner.run(PyJobs.courseRun(code: "while True:\n    pass", stdin: ""), limit: 3000)
+            report["timeout"] = .bool(stuck.timeout)
+            let after = try await runner.run(PyJobs.courseRun(code: "print(input()[::-1])", stdin: "Apollo"), limit: 20000)
+            report["after timeout"] = .string(after.out ?? after.fatal ?? "")
+        } catch { report["timeout"] = .string("\(error)") }
+        let url = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("pyselftest.json")
+        try? JSONValue.object(report).data().write(to: url)
     }
     #endif
 

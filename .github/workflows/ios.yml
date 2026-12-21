@@ -42,6 +42,7 @@ jobs:
           node ios/tools/extract_site.mjs
           node ios/tools/make_fixtures.mjs
           node ios/tools/make_lessons.mjs
+          node ios/tools/make_pyjobs.mjs
           git diff --stat --exit-code -- ios/ApolloCore || { echo "::error::Сайт изменился: запусти node ios/tools/extract_site.mjs и make_fixtures.mjs и закоммить результат"; exit 1; }
       - uses: actions/setup-python@v5
         with:
@@ -65,6 +66,10 @@ jobs:
         run: swift test 2>&1 | tee "$RUNNER_TEMP/swift-test.log"; exit ${PIPESTATUS[0]}
       - name: The site judges what the app produced
         run: node ios/tools/check_dump.mjs "$RUNNER_TEMP/dump"
+      - name: The app's Python jobs run in Pyodide with the site's harness
+        run: |
+          npm i --no-save --silent --prefix ios/tools pyodide@0.26.4
+          node ios/tools/run_pyjobs.mjs "$RUNNER_TEMP/dump"
       - name: API log
         if: always()
         run: tail -n 80 "$RUNNER_TEMP/api.log" || true
@@ -118,7 +123,7 @@ jobs:
             xcrun simctl ui "$UDID" appearance $look
             xcrun simctl terminate "$UDID" kz.dinmukhamad.apollo || true
             xcrun simctl launch "$UDID" kz.dinmukhamad.apollo "$@"
-            sleep 8
+            sleep ${WAIT:-8}
             xcrun simctl io "$UDID" screenshot "shots/$name.png"
           }
           # the sign-in screen, and the screens of a made-up account without network (-ApolloDemo, Debug only)
@@ -136,8 +141,27 @@ jobs:
           shot stepik-day-light light $DEMO -ApolloDemoRoute step:2:0:0
           shot lesson-light light $DEMO -ApolloDemoRoute lesson:2-2:1
           shot lesson-quiz-dark dark $DEMO -ApolloDemoRoute lesson:2-2:17
+          # Python in the app: the site's runner in a hidden web view; tasks of three kinds with their reference solutions
+          xcrun simctl terminate "$UDID" kz.dinmukhamad.apollo || true
+          rm -f "$DATA/Documents/pyselftest.json"
+          xcrun simctl launch "$UDID" kz.dinmukhamad.apollo $DEMO -ApolloPySelfTest
+          for k in $(seq 1 120); do [ -f "$DATA/Documents/pyselftest.json" ] && break; sleep 2; done
+          cp "$DATA/Documents/pyselftest.json" pyselftest.json || echo '{}' > pyselftest.json
+          echo "Python self-test:"; cat pyselftest.json; echo
+          WAIT=20 shot task-checked-light light $DEMO -ApolloDemoRoute step:7:1:10 -ApolloDemoCheck
           xcrun simctl spawn "$UDID" log show --last 3m --predicate 'process == "Apollo" and messageType >= error' --style compact | tail -n 30 || true
+      - name: Python in the simulator gives the site's verdicts
+        run: |
+          python3 - <<'PY'
+          import json
+          r = json.load(open('pyselftest.json'))
+          tasks = {k: v for k, v in r.items() if k.split(' ')[0] in ('io', 'fn', 'sql')}
+          ok = len(tasks) == 3 and all(v.get('all') is True for v in tasks.values()) and r.get('timeout') is True and r.get('after timeout') == 'ollopA\n'
+          print(json.dumps(r, ensure_ascii=False, indent=1))
+          raise SystemExit(0 if ok else 1)
+          PY
       - name: Screenshots in the log (small JPEG, base64)
+        if: always()
         run: |
           for f in shots/*.png; do
             sips -Z 640 -s format jpeg -s formatOptions 55 "$f" --out "${f%.png}.jpg" >/dev/null
