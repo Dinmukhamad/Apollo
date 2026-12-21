@@ -236,13 +236,13 @@ final class ProgressTests: XCTestCase {
 
         // study minutes: the date, and today the lesson day open
         var m = try course(d.file["cases"]!.array![0]["state"]!)
-        let before = JS.number(m.state["notes"]?["tday"]?["2026-12-20"])
+        let had20 = JS.number(m.state["notes"]?["tday"]?["2026-12-20"])
         m.creditMinutes(3, on: today, day: "w1d1")
         m.creditMinutes(2, on: today, day: "w1d1")
         m.creditMinutes(1400, on: today, day: nil)
         m.creditMinutes(4, on: "2026-12-20", day: "w1d2")
         XCTAssertEqual(m.state["notes"]?["tday"]?[today], .number(1440))
-        XCTAssertEqual(m.state["notes"]?["tday"]?["2026-12-20"], .number(min(1440, (before.isNaN ? 0 : before) + 4)))
+        XCTAssertEqual(m.state["notes"]?["tday"]?["2026-12-20"], .number(min(1440, (had20.isNaN ? 0 : had20) + 4)))
         XCTAssertEqual(m.state["notes"]?["time"]?["w1d1"], .number(5))
         XCTAssertNil(m.state["notes"]?["time"]?["w1d2"])
         XCTAssertEqual(m.questDay(), "w1d1")

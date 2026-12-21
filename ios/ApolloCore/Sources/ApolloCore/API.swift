@@ -196,6 +196,13 @@ extension APIClient {
         return AccountInfo(login: login, createdAt: v["created_at"]?.string)
     }
 
+    // focus blocks of the account, by date (public/focus.js and server/focus.py): the server merges what is sent
+    public func focusDays() async throws -> [String: JSONValue] { try await call("GET", "/api/focus")["days"]?.object ?? [:] }
+
+    public func putFocus(_ days: [String: JSONValue]) async throws -> [String: JSONValue] {
+        try await call("PUT", "/api/focus", json: .object(["days": .object(days)]))["days"]?.object ?? [:]
+    }
+
     // account settings: theme, sounds, map view, focus circle place, reader font (PUT changes only what is sent)
     public func prefs() async throws -> JSONValue { try await call("GET", "/api/prefs")["prefs"] ?? .emptyObject }
 

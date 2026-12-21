@@ -210,6 +210,9 @@ public struct FocusEngine: Sendable {
         return out
     }
 
+    /// the minutes of blocks not yet credited (after another copy was merged in)
+    public mutating func settled(today: String) -> [(minutes: Int, date: String)] { settle(today: today) }
+
     public struct Change {
         public var credit: [(minutes: Int, date: String)] = []
         /// what to tell the learner, in the site's words
