@@ -41,6 +41,7 @@ jobs:
         run: |
           node ios/tools/extract_site.mjs
           node ios/tools/make_fixtures.mjs
+          node ios/tools/make_lessons.mjs
           git diff --stat --exit-code -- ios/ApolloCore || { echo "::error::Сайт изменился: запусти node ios/tools/extract_site.mjs и make_fixtures.mjs и закоммить результат"; exit 1; }
       - uses: actions/setup-python@v5
         with:
@@ -78,6 +79,8 @@ jobs:
   app:
     name: App build and simulator (macOS)
     needs: core
+    # a commit marked [core] checks only the records code on Linux (macOS minutes are few)
+    if: ${{ !contains(github.event.head_commit.message, '[core]') }}
     runs-on: macos-15
     timeout-minutes: 30
     steps:

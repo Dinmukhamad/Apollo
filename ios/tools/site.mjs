@@ -34,7 +34,7 @@ function stub(name = 'stub') {
   });
 }
 
-export function loadSite({ file, clock = { now: null } } = {}) {
+export function loadSite({ file, clock = { now: null }, web = false } = {}) {
   const store = new Map();
   const localStorage = {
     getItem: k => (store.has(k) ? store.get(k) : null),
@@ -55,7 +55,9 @@ export function loadSite({ file, clock = { now: null } } = {}) {
   const ctx = {
     console, localStorage, sessionStorage: localStorage, document, window,
     navigator: { userAgent: 'node', onLine: false, serviceWorker: undefined, clipboard: stub('clipboard') },
-    location: { protocol: 'file:', hash: '', href: 'file:///index.html', pathname: '/index.html', replace() {}, reload() {} },
+    // web: the site as served over https, with Python in a worker (PY_OK) and the AI (aiOk) — for the rules of lessons
+    location: web ? { protocol: 'https:', hash: '', href: 'https://apollo.test/', pathname: '/', host: 'apollo.test', origin: 'https://apollo.test', replace() {}, reload() {} }
+      : { protocol: 'file:', hash: '', href: 'file:///index.html', pathname: '/index.html', replace() {}, reload() {} },
     history: { replaceState() {}, pushState() {} },
     matchMedia: () => ({ matches: false, addEventListener() {}, addListener() {} }),
     setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, clearInterval() {},
@@ -63,7 +65,7 @@ export function loadSite({ file, clock = { now: null } } = {}) {
     fetch: () => new Promise(() => {}), addEventListener() {}, removeEventListener() {},
     getComputedStyle: () => stub('style'), getSelection: () => stub('selection'),
     Date: FixedDate, Intl, Math, JSON, Promise, Map, Set, WeakMap, Proxy, Reflect, Symbol, Error, TypeError,
-    URL, URLSearchParams, Blob: class {}, Worker: undefined, WebAssembly: undefined,
+    URL, URLSearchParams, Blob: class {}, Worker: web ? class { postMessage() {} terminate() {} } : undefined, WebAssembly: web ? {} : undefined,
     IntersectionObserver: class { observe() {} disconnect() {} }, ResizeObserver: class { observe() {} disconnect() {} },
     MutationObserver: class { observe() {} disconnect() {} }, performance: { now: () => 0 },
     AbortController, TextEncoder, TextDecoder, crypto: globalThis.crypto, structuredClone,

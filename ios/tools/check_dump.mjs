@@ -30,6 +30,14 @@ for (const name of fs.readdirSync(dir).filter(f => f.startsWith('roundtrip-'))) 
   try { if (name.startsWith('roundtrip-python')) S.validate(output); } catch (e) { console.error(name, 'site rejects:', e.message); failed++; continue; }
   checked++;
 }
+// lesson changes: the site accepts the records the app wrote, and keeps every field of them as written
+for (const name of fs.readdirSync(dir).filter(f => f.startsWith('lesson-'))) {
+  const app = JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
+  let seen;
+  try { seen = S.validate(app); } catch (e) { console.error(name, 'the site rejects the app records:', e.message); failed++; continue; }
+  if (JSON.stringify(sortKeys(seen)) !== JSON.stringify(sortKeys(app))) { console.error(name, 'the site changes what the app wrote'); failed++; continue; }
+  checked++;
+}
 function sortKeys(v) { return Array.isArray(v) ? v.map(sortKeys) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, sortKeys(v[k])])) : v; }
 console.log(`site check: ${checked} ok, ${failed} failed`);
 process.exit(failed ? 1 : 0);
