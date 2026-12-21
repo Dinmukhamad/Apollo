@@ -161,6 +161,7 @@ public struct Session: Equatable, Sendable {
 public struct AccountInfo: Equatable, Sendable {
     public let login: String
     public let createdAt: String?
+    public init(login: String, createdAt: String?) { self.login = login; self.createdAt = createdAt }
 }
 
 extension APIClient {

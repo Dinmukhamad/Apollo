@@ -39,7 +39,17 @@ final class AppModel {
         return APIClient.production
     }
 
+    /// Debug builds started with -ApolloDemo: a made-up account without network, for screenshots in the simulator.
+    private(set) var demo = false
+
     init() {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-ApolloDemo") {
+            api = APIClient(baseURL: URL(string: "http://demo.invalid")!)
+            startDemo()
+            return
+        }
+        #endif
         let saved = Keychain.load()
         api = APIClient(baseURL: Self.apiURL, token: saved?.token)
         if let saved {
@@ -136,7 +146,7 @@ final class AppModel {
 
     /// Reads both courses and the account settings. Errors other than «no network» are shown once.
     func refresh() async {
-        guard phase == .signedIn, !refreshing else { return }
+        guard phase == .signedIn, !refreshing, !demo else { return }
         refreshing = true
         defer { refreshing = false }
         do {
@@ -183,6 +193,20 @@ final class AppModel {
 
     /// The newest version of the records read from the database, as a JSON file to share (the site's backup format).
     func backupFile(_ course: Course) -> URL? { storage?.latestBackup(course) }
+
+    #if DEBUG
+    private func startDemo() {
+        demo = true
+        let storage = MemorySyncStorage()
+        storage.save(SyncBox(state: DemoData.python(), revision: 1), for: .python)
+        storage.save(SyncBox(state: DemoData.english(), revision: 1), for: .english)
+        login = "dinmukhamad"
+        account = AccountInfo(login: "dinmukhamad", createdAt: "2026-12-01T10:00:00+00:00")
+        syncers = Dictionary(uniqueKeysWithValues: Course.allCases.map { ($0, Syncer(course: $0, api: api, storage: storage)) })
+        phase = .signedIn
+        Task { await recount() }
+    }
+    #endif
 
     // MARK: settings of the account
 

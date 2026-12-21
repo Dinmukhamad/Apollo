@@ -107,14 +107,25 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/Apollo.app
           mkdir -p shots
+          # the sign-in screen, and «Мои курсы» of a made-up account without network (-ApolloDemo, Debug only)
           for look in light dark; do
             xcrun simctl ui "$UDID" appearance $look
-            xcrun simctl terminate "$UDID" kz.dinmukhamad.apollo || true
-            xcrun simctl launch "$UDID" kz.dinmukhamad.apollo
-            sleep 8
-            xcrun simctl io "$UDID" screenshot "shots/login-$look.png"
+            for screen in login courses; do
+              xcrun simctl terminate "$UDID" kz.dinmukhamad.apollo || true
+              if [ $screen = courses ]; then xcrun simctl launch "$UDID" kz.dinmukhamad.apollo -ApolloDemo; else xcrun simctl launch "$UDID" kz.dinmukhamad.apollo; fi
+              sleep 7
+              xcrun simctl io "$UDID" screenshot "shots/$screen-$look.png"
+            done
           done
-          xcrun simctl spawn "$UDID" log show --last 2m --predicate 'process == "Apollo"' --style compact | tail -n 40 || true
+          xcrun simctl spawn "$UDID" log show --last 3m --predicate 'process == "Apollo" and messageType >= error' --style compact | tail -n 30 || true
+      - name: Screenshots in the log (small JPEG, base64)
+        run: |
+          for f in shots/*.png; do
+            sips -Z 640 -s format jpeg -s formatOptions 55 "$f" --out "${f%.png}.jpg" >/dev/null
+            echo "===SHOT $(basename "${f%.png}") BEGIN"
+            base64 -i "${f%.png}.jpg" | fold -w 2000
+            echo "===SHOT END"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
