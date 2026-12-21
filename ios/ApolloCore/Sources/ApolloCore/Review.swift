@@ -203,7 +203,8 @@ extension PythonCourse {
     /// «Ещё N темы»
     public mutating func reviewMore() {
         ensureReviewDay()
-        state["notes"]?["rv"]?[today]?["n"] = .number(Double(reviewsDone().count + Self.reviewTopics))
+        let n = Double(reviewsDone().count + Self.reviewTopics)
+        state["notes"]?["rv"]?[today]?["n"] = .number(n)
     }
 
     /// «Проверить» of a question: the options chosen, or the answer written
