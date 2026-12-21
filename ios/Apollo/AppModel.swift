@@ -270,6 +270,7 @@ final class AppModel {
             let after = try await runner.run(PyJobs.courseRun(code: "print(input()[::-1])", stdin: "Apollo"), limit: 20000)
             report["after timeout"] = .string(after.out ?? after.fatal ?? "")
         } catch { report["timeout"] = .string("\(error)") }
+        report["page log"] = .array(runner.log.suffix(10).map(JSONValue.string))
         let url = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("pyselftest.json")
         try? JSONValue.object(report).data().write(to: url)
     }
