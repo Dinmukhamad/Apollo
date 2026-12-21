@@ -94,7 +94,9 @@ final class LiveServerTests: XCTestCase {
         let today = StudyDate.today(), t0 = (Date().timeIntervalSince1970 * 1000).rounded() - 20 * 60_000
         var app = FocusEngine(course: "py")
         _ = app.start(now: t0, today: today)
-        _ = app.tick(now: t0 + 600_000, today: today, present: true)
+        // ten minutes in the app, checked every 20 seconds as the app checks every second
+        for k in 1...30 { _ = app.tick(now: t0 + Double(k) * 20_000, today: today, present: true) }
+        XCTAssertEqual(app.days[today]?.first?.r, "run")
         let sent = app.days
         let answer = try await api.putFocus(sent.mapValues { .array($0.map(\.json)) })
         _ = app.pushed(sent, answer: answer, today: today)
