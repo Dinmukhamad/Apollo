@@ -36,7 +36,6 @@ public struct URLSessionTransport: Transport, @unchecked Sendable {
         let config = URLSessionConfiguration.default
         config.requestCachePolicy = .reloadIgnoringLocalCacheData
         config.urlCache = nil
-        config.waitsForConnectivity = false
         self.session = URLSession(configuration: config)
     }
 
