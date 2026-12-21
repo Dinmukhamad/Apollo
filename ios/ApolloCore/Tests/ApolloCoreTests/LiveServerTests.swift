@@ -87,4 +87,29 @@ final class LiveServerTests: XCTestCase {
         do { _ = try await api.login(login: "nobody-here", password: "wrong-password-1"); XCTFail() }
         catch APIError.unauthorized(let m) { XCTAssertEqual(m, "Неверный логин или пароль.") }
     }
+
+    /// focus blocks: the app's copy and the site's copy of the same block meet on the server, as two tabs of the site
+    func testFocusBlocksOnARealServer() async throws {
+        let api = try await newAccount()
+        let today = StudyDate.today(), t0 = (Date().timeIntervalSince1970 * 1000).rounded() - 20 * 60_000
+        var app = FocusEngine(course: "py")
+        _ = app.start(now: t0, today: today)
+        _ = app.tick(now: t0 + 600_000, today: today, present: true)
+        let sent = app.days
+        let answer = try await api.putFocus(sent.mapValues { .array($0.map(\.json)) })
+        _ = app.pushed(sent, answer: answer, today: today)
+        XCTAssertTrue(app.dirty.isEmpty)
+        // the site finished the same block meanwhile
+        var site = try XCTUnwrap(app.days[today]?.first)
+        site.r = "done"; site.f = 1500; site.t = t0 + 1_500_000
+        site.c = ["en": 300]
+        _ = try await api.putFocus([today: .array([site.json])])
+        let days = try await api.focusDays()
+        XCTAssertTrue(app.merge(days))
+        let b = try XCTUnwrap(app.days[today]?.first)
+        XCTAssertEqual(b.r, "done")
+        XCTAssertEqual(b.f, 1500)
+        XCTAssertEqual(b.c?["en"], 300)
+        XCTAssertNotNil(b.c?["py"])
+    }
 }
