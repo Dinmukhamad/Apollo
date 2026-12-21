@@ -868,7 +868,9 @@ extension PythonCourse {
     public mutating func answerCourse(_ lesson: String, _ s: JSONValue, _ answer: CourseAnswer) -> CheckResult {
         let type = s["type"]?.string ?? "", sid = JS.text(s["id"]), rec = courseRecord(lesson, sid)
         var ok = false, given = ""
-        if Self.courseQuiz.contains(type) && JS.truthy(s["html"]) {
+        // as lsAnswer(); a question of the course without its text (html "") is answered the same way here,
+        // where the site cannot show it
+        if Self.courseQuiz.contains(type) && (JS.truthy(s["html"]) || type != "choice") {
             switch (type, answer) {
             case ("choice", .options(let v)), ("survey", .options(let v)):
                 guard !v.isEmpty else { return .refused("Выбери вариант.") }

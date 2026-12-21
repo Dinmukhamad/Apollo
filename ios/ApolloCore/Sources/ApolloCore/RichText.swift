@@ -221,6 +221,10 @@ public enum RichText {
         return [Inline(plain(b))]
     }
 
+    static func contains(_ n: Node, _ name: String) -> Bool {
+        n.children.contains { $0.name == name || contains($0, name) }
+    }
+
     static func text(of n: Node) -> String {
         if let t = n.text { return t }
         if n.name == "br" { return "\n" }
@@ -235,9 +239,23 @@ public enum RichText {
             if !r.isEmpty { out.append(.paragraph(r)) }
             runs = []
         }
+        /// inline content; a picture inside it (a link around an image) becomes a part of its own
+        func walk(_ n: Node, _ style: Inline) {
+            if n.name == "img" {
+                flush()
+                if let src = n.attrs["src"], !src.isEmpty { out.append(.image(src, alt: n.attrs["alt"] ?? "")) }
+                return
+            }
+            if n.text != nil || n.name == "br" || !contains(n, "img") { runs += inline(n, style); return }
+            var s = style
+            if n.name == "strong" || n.name == "b" { s.bold = true }
+            if n.name == "em" || n.name == "i" { s.italic = true }
+            if n.name == "a", let h = n.attrs["href"], h.hasPrefix("http") { s.link = h }
+            for c in n.children { walk(c, s) }
+        }
         for n in nodes {
             if n.name == "#text" || !blockNames.contains(n.name) {
-                runs += inline(n, Inline(""))
+                walk(n, Inline(""))
                 continue
             }
             flush()

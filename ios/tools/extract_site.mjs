@@ -23,4 +23,6 @@ fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, 'curriculum.json'), JSON.stringify(f.CURRICULUM));
 fs.writeFileSync(path.join(OUT, 'rules.json'), JSON.stringify(rules, null, 1));
 fs.writeFileSync(path.join(OUT, 'py_harness.py'), f.PY_HARNESS);
+// the records of a new learner (initial()): the first copy of an account that has none in the database yet
+fs.writeFileSync(path.join(OUT, 'initial_python.json'), JSON.stringify(site.run('initial()')) + '\n');
 console.log('site resources written to', path.relative(process.cwd(), OUT));

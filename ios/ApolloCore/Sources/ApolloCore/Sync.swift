@@ -150,6 +150,8 @@ public actor Syncer {
     public private(set) var box: SyncBox
     /// why the app refuses to write these records (nil — it does not)
     public private(set) var blocked: String?
+    /// the database answered in this session
+    public private(set) var pulled = false
     var now: @Sendable () -> Date
 
     public init(course: Course, api: APIClient, storage: SyncStorage, now: @escaping @Sendable () -> Date = { Date() }) {
@@ -186,6 +188,16 @@ public actor Syncer {
         persist()
     }
 
+    /// Like edit(), and for an account whose database has no records yet (read in this session) the change starts
+    /// from `initial` — the site's records of a new learner.
+    public func edit(starting initial: JSONValue, _ change: (inout JSONValue) -> Void) {
+        if box.state == nil {
+            guard pulled else { return }
+            box.state = initial
+        }
+        edit(change)
+    }
+
     /// Marks the copy as changed without changing it: the next push() sends exactly what was read (tests use it).
     func markChanged() {
         guard box.state != nil else { return }
@@ -208,6 +220,7 @@ public actor Syncer {
         }
         let remote = v["state"].flatMap { $0.isNull ? nil : $0 }
         let revision = v["revision"]?.int ?? 0
+        pulled = true
         if let remote {
             if !Safety.knownVersion(remote) {
                 blocked = "Записи в базе новее, чем знает приложение. Обнови приложение — до этого оно ничего не отправит."

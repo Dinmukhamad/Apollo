@@ -210,7 +210,7 @@ final class LessonTests: XCTestCase {
                 let type = s["type"]!.string!
                 let answer: PythonCourse.CourseAnswer?
                 switch type {
-                case "choice": answer = .options(s["right"]!.array!.map { $0.int! })
+                case "choice": answer = .options(s["right"]!.array?.map { $0.int! } ?? [s["right"]!.int!])
                 case "sorting": answer = .order(s["order"]!.array!.map { $0.int! })
                 case "matching": answer = .pairs(s["match"]!.array!.map { $0.int })
                 case "fill-blanks": answer = .blanks(s["blanks"]!.array!.map { PythonCourse.plain($0.array![0]) })
@@ -277,7 +277,8 @@ final class LessonTests: XCTestCase {
                     guard let html = s["html"]?.string else { continue }
                     let blocks = RichText.html(html)
                     // every letter and digit of the step is in the parts the app draws, in the same order
-                    let stripped = RichText.entities(html.replacingOccurrences(of: #"<[^>]*>"#, with: " ", options: .regularExpression))
+                    // tags only: "x < 45" in the text stays text, as in a browser
+                    let stripped = RichText.entities(html.replacingOccurrences(of: #"<[a-zA-Z/!][^>]*>"#, with: " ", options: .regularExpression))
                     let alts = html.matches(#"alt=\"[^\"]*\""#)
                     var want = letters(stripped)
                     for a in alts { want += letters(RichText.entities(String(a.dropFirst(5).dropLast()))) }
@@ -360,7 +361,9 @@ final class ContentServer: Transport, @unchecked Sendable {
     var lastTag: String?
     var offline = false
 
-    func send(_ request: HTTPExchange) async throws -> HTTPReply {
+    func send(_ request: HTTPExchange) async throws -> HTTPReply { try handle(request) }
+
+    func handle(_ request: HTTPExchange) throws -> HTTPReply {
         lock.lock(); defer { lock.unlock() }
         if offline { throw URLError(.notConnectedToInternet) }
         asked += 1

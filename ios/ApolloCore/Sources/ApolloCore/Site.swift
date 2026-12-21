@@ -120,6 +120,12 @@ public enum Site {
         catch { fatalError("ApolloCore: curriculum.json не читается: \(error)") }
     }()
 
+    /// initial() of the site: the records of a new learner
+    public static let initialPython: JSONValue = {
+        do { return try JSONValue(parsing: resource("initial_python.json")) }
+        catch { fatalError("ApolloCore: initial_python.json не читается: \(error)") }
+    }()
+
     public static func pythonHarness() throws -> String {
         String(decoding: try resource("py_harness.py"), as: UTF8.self)
     }
