@@ -64,8 +64,8 @@ final class LiveServerTests: XCTestCase {
         try await sync.push()
         let back = try await api.call("GET", "/api/state")
         XCTAssertEqual(back["revision"]?.int, 3)
-        XCTAssertEqual(back["state"]?["notes"]?["roadmap"]?["pip"], .bool(true))
-        XCTAssertEqual(back["state"]?["notes"]?["roadmap"]?["decorators"], .bool(true))
+        XCTAssertEqual(back["state"]?["notes"]?["roadmap"]?["pip"], JSONValue.bool(true))
+        XCTAssertEqual(back["state"]?["notes"]?["roadmap"]?["decorators"], JSONValue.bool(true))
         XCTAssertEqual(back["state"]?["futureSection"], original["futureSection"])
     }
 
@@ -74,10 +74,10 @@ final class LiveServerTests: XCTestCase {
         let me = try await api.me()
         XCTAssertTrue(me.login.hasPrefix("ci"))
         let prefs = try await api.setPrefs(["theme": .string("dark")])
-        XCTAssertEqual(prefs["theme"], .string("dark"))
+        XCTAssertEqual(prefs["theme"], JSONValue.string("dark"))
         let again = try await api.prefs()
-        XCTAssertEqual(again["theme"], .string("dark"))
-        do { _ = try await api.setPrefs(["unknown": .bool(true)]); XCTFail("неизвестная настройка") } catch APIError.server(let status, _, _) { XCTAssertEqual(status, 422) }
+        XCTAssertEqual(again["theme"], JSONValue.string("dark"))
+        do { _ = try await api.setPrefs(["unknown": JSONValue.bool(true)]); XCTFail("неизвестная настройка") } catch APIError.server(let status, _, _) { XCTAssertEqual(status, 422) }
         try await api.logout()
         do { _ = try await api.me(); XCTFail("сессия должна закончиться") } catch APIError.unauthorized {}
     }
