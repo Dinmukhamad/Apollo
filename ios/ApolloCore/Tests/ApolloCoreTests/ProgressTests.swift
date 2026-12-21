@@ -151,7 +151,7 @@ final class ProgressTests: XCTestCase {
                 switch c.kind {
                 case .q:
                     let choosing = c.src == .quiz ? c.item["t"] != .string("out") : c.item["type"] == .string("choice")
-                    XCTAssertEqual(pc.reviewCheck(c, picked: [], text: ""), .refused(choosing ? "Сначала выбери ответ." : "Сначала напиши ответ."))
+                    XCTAssertEqual(pc.reviewCheck(c, picked: [], text: ""), CheckResult.refused(choosing ? "Сначала выбери ответ." : "Сначала напиши ответ."))
                     _ = choosing ? pc.reviewCheck(c, picked: [0], text: "") : pc.reviewCheck(c, picked: [], text: " 42 ")
                 case .t:
                     pc.reviewCode(c, "print(input())")
@@ -176,19 +176,19 @@ final class ProgressTests: XCTestCase {
     func testRightAnswersOfQuestions() throws {
         var pc = try course(Site.initialPython)
         let one = ReviewCard(k: "x#0", kind: .q, src: .quiz, topic: "x", weak: 0, item: .object(["t": .string("one"), "a": .number(2), "opts": .array([])]), lesson: nil, ident: "1")
-        XCTAssertEqual(pc.reviewCheck(one, picked: [2], text: ""), .right)
-        XCTAssertEqual(pc.reviewCheck(one, picked: [1], text: ""), .wrong)
+        XCTAssertEqual(pc.reviewCheck(one, picked: [2], text: ""), CheckResult.right)
+        XCTAssertEqual(pc.reviewCheck(one, picked: [1], text: ""), CheckResult.wrong)
         let many = ReviewCard(k: "x#1", kind: .q, src: .quiz, topic: "x", weak: 0, item: .object(["t": .string("many"), "a": .array([.number(0), .number(3)])]), lesson: nil, ident: "2")
-        XCTAssertEqual(pc.reviewCheck(many, picked: [3, 0], text: ""), .right)
-        XCTAssertEqual(pc.reviewCheck(many, picked: [3], text: ""), .wrong)
+        XCTAssertEqual(pc.reviewCheck(many, picked: [3, 0], text: ""), CheckResult.right)
+        XCTAssertEqual(pc.reviewCheck(many, picked: [3], text: ""), CheckResult.wrong)
         let out = ReviewCard(k: "x#2", kind: .q, src: .quiz, topic: "x", weak: 0, item: .object(["t": .string("out"), "a": .array([.string("1\n2")])]), lesson: nil, ident: "3")
-        XCTAssertEqual(pc.reviewCheck(out, picked: [], text: " 1 \n2\n\n"), .right)
+        XCTAssertEqual(pc.reviewCheck(out, picked: [], text: " 1 \n2\n\n"), CheckResult.right)
         let numeric = ReviewCard(k: "x#3", kind: .q, src: .ls, topic: "x", weak: 0, item: .object(["type": .string("input"), "answer": .number(2.5), "numeric": .bool(true)]), lesson: "1-1", ident: "4")
-        XCTAssertEqual(pc.reviewCheck(numeric, picked: [], text: "2,5"), .right)
-        XCTAssertEqual(pc.reviewCheck(numeric, picked: [], text: "2.50"), .right)
-        XCTAssertEqual(pc.reviewCheck(numeric, picked: [], text: "3"), .wrong)
+        XCTAssertEqual(pc.reviewCheck(numeric, picked: [], text: "2,5"), CheckResult.right)
+        XCTAssertEqual(pc.reviewCheck(numeric, picked: [], text: "2.50"), CheckResult.right)
+        XCTAssertEqual(pc.reviewCheck(numeric, picked: [], text: "3"), CheckResult.wrong)
         let choice = ReviewCard(k: "x#4", kind: .q, src: .ls, topic: "x", weak: 0, item: .object(["type": .string("choice"), "right": .number(1), "options": .array([.string("a"), .string("b")])]), lesson: "1-1", ident: "5")
-        XCTAssertEqual(pc.reviewCheck(choice, picked: [1], text: ""), .right)
+        XCTAssertEqual(pc.reviewCheck(choice, picked: [1], text: ""), CheckResult.right)
     }
 
     func testWeekCheckWorldCheckAndMinutes() throws {
@@ -199,11 +199,11 @@ final class ProgressTests: XCTestCase {
         XCTAssertTrue(before)
         pc.setGate(1, 2, false)
         XCTAssertFalse(pc.rules.isPassed(1))
-        XCTAssertEqual(pc.togglePass(1), .refused("Нужны: предыдущий этап, 4 пункта, итог ≥80, самостоятельность ≥2 и задачи на двух разных датах."))
+        XCTAssertEqual(pc.togglePass(1), CheckResult.refused("Нужны: предыдущий этап, 4 пункта, итог ≥80, самостоятельность ≥2 и задачи на двух разных датах."))
         pc.setGate(1, 2, true)
-        XCTAssertEqual(pc.togglePass(1), .right)
+        XCTAssertEqual(pc.togglePass(1), CheckResult.right)
         XCTAssertTrue(pc.rules.isPassed(1))
-        XCTAssertEqual(pc.togglePass(1), .right)
+        XCTAssertEqual(pc.togglePass(1), CheckResult.right)
         XCTAssertFalse(pc.rules.isPassed(1))
         Fixture.dump("lesson-worlds", pc.state)
 
@@ -211,26 +211,26 @@ final class ProgressTests: XCTestCase {
         var f = pc.score(3)
         for (k, v) in ["theory": "5", "practice": "5", "independent": "5", "debug": "5", "explain": "5",
                        "evidence": "Задача решена частично, отладка не получилась.", "decision": "двигаться дальше", "date": today] { f[k] = v }
-        XCTAssertEqual(pc.saveScore(3, f), .refused("При результате ниже 80 выбери повторение или диагностику."))
+        XCTAssertEqual(pc.saveScore(3, f), CheckResult.refused("При результате ниже 80 выбери повторение или диагностику."))
         f["theory"] = "21"
-        XCTAssertEqual(pc.saveScore(3, f), .refused("Понимание: целое число от 0 до 20."))
+        XCTAssertEqual(pc.saveScore(3, f), CheckResult.refused("Понимание: целое число от 0 до 20."))
         f["theory"] = "2.5"
-        XCTAssertNotEqual(pc.saveScore(3, f), .right)
+        XCTAssertNotEqual(pc.saveScore(3, f), CheckResult.right)
         f["theory"] = "5"; f["date"] = "2099-01-01"
-        XCTAssertEqual(pc.saveScore(3, f), .refused("Проверка не может быть в будущем."))
+        XCTAssertEqual(pc.saveScore(3, f), CheckResult.refused("Проверка не может быть в будущем."))
         f["date"] = today; f["decision"] = "повторить тему"
-        XCTAssertEqual(pc.saveScore(3, f), .right)
+        XCTAssertEqual(pc.saveScore(3, f), CheckResult.right)
         XCTAssertEqual(pc.rules.scoreTotal(pc.state["scores"]?["3"]), 25)
         // a draft without a total
         var g = pc.score(9)
         g["theory"] = "12"
-        XCTAssertEqual(pc.saveScore(9, g), .right)
+        XCTAssertEqual(pc.saveScore(9, g), CheckResult.right)
         XCTAssertNil(pc.rules.scoreTotal(pc.state["scores"]?["9"]))
         // a full green check
         var h = pc.score(6)
         for (k, v) in ["theory": "19", "practice": "24", "independent": "23", "debug": "14", "explain": "14",
                        "evidence": "Новая задача без подсказок, поиск ошибки, объяснение.", "decision": "двигаться дальше"] { h[k] = v }
-        XCTAssertEqual(pc.saveScore(6, h), .right)
+        XCTAssertEqual(pc.saveScore(6, h), CheckResult.right)
         XCTAssertEqual(pc.rules.scoreTotal(pc.state["scores"]?["6"]), 94)
         Fixture.dump("lesson-score", pc.state)
 
@@ -239,7 +239,7 @@ final class ProgressTests: XCTestCase {
         let had20 = JS.number(m.state["notes"]?["tday"]?["2026-12-20"])
         m.creditMinutes(3, on: today, day: "w1d1")
         m.creditMinutes(2, on: today, day: "w1d1")
-        m.creditMinutes(1400, on: today, day: nil)
+        m.creditMinutes(1400, on: today, day: String?.none)
         m.creditMinutes(4, on: "2026-12-20", day: "w1d2")
         XCTAssertEqual(m.state["notes"]?["tday"]?[today], JSONValue.number(1440))
         XCTAssertEqual(m.state["notes"]?["tday"]?["2026-12-20"], JSONValue.number(min(1440, (had20.isNaN ? 0 : had20) + 4)))
