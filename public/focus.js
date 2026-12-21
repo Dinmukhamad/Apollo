@@ -261,7 +261,7 @@
   /* ---------- аккаунт ---------- */
   function switchUser() {
     user = cfg.user();
-    key = 'stepl_focus_v1:' + (user || 'local');
+    key = 'apollo_focus_v1:' + (user || 'local');
     doc = read(); here = false; panel = false; asking = false; unread = false;
     readPos(); syncPos();  // место кружка: копия сразу, база — следом
     try { tutor?.user(user); } catch (e) { /* чат — своё дело */ }
@@ -451,7 +451,7 @@ html.focus-open:not(.focus-up) .toasts{bottom:calc(var(--focus-top,140px) + 10px
      в localStorage — только копия для мгновенной отрисовки и пометка «ещё не отправлено». По умолчанию — справа внизу. */
   const HOME = { side: 'right', y: 1 };
   let pos = HOME, posDirty = false, drag = null, dragged = false;
-  const posKey = () => 'stepl_focus_ui:' + (user || 'local');
+  const posKey = () => 'apollo_focus_ui:' + (user || 'local');
   const cleanPos = v => (obj(v) && (v.side === 'left' || v.side === 'right') && typeof v.y === 'number' && v.y >= 0 && v.y <= 1
     ? { side: v.side, y: Math.round(v.y * 1000) / 1000 } : null);
   const samePos = (a, b) => a.side === b.side && a.y === b.y;

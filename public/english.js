@@ -13,7 +13,7 @@ const MAIN = 'dinmukhamad_python_roadmap_44_v1';
 const readJson = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
 const AUTH = readJson(MAIN + '_auth');
 const LOGIN = AUTH?.login || 'local';
-const KEY = 'stepl_en_v1:' + LOGIN;
+const KEY = 'apollo_en_v1:' + LOGIN;
 const THEME = (readJson(MAIN + '_ui') || {}).theme;
 if (THEME === 'light' || THEME === 'dark') document.documentElement.setAttribute('data-theme', THEME);
 const toLogin = () => location.replace('./#courses'); // вход и регистрация — на главной
@@ -243,7 +243,7 @@ const ANDROID = /Android/i.test(navigator.userAgent);
 /* распознавание пробуется везде, где браузер его объявляет, и в приложении на экране «Домой» на iPhone; если служба
    распознавания отказала (service-not-allowed — так iOS отвечал в таких приложениях), это запоминается, и дальше —
    диктовка через микрофон клавиатуры */
-const NO_SR = 'stepl_en_no_sr';
+const NO_SR = 'apollo_en_no_sr';
 const canListen = () => !!SR && localStorage.getItem(NO_SR) !== '1';
 function srRefused(error) {
   if (error !== 'service-not-allowed') return false;
@@ -298,9 +298,10 @@ function dictate(field, button) {
 }
 
 /* ---------- голос: запись на устройстве и в базе, проверка ИИ ---------- */
-function audioDb() {
+async function audioDb() {
+  await window.ApolloRename?.idb('stepl-en-audio', 'apollo-en-audio', 'rec');  // база с прежним именем сайта (rename.js)
   return new Promise((ok, no) => {
-    const r = indexedDB.open('stepl-en-audio', 1);
+    const r = indexedDB.open('apollo-en-audio', 1);
     r.onupgradeneeded = () => r.result.createObjectStore('rec');
     r.onsuccess = () => ok(r.result);
     r.onerror = () => no(r.error);
@@ -417,7 +418,7 @@ async function fetchAudio(key) {
 }
 
 /* распознавание во время записи: из него — текст для проверки ИИ */
-const SPLIT = 'stepl_en_mic_split'; // на этом устройстве запись и распознавание мешают друг другу — проверка отдельно
+const SPLIT = 'apollo_en_mic_split'; // на этом устройстве запись и распознавание мешают друг другу — проверка отдельно
 const canBoth = () => canListen() && localStorage.getItem(SPLIT) !== '1';
 function hearStart() {
   let r;

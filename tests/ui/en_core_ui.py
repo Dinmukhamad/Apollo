@@ -59,7 +59,7 @@ with sync_playwright() as p:
             note = pg.locator('#lad-sum-' + key.replace(':', '\\:') + ' .note').inner_text() if False else pg.locator('[id="lad-sum-c1:ladder"] .note').inner_text()
             check(f'{E}: 50% — формула не засчитана, предложено переделать ошибки', 'Нужно хотя бы 80%' in note and pg.locator('[data-act="ladderRetry"]').count() == 1, note[:80])
             check(f'{E}: шаг «Тренажёр» не отмечен', pg.evaluate("document.querySelector('#st-ladder').classList.contains('done')") is False)
-            errs_n = pg.evaluate("Object.keys(JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k=>k.startsWith('stepl_en_v1:')))).state.errors||{}).length")
+            errs_n = pg.evaluate("Object.keys(JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k=>k.startsWith('apollo_en_v1:')))).state.errors||{}).length")
             check(f'{E}: ошибки лестницы ушли в банк ошибок и карточки', errs_n >= 6, errs_n)
             pg.locator('[data-act="ladderRetry"]').click(); pg.wait_for_timeout(100)
             left = pg.locator('#body-ladder .q').count()

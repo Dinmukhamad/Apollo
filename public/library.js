@@ -21,9 +21,9 @@
          rerender(), authLost()} */
 (() => {
   'use strict';
-  const LS = 'stepl_lib_v1';            // копия списка и неотправленных мест: {login, items, used, quota, chunk, pend}
-  const LS_READ = 'stepl_lib_read';     // копия prefs.read: {fs, ff}
-  const DB_NAME = 'stepl-library', STORE = 'files';
+  const LS = 'apollo_lib_v1';           // копия списка и неотправленных мест: {login, items, used, quota, chunk, pend}
+  const LS_READ = 'apollo_lib_read';    // копия prefs.read: {fs, ff}
+  const DB_NAME = 'apollo-library', STORE = 'files', OLD_DB = 'stepl-library';  // OLD_DB — с прежним именем сайта (rename.js)
   const MB = 1048576;
   const PDFJS = 'vendor/pdfjs-4.10.38/';
   const COURSES = { python: 'Python Backend', english: 'English' };
@@ -98,10 +98,10 @@
   /* ---------- копии файлов: IndexedDB ---------- */
   let dbp = null;
   function idb() {
-    if (!dbp) dbp = new Promise(res => {
+    if (!dbp) dbp = Promise.resolve(window.ApolloRename?.idb(OLD_DB, DB_NAME, STORE)).then(() => new Promise(res => {
       try { const r = indexedDB.open(DB_NAME, 1); r.onupgradeneeded = () => r.result.createObjectStore(STORE); r.onsuccess = () => res(r.result); r.onerror = () => res(null); r.onblocked = () => res(null); }
       catch (e) { res(null); }
-    });
+    }));
     return dbp;
   }
   async function idbDo(mode, fn) {
@@ -1487,7 +1487,7 @@ body.lb-has-mini .page{padding-bottom:96px}
       for (const u of ups.values()) u.stop = true;
       ups.clear(); L.items = []; L.ready = false; L.login = null; pend = {}; local.clear(); links.clear();
       try { localStorage.removeItem(LS); localStorage.removeItem(LS_READ); } catch (e) { /* */ }
-      try { const d = await idb(); d?.close(); dbp = null; indexedDB.deleteDatabase(DB_NAME); } catch (e) { /* */ }
+      try { const d = await idb(); d?.close(); dbp = null; indexedDB.deleteDatabase(DB_NAME); indexedDB.deleteDatabase(OLD_DB); } catch (e) { /* */ }
     },
     /* строка для карточки аккаунта: сколько книг и аудиокниг */
     summary() {

@@ -45,7 +45,7 @@ with sync_playwright() as p:
             # служба распознавания отказала: понятное сообщение, отказ запоминается, дальше — сразу клавиатура
             pg.evaluate("__srMode='refuse';__mic.length=0"); say_once()
             box = pg.locator(f'[id="vo-{key}"]').inner_text()
-            check(f"{E}: отказ службы — просьба продиктовать через клавиатуру, отказ запомнен", 'Здесь браузер не распознаёт речь' in box and pg.evaluate("localStorage.getItem('stepl_en_no_sr')") == '1', box[:160])
+            check(f"{E}: отказ службы — просьба продиктовать через клавиатуру, отказ запомнен", 'Здесь браузер не распознаёт речь' in box and pg.evaluate("localStorage.getItem('apollo_en_no_sr')") == '1', box[:160])
             pg.evaluate("__mic.length=0"); say_once()
             check(f"{E}: после отказа запись идёт без попытки распознавания", pg.evaluate("__mic") == [] and not pg.evaluate("canListen()"))
         check(f"{E}: нет ошибок JS", not errs, errs[:2])

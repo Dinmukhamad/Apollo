@@ -3,7 +3,7 @@
    offline fallback; icons and the manifest are cache-first; Google Fonts are stale-while-revalidate.
    Course materials come from the API after login (/api/content/…): network-first, the last copy is kept
    for offline in CONTENT and removed by the page on logout. */
-const VERSION = 'pbq-shell-v37-apollo-dawn';
+const VERSION = 'pbq-shell-v38-apollo-names';
 const CONTENT = 'pbq-content-v1';
 const FONTS = 'pbq-fonts-v1';
 const PYODIDE = 'pbq-pyodide-0.26.4';
@@ -25,7 +25,8 @@ const SHELL = [
   'focus.js',
   'tutor.js',
   'library.js',
-  'pages.js'
+  'pages.js',
+  'rename.js'
 ];
 const PAGE_TIMEOUT_MS = 4000;
 // Same stylesheet URL as the page's <link> in index.html: change both together.
@@ -52,9 +53,9 @@ self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin === self.location.origin && /\/(english\.(html|js)|focus\.js|tutor\.js|library\.js|pages\.js)$/.test(url.pathname)) {
+  if (url.origin === self.location.origin && /\/(english\.(html|js)|focus\.js|tutor\.js|library\.js|pages\.js|rename\.js)$/.test(url.pathname)) {
     // the English course is its own page, focus.js and tutor.js — the circle of both courses (focus block and AI mentor),
-    // library.js and pages.js — books and audiobooks, the reader's pages (pdf.js in vendor/ is versioned and stays cache-first): fresh from the network, the cached
+    // library.js and pages.js — books and audiobooks, the reader's pages, rename.js — the copies under the site's former name (pdf.js in vendor/ is versioned and stays cache-first): fresh from the network, the cached
     // copy when offline — and never stored as './' (the home page), which pageFirst would do with any navigation
     event.respondWith(networkFirst(event, VERSION));
   } else if (url.origin === self.location.origin) {

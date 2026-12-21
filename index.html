@@ -1605,6 +1605,7 @@ h2{font-weight:600;letter-spacing:-.02em;font-size:clamp(24px,2.6vw,32px);line-h
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <noscript><div class="page"><h1>Apollo · Python Backend, 44 недели</h1><p class="lead">Для интерактивной карты включи JavaScript и открой этот HTML-файл в обычном браузере. Маршрут: базовый Python → Core Python и Git → HTTP → SQL/PostgreSQL → FastAPI и БД → Pulse Lite → DevOps → Flask → защита. Старт: 26.10.2026, ориентир: 29.08.2027; нагрузка 5 × 4 часа.</p></div></noscript>
+<script src="rename.js"></script>
 <script src="tutor.js"></script>
 <script src="focus.js"></script>
 <script src="pages.js"></script>
@@ -2197,7 +2198,7 @@ function paintAccount(){
    the English lessons); the streak and the reviews due depend on today, so they are counted here by the English rules. */
 function enProgress(){
   if(!enAsked&&srvOn()&&auth){enAsked=true;api('/api/en/state').then(r=>{if(r.status===200&&r.data?.state){enRemote={rev:r.data.revision,state:r.data.state};if(view==='courses')render();if($('#accountDialog')?.open)paintAccount()}})}
-  let s=null;try{s=JSON.parse(localStorage.getItem('stepl_en_v1:'+(auth?.login||'local'))||'null')}catch(e){}
+  let s=null;try{s=JSON.parse(localStorage.getItem('apollo_en_v1:'+(auth?.login||'local'))||'null')}catch(e){}
   const st=(enRemote&&enRemote.rev>(s?.rev||0)?enRemote.state:s?.state)||{},steps=st.steps||{},sum=st.summary||{},t=today();
   const done=Object.keys(steps).filter(k=>/^w\d+d\d:complete$/.test(k)&&steps[k]?.done).length;
   const due=Object.values(st.cards||{}).filter(c=>c?.due&&c.due<=t).length+Object.values(st.words||{}).filter(w=>w?.m>0&&w.due&&w.due<=t).length;
@@ -3947,7 +3948,7 @@ async function logout(){
   await api('/api/auth/logout',{method:'POST'});
   saveAuth(null);ui.authLogin=null;resetLocal();try{await caches?.delete(CONTENT_CACHE)}catch(e){}
   try{await LIB?.clear()}catch(e){}
-  try{for(const k of Object.keys(localStorage))if(k.startsWith('stepl_en_v1:')&&!JSON.parse(localStorage.getItem(k))?.dirty)localStorage.removeItem(k)}catch(e){} // English records are in the database too; unsent ones stay
+  try{for(const k of Object.keys(localStorage))if(k.startsWith('apollo_en_v1:')&&!JSON.parse(localStorage.getItem(k))?.dirty)localStorage.removeItem(k)}catch(e){} // English records are in the database too; unsent ones stay
   closeAllDialogs();authView={tab:'login',msg:'',recovery:null,busy:false};render();toast('Ты вышел из аккаунта.');
 }
 async function passwordSubmit(f){
