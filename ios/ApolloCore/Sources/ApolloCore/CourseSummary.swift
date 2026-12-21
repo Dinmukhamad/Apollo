@@ -222,7 +222,8 @@ public struct PythonRules {
         return m
     }
 
-    func scheduled(_ n: Int, _ d: Int = 0) -> String? {
+    /// scheduled(n, d): the planned date of a day, pauses included
+    public func scheduled(_ n: Int, _ d: Int = 0) -> String? {
         guard let start = state["start"]?.string else { return nil }
         let shift = (state["pauses"]?.array ?? []).reduce(0) { a, p in
             JS.number(p["fromWeek"]) <= Double(n) ? a + Int(JS.number(p["weeks"])) * 7 : a

@@ -561,6 +561,12 @@ extension PythonCourse {
         return .right
     }
 
+    /// «Сделать текущей»: the week chosen by hand (the date never moves it)
+    public mutating func setActiveWeek(_ n: Int) {
+        guard (1...44).contains(n) else { return }
+        state["activeWeek"] = .number(Double(n))
+    }
+
     public func planHours() -> Int { Int(JS.number(state["plan"]?[today]).isNaN ? 0 : JS.number(state["plan"]?[today])) }
 
     /// markSeen(n, i, k): an opened step

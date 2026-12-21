@@ -99,6 +99,12 @@ public struct Curriculum: Sendable {
     }
 
     public func week(_ n: Int) -> Week? { n >= 1 && n <= weeks.count ? weeks[n - 1] : nil }
+
+    /// the week as the plan writes it: exam, debug, questions, artifact, project, theory
+    public func weekJSON(_ n: Int) -> JSONValue? {
+        guard let a = raw["weeks"]?.array, n >= 1, n <= a.count else { return nil }
+        return a[n - 1]
+    }
 }
 
 /// The site's plan and rules, read once from the package resources.

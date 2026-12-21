@@ -154,6 +154,13 @@ public enum RichText {
                 add(Node("#text", text: entities(String(html[i...])))); break
             }
             if lt > i { add(Node("#text", text: entities(String(html[i..<lt])))) }
+            // "<" not followed by a tag name is text, as in a browser ("x < 45")
+            let next = html.index(after: lt)
+            if next == html.endIndex || !(html[next].isLetter || html[next] == "/" || html[next] == "!") {
+                add(Node("#text", text: "<"))
+                i = next
+                continue
+            }
             if html[lt...].hasPrefix("<!--") {
                 if let end = html[lt...].range(of: "-->") { i = end.upperBound } else { i = html.endIndex }
                 continue

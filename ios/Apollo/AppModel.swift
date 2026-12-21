@@ -24,6 +24,19 @@ final class AppModel {
     var recoveryToShow: String?
     private(set) var theme: ThemeChoice = ThemeChoice(rawValue: UserDefaults.standard.string(forKey: "apollo.theme") ?? "") ?? .system
 
+    // the Python course: its records as the screens see them, and the material loaded so far
+    private(set) var pythonState: JSONValue?
+    private(set) var weeks: [Int: JSONValue] = [:]
+    private(set) var lessonsIndex: LessonsIndex?
+    private(set) var courseLessons: [String: JSONValue] = [:]
+    private(set) var loadingWeeks: Set<Int> = []
+    /// why the material of a week did not open (by week)
+    private(set) var weekErrors: [Int: String] = [:]
+    /// a day recorded by itself (all its parts done): shown once
+    var recorded: String?
+    private var content: ContentStore?
+    private var pushTask: Task<Void, Never>?
+
     private(set) var api: APIClient
     private var syncers: [Course: Syncer] = [:]
     private var storage: FileSyncStorage?
@@ -72,6 +85,7 @@ final class AppModel {
         let storage = FileSyncStorage(folder: Self.folder(for: login))
         self.storage = storage
         syncers = Dictionary(uniqueKeysWithValues: Course.allCases.map { ($0, Syncer(course: $0, api: api, storage: storage)) })
+        content = ContentStore(api: api, folder: Self.folder(for: login).appendingPathComponent("content", isDirectory: true))
         phase = .signedIn
         Task { await recount() }
     }
@@ -118,12 +132,15 @@ final class AppModel {
         api.token = nil
         syncers = [:]
         python = nil; english = nil; account = nil
+        clearCourse()
         phase = .signedOut
         notice = "Сессия закончилась: войди ещё раз."
     }
 
     private func forget() {
         if let storage { storage.eraseAll() }
+        if let content { Task { await content.eraseAll() } }
+        clearCourse()
         Keychain.delete()
         api.token = nil
         syncers = [:]
@@ -181,7 +198,8 @@ final class AppModel {
 
     func recount() async {
         let today = StudyDate.today()
-        if let s = await syncers[.python]?.state {
+        pythonState = await syncers[.python]?.state
+        if let s = pythonState {
             python = PythonRules(state: s, today: today).summary()
             pythonStarted = python!.done > 0 || !(s["days"]?.object?.isEmpty ?? true)
         } else {
