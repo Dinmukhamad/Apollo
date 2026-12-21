@@ -384,3 +384,22 @@ public enum JS {
     /// a < b for two strings in JavaScript (UTF-16 order)
     public static func less(_ a: String, _ b: String) -> Bool { a.utf16.lexicographicallyPrecedes(b.utf16) }
 }
+
+extension Array {
+    /// sorted as JavaScript's Array.prototype.sort sorts: elements the comparator calls equal keep their order
+    public func stableSorted(by less: (Element, Element) -> Bool) -> [Element] {
+        enumerated().sorted { a, b in
+            if less(a.element, b.element) { return true }
+            if less(b.element, a.element) { return false }
+            return a.offset < b.offset
+        }.map(\.element)
+    }
+}
+
+extension JSONValue {
+    /// the pairs of an object, by key in the order the site sorts keys
+    public var sortedPairs: [(String, JSONValue)] {
+        guard case .object(let o) = self else { return [] }
+        return o.keys.sorted(by: JSONValue.keyOrder).map { ($0, o[$0]!) }
+    }
+}

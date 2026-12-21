@@ -128,8 +128,17 @@ public struct PythonRules {
         public let passed: Bool
         public let due: String
         public let stepik: Bool
+        /// +1, +3, +7 or +14 days
+        public let interval: Int
+        /// the lesson day it reviews
+        public let log: Log
+        /// the review record, if there is one
+        public let record: JSONValue?
     }
 
+    /// reviewItems(): +1, +3, +7 and +14 days from the journal date of each completed lesson (the next day after a
+    /// failed one); a lesson passed on Stepik gets none, but its reviews already recorded are kept. Sorted by date,
+    /// keeping the order of the lessons for the same date (the site's sort is stable)
     public func reviewItems() -> [ReviewItem] {
         let reviews = state["reviews"]?.object ?? [:]
         var out: [ReviewItem] = []
@@ -145,10 +154,10 @@ public struct PythonRules {
                 if r?["outcome"] == .string("repeat"), let rd = r?["date"]?.string, StudyDate.isValid(rd) { due = StudyDate.add(rd, 1) }
                 else { due = StudyDate.add(date, interval) }
                 guard let due else { continue }
-                out.append(ReviewItem(key: key, passed: passed, due: due, stepik: stepik))
+                out.append(ReviewItem(key: key, passed: passed, due: due, stepik: stepik, interval: interval, log: x, record: r))
             }
         }
-        return out.sorted { JS.less($0.due, $1.due) }
+        return out.stableSorted { JS.less($0.due, $1.due) }
     }
 
     public func dueReviews() -> Int { reviewItems().filter { !$0.passed && !JS.less(today, $0.due) }.count }

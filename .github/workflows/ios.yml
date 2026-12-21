@@ -43,6 +43,8 @@ jobs:
           node ios/tools/make_fixtures.mjs
           node ios/tools/make_lessons.mjs
           node ios/tools/make_pyjobs.mjs
+          node ios/tools/make_progress.mjs
+          node ios/tools/make_focus.mjs
           git diff --stat --exit-code -- ios/ApolloCore || { echo "::error::Сайт изменился: запусти node ios/tools/extract_site.mjs и make_fixtures.mjs и закоммить результат"; exit 1; }
       - uses: actions/setup-python@v5
         with:
