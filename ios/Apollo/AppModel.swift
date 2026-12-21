@@ -36,6 +36,9 @@ final class AppModel {
     var recorded: String?
     private var content: ContentStore?
     private var pushTask: Task<Void, Never>?
+    private var lastEdit: Task<Void, Never>?
+    /// changes made on the screens and not yet in the records on the phone
+    private var pendingEdits = 0
 
     private(set) var api: APIClient
     private var syncers: [Course: Syncer] = [:]
@@ -198,7 +201,8 @@ final class AppModel {
 
     func recount() async {
         let today = StudyDate.today()
-        pythonState = await syncers[.python]?.state
+        // while a change is on its way to the records here, the screens keep showing it
+        if pendingEdits == 0 { pythonState = await syncers[.python]?.state }
         if let s = pythonState {
             python = PythonRules(state: s, today: today).summary()
             pythonStarted = python!.done > 0 || !(s["days"]?.object?.isEmpty ?? true)
@@ -221,6 +225,11 @@ final class AppModel {
         login = "dinmukhamad"
         account = AccountInfo(login: "dinmukhamad", createdAt: "2026-12-01T10:00:00+00:00")
         syncers = Dictionary(uniqueKeysWithValues: Course.allCases.map { ($0, Syncer(course: $0, api: api, storage: storage)) })
+        // the course material from a folder on the Mac that runs the simulator (protected/ of the repository)
+        if let i = ProcessInfo.processInfo.arguments.firstIndex(of: "-ApolloDemoContent"), i + 1 < ProcessInfo.processInfo.arguments.count {
+            let root = URL(fileURLWithPath: ProcessInfo.processInfo.arguments[i + 1], isDirectory: true)
+            content = ContentStore(api: APIClient(baseURL: URL(string: "http://demo.invalid")!, transport: FolderTransport(root: root)), folder: nil)
+        }
         phase = .signedIn
         Task { await recount() }
     }
@@ -242,5 +251,142 @@ final class AppModel {
     func setTheme(_ choice: ThemeChoice) {
         apply(choice)
         Task { try? await api.setPrefs(["theme": .string(choice.rawValue)]) }
+    }
+}
+
+// MARK: - the Python course
+
+extension AppModel {
+    /// The course rules over the records here and the material loaded so far.
+    var pythonCourse: PythonCourse {
+        PythonCourse(state: pythonState ?? Site.initialPython, today: StudyDate.today(), content: weeks, index: lessonsIndex)
+    }
+
+    var pythonRules: PythonRules { PythonRules(state: pythonState ?? Site.initialPython, today: StudyDate.today()) }
+
+    fileprivate func clearCourse() {
+        pythonState = nil
+        weeks = [:]
+        lessonsIndex = nil
+        courseLessons = [:]
+        weekErrors = [:]
+        content = nil
+        pushTask?.cancel()
+    }
+
+    /// The material of a week: the copy on the phone at once, then the server's (an unchanged file is not sent again).
+    func loadWeek(_ n: Int) async {
+        guard let content, (1...44).contains(n), !loadingWeeks.contains(n) else { return }
+        let path = String(format: "content/w%02d.json", n)
+        if weeks[n] == nil, let local = await content.local(path) { weeks[n] = local; settleCourse() }
+        loadingWeeks.insert(n)
+        defer { loadingWeeks.remove(n) }
+        do {
+            let w = try await withWaking { try await content.week(n) }
+            weekErrors[n] = nil
+            if weeks[n] != w { weeks[n] = w; settleCourse() }
+        } catch APIError.unauthorized {
+            sessionLost()
+        } catch {
+            if weeks[n] == nil {
+                weekErrors[n] = (error as? APIError) == .offline
+                    ? "Материал недели ещё не сохранён на телефоне, а сервер не отвечает. Проверь интернет и попробуй ещё раз."
+                    : String(describing: error)
+            }
+        }
+    }
+
+    /// lessons/index.json: the course lessons of weeks 1–6.
+    func loadIndex() async {
+        guard let content else { return }
+        if lessonsIndex == nil, let local = await content.local("lessons/index.json") { lessonsIndex = LessonsIndex(json: local); settleCourse() }
+        do {
+            let idx = try await content.lessonsIndex()
+            let fresh = lessonsIndex == nil
+            lessonsIndex = idx
+            if fresh { settleCourse() }
+        } catch APIError.unauthorized { sessionLost() } catch {}
+    }
+
+    /// One course lesson (lessons/<id>.json).
+    func loadLesson(_ id: String) async -> String? {
+        guard let content else { return "Нет связи с сервером." }
+        if courseLessons[id] == nil, let local = await content.local("lessons/\(id).json") { courseLessons[id] = local }
+        do {
+            courseLessons[id] = try await withWaking { try await content.lesson(id) }
+            return nil
+        } catch APIError.unauthorized {
+            sessionLost(); return nil
+        } catch {
+            return courseLessons[id] == nil ? "Урок не загрузился: \(error)" : nil
+        }
+    }
+
+    /// The days that count now that more material is known (the site's autoComplete after loading).
+    private func settleCourse() {
+        guard pythonState != nil else { return }
+        editPython { _ in }
+    }
+
+    /// A change of the Python records, written as the site writes it. The screens see it at once; the records on
+    /// the phone get it in order, and the database a moment later (as the site's save after a pause).
+    @discardableResult
+    func editPython<T>(_ change: @escaping @Sendable (inout PythonCourse) -> T) -> T {
+        var local = pythonCourse
+        let result = change(&local)
+        let settled = local.settle()
+        let new = local.state
+        if new != (pythonState ?? Site.initialPython) {
+            pythonState = new
+            let weeks = self.weeks, index = self.lessonsIndex, today = StudyDate.today()
+            pendingEdits += 1
+            let previous = lastEdit
+            lastEdit = Task { [weak self] in
+                await previous?.value
+                guard let self, let sy = self.syncers[.python] else { return }
+                await sy.edit(starting: Site.initialPython) { s in
+                    var c = PythonCourse(state: s, today: today, content: weeks, index: index)
+                    _ = change(&c)
+                    c.settle()
+                    s = c.state
+                }
+                self.pendingEdits -= 1
+                if self.pendingEdits == 0 { await self.recount() }
+                self.schedulePush()
+            }
+        }
+        if !settled.done.isEmpty {
+            let names = settled.done.map { $0.replacingOccurrences(of: #"^w(\d+)d(\d)$"#, with: "$1.$2", options: .regularExpression) }
+            recorded = names.count == 1 ? "Занятие \(names[0]) засчитано." : "Засчитаны занятия: \(names.joined(separator: ", "))."
+        }
+        for n in settled.needWeeks where weeks[n] == nil { Task { await loadWeek(n) } }
+        return result
+    }
+
+    /// Sends the changes after a short pause; without network they wait on the phone and go with the next refresh.
+    func schedulePush() {
+        guard !demo else { return }
+        pushTask?.cancel()
+        pushTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 2_000_000_000)
+            guard !Task.isCancelled else { return }
+            await self?.pushNow()
+        }
+    }
+
+    /// Sends what is waiting now (leaving the app).
+    func pushNow() async {
+        guard !demo, let sy = syncers[.python] else { return }
+        await lastEdit?.value
+        do {
+            try await sy.push()
+            if pendingEdits == 0 { await recount() }
+        } catch APIError.unauthorized {
+            sessionLost()
+        } catch APIError.offline {
+            scheduleRetry()
+        } catch {
+            notice = String(describing: error)
+        }
     }
 }

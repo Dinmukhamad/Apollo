@@ -260,7 +260,8 @@ extension JSONValue {
     static func keyOrder(_ a: String, _ b: String) -> Bool { a.utf16.lexicographicallyPrecedes(b.utf16) }
 
     /// Numbers the way JSON.stringify writes them: whole numbers without a fraction, the rest shortest round-trip.
-    static func format(_ d: Double) -> String {
+    /// a number as JavaScript writes it (String(n))
+    public static func format(_ d: Double) -> String {
         guard d.isFinite else { return "null" }
         if d == 0 { return "0" }
         if d == d.rounded(), abs(d) < 9_007_199_254_740_992 { return String(Int64(d)) }

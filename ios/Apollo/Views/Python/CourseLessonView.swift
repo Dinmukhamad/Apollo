@@ -1,0 +1,358 @@
+import ApolloCore
+import SwiftUI
+
+/// A course lesson of weeks 1–6, step by step as on the site (#u9-2/3): reading, questions of every kind, tasks.
+struct CourseLessonView: View {
+    @Environment(AppModel.self) private var model
+    let id: String
+    @State var index: Int
+    @State private var error: String?
+
+    var body: some View {
+        let L = model.courseLessons[id]
+        let steps = L?["steps"]?.array ?? []
+        let k = min(max(0, index), max(0, steps.count - 1))
+        let course = model.pythonCourse
+        VStack(spacing: 0) {
+            if steps.isEmpty {
+                VStack(spacing: 12) {
+                    if let error { Text(error).foregroundStyle(Palette.bad); Button("Попробовать ещё раз") { Task { self.error = await model.loadLesson(id) } } }
+                    else { ProgressView(); Text("Загружаю урок…").foregroundStyle(Palette.muted) }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                // the steps as dots: green — solved, orange — tried
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 6) {
+                        ForEach(Array(steps.enumerated()), id: \.offset) { j, s in
+                            let rec = course.courseRecord(id, JS.text(s["id"]))
+                            let ok = JS.truthy(rec["ok"]), tried = JS.truthy(rec["n"])
+                            Button { index = j } label: {
+                                Circle()
+                                    .fill(ok ? Palette.ok : tried ? Palette.now : Palette.fill)
+                                    .frame(width: j == k ? 14 : 10, height: j == k ? 14 : 10)
+                                    .overlay(Circle().stroke(Palette.ink, lineWidth: j == k ? 1.5 : 0))
+                                    .frame(width: 22, height: 28)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("Шаг \(j + 1): \(JS.text(s["title"]))\(ok ? ", решён" : "")")
+                        }
+                    }
+                    .padding(.horizontal, 16)
+                }
+                .padding(.vertical, 6)
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        CourseStepView(lesson: id, s: steps[k])
+                            .id("\(id):\(k)")
+                            .padding(16)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .scrollDismissesKeyboard(.interactively)
+                    .onChange(of: k) { _, _ in proxy.scrollTo("\(id):\(k)", anchor: .top) }
+                }
+                HStack(spacing: 10) {
+                    Button { index = k - 1 } label: { Label("Назад", systemImage: "chevron.left") }
+                        .buttonStyle(PillButtonStyle()).disabled(k == 0)
+                    Button { index = k + 1 } label: { Label("Далее", systemImage: "chevron.right") }
+                        .buttonStyle(PillButtonStyle(primary: true)).disabled(k >= steps.count - 1)
+                }
+                .padding(.horizontal, 16).padding(.vertical, 10)
+                .background(.bar)
+            }
+        }
+        .background(Palette.bg)
+        .navigationTitle(L.map { "\(JS.text($0["num"])) · шаг \(k + 1) из \(steps.count)" } ?? "Урок курса")
+        .navigationBarTitleDisplayMode(.inline)
+        .task { error = await model.loadLesson(id); await model.loadIndex() }
+        .task(id: "\(k)-\(steps.count)") {
+            guard k < steps.count else { return }
+            let lesson = id, step = steps[k]
+            // reading steps count as read when opened (lsMarkRead)
+            model.editPython { $0.markCourseRead(lesson, step) }
+        }
+    }
+}
+
+/// One step of a course lesson.
+struct CourseStepView: View {
+    @Environment(AppModel.self) private var model
+    let lesson: String
+    let s: JSONValue
+    @State private var picked: [Int] = []
+    @State private var order: [Int] = []
+    @State private var pairs: [Int?] = []
+    @State private var blanks: [String] = []
+    @State private var table: [[Int]] = []
+    @State private var text = ""
+    @State private var code = ""
+    @State private var loaded = false
+    @State private var debounce = Debounce()
+
+    var type: String { s["type"]?.string ?? "" }
+    var sid: String { JS.text(s["id"]) }
+
+    var body: some View {
+        let rec = model.pythonCourse.courseRecord(lesson, sid)
+        VStack(alignment: .leading, spacing: 14) {
+            Text(JS.text(s["title"])).font(.title2.weight(.bold)).fixedSize(horizontal: false, vertical: true)
+            content(rec: rec)
+            if let link = s["link"]?.string, let u = URL(string: link), u.scheme == "https", type != "html" {
+                Link(destination: u) { Label("Этот вопрос на Stepik", systemImage: "arrow.up.right.square") }.font(.caption)
+            }
+        }
+        .onAppear { load(rec) }
+    }
+
+    func load(_ rec: JSONValue) {
+        guard !loaded else { return }
+        let saved = model.pythonCourse.courseSaved(lesson, sid)
+        let items = s["items"]?.array?.count ?? 0
+        let savedInts = saved?.array?.compactMap { $0.int } ?? []
+        picked = type == "choice" && !JS.truthy(s["html"]) ? (Int(JS.text(rec["code"])).map { [$0] } ?? []) : savedInts
+        order = savedInts.count == items && items > 0 ? savedInts : Array(0..<items)
+        let first = s["first"]?.array?.count ?? 0
+        pairs = saved?.array?.count == first ? saved!.array!.map { $0.int } : Array(repeating: nil, count: first)
+        let nb = s["blanks"]?.array?.count ?? 0
+        blanks = saved?.array?.count == nb ? saved!.array!.map { JS.text($0) } : Array(repeating: "", count: nb)
+        let rows = s["rows"]?.array?.count ?? 0
+        table = saved?.array?.count == rows ? saved!.array!.map { ($0.array ?? []).compactMap(\.int) } : Array(repeating: [], count: rows)
+        text = type == "input" || type == "predict" ? JS.text(rec["code"]) : ""
+        code = rec["code"]?.string ?? JS.text(s["starter"])
+        loaded = true
+    }
+
+    @ViewBuilder
+    func content(rec: JSONValue) -> some View {
+        let html = s["html"]?.string ?? ""
+        switch type {
+        case "html", "theory":
+            RichBlocksView(blocks: RichText.html(html))
+            if let t = s["text"]?.string { Paras(text: t) }
+        case "playground":
+            Note { Text("Песочница для срезов строк появится вместе с запуском Python на телефоне. Шаг засчитан как прочитанный.") }
+        case "predict":
+            Text("Что выведет программа? Запиши вывод точно, как он появится.")
+            CodeBlock(code: JS.text(s["code"]))
+            answerField(rec: rec, placeholder: "Вывод программы…")
+            verdict(rec: rec, explain: JS.text(s["explain"]), right: nil)
+        case "input":
+            RichBlocksView(blocks: RichText.html(html))
+            answerField(rec: rec, placeholder: JS.truthy(s["numeric"]) ? "Число…" : "Ответ…")
+            verdict(rec: rec, explain: "", right: JS.truthy(rec["ok"]) ? "Ответ: " + PythonCourse.plain(s["answer"] ?? .string("")) : nil)
+        case "task":
+            courseTask(rec: rec, html: html)
+        case "choice" where html.isEmpty:
+            MDText(text: JS.text(s["question"]))
+            options(code: true)
+            checkButton
+            verdict(rec: rec, explain: JS.text(s["explain"]), right: nil)
+        default:
+            if !html.isEmpty { RichBlocksView(blocks: RichText.html(html)) }
+            quiz
+            checkButton
+            if type == "survey" {
+                if JS.truthy(rec["n"]) { Note(tint: Palette.ok) { Text("Ответ сохранён. Это опрос: верного ответа нет.") } }
+            } else {
+                verdict(rec: rec, explain: "", right: type == "fill-blanks" && JS.truthy(rec["ok"])
+                        ? "Ответы: " + (s["blanks"]?.array ?? []).map { PythonCourse.plain($0.array?.first ?? .string("")) }.joined(separator: ", ") + "." : nil)
+            }
+        }
+    }
+
+    var checkButton: some View {
+        Button(type == "survey" ? "Ответить" : "Проверить") { check() }.buttonStyle(PillButtonStyle(primary: true))
+    }
+
+    func answerField(rec: JSONValue, placeholder: String) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            TextField(placeholder, text: $text, axis: .vertical)
+                .lineLimit(1...8)
+                .font(.system(.body, design: .monospaced))
+                .autocorrectionDisabled().textInputAutocapitalization(.never)
+                .textFieldStyle(.roundedBorder)
+            checkButton
+        }
+    }
+
+    @ViewBuilder
+    func verdict(rec: JSONValue, explain: String, right: String?) -> some View {
+        if JS.truthy(rec["n"]) {
+            if JS.truthy(rec["ok"]) {
+                Note(tint: Palette.ok) {
+                    Text(attributed([Inline("Верно. ", bold: true)] + RichText.markdown(explain)))
+                    if let right { Text(right).font(.system(.body, design: .monospaced)) }
+                }
+            } else {
+                Note(tint: Palette.bad) { Text(QuestionStep.wrongText) }
+            }
+        }
+    }
+
+    @ViewBuilder
+    var quiz: some View {
+        switch type {
+        case "choice", "survey":
+            if JS.truthy(s["multiple"]) { Text("Верных вариантов может быть несколько.").font(.caption).foregroundStyle(Palette.muted) }
+            options(code: false)
+        case "sorting":
+            Text("Расставь по порядку кнопками ↑ и ↓.").font(.caption).foregroundStyle(Palette.muted)
+            let items = s["items"]?.array ?? []
+            ForEach(Array(order.enumerated()), id: \.offset) { pos, item in
+                HStack {
+                    Text(attributed(RichText.inlineHTML(item < items.count ? JS.text(items[item]) : ""))).frame(maxWidth: .infinity, alignment: .leading)
+                    Button { move(pos, -1) } label: { Image(systemName: "arrow.up") }.buttonStyle(.bordered).disabled(pos == 0).accessibilityLabel("Выше")
+                    Button { move(pos, 1) } label: { Image(systemName: "arrow.down") }.buttonStyle(.bordered).disabled(pos == order.count - 1).accessibilityLabel("Ниже")
+                }
+                .padding(10)
+                .background(Palette.surface2, in: RoundedRectangle(cornerRadius: 10))
+            }
+        case "matching":
+            Text("Для каждого элемента слева выбери пару справа.").font(.caption).foregroundStyle(Palette.muted)
+            let first = s["first"]?.array ?? [], second = (s["second_text"]?.array ?? []).map { JS.text($0) }
+            ForEach(Array(first.enumerated()), id: \.offset) { k, f in
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(attributed(RichText.inlineHTML(JS.text(f))))
+                    Picker("Пара", selection: Binding(get: { k < pairs.count ? pairs[k] ?? -1 : -1 }, set: { v in if k < pairs.count { pairs[k] = v < 0 ? nil : v } })) {
+                        Text("—").tag(-1)
+                        ForEach(Array(second.enumerated()), id: \.offset) { j, t in Text(t).tag(j) }
+                    }
+                    .pickerStyle(.menu)
+                }
+                .padding(10)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Palette.surface2, in: RoundedRectangle(cornerRadius: 10))
+            }
+        case "fill-blanks":
+            let parts = s["parts"]?.array ?? []
+            let inputs = parts.enumerated().filter { $0.element["t"]?.string != "text" }.map { $0.offset }
+            ForEach(Array(parts.enumerated()), id: \.offset) { j, p in
+                if p["t"]?.string == "text" {
+                    RichBlocksView(blocks: RichText.html(JS.text(p["html"])))
+                } else {
+                    let b = inputs.firstIndex(of: j) ?? 0
+                    let opts = (p["options"]?.array ?? []).map { JS.text($0) }
+                    let binding = Binding(get: { b < blanks.count ? blanks[b] : "" }, set: { v in if b < blanks.count { blanks[b] = v } })
+                    if opts.isEmpty {
+                        TextField("пропуск \(b + 1)", text: binding).textFieldStyle(.roundedBorder)
+                            .font(.system(.body, design: .monospaced)).autocorrectionDisabled().textInputAutocapitalization(.never)
+                    } else {
+                        Picker("Пропуск \(b + 1)", selection: binding) {
+                            Text("—").tag("")
+                            ForEach(opts, id: \.self) { Text($0).tag($0) }
+                        }
+                        .pickerStyle(.menu)
+                    }
+                }
+            }
+        case "table":
+            let cols = (s["cols"]?.array ?? []).map { JS.text($0) }, rows = s["rows"]?.array ?? []
+            let multi = JS.truthy(s["checkbox"])
+            ForEach(Array(rows.enumerated()), id: \.offset) { r, row in
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(attributed(RichText.inlineHTML(JS.text(row)))).font(.subheadline.weight(.semibold))
+                    FlowLayout(spacing: 8) {
+                        ForEach(Array(cols.enumerated()), id: \.offset) { c, col in
+                            let on = r < table.count && table[r].contains(c)
+                            Button {
+                                guard r < table.count else { return }
+                                if multi { if on { table[r].removeAll { $0 == c } } else { table[r].append(c) } } else { table[r] = [c] }
+                            } label: {
+                                Label(RichText.plain(RichText.html(col)), systemImage: multi ? (on ? "checkmark.square.fill" : "square") : (on ? "largecircle.fill.circle" : "circle"))
+                                    .font(.subheadline)
+                            }
+                            .buttonStyle(.bordered)
+                            .tint(on ? Palette.ok : Palette.accent)
+                        }
+                    }
+                }
+                .padding(10)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Palette.surface2, in: RoundedRectangle(cornerRadius: 10))
+            }
+        default:
+            EmptyView()
+        }
+    }
+
+    func options(code: Bool) -> some View {
+        let opts = s["options"]?.array ?? []
+        let multi = JS.truthy(s["multiple"])
+        return VStack(alignment: .leading, spacing: 8) {
+            ForEach(Array(opts.enumerated()), id: \.offset) { j, o in
+                let on = picked.contains(j)
+                Button {
+                    if multi { if on { picked.removeAll { $0 == j } } else { picked.append(j) } } else { picked = [j] }
+                } label: {
+                    HStack(alignment: .firstTextBaseline, spacing: 10) {
+                        Image(systemName: multi ? (on ? "checkmark.square.fill" : "square") : (on ? "largecircle.fill.circle" : "circle"))
+                            .foregroundStyle(on ? Palette.accent : Palette.muted)
+                        if code { Text(JS.text(o)).font(.system(.body, design: .monospaced)) }
+                        else { Text(attributed(RichText.inlineHTML(JS.text(o)))) }
+                        Spacer(minLength: 0)
+                    }
+                    .foregroundStyle(Palette.ink)
+                    .padding(10)
+                    .background(Palette.surface2, in: RoundedRectangle(cornerRadius: 10))
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
+    func move(_ pos: Int, _ dir: Int) {
+        let j = pos + dir
+        guard j >= 0, j < order.count else { return }
+        order.swapAt(pos, j)
+    }
+
+    func check() {
+        let answer: PythonCourse.CourseAnswer
+        switch type {
+        case "sorting": answer = .order(order)
+        case "matching": answer = .pairs(pairs)
+        case "fill-blanks": answer = .blanks(blanks)
+        case "table": answer = .table(table)
+        case "input", "predict": answer = .text(text)
+        default: answer = .options(picked.sorted())
+        }
+        let (l, step) = (lesson, s)
+        if case .refused(let why) = model.editPython({ $0.answerCourse(l, step, answer) }) { model.notice = why }
+    }
+
+    // MARK: a task of the course
+
+    @ViewBuilder
+    func courseTask(rec: JSONValue, html: String) -> some View {
+        let hints = (s["hints"]?.array ?? []).map { JS.text($0) }
+        let h = Int(JS.number(rec["h"]).isNaN ? 0 : JS.number(rec["h"]))
+        HStack {
+            if JS.truthy(rec["ok"]) { Label("решена", systemImage: "checkmark").font(.caption.weight(.semibold)).foregroundStyle(Palette.ok) }
+            else if JS.truthy(rec["n"]) { Text("попыток: \(Int(JS.number(rec["n"])))").font(.caption).foregroundStyle(Palette.muted) }
+        }
+        if html.isEmpty { Paras(text: JS.text(s["text"])) } else { RichBlocksView(blocks: RichText.html(html)) }
+        Text("Напиши программу").font(.headline)
+        CodeEditor(text: $code)
+            .frame(minHeight: 220)
+            .onChange(of: code) { _, v in
+                guard loaded else { return }
+                let (l, sid) = (lesson, self.sid)
+                debounce.run { model.editPython { $0.setCourseCode(l, sid, v) } }
+            }
+        Button("Проверить") {}.buttonStyle(PillButtonStyle(primary: true)).disabled(true)
+        Note { Text("Проверка тестами появится в приложении на следующем этапе (Python на телефоне). Код уже сохраняется в записях — на сайте он откроется в этом же шаге.") }
+        if !hints.isEmpty || JS.truthy(rec["n"]) {
+            if h > 0 {
+                ForEach(Array(hints.prefix(min(h, hints.count)).enumerated()), id: \.offset) { k, t in
+                    Note { Text(attributed([Inline("Подсказка \(k + 1). ", bold: true)] + RichText.markdown(t))) }
+                }
+            }
+            Button("Подсказка") {
+                let (l, step) = (lesson, s)
+                if case .refused(let why) = model.editPython({ $0.courseHint(l, step) }) { model.notice = why }
+            }
+            .buttonStyle(.bordered)
+            .disabled(!JS.truthy(rec["n"]) || h >= 4)
+        }
+    }
+}

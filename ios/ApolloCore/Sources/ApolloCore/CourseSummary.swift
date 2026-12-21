@@ -78,7 +78,7 @@ public struct PythonRules {
 
     // MARK: week checks and worlds
 
-    func scoreTotal(_ s: JSONValue?) -> Double? {
+    public func scoreTotal(_ s: JSONValue?) -> Double? {
         guard let s, JS.truthy(s) else { return nil }
         var sum = 0.0
         for w in rules.weights {

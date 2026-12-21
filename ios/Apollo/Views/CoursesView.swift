@@ -10,9 +10,10 @@ enum CourseRoute: Hashable {
 /// «Мои курсы»: the site's home page. Each course keeps its own level, streak and reviews, so they are on its card.
 struct CoursesView: View {
     @Environment(AppModel.self) private var model
+    @State private var router = Router()
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $router.path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     Text("У каждого курса свой маршрут, журнал, повторения, уровень и серия дней.")
@@ -32,9 +33,40 @@ struct CoursesView: View {
             .navigationTitle("Мои курсы")
             .refreshable { await model.refresh() }
             .navigationDestination(for: CourseRoute.self) { route in
-                CourseComingView(route: route)
+                switch route {
+                case .python: PythonCourseView(section: .today)
+                case .pythonMap: PythonCourseView(section: .map)
+                case .english: CourseComingView(route: route)
+                }
             }
+            .navigationDestination(for: PyRoute.self) { route in
+                switch route {
+                case .day(let n, let i): DayView(n: n, i: i)
+                case .step(let n, let i, let k): StepPager(n: n, i: i, index: k)
+                case .lesson(let id, let k): CourseLessonView(id: id, index: k)
+                }
+            }
+            .onAppear(perform: openDemoRoute)
         }
+        .environment(router)
+    }
+
+    /// Debug: -ApolloDemoRoute today|map|log|day:7:1|step:7:1:12|lesson:2-2:3 opens that screen (simulator screenshots)
+    func openDemoRoute() {
+        #if DEBUG
+        let args = ProcessInfo.processInfo.arguments
+        guard router.path.isEmpty, let k = args.firstIndex(of: "-ApolloDemoRoute"), k + 1 < args.count else { return }
+        let parts = args[k + 1].split(separator: ":").map(String.init)
+        switch parts.first {
+        case "today": router.path.append(CourseRoute.python)
+        case "map": router.path.append(CourseRoute.pythonMap)
+        case "log": router.path.append(CourseRoute.python)
+        case "day" where parts.count == 3: router.path.append(PyRoute.day(Int(parts[1]) ?? 7, Int(parts[2]) ?? 0))
+        case "step" where parts.count == 4: router.path.append(PyRoute.step(Int(parts[1]) ?? 7, Int(parts[2]) ?? 0, Int(parts[3]) ?? 0))
+        case "lesson" where parts.count == 3: router.path.append(PyRoute.lesson(parts[1], Int(parts[2]) ?? 0))
+        default: break
+        }
+        #endif
     }
 }
 

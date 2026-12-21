@@ -652,7 +652,7 @@ extension PythonCourse {
     }
 
     /// String(a) of JavaScript for an answer from the material
-    static func plain(_ v: JSONValue) -> String {
+    public static func plain(_ v: JSONValue) -> String {
         switch v {
         case .string(let s): return s
         case .number(let d): return JSONValue.format(d)

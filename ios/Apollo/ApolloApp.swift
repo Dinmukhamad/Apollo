@@ -15,6 +15,8 @@ struct ApolloApp: App {
                 .onChange(of: scenePhase) { _, phase in
                     // back in the app: changes from other devices are read, as on the site
                     if phase == .active { Task { await model.refresh() } }
+                    // leaving the app: what was changed goes to the database now
+                    if phase == .background { Task { await model.pushNow() } }
                 }
         }
     }
