@@ -483,20 +483,14 @@ li+li{margin-top:4px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 svg.i,.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 .num{font-variant-numeric:tabular-nums}
-/* рамка страницы: как .page у Python-курса; тексты занятий — колонкой для чтения по центру, как разбор дня у Python */
+/* рамка страницы: как .page у Python-курса; уроки — колонкой для чтения по центру, как разбор дня у Python */
 main{max-width:1180px;margin:0 auto;padding-block:28px 40px;padding-left:var(--gutter-l);padding-right:var(--gutter-r);display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
 main.reading{max-width:968px}
-.read{width:100%;max-width:920px;margin:0 auto;display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
 .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 /* cards in a row are one height (as on the Python pages): the buttons and the streak's week stay at the bottom */
 .grid-2>.tile{display:flex;flex-direction:column}
 .grid-2>.tile>.row:last-child,.grid-2>.tile>.week-strip:last-child{margin-top:auto}
-/* режим без русского (миры 4–6): у текста задания и разбора — кнопка RU, перевод под ним */
-.tr-btn{display:inline-flex;align-items:center;margin-left:6px;padding:1px 6px;min-height:20px;border:1px solid var(--line);border-radius:6px;background:var(--surface-2);color:var(--muted);font:600 11px/1.3 var(--font-mono);vertical-align:1px;cursor:pointer}
-.tr-btn:hover{color:var(--ink)}
-.tr-ru{display:block;margin-top:4px;color:var(--muted);font-size:.94em}
 @media (max-width:719px){.grid-2{grid-template-columns:minmax(0,1fr)}}
-.view-head{display:grid;gap:10px}.view-head p{max-width:66ch}
 /* кружок аккаунта — как на главной */
 .acct{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--bg);font:650 13px/1 inherit;letter-spacing:.02em;text-decoration:none}
 .acct[hidden]{display:none}
@@ -505,27 +499,23 @@ main.reading{max-width:968px}
 .streak.today .i{color:var(--now)}
 @media (prefers-reduced-motion:no-preference){.streak.pop{animation:bump .5s cubic-bezier(.2,.8,.2,1)}}
 .tab{text-decoration:none}
-@media (max-width:1023px){.dock{grid-template-columns:repeat(6,1fr)}}
-.rt-node{text-decoration:none}
-.plan-dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:15px}.plan-dl dt{color:var(--muted)}.plan-dl dd{margin:0}
+@media (max-width:1023px){.dock{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:520px){.hide-s{display:none!important}}
 .xs{font-size:12.5px;line-height:1.5}
-/* ---------- английский: занятия, игра, голос ---------- */
+/* ---------- английский: уроки, задания, проверка ---------- */
 .head{display:grid;gap:10px}
 .crumbs{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
 .crumbs a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--muted)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 14px/1.3 var(--font-body);letter-spacing:0;color:var(--muted)}
 .eyebrow.now{color:var(--now)}
-.lead{font-size:20px;line-height:1.38}
+.lead{font-size:21px;line-height:1.38;letter-spacing:-.012em}
 .muted{color:var(--muted)}
 .small{font-size:14.5px;line-height:1.5}
+.nowrap{white-space:nowrap}
 .tile{background:var(--surface);border-radius:22px;padding:22px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
-.tile.flat{background:transparent;border:1px dashed var(--line-2)}
 .stack{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .spacer{flex:1}
-/* phones: the situations of «Второй час» — a grid of equal tiles in two columns instead of pills of every width */
-@media (max-width:640px){.sit-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sit-list .btn{justify-content:flex-start;text-align:left;min-height:52px;padding:8px 14px;border-radius:16px;line-height:1.25}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border:0;border-radius:980px;background:var(--btn2);color:var(--ink);font-size:15px;line-height:1.2;text-decoration:none;touch-action:manipulation}
 .btn:hover{background:var(--btn2-h)}
 .btn[disabled]{opacity:.45;cursor:default}
@@ -536,11 +526,10 @@ main.reading{max-width:968px}
 .btn-link:hover{background:transparent}
 .btn.rec{background:var(--bad);color:var(--on-bad)}
 .badge{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:980px;background:var(--btn2);font-size:12.5px;font-weight:500;white-space:nowrap}
+.badge .i{width:14px;height:14px}
 .badge.ok{background:var(--ok-soft);color:var(--ok)}
 .badge.now{background:var(--warn-soft);color:var(--now)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;padding:5px 12px;border:0;border-radius:980px;background:var(--bg);font-size:14px}
-button.chip:hover{background:var(--btn2)}
+.badge.bad{background:var(--bad-soft);color:var(--bad)}
 .meter{height:8px;border-radius:980px;background:var(--track);overflow:hidden}
 .meter>span{display:block;height:100%;background:var(--accent);border-radius:980px}
 .note{padding:12px 14px;border-radius:14px;background:var(--bg);font-size:14.5px;line-height:1.5}
@@ -548,123 +537,105 @@ button.chip:hover{background:var(--btn2)}
 .note.warn{background:var(--warn-soft)}
 .note.bad{background:var(--bad-soft)}
 input[type=text],input[type=number],textarea{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);font-size:16px}
+input[readonly],textarea[readonly]{background:var(--bg);color:var(--muted)}
 textarea{min-height:96px;resize:vertical;line-height:1.5}
+input[type=range]{width:100%;max-width:360px}
 label.field{display:grid;gap:6px;font-size:14px;color:var(--muted)}
-
+details>summary{cursor:pointer;font-weight:600;font-size:15px}
+details[open]>summary{margin-bottom:10px}
+.line{display:flex;gap:10px;align-items:flex-start}
+.say{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border:0;border-radius:50%;background:var(--btn2)}
+.say:hover{background:var(--btn2-h)}
+.quote{white-space:pre-wrap;overflow-wrap:anywhere}
+.clock{font-variant-numeric:tabular-nums}
+/* шаги дня: фразы и задания; полоска — по заданию: сдано, не сдано, бонус */
 .step{scroll-margin-top:70px}
 .step-head{display:flex;align-items:center;gap:12px}
 .step-num{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;background:var(--btn2);font-size:14px;font-weight:600}
+.step-num .i{width:16px;height:16px}
 .step.done .step-num{background:var(--ok-soft);color:var(--ok)}
+.step.failed .step-num{background:var(--bad-soft);color:var(--bad)}
 .steps-bar{display:flex;gap:6px;flex-wrap:wrap}
-.steps-bar a{flex:1;min-width:46px;height:8px;border-radius:980px;background:var(--track)}
-.steps-bar a.done{background:var(--ok)}
-
-video{width:100%;aspect-ratio:16/9;border-radius:16px;background:#000;display:block}
-audio{width:100%}
-details>summary{cursor:pointer;font-weight:600;font-size:15px}
-details[open]>summary{margin-bottom:10px}
-.q{display:grid;gap:8px}
-.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:left;font-size:15.5px;width:100%}
-.opt:hover:not([disabled]){background:var(--surface-2)}
-.opt[disabled]{cursor:default}
-.opt.right{border-color:var(--ok);background:var(--ok-soft)}
-.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
-.line{display:flex;gap:10px;align-items:flex-start}
-.line b{flex:none;min-width:72px;font-size:14px;color:var(--muted);padding-top:2px}
-.say{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border:0;border-radius:50%;background:var(--btn2)}
-.say:hover{background:var(--btn2-h)}
-.dict{display:grid;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.dict:last-child{border-bottom:0;padding-bottom:0}
-.dict-line{display:flex;gap:8px;align-items:center}
-.dict-line input{flex:1;min-width:0}
-.diff{font-size:16px}
-.diff .ok{color:var(--ok)}
-.diff .miss{color:var(--bad);text-decoration:underline wavy;text-underline-offset:4px}
-
+.steps-bar a{flex:1;min-width:34px;height:8px;border-radius:980px;background:var(--track)}
+.steps-bar a.opt{flex:.6;opacity:.75}
+.steps-bar a.done{background:var(--ok);opacity:1}
+.steps-bar a.fail{background:var(--bad);opacity:1}
+details.phrases>summary{list-style:none}
+details.phrases>summary::-webkit-details-marker{display:none}
+details.phrases:not([open])>summary::after{content:"показать";margin-left:auto;font-size:13px;font-weight:500;color:var(--muted)}
+details.phrases[open]>summary{margin-bottom:14px}
+.tbl{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+.tbl table{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tbl th{font-size:13px;font-weight:600;color:var(--muted);background:var(--bg)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tr.miss td{color:var(--muted)}
+.say-cell{display:flex;gap:10px;align-items:center}
+.say-cell .say{width:28px;height:28px}
+.say-cell .say .i{width:16px;height:16px}
+.task-id{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+.scene{display:grid;gap:8px;justify-items:start;padding:12px 14px;border-radius:14px;background:var(--bg)}
+.items{margin:0;padding-left:1.6em;display:grid;gap:12px}
+.items li+li{margin-top:0}
+.items .item{display:grid;gap:6px}
+.items .item>span{font-size:15.5px}
+details.crit-list,details.prompt,details.was,details.guide{padding:10px 14px;border-radius:14px;background:var(--bg)}
+details.crit-list>summary,details.prompt>summary,details.was>summary{font-size:14px}
+pre.code{margin:0;padding:12px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font:13.5px/1.55 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+/* разбор проверки: балл, критерии, ошибки, произношение */
+.verdict{display:grid;gap:10px;padding:14px 16px;border-radius:16px;border:1px solid var(--line)}
+.verdict.ok{background:var(--ok-soft);border-color:transparent}
+.verdict.bad{background:var(--bad-soft);border-color:transparent}
+.verdict-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.score{font-size:15px;color:var(--muted)}
+.score b{font-size:30px;line-height:1;color:var(--ink);letter-spacing:-.02em}
+.verdict-say{font-weight:600}
+.verdict.ok .verdict-say{color:var(--ok)}
+.verdict.bad .verdict-say{color:var(--bad)}
+.crit{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14.5px}
+.crit li{display:flex;gap:8px;align-items:flex-start}
+.crit li+li{margin-top:0}
+.crit .i{width:16px;height:16px;margin-top:3px}
+.crit .met .i{color:var(--ok)}
+.crit .miss .i{color:var(--bad)}
+.fix{display:grid;gap:4px;padding:10px 14px;border-radius:14px;background:var(--surface)}
+.fix s{color:var(--bad)}
+.fix b{color:var(--ok)}
+/* разговор с Claude */
 .chat{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
 .bubble{display:grid;gap:4px;max-width:86%;padding:10px 14px;border-radius:18px;background:var(--bg);overflow-wrap:anywhere}
 .bubble.me{justify-self:end;background:var(--accent);color:var(--on-accent)}
 .bubble .tools{display:flex;gap:6px;align-items:center}
 .bubble .ru{font-size:14px;color:var(--muted)}
 .compose{display:grid;gap:10px}
-.fix{display:grid;gap:4px;padding:12px 14px;border-radius:14px;background:var(--bg)}
-.fix s{color:var(--bad)}
-.fix b{color:var(--ok)}
-mark{background:var(--warn-soft);color:var(--ink);border-radius:4px;padding:0 2px;box-shadow:inset 0 -2px 0 var(--warn)}
-.quote{white-space:pre-wrap;overflow-wrap:anywhere}
-
+/* списки дней месяца и повторов */
+.day-row{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;background:var(--bg);text-decoration:none;color:var(--ink)}
+.day-row:hover{background:var(--surface-2)}
+.day-row.now{box-shadow:inset 0 0 0 2px var(--accent)}
+.day-row.done .day-n{background:var(--ok);color:var(--on-ok)}
+.day-n{display:inline-grid;place-items:center;flex:none;min-width:32px;height:32px;padding:0 6px;border-radius:999px;background:var(--surface);font-weight:600;font-size:14px}
+.day-n .i{width:16px;height:16px;stroke-width:3}
+.day-t{display:grid;gap:2px;flex:1;min-width:0}
+.day-t b .i{width:16px;height:16px;margin-right:2px;vertical-align:-2px}
+.debts{box-shadow:inset 0 0 0 2px var(--warn-soft)}
+.reward{box-shadow:inset 0 0 0 2px var(--ok-soft)}
+.doc{font-size:15px}
+.doc-list{margin:0;padding-left:1.4em;display:grid;gap:4px}
+.ranks{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:14.5px}
+.ranks li{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;border-radius:10px}
+.ranks li+li{margin-top:0}
+.ranks li.done{color:var(--muted)}
+.ranks li.now{background:var(--warn-soft);font-weight:600}
 .flash{display:grid;gap:14px;justify-items:center;text-align:center;padding:22px;border-radius:18px;background:var(--bg)}
 .flash .big{font-size:24px;font-weight:600;letter-spacing:-.02em}
-.week-list{display:grid;gap:8px}
-.week-list details{padding:12px 14px;border-radius:16px;background:var(--bg)}
-.week-list dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font-size:14.5px}
-.week-list dt{color:var(--muted)}
-.week-list dd{margin:0}
-.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:110px}
-.bars div{display:grid;gap:6px;justify-items:center;align-content:end;height:100%;font-size:11.5px;color:var(--muted)}
-.bars span{display:block;width:100%;max-width:34px;border-radius:8px;background:var(--accent);min-height:3px}
-.clock{font-variant-numeric:tabular-nums}
-/* голос: запись, уровень, проверка */
-.note p+p{margin-top:8px}
-.voice{display:grid;gap:8px}
-.meter.mic{flex:1;min-width:60px;max-width:180px;height:6px}
-.meter.mic>span{width:0;background:var(--ok);transition:width .08s linear}
-.phrase{padding-bottom:14px;border-bottom:1px solid var(--line)}
-.phrase:last-of-type{border-bottom:0}
-label.check{display:flex;gap:8px;align-items:center}
-/* грамматика: собрать фразу из плиток */
-.tiles,.built{display:flex;flex-wrap:wrap;gap:8px}
-.built{min-height:48px;padding:6px;border:1px dashed var(--line-2);border-radius:14px;align-items:center}
-.tile-w{min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);font-size:16px;touch-action:manipulation}
-.tile-w:hover:not([disabled]){background:var(--btn2)}
-/* English в IDE */
-.ide-list{display:grid;gap:6px}
-.ide-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:start;padding:9px 12px;border-radius:12px;background:var(--bg);font-size:15px}
-.ide-row code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;overflow-wrap:anywhere}
-@media (max-width:640px){.ide-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}.ide-row code{flex:0 1 auto;min-width:0}.ide-row>span{flex:1 1 150px}}
-details.action{padding:12px 14px;border-radius:16px;background:var(--bg)}
-details.action ol{margin:0;padding-left:1.3em;display:grid;gap:6px;font-size:15px}
-.dots{font-size:10px;letter-spacing:2px;color:var(--ok);white-space:nowrap;padding-top:4px}
 .btn-big{min-height:52px;padding:12px 28px;font-size:17px}
-/* игра «Слова» */
-.game{display:grid;gap:14px}
-.game-top{display:flex;align-items:center;gap:10px}
-.g-progress{flex:1}
-.game-card{display:grid;gap:14px;justify-items:center;text-align:center;padding:24px 18px;border-radius:20px;background:var(--bg);transition:background .2s}
-.game-card.good{background:var(--ok-soft)}
-.game-card.bad{background:var(--bad-soft)}
-.game-card .big{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;font-size:clamp(26px,5vw,34px);font-weight:650;letter-spacing:-.02em;line-height:1.15;overflow-wrap:anywhere}
-.game-card .line{text-align:left}
-.g-type{width:100%;max-width:420px}
-.g-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
-@media (max-width:480px){.g-opts{grid-template-columns:minmax(0,1fr)}}
-.g-opt{display:flex;gap:10px;align-items:center;min-height:52px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);text-align:left;font-size:16px;touch-action:manipulation}
-.g-opt .k{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:6px;background:var(--btn2);font-size:12px;color:var(--muted)}
-.g-opt:hover:not([disabled]){background:var(--surface-2)}
-.g-opt[disabled]{cursor:default}
-.g-opt.right{border-color:var(--ok);background:var(--ok-soft)}
-.g-opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
-.g-opt.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.g-opt.gone{visibility:hidden}
-.g-fb{padding:12px 14px;border-radius:14px;font-size:15px}
-.g-fb.ok{background:var(--ok-soft);color:var(--ok);font-weight:600}
-.g-fb.bad{background:var(--bad-soft)}
-.say-big{width:76px;height:76px}
-.say-big svg.i{width:34px;height:34px}
-.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pairs .col{display:grid;gap:10px;align-content:start}
-@media (prefers-reduced-motion:no-preference){
-  .game-card.bad,.g-opt.wrong{animation:shake .3s}
-  @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-}
 /* серия: плитка на «Сегодня», неделя и календарь */
 .streak-head{display:flex;align-items:center;gap:14px}
 .flame-big{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:18px;background:var(--btn2);color:var(--muted)}
 .flame-big svg.i{width:30px;height:30px}
 .flame-big.lit{background:var(--warn-soft);color:var(--now)}
 .streak-num{font-size:36px;font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.streak-side,.nowrap{white-space:nowrap}
-.streak-side{text-align:right}
+.streak-side{white-space:nowrap;text-align:right}
 .streak-tile .meter>span{background:var(--now)}
 p.risk{color:var(--now);font-weight:600}
 .week-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:420px}
@@ -681,32 +652,6 @@ p.risk{color:var(--now);font-weight:600}
 .toasts{position:fixed;z-index:80;left:0;right:0;bottom:calc(88px + env(safe-area-inset-bottom,0px));display:grid;justify-items:center;gap:8px;pointer-events:none;padding:0 16px}
 .toast{max-width:520px;padding:12px 18px;border-radius:16px;background:var(--accent);color:var(--on-accent);box-shadow:var(--shadow-2);font-size:14.5px;line-height:1.4}
 @media (prefers-reduced-motion:no-preference){.toast{animation:in .25s ease both}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
-/* как у Python-курса: подзаголовки и надзаголовки */
-.lead{font-size:21px;line-height:1.38;letter-spacing:-.012em}
-.eyebrow{font:600 14px/1.3 var(--font-body);letter-spacing:0}
-/* «Основа»: формула со слотами, ступени лестницы, список формул */
-.formula{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:16px 18px;border-radius:16px;background:var(--bg);font-size:clamp(20px,3.2vw,26px);font-weight:600;letter-spacing:-.02em}
-.formula .fix{padding:4px 2px}
-.formula .plus{color:var(--muted);font-weight:400}
-.slot{display:inline-flex;align-items:center;padding:5px 12px;border-radius:12px;background:var(--blue-soft);color:var(--blue-ink);font-weight:600;font-size:.82em;letter-spacing:0}
-.slots{display:grid;gap:8px}
-.slot-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;font-size:15px}
-.slot-row .slot{min-width:92px;justify-content:center;font-size:13px}
-.trap{display:grid;gap:4px;padding:12px 14px;border-radius:14px;background:var(--warn-soft)}
-.trap s{color:var(--muted)}
-.rung{display:flex;align-items:center;gap:10px;margin-top:10px}
-.rung-n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--surface);font-size:14px;font-weight:600}
-details.hint{margin:-6px 0 4px 2px;font-size:14px}
-details.hint summary{cursor:pointer;color:var(--muted);width:max-content}
-.how{margin:0;padding-left:1.3em;display:grid;gap:8px}
-.core-row{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;background:var(--bg);text-decoration:none;color:var(--ink)}
-.core-row:hover{background:var(--surface-2)}
-.core-row.now{box-shadow:inset 0 0 0 2px var(--accent)}
-.core-row.locked{opacity:.7}
-.core-row.done .core-n{background:var(--ok);color:var(--on-ok)}
-.core-n{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--surface);font-weight:600;font-size:15px}
-.core-n .i{width:16px;height:16px;stroke-width:3}
-.core-t{display:grid;gap:2px;flex:1;min-width:0}
 </style>
 </head>
 <body>
@@ -758,7 +703,6 @@ details.hint summary{cursor:pointer;color:var(--muted);width:max-content}
 <main id="main" tabindex="-1"><p class="muted">Загрузка…</p></main>
 <nav class="dock" id="dock" aria-label="Разделы"></nav>
 <dialog class="sheet narrow" id="streakDialog" aria-labelledby="streakTitle"></dialog>
-<dialog class="sheet narrow" id="weekDialog" aria-labelledby="weekTitle"></dialog>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <noscript><p style="padding:16px">Курсу нужен JavaScript.</p></noscript>
 <script src="rename.js"></script>

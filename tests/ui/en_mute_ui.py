@@ -24,14 +24,14 @@ with sync_playwright() as p:
         c.add_init_script(SPY)
         for pat in ("**://*.onrender.com/**", "**://fonts.googleapis.com/**", "**://fonts.gstatic.com/**"): c.route(pat, lambda r: r.abort())
         pg = c.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
-        pg.goto(SITE + '#w1d1'); pg.wait_for_selector('[data-act="say"]'); pg.wait_for_timeout(300)
+        pg.goto(SITE + '#m1d1'); pg.wait_for_selector('[data-act="say"]'); pg.wait_for_timeout(300)
         check(f"{E}: до первой фразы режим звука не трогается", kind(pg) == 'auto' and not [x for x in log(pg) if not x.startswith('speak:')], log(pg))
         pg.evaluate("__log.length=0")
         pg.locator('[data-act="say"]').first.dispatch_event('click'); pg.wait_for_timeout(100)
         if E == 'iphone':
             check(f"{E}: фраза — режим «воспроизведение» и тихий звук, потом голос", log(pg)[:3] == ['type:playback', 'hush:play', log(pg)[2]] and log(pg)[2].startswith('speak:') and kind(pg) == 'playback', log(pg))
             pg.wait_for_timeout(700)
-            check(f"{E}: сразу после фразы режим держится (пауза между фразами диалога)", kind(pg) == 'playback')
+            check(f"{E}: сразу после фразы режим держится (пауза между фразами)", kind(pg) == 'playback')
             pg.wait_for_timeout(1500)
             check(f"{E}: через 1,5 с после фразы — снова обычный режим, тихий звук остановлен", kind(pg) == 'auto' and 'hush:pause' in log(pg), log(pg))
             # фраза, прерванная новой, режим не выключает: вторая звучит дольше, чем живёт таймер первой
@@ -43,7 +43,7 @@ with sync_playwright() as p:
             check(f"{E}: конец прерванной фразы не выключает режим посреди новой", kind(pg) == 'playback', log(pg))
             # уход со страницы занятия — сразу обычный режим
             pg.evaluate("location.hash='today'"); pg.wait_for_timeout(300)
-            check(f"{E}: ушёл с занятия — обычный режим сразу", kind(pg) == 'auto' and log(pg)[-1] in ('hush:pause', 'type:auto'), log(pg))
+            check(f"{E}: ушёл с урока — обычный режим сразу", kind(pg) == 'auto' and log(pg)[-1] in ('hush:pause', 'type:auto'), log(pg))
         else:
             check(f"{E}: на компьютере голос звучит как раньше, режим не меняется", kind(pg) == 'auto' and log(pg) and all(x.startswith('speak:') for x in log(pg)), log(pg))
         check(f"{E}: нет ошибок JS", not errs, errs[:2])

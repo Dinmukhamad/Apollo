@@ -1,0 +1,2504 @@
+{
+ "month": 1,
+ "title": "Английский, месяц 1: 20 уроков с проверкой",
+ "intro": [
+  "20 уроков, 5 в неделю, по 30 минут (до 60 с бонусом). После месяца ты рассказываешь 2 минуты о себе, своей работе и прошлой неделе, задаёшь вопросы по телефону и понимаешь простые сцены из фильмов. Каждое задание проверяет Claude Haiku по критериям, написанным здесь."
+ ],
+ "guide": [
+  {
+   "title": "Как устроен урок",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Урок идёт 30 минут и состоит из 4 заданий. Бонус добавляет ещё до 30 минут. Учишься 5 дней в неделю, а пятый день каждой недели отдан боссу: большому заданию на всё, что прошёл."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Задание",
+      "Время",
+      "Тип для Haiku",
+      "Что сдаёшь",
+      "Зачёт",
+      "XP"
+     ],
+     "rows": [
+      [
+       "T1 Вспомни",
+       "5 мин",
+       "recall",
+       "5 переводов с русского на английский по памяти",
+       "4 из 5",
+       "10"
+      ],
+      [
+       "T2 Сцена дня",
+       "10 мин",
+       "scene",
+       "3 фразы из сцены + пересказ с грамматикой дня",
+       "7 из 10",
+       "20"
+      ],
+      [
+       "T3 Скажи",
+       "10 мин",
+       "speak",
+       "Ответ голосом через диктовку телефона",
+       "7 из 10",
+       "30"
+      ],
+      [
+       "T4 Грамматика",
+       "5 мин",
+       "grammar",
+       "5 коротких пунктов",
+       "4 из 5",
+       "10"
+      ],
+      [
+       "Бонус",
+       "10–30 мин",
+       "bonus",
+       "3 исправления и 3 новые фразы после разговора с Claude",
+       "7 из 10",
+       "30"
+      ],
+      [
+       "Босс недели",
+       "30–40 мин",
+       "boss_talk / roleplay / test",
+       "Монолог, ролевая игра, тест",
+       "7 из 10",
+       "100"
+      ],
+      [
+       "Босс месяца",
+       "45 мин",
+       "boss_talk / test",
+       "Монолог 2 минуты + тест на 20 фраз",
+       "7 из 10",
+       "300"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "**Порядок урока:**"
+    },
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      "Прочитай фразы дня вслух 2 раза, потом закрой их.",
+      "Сделай T1–T4 по порядку.",
+      "Каждое задание отправь Haiku: промпт проверки (ниже) + блок задания + свой ответ.",
+      "Запиши XP в таблицу прогресса: дата, ID задания, балл, XP."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "**Как сдавать устные задания (T3 и боссы):** включи на клавиатуре телефона английский язык и нажми микрофон. Говори короткими фразами, текст руками не исправляй и сдавай как есть. Если диктовка записала не то слово, Haiku отметит это как проблему произношения. Это и есть проверка того, как ты звучишь."
+    },
+    {
+     "type": "p",
+     "text": "**Если не сдал (меньше 7 баллов):** переделай это задание завтра перед новым уроком, за повтор начисляется половина XP. Пропустил день? Не перескакивай, а сдвинь урок на следующий день."
+    },
+    {
+     "type": "p",
+     "text": "**Где смотреть сцены:** на платформе, где у тебя есть доступ, или в официальных клипах на YouTube. Ищи по названию фильма и описанию сцены."
+    }
+   ]
+  },
+  {
+   "title": "Промпт проверки для Claude Haiku",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Один системный промпт на все задания. В сообщение пользователя каждый раз вставляешь блок задания из урока и свой ответ."
+    },
+    {
+     "type": "p",
+     "text": "**Системный промпт:**"
+    },
+    {
+     "type": "code",
+     "text": "You are an English teacher. You check homework of an adult learner: a Russian speaker, level A2.\n\nYou get: TASK_ID, TASK_TYPE (recall | scene | speak | grammar | bonus | boss_talk | roleplay | test), TASK, CRITERIA, ANSWER_KEY (may be empty), XP and STUDENT_ANSWER.\n\nRules:\n1. Check only what CRITERIA ask. Count the required items exactly (words, phrases, grammar forms) and report each count.\n2. If ANSWER_KEY is given, accept any answer with the same meaning and correct grammar, not only the key.\n3. Ignore punctuation, capital letters and contractions (I'm = I am).\n4. For speak, boss_talk and roleplay the text comes from phone dictation. If a word looks like a wrong recognition of a similar-sounding word (for example \"fork\" instead of \"work\"), list it under pronunciation, not as a grammar mistake.\n5. For scene you may not know the exact scene. Do not grade accuracy to the film. Grade the English only.\n6. Words in Russian inside an English answer count as a mistake.\n7. Score 0-10. Start at 10. Minus 2 for each unmet criterion. Minus 1 for each grammar or word mistake (max minus 4). For recall, grammar and test: score = correct items / total items x 10, rounded down.\n8. passed = score >= 7. xp = XP if passed, else 0.\n9. Be kind and specific. Write explanations in Russian. Always give the corrected English sentence.\n\nReply with JSON only, no other text:\n{\"task_id\": \"\", \"score\": 0, \"passed\": false, \"xp\": 0, \"counts\": {\"words\": 0}, \"criteria\": [{\"name\": \"\", \"met\": true}], \"mistakes\": [{\"wrong\": \"\", \"right\": \"\", \"why_ru\": \"\"}], \"pronunciation\": [], \"good_ru\": \"\", \"tip_ru\": \"\"}"
+    },
+    {
+     "type": "p",
+     "text": "**Сообщение пользователя (шаблон):**"
+    },
+    {
+     "type": "code",
+     "text": "TASK_ID: W1D1-T3\nTASK_TYPE: speak\nTASK: <текст задания из урока>\nCRITERIA: <критерии из урока>\nANSWER_KEY: <ключ из урока или ->\nXP: 30\nSTUDENT_ANSWER: <твой ответ>"
+    },
+    {
+     "type": "p",
+     "text": "Общие критерии по типам уже учтены в промпте. В каждом уроке указаны только особые критерии и ключ."
+    }
+   ]
+  }
+ ],
+ "check": {
+  "system": "You are an English teacher. You check homework of an adult learner: a Russian speaker, level A2.\n\nYou get: TASK_ID, TASK_TYPE (recall | scene | speak | grammar | bonus | boss_talk | roleplay | test), TASK, CRITERIA, ANSWER_KEY (may be empty), XP and STUDENT_ANSWER.\n\nRules:\n1. Check only what CRITERIA ask. Count the required items exactly (words, phrases, grammar forms) and report each count.\n2. If ANSWER_KEY is given, accept any answer with the same meaning and correct grammar, not only the key.\n3. Ignore punctuation, capital letters and contractions (I'm = I am).\n4. For speak, boss_talk and roleplay the text comes from phone dictation. If a word looks like a wrong recognition of a similar-sounding word (for example \"fork\" instead of \"work\"), list it under pronunciation, not as a grammar mistake.\n5. For scene you may not know the exact scene. Do not grade accuracy to the film. Grade the English only.\n6. Words in Russian inside an English answer count as a mistake.\n7. Score 0-10. Start at 10. Minus 2 for each unmet criterion. Minus 1 for each grammar or word mistake (max minus 4). For recall, grammar and test: score = correct items / total items x 10, rounded down.\n8. passed = score >= 7. xp = XP if passed, else 0.\n9. Be kind and specific. Write explanations in Russian. Always give the corrected English sentence.\n\nReply with JSON only, no other text:\n{\"task_id\": \"\", \"score\": 0, \"passed\": false, \"xp\": 0, \"counts\": {\"words\": 0}, \"criteria\": [{\"name\": \"\", \"met\": true}], \"mistakes\": [{\"wrong\": \"\", \"right\": \"\", \"why_ru\": \"\"}], \"pronunciation\": [], \"good_ru\": \"\", \"tip_ru\": \"\"}",
+  "template": "TASK_ID: W1D1-T3\nTASK_TYPE: speak\nTASK: <текст задания из урока>\nCRITERIA: <критерии из урока>\nANSWER_KEY: <ключ из урока или ->\nXP: 30\nSTUDENT_ANSWER: <твой ответ>"
+ },
+ "weeks": [
+  {
+   "n": 1,
+   "title": "Кто я",
+   "goal": "К концу недели ты рассказываешь о себе минуту без бумажки и задаёшь клиенту простые вопросы.",
+   "reward": "если оба задания сданы, посмотри первые 20 минут «Гарри Поттера и философского камня» с английскими субтитрами."
+  },
+  {
+   "n": 2,
+   "title": "Что я умею и люблю",
+   "goal": "К концу недели ты 90 секунд рассказываешь о работе и увлечениях и держишь разговор с новым коллегой.",
+   "reward": "серия Formula 1: Drive to Survive с английскими субтитрами."
+  },
+  {
+   "n": 3,
+   "title": "Звонки и вопросы",
+   "goal": "К концу недели ты проводишь по-английски короткий холодный звонок: здороваешься, объясняешь, зачем звонишь, задаёшь вопросы и назначаешь встречу.",
+   "reward": "серия любого сериала Marvel с английскими субтитрами."
+  },
+  {
+   "n": 4,
+   "title": "Прошлое время и итог месяца",
+   "goal": "К концу недели ты рассказываешь, что делал вчера и на прошлой неделе, и проходишь итоговый экзамен месяца.",
+   "reward": ""
+  }
+ ],
+ "days": [
+  {
+   "id": "m1d1",
+   "n": 1,
+   "week": 1,
+   "kind": "lesson",
+   "title": "About me",
+   "grammar": "to be (I am, he is, they are). Но «I work», а не «I am work».",
+   "tables": [],
+   "phrases": [
+    {
+     "en": "My name is Dinmukhamad.",
+     "ru": "Меня зовут Динмухамад."
+    },
+    {
+     "en": "I’m from Almaty.",
+     "ru": "Я из Алматы."
+    },
+    {
+     "en": "I work in sales.",
+     "ru": "Я работаю в продажах."
+    },
+    {
+     "en": "I study Information Systems.",
+     "ru": "Я изучаю информационные системы."
+    },
+    {
+     "en": "I’m learning English.",
+     "ru": "Я учу английский."
+    },
+    {
+     "en": "Nice to meet you.",
+     "ru": "Приятно познакомиться."
+    }
+   ],
+   "notes": [],
+   "tasks": [
+    {
+     "id": "W1D1-T1",
+     "slot": "T1",
+     "type": "recall",
+     "xp": 10,
+     "week": 1,
+     "day": 1,
+     "task": "закрой таблицу и переведи: 1) Я из Алматы. 2) Я работаю в продажах. 3) Я учу английский. 4) Приятно познакомиться. 5) Я изучаю информационные системы.",
+     "key": "1) I’m from Almaty. 2) I work in sales. 3) I’m learning English. 4) Nice to meet you. 5) I study Information Systems.",
+     "lead": "закрой таблицу и переведи:",
+     "items": [
+      "Я из Алматы.",
+      "Я работаю в продажах.",
+      "Я учу английский.",
+      "Приятно познакомиться.",
+      "Я изучаю информационные системы."
+     ],
+     "key_items": [
+      "I’m from Almaty.",
+      "I work in sales.",
+      "I’m learning English.",
+      "Nice to meet you.",
+      "I study Information Systems."
+     ]
+    },
+    {
+     "id": "W1D1-T2",
+     "slot": "T2",
+     "type": "scene",
+     "xp": 20,
+     "week": 1,
+     "day": 1,
+     "scene": "«Гарри Поттер и философский камень», Гарри и Рон знакомятся в поезде в Хогвартс.",
+     "task": "выпиши 3 фразы, которыми они знакомятся или говорят о себе. Потом напиши 3 предложения о героях с am/is/are.",
+     "criteria": "3 фразы на английском; 3 предложения пересказа; в каждом правильная форма to be.",
+     "search": "Harry Potter and the Sorcerer's Stone scene"
+    },
+    {
+     "id": "W1D1-T3",
+     "slot": "T3",
+     "type": "speak",
+     "xp": 30,
+     "week": 1,
+     "day": 1,
+     "task": "ответь голосом на вопрос «Tell me about yourself».",
+     "criteria": "не меньше 40 слов; не меньше 4 фраз дня (можно менять детали); нет ошибки вида «I am work»."
+    },
+    {
+     "id": "W1D1-T4",
+     "slot": "T4",
+     "type": "grammar",
+     "xp": 10,
+     "week": 1,
+     "day": 1,
+     "task": "1) I ___ from Almaty. 2) My brother ___ a student. 3) We ___ in the office. 4) Исправь: «I am work in sales.» 5) Сделай вопрос: «You are from Almaty.»",
+     "key": "1) am 2) is 3) are 4) I work in sales. 5) Are you from Almaty?",
+     "lead": "",
+     "items": [
+      "I ___ from Almaty.",
+      "My brother ___ a student.",
+      "We ___ in the office.",
+      "Исправь: «I am work in sales.»",
+      "Сделай вопрос: «You are from Almaty.»"
+     ],
+     "key_items": [
+      "am",
+      "is",
+      "are",
+      "I work in sales.",
+      "Are you from Almaty?"
+     ]
+    },
+    {
+     "id": "W1D1-B",
+     "slot": "B",
+     "type": "bonus",
+     "xp": 30,
+     "week": 1,
+     "day": 1,
+     "task": "10 минут поговори с Claude голосом. Начни так: «Talk to me in simple English (A2). Topic: meeting a new colleague. Ask one question at a time. Correct my mistakes briefly after each answer.» Сдай 3 исправления, которые получил, и 3 новые фразы.",
+     "criteria": "3 исправленных предложения и 3 фразы, все на английском и без ошибок.",
+     "chat": "Talk to me in simple English (A2). Topic: meeting a new colleague. Ask one question at a time. Correct my mistakes briefly after each answer."
+    }
+   ]
+  },
+  {
+   "id": "m1d2",
+   "n": 2,
+   "week": 1,
+   "kind": "lesson",
+   "title": "My job",
+   "grammar": "Present Simple для I / you / we / they: I call, we work.",
+   "tables": [],
+   "phrases": [
+    {
+     "en": "I work as a sales manager.",
+     "ru": "Я работаю менеджером по продажам."
+    },
+    {
+     "en": "I call clients every day.",
+     "ru": "Я звоню клиентам каждый день."
+    },
+    {
+     "en": "I help parents choose universities abroad.",
+     "ru": "Я помогаю родителям выбирать вузы за границей."
+    },
+    {
+     "en": "I book meetings.",
+     "ru": "Я назначаю встречи."
+    },
+    {
+     "en": "I work in a team.",
+     "ru": "Я работаю в команде."
+    },
+    {
+     "en": "I like my job because it’s interesting.",
+     "ru": "Мне нравится моя работа, потому что она интересная."
+    }
+   ],
+   "notes": [],
+   "tasks": [
+    {
+     "id": "W1D2-T1",
+     "slot": "T1",
+     "type": "recall",
+     "xp": 10,
+     "week": 1,
+     "day": 2,
+     "task": "1) Меня зовут Динмухамад. 2) Я живу в Алматы. 3) Я учу английский. 4) Я изучаю информационные системы. 5) Приятно познакомиться.",
+     "key": "1) My name is Dinmukhamad. 2) I live in Almaty. 3) I’m learning English. 4) I study Information Systems. 5) Nice to meet you.",
+     "lead": "",
+     "items": [
+      "Меня зовут Динмухамад.",
+      "Я живу в Алматы.",
+      "Я учу английский.",
+      "Я изучаю информационные системы.",
+      "Приятно познакомиться."
+     ],
+     "key_items": [
+      "My name is Dinmukhamad.",
+      "I live in Almaty.",
+      "I’m learning English.",
+      "I study Information Systems.",
+      "Nice to meet you."
+     ]
+    },
+    {
+     "id": "W1D2-T2",
+     "slot": "T2",
+     "type": "scene",
+     "xp": 20,
+     "week": 1,
+     "day": 2,
+     "scene": "«Железный человек» (2008), финальная пресс-конференция Тони Старка.",
+     "task": "выпиши 3 фразы Тони. Потом напиши 3 предложения от лица Тони в Present Simple: «I build…», «I work…».",
+     "criteria": "3 фразы; 3 предложения от первого лица в Present Simple; нет «I am + глагол».",
+     "search": "Iron Man 2008 scene"
+    },
+    {
+     "id": "W1D2-T3",
+     "slot": "T3",
+     "type": "speak",
+     "xp": 30,
+     "week": 1,
+     "day": 2,
+     "task": "ответь голосом на вопрос «What do you do? Tell me about your job.»",
+     "criteria": "не меньше 50 слов; не меньше 4 фраз дня; не меньше 2 предложений с every day, usually или often."
+    },
+    {
+     "id": "W1D2-T4",
+     "slot": "T4",
+     "type": "grammar",
+     "xp": 10,
+     "week": 1,
+     "day": 2,
+     "task": "1) I ___ (call) clients every day. 2) We ___ (work) in a team. 3) They ___ (not like) cold calls. 4) Исправь: «I am call clients.» 5) Переведи: «Я назначаю встречи.»",
+     "key": "1) call 2) work 3) don’t like 4) I call clients. 5) I book meetings.",
+     "lead": "",
+     "items": [
+      "I ___ (call) clients every day.",
+      "We ___ (work) in a team.",
+      "They ___ (not like) cold calls.",
+      "Исправь: «I am call clients.»",
+      "Переведи: «Я назначаю встречи.»"
+     ],
+     "key_items": [
+      "call",
+      "work",
+      "don’t like",
+      "I call clients.",
+      "I book meetings."
+     ]
+    },
+    {
+     "id": "W1D2-B",
+     "slot": "B",
+     "type": "bonus",
+     "xp": 30,
+     "week": 1,
+     "day": 2,
+     "note": "разговор с Claude, тема «my job». Сдать и критерии как в W1D1-B.",
+     "task": "10 минут поговори с Claude голосом. Начни так: «Talk to me in simple English (A2). Topic: my job. Ask one question at a time. Correct my mistakes briefly after each answer.» Сдай 3 исправления, которые получил, и 3 новые фразы.",
+     "criteria": "3 исправленных предложения и 3 фразы, все на английском и без ошибок.",
+     "topic": "my job",
+     "chat": "Talk to me in simple English (A2). Topic: my job. Ask one question at a time. Correct my mistakes briefly after each answer."
+    }
+   ]
+  },
+  {
+   "id": "m1d3",
+   "n": 3,
+   "week": 1,
+   "kind": "lesson",
+   "title": "My day",
+   "grammar": "he / she / it + s: I work → he works, I study → she studies, I have → he has.",
+   "tables": [],
+   "phrases": [
+    {
+     "en": "I wake up at 7.",
+     "ru": "Я просыпаюсь в 7."
+    },
+    {
+     "en": "I have breakfast at 8.",
+     "ru": "Я завтракаю в 8."
+    },
+    {
+     "en": "I start work at 9.",
+     "ru": "Я начинаю работу в 9."
+    },
+    {
+     "en": "I have lunch at 1.",
+     "ru": "Я обедаю в час."
+    },
+    {
+     "en": "After work, I study.",
+     "ru": "После работы я учусь."
+    },
+    {
+     "en": "I go to bed at 12.",
+     "ru": "Я ложусь спать в 12."
+    }
+   ],
+   "notes": [],
+   "tasks": [
+    {
+     "id": "W1D3-T1",
+     "slot": "T1",
+     "type": "recall",
+     "xp": 10,
+     "week": 1,
+     "day": 3,
+     "task": "1) Я звоню клиентам каждый день. 2) Я назначаю встречи. 3) Я работаю в команде. 4) Я работаю менеджером по продажам. 5) Мне нравится моя работа.",
+     "key": "1) I call clients every day. 2) I book meetings. 3) I work in a team. 4) I work as a sales manager. 5) I like my job.",
+     "lead": "",
+     "items": [
+      "Я звоню клиентам каждый день.",
+      "Я назначаю встречи.",
+      "Я работаю в команде.",
+      "Я работаю менеджером по продажам.",
+      "Мне нравится моя работа."
+     ],
+     "key_items": [
+      "I call clients every day.",
+      "I book meetings.",
+      "I work in a team.",
+      "I work as a sales manager.",
+      "I like my job."
+     ]
+    },
+    {
+     "id": "W1D3-T2",
+     "slot": "T2",
+     "type": "scene",
+     "xp": 20,
+     "week": 1,
+     "day": 3,
+     "scene": "«Гарри Поттер и философский камень», утро у Дурслей в день рождения Дадли.",
+     "task": "выпиши 3 фразы. Напиши 4 предложения о том, что делает каждый герой, в Present Simple с he/she.",
+     "criteria": "3 фразы; 4 предложения; у глаголов с he/she есть окончание -s/-es.",
+     "search": "Harry Potter and the Sorcerer's Stone scene"
+    },
+    {
+     "id": "W1D3-T3",
+     "slot": "T3",
+     "type": "speak",
+     "xp": 30,
+     "week": 1,
+     "day": 3,
+     "task": "расскажи голосом свой обычный рабочий день с утра до вечера. Потом 2 предложения о дне коллеги или друга.",
+     "criteria": "не меньше 60 слов; не меньше 4 указаний времени (at 7, after work); не меньше 2 предложений с he/she и правильным -s."
+    },
+    {
+     "id": "W1D3-T4",
+     "slot": "T4",
+     "type": "grammar",
+     "xp": 10,
+     "week": 1,
+     "day": 3,
+     "task": "1) He ___ (work) at 9. 2) She ___ (study) English. 3) My boss ___ (have) lunch at 1. 4) Исправь: «He go to work at 8.» 5) She ___ (watch) Marvel films.",
+     "key": "1) works 2) studies 3) has 4) He goes to work at 8. 5) watches",
+     "lead": "",
+     "items": [
+      "He ___ (work) at 9.",
+      "She ___ (study) English.",
+      "My boss ___ (have) lunch at 1.",
+      "Исправь: «He go to work at 8.»",
+      "She ___ (watch) Marvel films."
+     ],
+     "key_items": [
+      "works",
+      "studies",
+      "has",
+      "He goes to work at 8.",
+      "watches"
+     ]
+    },
+    {
+     "id": "W1D3-B",
+     "slot": "B",
+     "type": "bonus",
+     "xp": 30,
+     "week": 1,
+     "day": 3,
+     "note": "разговор с Claude, тема «my daily routine». Сдать и критерии как в W1D1-B.",
+     "task": "10 минут поговори с Claude голосом. Начни так: «Talk to me in simple English (A2). Topic: my daily routine. Ask one question at a time. Correct my mistakes briefly after each answer.» Сдай 3 исправления, которые получил, и 3 новые фразы.",
+     "criteria": "3 исправленных предложения и 3 фразы, все на английском и без ошибок.",
+     "topic": "my daily routine",
+     "chat": "Talk to me in simple English (A2). Topic: my daily routine. Ask one question at a time. Correct my mistakes briefly after each answer."
+    }
+   ]
+  },
+  {
+   "id": "m1d4",
+   "n": 4,
+   "week": 1,
+   "kind": "lesson",
+   "title": "Questions",
+   "grammar": "вопросы с do / does: You work → Do you work? He works → Does he work?",
+   "tables": [],
+   "phrases": [
+    {
+     "en": "Is it a good time to talk?",
+     "ru": "Удобно сейчас говорить?"
+    },
+    {
+     "en": "Do you have a minute?",
+     "ru": "У вас есть минута?"
+    },
+    {
+     "en": "What do you want to study?",
+     "ru": "Что вы хотите изучать?"
+    },
+    {
+     "en": "Where do you want to study?",
+     "ru": "Где вы хотите учиться?"
+    },
+    {
+     "en": "When is it convenient for you?",
+     "ru": "Когда вам удобно?"
+    },
+    {
+     "en": "Does your son speak English?",
+     "ru": "Ваш сын говорит по-английски?"
+    }
+   ],
+   "notes": [],
+   "tasks": [
+    {
+     "id": "W1D4-T1",
+     "slot": "T1",
+     "type": "recall",
+     "xp": 10,
+     "week": 1,
+     "day": 4,
+     "task": "1) Я просыпаюсь в 7. 2) Я начинаю работу в 9. 3) После работы я учусь. 4) Он работает в офисе. 5) Она смотрит фильмы Marvel.",
+     "key": "1) I wake up at 7. 2) I start work at 9. 3) After work, I study. 4) He works in an office. 5) She watches Marvel films.",
+     "lead": "",
+     "items": [
+      "Я просыпаюсь в 7.",
+      "Я начинаю работу в 9.",
+      "После работы я учусь.",
+      "Он работает в офисе.",
+      "Она смотрит фильмы Marvel."
+     ],
+     "key_items": [
+      "I wake up at 7.",
+      "I start work at 9.",
+      "After work, I study.",
+      "He works in an office.",
+      "She watches Marvel films."
+     ]
+    },
+    {
+     "id": "W1D4-T2",
+     "slot": "T2",
+     "type": "scene",
+     "xp": 20,
+     "week": 1,
+     "day": 4,
+     "scene": "«Гарри Поттер и философский камень», Хагрид приходит за Гарри в хижину на скале.",
+     "task": "выпиши 3 вопроса из сцены. Потом задай 3 своих вопроса героям с do/does.",
+     "criteria": "3 вопроса из сцены; 3 своих вопроса; порядок слов Do/Does + кто + глагол; после does глагол без -s.",
+     "search": "Harry Potter and the Sorcerer's Stone scene"
+    },
+    {
+     "id": "W1D4-T3",
+     "slot": "T3",
+     "type": "speak",
+     "xp": 30,
+     "week": 1,
+     "day": 4,
+     "task": "ты звонишь родителю школьника. Скажи голосом приветствие и 6 вопросов клиенту.",
+     "criteria": "приветствие; 6 вопросов; не меньше 3 с do/does; не меньше 1 с where или when; правильный порядок слов."
+    },
+    {
+     "id": "W1D4-T4",
+     "slot": "T4",
+     "type": "grammar",
+     "xp": 10,
+     "week": 1,
+     "day": 4,
+     "task": "1) ___ you work in sales? 2) ___ she speak English? 3) Where ___ he live? 4) Исправь: «Do he like football?» 5) Сделай вопрос: «They want to study in Canada.»",
+     "key": "1) Do 2) Does 3) does 4) Does he like football? 5) Do they want to study in Canada?",
+     "lead": "",
+     "items": [
+      "___ you work in sales?",
+      "___ she speak English?",
+      "Where ___ he live?",
+      "Исправь: «Do he like football?»",
+      "Сделай вопрос: «They want to study in Canada.»"
+     ],
+     "key_items": [
+      "Do",
+      "Does",
+      "does",
+      "Does he like football?",
+      "Do they want to study in Canada?"
+     ]
+    },
+    {
+     "id": "W1D4-B",
+     "slot": "B",
+     "type": "bonus",
+     "xp": 30,
+     "week": 1,
+     "day": 4,
+     "note": "разговор с Claude, тема «Claude is a client, I ask questions». Сдать и критерии как в W1D1-B.",
+     "task": "10 минут поговори с Claude голосом. Начни так: «Talk to me in simple English (A2). Topic: Claude is a client, I ask questions. Ask one question at a time. Correct my mistakes briefly after each answer.» Сдай 3 исправления, которые получил, и 3 новые фразы.",
+     "criteria": "3 исправленных предложения и 3 фразы, все на английском и без ошибок.",
+     "topic": "Claude is a client, I ask questions",
+     "chat": "Talk to me in simple English (A2). Topic: Claude is a client, I ask questions. Ask one question at a time. Correct my mistakes briefly after each answer."
+    }
+   ]
+  },
+  {
+   "id": "m1d5",
+   "n": 5,
+   "week": 1,
+   "kind": "boss",
+   "title": "Босс недели 1",
+   "grammar": "",
+   "tables": [],
+   "phrases": [],
+   "notes": [],
+   "tasks": [
+    {
+     "id": "W1D5-BOSS1",
+     "slot": "BOSS1",
+     "type": "boss_talk",
+     "xp": 100,
+     "week": 1,
+     "day": 5,
+     "task": "минута о себе голосом, без бумажки: кто ты, откуда, где работаешь, твой обычный день, зачем учишь английский.",
+     "criteria": "не меньше 80 слов; не меньше 8 фраз недели; правильные am/is/are; Present Simple, включая хотя бы 1 предложение с he/she; не больше 5 ошибок."
+    },
+    {
+     "id": "W1D5-TEST",
+     "slot": "TEST",
+     "type": "test",
+     "xp": 20,
+     "week": 1,
+     "day": 5,
+     "task": "переведи: 1) Меня зовут Динмухамад, я из Алматы. 2) Я работаю менеджером по продажам. 3) Мы работаем в команде. 4) Он начинает работу в 9. 5) Она изучает английский. 6) После работы я учусь. 7) Удобно сейчас говорить? 8) Где вы хотите учиться? 9) Он говорит по-английски? 10) Я не люблю холодные звонки.",
+     "key": "1) My name is Dinmukhamad, I’m from Almaty. 2) I work as a sales manager. 3) We work in a team. 4) He starts work at 9. 5) She studies English. 6) After work, I study. 7) Is it a good time to talk? 8) Where do you want to study? 9) Does he speak English? 10) I don’t like cold calls.",
+     "lead": "переведи:",
+     "items": [
+      "Меня зовут Динмухамад, я из Алматы.",
+      "Я работаю менеджером по продажам.",
+      "Мы работаем в команде.",
+      "Он начинает работу в 9.",
+      "Она изучает английский.",
+      "После работы я учусь.",
+      "Удобно сейчас говорить?",
+      "Где вы хотите учиться?",
+      "Он говорит по-английски?",
+      "Я не люблю холодные звонки."
+     ],
+     "key_items": [
+      "My name is Dinmukhamad, I’m from Almaty.",
+      "I work as a sales manager.",
+      "We work in a team.",
+      "He starts work at 9.",
+      "She studies English.",
+      "After work, I study.",
+      "Is it a good time to talk?",
+      "Where do you want to study?",
+      "Does he speak English?",
+      "I don’t like cold calls."
+     ]
+    }
+   ],
+   "reward": "если оба задания сданы, посмотри первые 20 минут «Гарри Поттера и философского камня» с английскими субтитрами."
+  },
+  {
+   "id": "m1d6",
+   "n": 6,
+   "week": 2,
+   "kind": "lesson",
+   "title": "What I can do",
+   "grammar": "can / can’t + глагол без to: I can write, she can’t drive.",
+   "tables": [],
+   "phrases": [
+    {
+     "en": "I can write code in Python.",
+     "ru": "Я умею писать код на Python."
+    },
+    {
+     "en": "I can work with databases.",
+     "ru": "Я умею работать с базами данных."
+    },
+    {
+     "en": "I can make reports in Excel.",
+     "ru": "Я умею делать отчёты в Excel."
+    },
+    {
+     "en": "I can’t speak English well yet.",
+     "ru": "Я пока плохо говорю по-английски."
+    },
+    {
+     "en": "But I’m learning every day.",
+     "ru": "Но я учусь каждый день."
+    },
+    {
+     "en": "Can you help me?",
+     "ru": "Можете мне помочь?"
+    }
+   ],
+   "notes": [],
+   "tasks": [
+    {
+     "id": "W2D6-T1",
+     "slot": "T1",
+     "type": "recall",
+     "xp": 10,
+     "week": 2,
+     "day": 6,
+     "task": "1) Удобно сейчас говорить? 2) Где вы хотите учиться? 3) Я обедаю в час. 4) Он начинает работу в 9. 5) Я из Алматы.",
+     "key": "1) Is it a good time to talk? 2) Where do you want to study? 3) I have lunch at 1. 4) He starts work at 9. 5) I’m from Almaty.",
+     "lead": "",
+     "items": [
+      "Удобно сейчас говорить?",
+      "Где вы хотите учиться?",
+      "Я обедаю в час.",
+      "Он начинает работу в 9.",
+      "Я из Алматы."
+     ],
+     "key_items": [
+      "Is it a good time to talk?",
+      "Where do you want to study?",
+      "I have lunch at 1.",
+      "He starts work at 9.",
+      "I’m from Almaty."
+     ]
+    },
+    {
+     "id": "W2D6-T2",
+     "slot": "T2",
+     "type": "scene",
+     "xp": 20,
+     "week": 2,
+     "day": 6,
+     "scene": "«Первый мститель», драка Стива Роджерса в переулке («I can do this all day»).",
+     "task": "выпиши 3 фразы. Напиши 3 предложения о Стиве с can и can’t.",
+     "criteria": "3 фразы; 3 предложения; хотя бы 1 can и 1 can’t; глагол после can без to и без -s.",
+     "search": "Captain America: The First Avenger scene"
+    },
+    {
+     "id": "W2D6-T3",
+     "slot": "T3",
+     "type": "speak",
+     "xp": 30,
+     "week": 2,
+     "day": 6,
+     "task": "ответь голосом: «What can you do? What can’t you do yet?» Расскажи про работу, IT и спорт.",
+     "criteria": "не меньше 50 слов; не меньше 4 предложений с can; не меньше 2 с can’t; хотя бы 1 предложение с yet."
+    },
+    {
+     "id": "W2D6-T4",
+     "slot": "T4",
+     "type": "grammar",
+     "xp": 10,
+     "week": 2,
+     "day": 6,
+     "task": "1) I can ___ (swim). 2) She ___ speak French. (не может) 3) ___ you help me? 4) Исправь: «He cans drive.» 5) Исправь: «I can to code.»",
+     "key": "1) swim 2) can’t / cannot 3) Can 4) He can drive. 5) I can code.",
+     "lead": "",
+     "items": [
+      "I can ___ (swim).",
+      "She ___ speak French. (не может)",
+      "___ you help me?",
+      "Исправь: «He cans drive.»",
+      "Исправь: «I can to code.»"
+     ],
+     "key_items": [
+      "swim",
+      "can’t / cannot",
+      "Can",
+      "He can drive.",
+      "I can code."
+     ]
+    },
+    {
+     "id": "W2D6-B",
+     "slot": "B",
+     "type": "bonus",
+     "xp": 30,
+     "week": 2,
+     "day": 6,
+     "note": "разговор с Claude, тема «my skills». Сдать и критерии как в W1D1-B.",
+     "task": "10 минут поговори с Claude голосом. Начни так: «Talk to me in simple English (A2). Topic: my skills. Ask one question at a time. Correct my mistakes briefly after each answer.» Сдай 3 исправления, которые получил, и 3 новые фразы.",
+     "criteria": "3 исправленных предложения и 3 фразы, все на английском и без ошибок.",
+     "topic": "my skills",
+     "chat": "Talk to me in simple English (A2). Topic: my skills. Ask one question at a time. Correct my mistakes briefly after each answer."
+    }
+   ]
+  },
+  {
+   "id": "m1d7",
+   "n": 7,
+   "week": 2,
+   "kind": "lesson",
+   "title": "What I like",
+   "grammar": "like / love / hate + глагол с -ing: I like watching films.",
+   "tables": [],
+   "phrases": [
+    {
+     "en": "I like watching films.",
+     "ru": "Мне нравится смотреть фильмы."
+    },
+    {
+     "en": "I love Formula 1.",
+     "ru": "Я люблю Формулу-1."
+    },
+    {
+     "en": "My favourite film is Harry Potter.",
+     "ru": "Мой любимый фильм — «Гарри Поттер»."
+    },
+    {
+     "en": "I don’t like waking up early.",
+     "ru": "Я не люблю рано вставать."
+    },
+    {
+     "en": "I’m interested in IT.",
+     "ru": "Я интересуюсь IT."
+    },
+    {
+     "en": "What do you like doing?",
+     "ru": "Что ты любишь делать?"
+    }
+   ],
+   "notes": [],
+   "tasks": [
+    {
+     "id": "W2D7-T1",
+     "slot": "T1",
+     "type": "recall",
+     "xp": 10,
+     "week": 2,
+     "day": 7,
+     "task": "1) Я умею писать код на Python. 2) Я пока плохо говорю по-английски. 3) Можете мне помочь? 4) Вы хотите учиться за границей? 5) Я звоню клиентам каждый день.",
+     "key": "1) I can write code in Python. 2) I can’t speak English well yet. 3) Can you help me? 4) Do you want to study abroad? 5) I call clients every day.",
+     "lead": "",
+     "items": [
+      "Я умею писать код на Python.",
+      "Я пока плохо говорю по-английски.",
+      "Можете мне помочь?",
+      "Вы хотите учиться за границей?",
+      "Я звоню клиентам каждый день."
+     ],
+     "key_items": [
+      "I can write code in Python.",
+      "I can’t speak English well yet.",
+      "Can you help me?",
+      "Do you want to study abroad?",
+      "I call clients every day."
+     ]
+    },
+    {
+     "id": "W2D7-T2",
+     "slot": "T2",
+     "type": "scene",
+     "xp": 20,
+     "week": 2,
+     "day": 7,
+     "scene": "Formula 1: Drive to Survive, начало любой серии, где гонщик рассказывает, за что любит гонки. Подойдёт и интервью гонщика на официальном YouTube-канале Formula 1.",
+     "task": "выпиши 3 фразы. Напиши 3 предложения о гонщике: «He likes / loves / doesn’t like + -ing».",
+     "criteria": "3 фразы; 3 предложения; после like/love/hate глагол с -ing; с he — likes/loves.",
+     "search": "Formula 1 Drive to Survive"
+    },
+    {
+     "id": "W2D7-T3",
+     "slot": "T3",
+     "type": "speak",
+     "xp": 30,
+     "week": 2,
+     "day": 7,
+     "task": "ответь голосом: «What do you like doing in your free time? What is your favourite film and why?»",
+     "criteria": "не меньше 60 слов; не меньше 3 конструкций like/love + -ing; хотя бы 1 don’t like; хотя бы 1 because."
+    },
+    {
+     "id": "W2D7-T4",
+     "slot": "T4",
+     "type": "grammar",
+     "xp": 10,
+     "week": 2,
+     "day": 7,
+     "task": "1) I like ___ (watch) films. 2) She loves ___ (drive). 3) He ___ like cold calls. (не любит) 4) Исправь: «I like watch films.» 5) What ___ you like doing?",
+     "key": "1) watching 2) driving 3) doesn’t 4) I like watching films. 5) do",
+     "lead": "",
+     "items": [
+      "I like ___ (watch) films.",
+      "She loves ___ (drive).",
+      "He ___ like cold calls. (не любит)",
+      "Исправь: «I like watch films.»",
+      "What ___ you like doing?"
+     ],
+     "key_items": [
+      "watching",
+      "driving",
+      "doesn’t",
+      "I like watching films.",
+      "do"
+     ]
+    },
+    {
+     "id": "W2D7-B",
+     "slot": "B",
+     "type": "bonus",
+     "xp": 30,
+     "week": 2,
+     "day": 7,
+     "note": "разговор с Claude, тема «films and Formula 1». Сдать и критерии как в W1D1-B.",
+     "task": "10 минут поговори с Claude голосом. Начни так: «Talk to me in simple English (A2). Topic: films and Formula 1. Ask one question at a time. Correct my mistakes briefly after each answer.» Сдай 3 исправления, которые получил, и 3 новые фразы.",
+     "criteria": "3 исправленных предложения и 3 фразы, все на английском и без ошибок.",
+     "topic": "films and Formula 1",
+     "chat": "Talk to me in simple English (A2). Topic: films and Formula 1. Ask one question at a time. Correct my mistakes briefly after each answer."
+    }
+   ]
+  },
+  {
+   "id": "m1d8",
+   "n": 8,
+   "week": 2,
+   "kind": "lesson",
+   "title": "How often",
+   "grammar": "always, usually, often, sometimes, never. Ставятся перед глаголом (I usually start), но после am/is/are (He is never late).",
+   "tables": [],
+   "phrases": [
+    {
+     "en": "I always drink coffee in the morning.",
+     "ru": "Я всегда пью кофе утром."
+    },
+    {
+     "en": "I usually start work at 9.",
+     "ru": "Я обычно начинаю работу в 9."
+    },
+    {
+     "en": "I often watch F1 on Sundays.",
+     "ru": "Я часто смотрю F1 по воскресеньям."
+    },
+    {
+     "en": "I sometimes work late.",
+     "ru": "Я иногда работаю допоздна."
+    },
+    {
+     "en": "I never call clients after 9 pm.",
+     "ru": "Я никогда не звоню клиентам после 9 вечера."
+    },
+    {
+     "en": "How often do you watch films?",
+     "ru": "Как часто ты смотришь фильмы?"
+    }
+   ],
+   "notes": [],
+   "tasks": [
+    {
+     "id": "W2D8-T1",
+     "slot": "T1",
+     "type": "recall",
+     "xp": 10,
+     "week": 2,
+     "day": 8,
+     "task": "1) Мне нравится смотреть фильмы. 2) Мой любимый фильм — «Гарри Поттер». 3) Я не люблю рано вставать. 4) Я интересуюсь IT. 5) Я умею делать отчёты в Excel.",
+     "key": "1) I like watching films. 2) My favourite film is Harry Potter. 3) I don’t like waking up early. 4) I’m interested in IT. 5) I can make reports in Excel.",
+     "lead": "",
+     "items": [
+      "Мне нравится смотреть фильмы.",
+      "Мой любимый фильм — «Гарри Поттер».",
+      "Я не люблю рано вставать.",
+      "Я интересуюсь IT.",
+      "Я умею делать отчёты в Excel."
+     ],
+     "key_items": [
+      "I like watching films.",
+      "My favourite film is Harry Potter.",
+      "I don’t like waking up early.",
+      "I’m interested in IT.",
+      "I can make reports in Excel."
+     ]
+    },
+    {
+     "id": "W2D8-T2",
+     "slot": "T2",
+     "type": "scene",
+     "xp": 20,
+     "week": 2,
+     "day": 8,
+     "scene": "«Гарри Поттер и философский камень», первый урок зельеварения у Снейпа.",
+     "task": "выпиши 3 фразы. Напиши 4 предложения о школе и учителях со словами always, usually, sometimes, never.",
+     "criteria": "3 фразы; 4 предложения; 4 разных слова частоты; правильное место слова частоты.",
+     "search": "Harry Potter and the Sorcerer's Stone scene"
+    },
+    {
+     "id": "W2D8-T3",
+     "slot": "T3",
+     "type": "speak",
+     "xp": 30,
+     "week": 2,
+     "day": 8,
+     "task": "расскажи голосом о своей обычной неделе: работа, учёба, спорт, фильмы.",
+     "criteria": "не меньше 60 слов; не меньше 6 слов частоты, из них хотя бы 4 разных; правильное место в предложении."
+    },
+    {
+     "id": "W2D8-T4",
+     "slot": "T4",
+     "type": "grammar",
+     "xp": 10,
+     "week": 2,
+     "day": 8,
+     "task": "1) Вставь always: «I drink coffee in the morning.» 2) Вставь never: «He is late.» 3) ___ often do you watch F1? 4) Исправь: «I go usually to the gym.» 5) Переведи: «Я иногда работаю допоздна.»",
+     "key": "1) I always drink coffee in the morning. 2) He is never late. 3) How 4) I usually go to the gym. 5) I sometimes work late.",
+     "lead": "",
+     "items": [
+      "Вставь always: «I drink coffee in the morning.»",
+      "Вставь never: «He is late.»",
+      "___ often do you watch F1?",
+      "Исправь: «I go usually to the gym.»",
+      "Переведи: «Я иногда работаю допоздна.»"
+     ],
+     "key_items": [
+      "I always drink coffee in the morning.",
+      "He is never late.",
+      "How",
+      "I usually go to the gym.",
+      "I sometimes work late."
+     ]
+    },
+    {
+     "id": "W2D8-B",
+     "slot": "B",
+     "type": "bonus",
+     "xp": 30,
+     "week": 2,
+     "day": 8,
+     "note": "разговор с Claude, тема «my week». Сдать и критерии как в W1D1-B.",
+     "task": "10 минут поговори с Claude голосом. Начни так: «Talk to me in simple English (A2). Topic: my week. Ask one question at a time. Correct my mistakes briefly after each answer.» Сдай 3 исправления, которые получил, и 3 новые фразы.",
+     "criteria": "3 исправленных предложения и 3 фразы, все на английском и без ошибок.",
+     "topic": "my week",
+     "chat": "Talk to me in simple English (A2). Topic: my week. Ask one question at a time. Correct my mistakes briefly after each answer."
+    }
+   ]
+  },
+  {
+   "id": "m1d9",
+   "n": 9,
+   "week": 2,
+   "kind": "lesson",
+   "title": "There is / there are",
+   "grammar": "there is + одно, there are + много. Вопрос: Is there…? Are there…?",
+   "tables": [],
+   "phrases": [
+    {
+     "en": "There is a big park near my house.",
+     "ru": "Рядом с моим домом есть большой парк."
+    },
+    {
+     "en": "There are many cafes in Almaty.",
+     "ru": "В Алматы много кафе."
+    },
+    {
+     "en": "There is a meeting at 3.",
+     "ru": "В 3 часа встреча."
+    },
+    {
+     "en": "Is there a coffee machine in the office?",
+     "ru": "В офисе есть кофемашина?"
+    },
+    {
+     "en": "There aren’t many people here.",
+     "ru": "Здесь немного людей."
+    },
+    {
+     "en": "How many people are there in your team?",
+     "ru": "Сколько человек в твоей команде?"
+    }
+   ],
+   "notes": [],
+   "tasks": [
+    {
+     "id": "W2D9-T1",
+     "slot": "T1",
+     "type": "recall",
+     "xp": 10,
+     "week": 2,
+     "day": 9,
+     "task": "1) Я всегда пью кофе утром. 2) Я никогда не звоню клиентам после 9 вечера. 3) Как часто ты смотришь фильмы? 4) Я люблю Формулу-1. 5) Что ты любишь делать?",
+     "key": "1) I always drink coffee in the morning. 2) I never call clients after 9 pm. 3) How often do you watch films? 4) I love Formula 1. 5) What do you like doing?",
+     "lead": "",
+     "items": [
+      "Я всегда пью кофе утром.",
+      "Я никогда не звоню клиентам после 9 вечера.",
+      "Как часто ты смотришь фильмы?",
+      "Я люблю Формулу-1.",
+      "Что ты любишь делать?"
+     ],
+     "key_items": [
+      "I always drink coffee in the morning.",
+      "I never call clients after 9 pm.",
+      "How often do you watch films?",
+      "I love Formula 1.",
+      "What do you like doing?"
+     ]
+    },
+    {
+     "id": "W2D9-T2",
+     "slot": "T2",
+     "type": "scene",
+     "xp": 20,
+     "week": 2,
+     "day": 9,
+     "scene": "«Гарри Поттер и философский камень», Гарри впервые видит Косой переулок.",
+     "task": "выпиши 3 фразы. Опиши улицу в 4 предложениях с there is / there are.",
+     "criteria": "3 фразы; 4 предложения; хотя бы 1 there is и 1 there are; форма совпадает с числом.",
+     "search": "Harry Potter and the Sorcerer's Stone scene"
+    },
+    {
+     "id": "W2D9-T3",
+     "slot": "T3",
+     "type": "speak",
+     "xp": 30,
+     "week": 2,
+     "day": 9,
+     "task": "опиши голосом свой офис или свой район в Алматы.",
+     "criteria": "не меньше 60 слов; не меньше 3 there is; не меньше 2 there are; хотя бы 1 вопрос Is there / Are there."
+    },
+    {
+     "id": "W2D9-T4",
+     "slot": "T4",
+     "type": "grammar",
+     "xp": 10,
+     "week": 2,
+     "day": 9,
+     "task": "1) There ___ a park near my house. 2) There ___ ten people in my team. 3) ___ there a meeting today? 4) Исправь: «There is many cafes.» 5) Переведи: «В офисе нет кофемашины.»",
+     "key": "1) is 2) are 3) Is 4) There are many cafes. 5) There isn’t a coffee machine in the office. / There is no coffee machine in the office.",
+     "lead": "",
+     "items": [
+      "There ___ a park near my house.",
+      "There ___ ten people in my team.",
+      "___ there a meeting today?",
+      "Исправь: «There is many cafes.»",
+      "Переведи: «В офисе нет кофемашины.»"
+     ],
+     "key_items": [
+      "is",
+      "are",
+      "Is",
+      "There are many cafes.",
+      "There isn’t a coffee machine in the office. / There is no coffee machine in the office."
+     ]
+    },
+    {
+     "id": "W2D9-B",
+     "slot": "B",
+     "type": "bonus",
+     "xp": 30,
+     "week": 2,
+     "day": 9,
+     "note": "разговор с Claude, тема «my city Almaty». Сдать и критерии как в W1D1-B.",
+     "task": "10 минут поговори с Claude голосом. Начни так: «Talk to me in simple English (A2). Topic: my city Almaty. Ask one question at a time. Correct my mistakes briefly after each answer.» Сдай 3 исправления, которые получил, и 3 новые фразы.",
+     "criteria": "3 исправленных предложения и 3 фразы, все на английском и без ошибок.",
+     "topic": "my city Almaty",
+     "chat": "Talk to me in simple English (A2). Topic: my city Almaty. Ask one question at a time. Correct my mistakes briefly after each answer."
+    }
+   ]
+  },
+  {
+   "id": "m1d10",
+   "n": 10,
+   "week": 2,
+   "kind": "boss",
+   "title": "Босс недели 2",
+   "grammar": "",
+   "tables": [],
+   "phrases": [],
+   "notes": [],
+   "tasks": [
+    {
+     "id": "W2D10-BOSS1",
+     "slot": "BOSS1",
+     "type": "boss_talk",
+     "xp": 100,
+     "week": 2,
+     "day": 10,
+     "task": "90 секунд голосом на тему «My work and my hobbies»: что умеешь, что любишь, как часто что делаешь, где работаешь и что там есть.",
+     "criteria": "не меньше 120 слов; не меньше 2 can; не меньше 2 like/love + -ing; не меньше 3 слов частоты; не меньше 2 there is / there are; не больше 6 ошибок."
+    },
+    {
+     "id": "W2D10-BOSS2",
+     "slot": "BOSS2",
+     "type": "roleplay",
+     "xp": 50,
+     "week": 2,
+     "day": 10,
+     "task": "10 минут голосом с Claude. Начни так: «You are my new colleague. Ask me about my work, my skills and my hobbies. Simple English, one question at a time. Don’t correct me until I say “end”.» Потом скопируй из чата только свои реплики.",
+     "criteria": "не меньше 8 реплик; в каждой не меньше 5 слов; грамматика недель 1–2 без грубых ошибок.",
+     "chat": "You are my new colleague. Ask me about my work, my skills and my hobbies. Simple English, one question at a time. Don’t correct me until I say “end”."
+    },
+    {
+     "id": "W2D10-TEST",
+     "slot": "TEST",
+     "type": "test",
+     "xp": 20,
+     "week": 2,
+     "day": 10,
+     "task": "переведи: 1) Я умею писать код на Python. 2) Я пока плохо говорю по-английски. 3) Мне нравится смотреть Формулу-1. 4) Она не любит рано вставать. 5) Я обычно начинаю работу в 9. 6) Он никогда не опаздывает. 7) Как часто ты смотришь фильмы? 8) Рядом с моим домом есть парк. 9) В моей команде десять человек. 10) Есть ли в офисе кофемашина?",
+     "key": "1) I can write code in Python. 2) I can’t speak English well yet. 3) I like watching Formula 1. 4) She doesn’t like waking up early. 5) I usually start work at 9. 6) He is never late. 7) How often do you watch films? 8) There is a park near my house. 9) There are ten people in my team. 10) Is there a coffee machine in the office?",
+     "lead": "переведи:",
+     "items": [
+      "Я умею писать код на Python.",
+      "Я пока плохо говорю по-английски.",
+      "Мне нравится смотреть Формулу-1.",
+      "Она не любит рано вставать.",
+      "Я обычно начинаю работу в 9.",
+      "Он никогда не опаздывает.",
+      "Как часто ты смотришь фильмы?",
+      "Рядом с моим домом есть парк.",
+      "В моей команде десять человек.",
+      "Есть ли в офисе кофемашина?"
+     ],
+     "key_items": [
+      "I can write code in Python.",
+      "I can’t speak English well yet.",
+      "I like watching Formula 1.",
+      "She doesn’t like waking up early.",
+      "I usually start work at 9.",
+      "He is never late.",
+      "How often do you watch films?",
+      "There is a park near my house.",
+      "There are ten people in my team.",
+      "Is there a coffee machine in the office?"
+     ]
+    }
+   ],
+   "reward": "серия Formula 1: Drive to Survive с английскими субтитрами."
+  },
+  {
+   "id": "m1d11",
+   "n": 11,
+   "week": 3,
+   "kind": "lesson",
+   "title": "Wh-questions",
+   "grammar": "вопросительное слово + do/does/is + кто + глагол: Where do you live? Why does she want…?",
+   "tables": [],
+   "phrases": [
+    {
+     "en": "What grade is your child in?",
+     "ru": "В каком классе ваш ребёнок?"
+    },
+    {
+     "en": "Which country do you prefer?",
+     "ru": "Какую страну вы предпочитаете?"
+    },
+    {
+     "en": "Why do you want to study abroad?",
+     "ru": "Почему вы хотите учиться за границей?"
+    },
+    {
+     "en": "How much is your budget?",
+     "ru": "Какой у вас бюджет?"
+    },
+    {
+     "en": "When can we meet?",
+     "ru": "Когда мы можем встретиться?"
+    },
+    {
+     "en": "Who makes the decision?",
+     "ru": "Кто принимает решение?"
+    }
+   ],
+   "notes": [],
+   "tasks": [
+    {
+     "id": "W3D11-T1",
+     "slot": "T1",
+     "type": "recall",
+     "xp": 10,
+     "week": 3,
+     "day": 11,
+     "task": "1) В Алматы много кафе. 2) В офисе есть кофемашина? 3) Сколько человек в твоей команде? 4) Я обычно начинаю работу в 9. 5) Я пока плохо говорю по-английски.",
+     "key": "1) There are many cafes in Almaty. 2) Is there a coffee machine in the office? 3) How many people are there in your team? 4) I usually start work at 9. 5) I can’t speak English well yet.",
+     "lead": "",
+     "items": [
+      "В Алматы много кафе.",
+      "В офисе есть кофемашина?",
+      "Сколько человек в твоей команде?",
+      "Я обычно начинаю работу в 9.",
+      "Я пока плохо говорю по-английски."
+     ],
+     "key_items": [
+      "There are many cafes in Almaty.",
+      "Is there a coffee machine in the office?",
+      "How many people are there in your team?",
+      "I usually start work at 9.",
+      "I can’t speak English well yet."
+     ]
+    },
+    {
+     "id": "W3D11-T2",
+     "slot": "T2",
+     "type": "scene",
+     "xp": 20,
+     "week": 3,
+     "day": 11,
+     "scene": "«Человек-паук: Возвращение домой», Нед узнаёт, что Питер — Человек-паук, в комнате Питера.",
+     "task": "выпиши 3 вопроса Неда. Потом задай Питеру 3 своих вопроса с what, why, how.",
+     "criteria": "3 вопроса из сцены; 3 своих вопроса; 3 разных вопросительных слова; правильный порядок слов.",
+     "search": "Spider-Man: Homecoming scene"
+    },
+    {
+     "id": "W3D11-T3",
+     "slot": "T3",
+     "type": "speak",
+     "xp": 30,
+     "week": 3,
+     "day": 11,
+     "task": "ты на звонке с родителем. Задай голосом 8 вопросов, каждый со своим словом: what, where, when, why, how, which, who, how much.",
+     "criteria": "8 вопросов; все 8 вопросительных слов; правильный порядок слов (слово + do/does/is + кто + глагол)."
+    },
+    {
+     "id": "W3D11-T4",
+     "slot": "T4",
+     "type": "grammar",
+     "xp": 10,
+     "week": 3,
+     "day": 11,
+     "task": "1) ___ do you live? (где) 2) ___ is your budget? (сколько) 3) ___ does she want to study abroad? (почему) 4) Исправь: «Where you work?» 5) Задай вопрос к выделенному: «He studies **in Canada**.»",
+     "key": "1) Where 2) How much / What 3) Why 4) Where do you work? 5) Where does he study?",
+     "lead": "",
+     "items": [
+      "___ do you live? (где)",
+      "___ is your budget? (сколько)",
+      "___ does she want to study abroad? (почему)",
+      "Исправь: «Where you work?»",
+      "Задай вопрос к выделенному: «He studies **in Canada**.»"
+     ],
+     "key_items": [
+      "Where",
+      "How much / What",
+      "Why",
+      "Where do you work?",
+      "Where does he study?"
+     ]
+    },
+    {
+     "id": "W3D11-B",
+     "slot": "B",
+     "type": "bonus",
+     "xp": 30,
+     "week": 3,
+     "day": 11,
+     "note": "разговор с Claude, тема «Claude is a parent, I ask about their child». Сдать и критерии как в W1D1-B.",
+     "task": "10 минут поговори с Claude голосом. Начни так: «Talk to me in simple English (A2). Topic: Claude is a parent, I ask about their child. Ask one question at a time. Correct my mistakes briefly after each answer.» Сдай 3 исправления, которые получил, и 3 новые фразы.",
+     "criteria": "3 исправленных предложения и 3 фразы, все на английском и без ошибок.",
+     "topic": "Claude is a parent, I ask about their child",
+     "chat": "Talk to me in simple English (A2). Topic: Claude is a parent, I ask about their child. Ask one question at a time. Correct my mistakes briefly after each answer."
+    }
+   ]
+  },
+  {
+   "id": "m1d12",
+   "n": 12,
+   "week": 3,
+   "kind": "lesson",
+   "title": "Right now",
+   "grammar": "Present Continuous, то, что происходит сейчас: am/is/are + глагол с -ing. I’m calling, we are checking.",
+   "tables": [],
+   "phrases": [
+    {
+     "en": "I’m calling about studying abroad.",
+     "ru": "Я звоню по поводу учёбы за границей."
+    },
+    {
+     "en": "I’m working on a new project.",
+     "ru": "Я работаю над новым проектом."
+    },
+    {
+     "en": "Right now I’m learning English.",
+     "ru": "Сейчас я учу английский."
+    },
+    {
+     "en": "We are checking the data.",
+     "ru": "Мы проверяем данные."
+    },
+    {
+     "en": "Are you driving now?",
+     "ru": "Вы сейчас за рулём?"
+    },
+    {
+     "en": "Sorry, I’m in a meeting right now.",
+     "ru": "Простите, я сейчас на встрече."
+    }
+   ],
+   "notes": [],
+   "tasks": [
+    {
+     "id": "W3D12-T1",
+     "slot": "T1",
+     "type": "recall",
+     "xp": 10,
+     "week": 3,
+     "day": 12,
+     "task": "1) Почему вы хотите учиться за границей? 2) Когда мы можем встретиться? 3) Кто принимает решение? 4) Какую страну вы предпочитаете? 5) В каком классе ваш ребёнок?",
+     "key": "1) Why do you want to study abroad? 2) When can we meet? 3) Who makes the decision? 4) Which country do you prefer? 5) What grade is your child in?",
+     "lead": "",
+     "items": [
+      "Почему вы хотите учиться за границей?",
+      "Когда мы можем встретиться?",
+      "Кто принимает решение?",
+      "Какую страну вы предпочитаете?",
+      "В каком классе ваш ребёнок?"
+     ],
+     "key_items": [
+      "Why do you want to study abroad?",
+      "When can we meet?",
+      "Who makes the decision?",
+      "Which country do you prefer?",
+      "What grade is your child in?"
+     ]
+    },
+    {
+     "id": "W3D12-T2",
+     "slot": "T2",
+     "type": "scene",
+     "xp": 20,
+     "week": 3,
+     "day": 12,
+     "scene": "радиопереговоры команд Formula 1 (подборки team radio на официальном YouTube-канале Formula 1).",
+     "task": "выпиши 3 фразы. Напиши 3 предложения в Present Continuous о том, что происходит в гонке: «He is pushing», «The team is checking the tyres».",
+     "criteria": "3 фразы; 3 предложения; am/is/are + -ing без пропусков.",
+     "search": "Formula 1 team radio"
+    },
+    {
+     "id": "W3D12-T3",
+     "slot": "T3",
+     "type": "speak",
+     "xp": 30,
+     "week": 3,
+     "day": 12,
+     "task": "расскажи голосом, что ты делаешь на этой неделе и чем сейчас заняты твои коллеги. Добавь одно сравнение: что ты обычно делаешь и что делаешь сейчас.",
+     "criteria": "не меньше 60 слов; не меньше 5 предложений в Present Continuous; хотя бы 1 отрицание; хотя бы 1 вопрос; 1 пара usually + now."
+    },
+    {
+     "id": "W3D12-T4",
+     "slot": "T4",
+     "type": "grammar",
+     "xp": 10,
+     "week": 3,
+     "day": 12,
+     "task": "1) I ___ (work) on a new project now. 2) She ___ (talk) on the phone. 3) ___ you ___ (drive) now? 4) Исправь: «I am call you about the meeting.» 5) Выбери: «I usually (drink / am drinking) tea, but now I (drink / am drinking) coffee.»",
+     "key": "1) am working 2) is talking 3) Are, driving 4) I am calling you about the meeting. 5) drink, am drinking",
+     "lead": "",
+     "items": [
+      "I ___ (work) on a new project now.",
+      "She ___ (talk) on the phone.",
+      "___ you ___ (drive) now?",
+      "Исправь: «I am call you about the meeting.»",
+      "Выбери: «I usually (drink / am drinking) tea, but now I (drink / am drinking) coffee.»"
+     ],
+     "key_items": [
+      "am working",
+      "is talking",
+      "Are, driving",
+      "I am calling you about the meeting.",
+      "drink, am drinking"
+     ]
+    },
+    {
+     "id": "W3D12-B",
+     "slot": "B",
+     "type": "bonus",
+     "xp": 30,
+     "week": 3,
+     "day": 12,
+     "note": "разговор с Claude, тема «what are you doing this week?». Сдать и критерии как в W1D1-B.",
+     "task": "10 минут поговори с Claude голосом. Начни так: «Talk to me in simple English (A2). Topic: what are you doing this week?. Ask one question at a time. Correct my mistakes briefly after each answer.» Сдай 3 исправления, которые получил, и 3 новые фразы.",
+     "criteria": "3 исправленных предложения и 3 фразы, все на английском и без ошибок.",
+     "topic": "what are you doing this week?",
+     "chat": "Talk to me in simple English (A2). Topic: what are you doing this week?. Ask one question at a time. Correct my mistakes briefly after each answer."
+    }
+   ]
+  },
+  {
+   "id": "m1d13",
+   "n": 13,
+   "week": 3,
+   "kind": "lesson",
+   "title": "Numbers, days and time",
+   "grammar": "on + день (on Tuesday), at + время (at 3 pm), in + месяц (in January). Даты: the fifteenth of January.",
+   "tables": [],
+   "phrases": [
+    {
+     "en": "Let’s meet on Tuesday at 3 pm.",
+     "ru": "Давайте встретимся во вторник в 3 часа дня."
+    },
+    {
+     "en": "Is Thursday at 11 am OK for you?",
+     "ru": "Вам удобно в четверг в 11 утра?"
+    },
+    {
+     "en": "The meeting takes 30 minutes.",
+     "ru": "Встреча занимает 30 минут."
+    },
+    {
+     "en": "The price is two thousand dollars.",
+     "ru": "Цена — две тысячи долларов."
+    },
+    {
+     "en": "My number is seven-oh-one, two-three-four…",
+     "ru": "Мой номер: 701 234…"
+    },
+    {
+     "en": "See you on the fifteenth of January.",
+     "ru": "До встречи 15 января."
+    }
+   ],
+   "notes": [],
+   "tasks": [
+    {
+     "id": "W3D13-T1",
+     "slot": "T1",
+     "type": "recall",
+     "xp": 10,
+     "week": 3,
+     "day": 13,
+     "task": "1) Я звоню по поводу учёбы за границей. 2) Сейчас я учу английский. 3) Простите, я сейчас на встрече. 4) Вы сейчас за рулём? 5) Мы проверяем данные.",
+     "key": "1) I’m calling about studying abroad. 2) Right now I’m learning English. 3) Sorry, I’m in a meeting right now. 4) Are you driving now? 5) We are checking the data.",
+     "lead": "",
+     "items": [
+      "Я звоню по поводу учёбы за границей.",
+      "Сейчас я учу английский.",
+      "Простите, я сейчас на встрече.",
+      "Вы сейчас за рулём?",
+      "Мы проверяем данные."
+     ],
+     "key_items": [
+      "I’m calling about studying abroad.",
+      "Right now I’m learning English.",
+      "Sorry, I’m in a meeting right now.",
+      "Are you driving now?",
+      "We are checking the data."
+     ]
+    },
+    {
+     "id": "W3D13-T2",
+     "slot": "T2",
+     "type": "scene",
+     "xp": 20,
+     "week": 3,
+     "day": 13,
+     "scene": "официальный обзор (highlights) любой гонки или квалификации на YouTube-канале Formula 1.",
+     "task": "выпиши 3 числа, которые услышал (место, круг, время), и что они значат. Напиши 3 предложения с этими числами словами: «Max finishes in first place».",
+     "criteria": "3 числа с объяснением; 3 предложения; числа написаны словами без ошибок.",
+     "search": "highlights Formula 1"
+    },
+    {
+     "id": "W3D13-T3",
+     "slot": "T3",
+     "type": "speak",
+     "xp": 30,
+     "week": 3,
+     "day": 13,
+     "task": "назначь встречу голосом. Предложи 2 варианта времени, подтверди дату, продиктуй выдуманный номер телефона по цифрам и назови цену.",
+     "criteria": "не меньше 50 слов; 2 варианта с днём и временем; правильные on/at/in; номер по цифрам; цена словами."
+    },
+    {
+     "id": "W3D13-T4",
+     "slot": "T4",
+     "type": "grammar",
+     "xp": 10,
+     "week": 3,
+     "day": 13,
+     "task": "1) ___ Monday 2) ___ 5 pm 3) ___ January 4) Напиши словами: 2 500 5) Напиши дату словами: 15.01",
+     "key": "1) on 2) at 3) in 4) two thousand five hundred 5) the fifteenth of January / January fifteenth",
+     "lead": "",
+     "items": [
+      "___ Monday",
+      "___ 5 pm",
+      "___ January",
+      "Напиши словами: 2 500",
+      "Напиши дату словами: 15.01"
+     ],
+     "key_items": [
+      "on",
+      "at",
+      "in",
+      "two thousand five hundred",
+      "the fifteenth of January / January fifteenth"
+     ]
+    },
+    {
+     "id": "W3D13-B",
+     "slot": "B",
+     "type": "bonus",
+     "xp": 30,
+     "week": 3,
+     "day": 13,
+     "note": "разговор с Claude, тема «booking a meeting». Сдать и критерии как в W1D1-B.",
+     "task": "10 минут поговори с Claude голосом. Начни так: «Talk to me in simple English (A2). Topic: booking a meeting. Ask one question at a time. Correct my mistakes briefly after each answer.» Сдай 3 исправления, которые получил, и 3 новые фразы.",
+     "criteria": "3 исправленных предложения и 3 фразы, все на английском и без ошибок.",
+     "topic": "booking a meeting",
+     "chat": "Talk to me in simple English (A2). Topic: booking a meeting. Ask one question at a time. Correct my mistakes briefly after each answer."
+    }
+   ]
+  },
+  {
+   "id": "m1d14",
+   "n": 14,
+   "week": 3,
+   "kind": "lesson",
+   "title": "Polite requests",
+   "grammar": "вежливые просьбы. Could you + глагол? Can I + глагол? Would you like + существительное или to + глагол?",
+   "tables": [],
+   "phrases": [
+    {
+     "en": "Can I ask you a few questions?",
+     "ru": "Можно задать вам несколько вопросов?"
+    },
+    {
+     "en": "Could you tell me a bit about your child?",
+     "ru": "Расскажите, пожалуйста, немного о своём ребёнке."
+    },
+    {
+     "en": "Would you like to book a free consultation?",
+     "ru": "Хотите записаться на бесплатную консультацию?"
+    },
+    {
+     "en": "Could you repeat that, please?",
+     "ru": "Не могли бы вы повторить?"
+    },
+    {
+     "en": "Could you speak more slowly, please?",
+     "ru": "Не могли бы вы говорить помедленнее?"
+    },
+    {
+     "en": "Thank you for your time.",
+     "ru": "Спасибо за ваше время."
+    }
+   ],
+   "notes": [],
+   "tasks": [
+    {
+     "id": "W3D14-T1",
+     "slot": "T1",
+     "type": "recall",
+     "xp": 10,
+     "week": 3,
+     "day": 14,
+     "task": "1) Давайте встретимся во вторник в 3 часа дня. 2) Вам удобно в четверг в 11 утра? 3) Встреча занимает 30 минут. 4) Цена — две тысячи долларов. 5) До встречи 15 января.",
+     "key": "1) Let’s meet on Tuesday at 3 pm. 2) Is Thursday at 11 am OK for you? 3) The meeting takes 30 minutes. 4) The price is two thousand dollars. 5) See you on the fifteenth of January.",
+     "lead": "",
+     "items": [
+      "Давайте встретимся во вторник в 3 часа дня.",
+      "Вам удобно в четверг в 11 утра?",
+      "Встреча занимает 30 минут.",
+      "Цена — две тысячи долларов.",
+      "До встречи 15 января."
+     ],
+     "key_items": [
+      "Let’s meet on Tuesday at 3 pm.",
+      "Is Thursday at 11 am OK for you?",
+      "The meeting takes 30 minutes.",
+      "The price is two thousand dollars.",
+      "See you on the fifteenth of January."
+     ]
+    },
+    {
+     "id": "W3D14-T2",
+     "slot": "T2",
+     "type": "scene",
+     "xp": 20,
+     "week": 3,
+     "day": 14,
+     "scene": "«Железный человек» (2008), сцены Тони и Пеппер Поттс в его доме в начале фильма.",
+     "task": "выпиши 3 фразы. Потом перепиши 3 приказа Тони как вежливые просьбы: «Pepper, could you…».",
+     "criteria": "3 фразы; 3 вежливые просьбы; после could/can глагол без to.",
+     "search": "Iron Man 2008 scene"
+    },
+    {
+     "id": "W3D14-T3",
+     "slot": "T3",
+     "type": "speak",
+     "xp": 30,
+     "week": 3,
+     "day": 14,
+     "task": "скажи голосом 6 вежливых просьб клиенту, 2 просьбы коллеге и 1 фразу на случай, когда ты не понял.",
+     "criteria": "не меньше 50 слов; не меньше 3 Could you; хотя бы 1 Would you like; хотя бы 1 Can I; фраза «не понял» есть."
+    },
+    {
+     "id": "W3D14-T4",
+     "slot": "T4",
+     "type": "grammar",
+     "xp": 10,
+     "week": 3,
+     "day": 14,
+     "task": "1) Сделай вежливо: «Repeat it.» 2) ___ you like a coffee? 3) ___ I ask a question? 4) Исправь: «Could you to send me the details?» 5) Вежливо ответь «да» на «Would you like to book a meeting?»",
+     "key": "1) Could you repeat that, please? 2) Would 3) Can / May 4) Could you send me the details? 5) Yes, I’d like to. / Yes, please.",
+     "lead": "",
+     "items": [
+      "Сделай вежливо: «Repeat it.»",
+      "___ you like a coffee?",
+      "___ I ask a question?",
+      "Исправь: «Could you to send me the details?»",
+      "Вежливо ответь «да» на «Would you like to book a meeting?»"
+     ],
+     "key_items": [
+      "Could you repeat that, please?",
+      "Would",
+      "Can / May",
+      "Could you send me the details?",
+      "Yes, I’d like to. / Yes, please."
+     ]
+    },
+    {
+     "id": "W3D14-B",
+     "slot": "B",
+     "type": "bonus",
+     "xp": 30,
+     "week": 3,
+     "day": 14,
+     "note": "разговор с Claude, тема «a difficult client». Сдать и критерии как в W1D1-B.",
+     "task": "10 минут поговори с Claude голосом. Начни так: «Talk to me in simple English (A2). Topic: a difficult client. Ask one question at a time. Correct my mistakes briefly after each answer.» Сдай 3 исправления, которые получил, и 3 новые фразы.",
+     "criteria": "3 исправленных предложения и 3 фразы, все на английском и без ошибок.",
+     "topic": "a difficult client",
+     "chat": "Talk to me in simple English (A2). Topic: a difficult client. Ask one question at a time. Correct my mistakes briefly after each answer."
+    }
+   ]
+  },
+  {
+   "id": "m1d15",
+   "n": 15,
+   "week": 3,
+   "kind": "boss",
+   "title": "Босс недели 3: холодный звонок",
+   "grammar": "",
+   "tables": [],
+   "phrases": [],
+   "notes": [],
+   "tasks": [
+    {
+     "id": "W3D15-BOSS1",
+     "slot": "BOSS1",
+     "type": "roleplay",
+     "xp": 100,
+     "week": 3,
+     "day": 15,
+     "task": "3 минуты голосом с Claude. Начни так: «You are a parent in Almaty. Your son is in 10th grade. I am a sales manager. I am calling you about studying abroad. Speak simple English (A2). Be a little busy and not sure at first. Answer my questions briefly. Do not correct me during the call. When I say \"end\", give me feedback in Russian: 3 mistakes and 3 good phrases.» Потом скопируй из чата только свои реплики.",
+     "chat": "You are a parent in Almaty. Your son is in 10th grade. I am a sales manager. I am calling you about studying abroad. Speak simple English (A2). Be a little busy and not sure at first. Answer my questions briefly. Do not correct me during the call. When I say \"end\", give me feedback in Russian: 3 mistakes and 3 good phrases.",
+     "criteria": "не меньше 10 реплик; приветствие и причина звонка в Present Continuous; не меньше 5 вопросов с правильным порядком слов; не меньше 2 вежливых просьб; конкретный день и время с on/at; прощание."
+    },
+    {
+     "id": "W3D15-TEST",
+     "slot": "TEST",
+     "type": "test",
+     "xp": 20,
+     "week": 3,
+     "day": 15,
+     "task": "переведи: 1) В каком классе ваш ребёнок? 2) Почему вы хотите учиться за границей? 3) Кто принимает решение? 4) Я звоню по поводу учёбы за границей. 5) Простите, я сейчас на встрече. 6) Мы проверяем данные. 7) Давайте встретимся во вторник в 3 часа дня. 8) Не могли бы вы повторить? 9) Хотите записаться на бесплатную консультацию? 10) Спасибо за ваше время.",
+     "key": "1) What grade is your child in? 2) Why do you want to study abroad? 3) Who makes the decision? 4) I’m calling about studying abroad. 5) Sorry, I’m in a meeting right now. 6) We are checking the data. 7) Let’s meet on Tuesday at 3 pm. 8) Could you repeat that, please? 9) Would you like to book a free consultation? 10) Thank you for your time.",
+     "lead": "переведи:",
+     "items": [
+      "В каком классе ваш ребёнок?",
+      "Почему вы хотите учиться за границей?",
+      "Кто принимает решение?",
+      "Я звоню по поводу учёбы за границей.",
+      "Простите, я сейчас на встрече.",
+      "Мы проверяем данные.",
+      "Давайте встретимся во вторник в 3 часа дня.",
+      "Не могли бы вы повторить?",
+      "Хотите записаться на бесплатную консультацию?",
+      "Спасибо за ваше время."
+     ],
+     "key_items": [
+      "What grade is your child in?",
+      "Why do you want to study abroad?",
+      "Who makes the decision?",
+      "I’m calling about studying abroad.",
+      "Sorry, I’m in a meeting right now.",
+      "We are checking the data.",
+      "Let’s meet on Tuesday at 3 pm.",
+      "Could you repeat that, please?",
+      "Would you like to book a free consultation?",
+      "Thank you for your time."
+     ]
+    }
+   ],
+   "reward": "серия любого сериала Marvel с английскими субтитрами."
+  },
+  {
+   "id": "m1d16",
+   "n": 16,
+   "week": 4,
+   "kind": "lesson",
+   "title": "Was / were",
+   "grammar": "I / he / she / it was, you / we / they were. Отрицание: wasn’t, weren’t.",
+   "tables": [],
+   "phrases": [
+    {
+     "en": "I was at work yesterday.",
+     "ru": "Вчера я был на работе."
+    },
+    {
+     "en": "We were very busy.",
+     "ru": "Мы были очень заняты."
+    },
+    {
+     "en": "It was a long day.",
+     "ru": "Это был длинный день."
+    },
+    {
+     "en": "Where were you last weekend?",
+     "ru": "Где ты был в прошлые выходные?"
+    },
+    {
+     "en": "I wasn’t at home.",
+     "ru": "Меня не было дома."
+    },
+    {
+     "en": "The film was great.",
+     "ru": "Фильм был отличный."
+    }
+   ],
+   "notes": [],
+   "tasks": [
+    {
+     "id": "W4D16-T1",
+     "slot": "T1",
+     "type": "recall",
+     "xp": 10,
+     "week": 4,
+     "day": 16,
+     "task": "1) Можно задать вам несколько вопросов? 2) Не могли бы вы повторить? 3) Хотите записаться на бесплатную консультацию? 4) Спасибо за ваше время. 5) Не могли бы вы говорить помедленнее?",
+     "key": "1) Can I ask you a few questions? 2) Could you repeat that, please? 3) Would you like to book a free consultation? 4) Thank you for your time. 5) Could you speak more slowly, please?",
+     "lead": "",
+     "items": [
+      "Можно задать вам несколько вопросов?",
+      "Не могли бы вы повторить?",
+      "Хотите записаться на бесплатную консультацию?",
+      "Спасибо за ваше время.",
+      "Не могли бы вы говорить помедленнее?"
+     ],
+     "key_items": [
+      "Can I ask you a few questions?",
+      "Could you repeat that, please?",
+      "Would you like to book a free consultation?",
+      "Thank you for your time.",
+      "Could you speak more slowly, please?"
+     ]
+    },
+    {
+     "id": "W4D16-T2",
+     "slot": "T2",
+     "type": "scene",
+     "xp": 20,
+     "week": 4,
+     "day": 16,
+     "scene": "«Гарри Поттер и философский камень», самое начало: Дамблдор, Макгонагалл и Хагрид ночью на Тисовой улице.",
+     "task": "выпиши 3 фразы. Напиши 3 предложения о сцене с was/were: «It was night», «They were in the street».",
+     "criteria": "3 фразы; 3 предложения; was с одним, were с несколькими или с you.",
+     "search": "Harry Potter and the Sorcerer's Stone scene"
+    },
+    {
+     "id": "W4D16-T3",
+     "slot": "T3",
+     "type": "speak",
+     "xp": 30,
+     "week": 4,
+     "day": 16,
+     "task": "ответь голосом: «Where were you yesterday and last weekend? How was it?»",
+     "criteria": "не меньше 50 слов; не меньше 3 was; не меньше 2 were; хотя бы 1 wasn’t или weren’t; хотя бы 1 вопрос."
+    },
+    {
+     "id": "W4D16-T4",
+     "slot": "T4",
+     "type": "grammar",
+     "xp": 10,
+     "week": 4,
+     "day": 16,
+     "task": "1) I ___ at home yesterday. 2) They ___ in the office. 3) ___ you busy yesterday? 4) Исправь: «We was tired.» 5) Переведи: «Фильм был отличный.»",
+     "key": "1) was 2) were 3) Were 4) We were tired. 5) The film was great.",
+     "lead": "",
+     "items": [
+      "I ___ at home yesterday.",
+      "They ___ in the office.",
+      "___ you busy yesterday?",
+      "Исправь: «We was tired.»",
+      "Переведи: «Фильм был отличный.»"
+     ],
+     "key_items": [
+      "was",
+      "were",
+      "Were",
+      "We were tired.",
+      "The film was great."
+     ]
+    },
+    {
+     "id": "W4D16-B",
+     "slot": "B",
+     "type": "bonus",
+     "xp": 30,
+     "week": 4,
+     "day": 16,
+     "note": "разговор с Claude, тема «my last weekend». Сдать и критерии как в W1D1-B.",
+     "task": "10 минут поговори с Claude голосом. Начни так: «Talk to me in simple English (A2). Topic: my last weekend. Ask one question at a time. Correct my mistakes briefly after each answer.» Сдай 3 исправления, которые получил, и 3 новые фразы.",
+     "criteria": "3 исправленных предложения и 3 фразы, все на английском и без ошибок.",
+     "topic": "my last weekend",
+     "chat": "Talk to me in simple English (A2). Topic: my last weekend. Ask one question at a time. Correct my mistakes briefly after each answer."
+    }
+   ]
+  },
+  {
+   "id": "m1d17",
+   "n": 17,
+   "week": 4,
+   "kind": "lesson",
+   "title": "Past Simple: -ed",
+   "grammar": "правильные глаголы в прошлом + -ed: work → worked, call → called, stop → stopped, study → studied. Окончание звучит как [t] (worked), [d] (called) или [id] (wanted).",
+   "tables": [],
+   "phrases": [
+    {
+     "en": "I worked late yesterday.",
+     "ru": "Вчера я работал допоздна."
+    },
+    {
+     "en": "I called 40 clients.",
+     "ru": "Я позвонил 40 клиентам."
+    },
+    {
+     "en": "I booked two meetings.",
+     "ru": "Я назначил две встречи."
+    },
+    {
+     "en": "I watched a film in the evening.",
+     "ru": "Вечером я посмотрел фильм."
+    },
+    {
+     "en": "I talked to my manager.",
+     "ru": "Я поговорил со своим менеджером."
+    },
+    {
+     "en": "I started learning English this month.",
+     "ru": "Я начал учить английский в этом месяце."
+    }
+   ],
+   "notes": [],
+   "tasks": [
+    {
+     "id": "W4D17-T1",
+     "slot": "T1",
+     "type": "recall",
+     "xp": 10,
+     "week": 4,
+     "day": 17,
+     "task": "1) Вчера я был на работе. 2) Мы были очень заняты. 3) Где ты был в прошлые выходные? 4) Меня не было дома. 5) Это был длинный день.",
+     "key": "1) I was at work yesterday. 2) We were very busy. 3) Where were you last weekend? 4) I wasn’t at home. 5) It was a long day.",
+     "lead": "",
+     "items": [
+      "Вчера я был на работе.",
+      "Мы были очень заняты.",
+      "Где ты был в прошлые выходные?",
+      "Меня не было дома.",
+      "Это был длинный день."
+     ],
+     "key_items": [
+      "I was at work yesterday.",
+      "We were very busy.",
+      "Where were you last weekend?",
+      "I wasn’t at home.",
+      "It was a long day."
+     ]
+    },
+    {
+     "id": "W4D17-T2",
+     "slot": "T2",
+     "type": "scene",
+     "xp": 20,
+     "week": 4,
+     "day": 17,
+     "scene": "«Железный человек» (2008), Тони собирает первый костюм в пещере и сбегает.",
+     "task": "выпиши 3 фразы. Перескажи сцену в 4 предложениях, используя правильные глаголы с -ed: worked, tested, attacked, escaped, helped, wanted.",
+     "criteria": "3 фразы; 4 предложения; не меньше 4 разных глаголов с -ed; правильное написание (stopped, tried).",
+     "search": "Iron Man 2008 scene"
+    },
+    {
+     "id": "W4D17-T3",
+     "slot": "T3",
+     "type": "speak",
+     "xp": 30,
+     "week": 4,
+     "day": 17,
+     "task": "ответь голосом: «What did you do at work yesterday?»",
+     "criteria": "не меньше 60 слов; не меньше 6 правильных глаголов в прошлом; не меньше 3 слов времени (yesterday, in the morning, after lunch)."
+    },
+    {
+     "id": "W4D17-T4",
+     "slot": "T4",
+     "type": "grammar",
+     "xp": 10,
+     "week": 4,
+     "day": 17,
+     "task": "поставь в прошлое время: 1) work 2) stop 3) study 4) Исправь: «Yesterday I call 30 clients.» 5) Каким звуком читается окончание в слове booked: [t], [d] или [id]?",
+     "key": "1) worked 2) stopped 3) studied 4) Yesterday I called 30 clients. 5) [t]",
+     "lead": "поставь в прошлое время:",
+     "items": [
+      "work",
+      "stop",
+      "study",
+      "Исправь: «Yesterday I call 30 clients.»",
+      "Каким звуком читается окончание в слове booked: [t], [d] или [id]?"
+     ],
+     "key_items": [
+      "worked",
+      "stopped",
+      "studied",
+      "Yesterday I called 30 clients.",
+      "[t]"
+     ]
+    },
+    {
+     "id": "W4D17-B",
+     "slot": "B",
+     "type": "bonus",
+     "xp": 30,
+     "week": 4,
+     "day": 17,
+     "note": "разговор с Claude, тема «my working day yesterday». Сдать и критерии как в W1D1-B.",
+     "task": "10 минут поговори с Claude голосом. Начни так: «Talk to me in simple English (A2). Topic: my working day yesterday. Ask one question at a time. Correct my mistakes briefly after each answer.» Сдай 3 исправления, которые получил, и 3 новые фразы.",
+     "criteria": "3 исправленных предложения и 3 фразы, все на английском и без ошибок.",
+     "topic": "my working day yesterday",
+     "chat": "Talk to me in simple English (A2). Topic: my working day yesterday. Ask one question at a time. Correct my mistakes briefly after each answer."
+    }
+   ]
+  },
+  {
+   "id": "m1d18",
+   "n": 18,
+   "week": 4,
+   "kind": "lesson",
+   "title": "Past Simple: неправильные глаголы",
+   "grammar": "15 частых неправильных глаголов. Выучи пары.",
+   "tables": [
+    {
+     "head": [
+      "Глагол",
+      "Прошлое",
+      "Перевод"
+     ],
+     "rows": [
+      [
+       "go",
+       "went",
+       "идти, ехать"
+      ],
+      [
+       "have",
+       "had",
+       "иметь"
+      ],
+      [
+       "make",
+       "made",
+       "делать"
+      ],
+      [
+       "see",
+       "saw",
+       "видеть"
+      ],
+      [
+       "get",
+       "got",
+       "получать"
+      ],
+      [
+       "take",
+       "took",
+       "брать"
+      ],
+      [
+       "come",
+       "came",
+       "приходить"
+      ],
+      [
+       "say",
+       "said",
+       "сказать"
+      ],
+      [
+       "tell",
+       "told",
+       "рассказать"
+      ],
+      [
+       "find",
+       "found",
+       "найти"
+      ],
+      [
+       "think",
+       "thought",
+       "думать"
+      ],
+      [
+       "buy",
+       "bought",
+       "купить"
+      ],
+      [
+       "eat",
+       "ate",
+       "есть"
+      ],
+      [
+       "write",
+       "wrote",
+       "писать"
+      ],
+      [
+       "speak",
+       "spoke",
+       "говорить"
+      ]
+     ]
+    }
+   ],
+   "phrases": [
+    {
+     "en": "I went to the office by bus.",
+     "ru": "Я поехал в офис на автобусе."
+    },
+    {
+     "en": "I had a meeting with my manager.",
+     "ru": "У меня была встреча с менеджером."
+    },
+    {
+     "en": "I made 50 calls.",
+     "ru": "Я сделал 50 звонков."
+    },
+    {
+     "en": "I saw a great film.",
+     "ru": "Я посмотрел отличный фильм."
+    },
+    {
+     "en": "I got a message from a client.",
+     "ru": "Я получил сообщение от клиента."
+    },
+    {
+     "en": "I took a break at 1.",
+     "ru": "Я сделал перерыв в час."
+    }
+   ],
+   "notes": [],
+   "tasks": [
+    {
+     "id": "W4D18-T1",
+     "slot": "T1",
+     "type": "recall",
+     "xp": 10,
+     "week": 4,
+     "day": 18,
+     "task": "1) Вчера я работал допоздна. 2) Я позвонил 40 клиентам. 3) Я назначил две встречи. 4) Вечером я посмотрел фильм. 5) Я поговорил со своим менеджером.",
+     "key": "1) I worked late yesterday. 2) I called 40 clients. 3) I booked two meetings. 4) I watched a film in the evening. 5) I talked to my manager.",
+     "lead": "",
+     "items": [
+      "Вчера я работал допоздна.",
+      "Я позвонил 40 клиентам.",
+      "Я назначил две встречи.",
+      "Вечером я посмотрел фильм.",
+      "Я поговорил со своим менеджером."
+     ],
+     "key_items": [
+      "I worked late yesterday.",
+      "I called 40 clients.",
+      "I booked two meetings.",
+      "I watched a film in the evening.",
+      "I talked to my manager."
+     ]
+    },
+    {
+     "id": "W4D18-T2",
+     "slot": "T2",
+     "type": "scene",
+     "xp": 20,
+     "week": 4,
+     "day": 18,
+     "scene": "«Гарри Поттер и философский камень», Гарри, Рон и Гермиона против тролля в туалете.",
+     "task": "выпиши 3 фразы. Перескажи сцену в 4 предложениях с неправильными глаголами: went, saw, took, came, got.",
+     "criteria": "3 фразы; 4 предложения; не меньше 4 разных неправильных глаголов в правильной форме.",
+     "search": "Harry Potter and the Sorcerer's Stone scene"
+    },
+    {
+     "id": "W4D18-T3",
+     "slot": "T3",
+     "type": "speak",
+     "xp": 30,
+     "week": 4,
+     "day": 18,
+     "task": "ответь голосом: «Tell me about your last weekend.»",
+     "criteria": "не меньше 70 слов; не меньше 6 разных неправильных глаголов; не меньше 2 правильных глаголов с -ed."
+    },
+    {
+     "id": "W4D18-T4",
+     "slot": "T4",
+     "type": "grammar",
+     "xp": 10,
+     "week": 4,
+     "day": 18,
+     "task": "поставь в прошлое время: 1) go 2) see 3) buy 4) think 5) Исправь: «I goed home.»",
+     "key": "1) went 2) saw 3) bought 4) thought 5) I went home.",
+     "lead": "поставь в прошлое время:",
+     "items": [
+      "go",
+      "see",
+      "buy",
+      "think",
+      "Исправь: «I goed home.»"
+     ],
+     "key_items": [
+      "went",
+      "saw",
+      "bought",
+      "thought",
+      "I went home."
+     ]
+    },
+    {
+     "id": "W4D18-B",
+     "slot": "B",
+     "type": "bonus",
+     "xp": 30,
+     "week": 4,
+     "day": 18,
+     "note": "разговор с Claude, тема «my favourite film: what happened in it». Сдать и критерии как в W1D1-B.",
+     "task": "10 минут поговори с Claude голосом. Начни так: «Talk to me in simple English (A2). Topic: my favourite film: what happened in it. Ask one question at a time. Correct my mistakes briefly after each answer.» Сдай 3 исправления, которые получил, и 3 новые фразы.",
+     "criteria": "3 исправленных предложения и 3 фразы, все на английском и без ошибок.",
+     "topic": "my favourite film: what happened in it",
+     "chat": "Talk to me in simple English (A2). Topic: my favourite film: what happened in it. Ask one question at a time. Correct my mistakes briefly after each answer."
+    }
+   ]
+  },
+  {
+   "id": "m1d19",
+   "n": 19,
+   "week": 4,
+   "kind": "lesson",
+   "title": "Did / didn’t",
+   "grammar": "вопрос Did you + глагол? Отрицание I didn’t + глагол. После did глагол в обычной форме: Did you go? I didn’t see.",
+   "tables": [],
+   "phrases": [
+    {
+     "en": "Did you watch the race?",
+     "ru": "Ты смотрел гонку?"
+    },
+    {
+     "en": "I didn’t have time.",
+     "ru": "У меня не было времени."
+    },
+    {
+     "en": "What did you do yesterday?",
+     "ru": "Что ты делал вчера?"
+    },
+    {
+     "en": "Did you get my message?",
+     "ru": "Ты получил моё сообщение?"
+    },
+    {
+     "en": "I didn’t understand the question.",
+     "ru": "Я не понял вопрос."
+    },
+    {
+     "en": "Why did you choose this job?",
+     "ru": "Почему ты выбрал эту работу?"
+    }
+   ],
+   "notes": [],
+   "tasks": [
+    {
+     "id": "W4D19-T1",
+     "slot": "T1",
+     "type": "recall",
+     "xp": 10,
+     "week": 4,
+     "day": 19,
+     "task": "1) Я поехал в офис на автобусе. 2) У меня была встреча с менеджером. 3) Я сделал 50 звонков. 4) Я получил сообщение от клиента. 5) Я посмотрел отличный фильм.",
+     "key": "1) I went to the office by bus. 2) I had a meeting with my manager. 3) I made 50 calls. 4) I got a message from a client. 5) I saw a great film.",
+     "lead": "",
+     "items": [
+      "Я поехал в офис на автобусе.",
+      "У меня была встреча с менеджером.",
+      "Я сделал 50 звонков.",
+      "Я получил сообщение от клиента.",
+      "Я посмотрел отличный фильм."
+     ],
+     "key_items": [
+      "I went to the office by bus.",
+      "I had a meeting with my manager.",
+      "I made 50 calls.",
+      "I got a message from a client.",
+      "I saw a great film."
+     ]
+    },
+    {
+     "id": "W4D19-T2",
+     "slot": "T2",
+     "type": "scene",
+     "xp": 20,
+     "week": 4,
+     "day": 19,
+     "scene": "«Гарри Поттер и философский камень», конец фильма: Дамблдор разговаривает с Гарри в больничном крыле.",
+     "task": "выпиши 3 вопроса из сцены. Задай 3 своих вопроса о фильме с did и напиши 2 отрицания с didn’t.",
+     "criteria": "3 вопроса из сцены; 3 вопроса с did; 2 предложения с didn’t; после did/didn’t глагол без -ed.",
+     "search": "Harry Potter and the Sorcerer's Stone scene"
+    },
+    {
+     "id": "W4D19-T3",
+     "slot": "T3",
+     "type": "speak",
+     "xp": 30,
+     "week": 4,
+     "day": 19,
+     "task": "ответь голосом на 6 вопросов о прошлой работе: 1) Where did you work before? 2) What did you do there? 3) How many people did you manage? 4) What did you like about the job? 5) What didn’t you like? 6) What did you learn?",
+     "criteria": "не меньше 70 слов; ответ на каждый из 6 вопросов; прошедшее время в ответах; хотя бы 1 didn’t."
+    },
+    {
+     "id": "W4D19-T4",
+     "slot": "T4",
+     "type": "grammar",
+     "xp": 10,
+     "week": 4,
+     "day": 19,
+     "task": "1) ___ you call him? 2) I ___ (not see) the film. 3) What did you ___ (do)? 4) Исправь: «Did you went home?» 5) Сделай отрицание: «She bought a car.»",
+     "key": "1) Did 2) didn’t see 3) do 4) Did you go home? 5) She didn’t buy a car.",
+     "lead": "",
+     "items": [
+      "___ you call him?",
+      "I ___ (not see) the film.",
+      "What did you ___ (do)?",
+      "Исправь: «Did you went home?»",
+      "Сделай отрицание: «She bought a car.»"
+     ],
+     "key_items": [
+      "Did",
+      "didn’t see",
+      "do",
+      "Did you go home?",
+      "She didn’t buy a car."
+     ]
+    },
+    {
+     "id": "W4D19-B",
+     "slot": "B",
+     "type": "bonus",
+     "xp": 30,
+     "week": 4,
+     "day": 19,
+     "note": "разговор с Claude, тема «a job interview about my past experience». Сдать и критерии как в W1D1-B.",
+     "task": "10 минут поговори с Claude голосом. Начни так: «Talk to me in simple English (A2). Topic: a job interview about my past experience. Ask one question at a time. Correct my mistakes briefly after each answer.» Сдай 3 исправления, которые получил, и 3 новые фразы.",
+     "criteria": "3 исправленных предложения и 3 фразы, все на английском и без ошибок.",
+     "topic": "a job interview about my past experience",
+     "chat": "Talk to me in simple English (A2). Topic: a job interview about my past experience. Ask one question at a time. Correct my mistakes briefly after each answer."
+    }
+   ]
+  },
+  {
+   "id": "m1d20",
+   "n": 20,
+   "week": 4,
+   "kind": "boss",
+   "title": "Босс месяца",
+   "grammar": "",
+   "tables": [],
+   "phrases": [],
+   "notes": [],
+   "tasks": [
+    {
+     "id": "W4D20-BOSS1",
+     "slot": "BOSS1",
+     "type": "boss_talk",
+     "xp": 300,
+     "week": 4,
+     "day": 20,
+     "task": "2 минуты голосом без бумажки: кто ты, твоя работа и обычный день, что ты умеешь и любишь, что ты делал на прошлой неделе.",
+     "criteria": "не меньше 200 слов; хотя бы 8 из 11 тем месяца: to be, Present Simple, he/she + s, can, like + -ing, слова частоты, there is/are, Present Continuous, was/were, Past Simple (-ed и неправильные), did/didn’t; не больше 8 ошибок."
+    },
+    {
+     "id": "W4D20-TEST",
+     "slot": "TEST",
+     "type": "test",
+     "xp": 100,
+     "week": 4,
+     "day": 20,
+     "task": "переведи: 1) Я из Алматы и работаю в продажах. 2) Она начинает работу в 9. 3) Ваш сын говорит по-английски? 4) Я умею делать отчёты в Excel. 5) Я люблю смотреть фильмы Marvel. 6) Я иногда работаю допоздна. 7) В Алматы много кафе. 8) Где вы хотите учиться? 9) Сейчас я учу английский. 10) Давайте встретимся в четверг в 11 утра. 11) Не могли бы вы говорить помедленнее? 12) Вчера я был на работе. 13) Мы были очень заняты. 14) Я позвонил 40 клиентам. 15) Я сделал 50 звонков. 16) Я поехал в офис. 17) Ты смотрел гонку? 18) У меня не было времени. 19) Что ты делал вчера? 20) Я не понял вопрос.",
+     "key": "1) I’m from Almaty and I work in sales. 2) She starts work at 9. 3) Does your son speak English? 4) I can make reports in Excel. 5) I love watching Marvel films. 6) I sometimes work late. 7) There are many cafes in Almaty. 8) Where do you want to study? 9) Right now I’m learning English. 10) Let’s meet on Thursday at 11 am. 11) Could you speak more slowly, please? 12) I was at work yesterday. 13) We were very busy. 14) I called 40 clients. 15) I made 50 calls. 16) I went to the office. 17) Did you watch the race? 18) I didn’t have time. 19) What did you do yesterday? 20) I didn’t understand the question.",
+     "lead": "переведи:",
+     "items": [
+      "Я из Алматы и работаю в продажах.",
+      "Она начинает работу в 9.",
+      "Ваш сын говорит по-английски?",
+      "Я умею делать отчёты в Excel.",
+      "Я люблю смотреть фильмы Marvel.",
+      "Я иногда работаю допоздна.",
+      "В Алматы много кафе.",
+      "Где вы хотите учиться?",
+      "Сейчас я учу английский.",
+      "Давайте встретимся в четверг в 11 утра.",
+      "Не могли бы вы говорить помедленнее?",
+      "Вчера я был на работе.",
+      "Мы были очень заняты.",
+      "Я позвонил 40 клиентам.",
+      "Я сделал 50 звонков.",
+      "Я поехал в офис.",
+      "Ты смотрел гонку?",
+      "У меня не было времени.",
+      "Что ты делал вчера?",
+      "Я не понял вопрос."
+     ],
+     "key_items": [
+      "I’m from Almaty and I work in sales.",
+      "She starts work at 9.",
+      "Does your son speak English?",
+      "I can make reports in Excel.",
+      "I love watching Marvel films.",
+      "I sometimes work late.",
+      "There are many cafes in Almaty.",
+      "Where do you want to study?",
+      "Right now I’m learning English.",
+      "Let’s meet on Thursday at 11 am.",
+      "Could you speak more slowly, please?",
+      "I was at work yesterday.",
+      "We were very busy.",
+      "I called 40 clients.",
+      "I made 50 calls.",
+      "I went to the office.",
+      "Did you watch the race?",
+      "I didn’t have time.",
+      "What did you do yesterday?",
+      "I didn’t understand the question."
+     ]
+    },
+    {
+     "id": "W4D20-REVIEW",
+     "slot": "REVIEW",
+     "type": "bonus",
+     "xp": 30,
+     "week": 4,
+     "day": 20,
+     "task": "сравни свой ответ «Tell me about yourself» из W1D1-T3 с сегодняшним монологом. Напиши 3 предложения по-английски о том, что изменилось.",
+     "criteria": "3 предложения на английском; хотя бы 1 в прошедшем времени; хотя бы 1 сравнение (better, more, faster).",
+     "chat": ""
+    }
+   ]
+  }
+ ],
+ "reward": "если босс и тест сданы, выбери себе фильм Marvel на выходные и смотри его с английскими субтитрами. За месяц при полном выполнении выходит около 2 500 XP, а это уровень «Старший оператор» и почти полпути до «Супервайзера»."
+}

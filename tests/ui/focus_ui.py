@@ -137,14 +137,14 @@ with sync_playwright() as p:
         covered = []
         for w, h in ((1280, 900), (390, 844)):
             pg.set_viewport_size({'width': w, 'height': h})
-            for url, ready in (('http://127.0.0.1:8765/#today', "openDay(4,0)"), ('http://127.0.0.1:8765/english.html#w1d1', None), ('http://127.0.0.1:8765/english.html#week1', None)):
+            for url, ready in (('http://127.0.0.1:8765/#today', "openDay(4,0)"), ('http://127.0.0.1:8765/english.html#m1d1', None), ('http://127.0.0.1:8765/english.html#month', None)):
                 pg.goto(url); pg.wait_for_selector('#focusFab:not([hidden])', timeout=10000)
                 if ready: pg.evaluate(ready)
                 pg.wait_for_timeout(600)
                 for _ in range(2): pg.evaluate("window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})"); pg.wait_for_timeout(300)
                 covered += [f"{w} {url.rsplit('/', 1)[1]}: {x}" for x in pg.evaluate(UNDER)]
         pg.set_viewport_size({'width': 1280, 'height': 900})
-        check(f"{E}: в конце страниц кружок не закрывает кнопки (день занятия, день и неделя английского)", not covered, covered[:3])
+        check(f"{E}: в конце страниц кружок не закрывает кнопки (день занятия, урок и месяц английского)", not covered, covered[:3])
         # the same merge on the page and on the server
         cases = [([{'s': 1, 'm': 25, 'f': 900, 'a': 0, 'n': 0, 'r': 'run', 't': 999, 'w': 0, 'ok': 0}], [{'s': 1, 'm': 25, 'f': 600, 'a': 5, 'n': 1, 'r': 'stop', 't': 700, 'w': 0, 'ok': 0, 'c': {'en': 600}}]),
                  ([{'s': 2, 'm': 25, 'f': 10, 'a': 0, 'n': 0, 'r': 'run', 't': 50, 'w': 50, 'ok': 0, 'c': {'py': 10}, 'k': {'py': 0}}], [{'s': 2, 'm': 25, 'f': 12, 'a': 3, 'n': 1, 'r': 'run', 't': 60, 'w': 0, 'ok': 0, 'c': {'py': 12}}, {'s': 1, 'm': 25, 'f': 1500, 'a': 0, 'n': 0, 'r': 'done', 't': 9, 'w': 0, 'ok': 0}])]

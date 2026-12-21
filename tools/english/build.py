@@ -1,17 +1,26 @@
-"""Курс английского: программа для сайта из english/PLAN.md и проверка материалов недель.
+"""Курс английского: месяцы из документа владельца — в материалы сайта, с проверкой.
 
-python3 tools/english/build.py           собрать protected/english/program.json и проверить w*.json
-python3 tools/english/build.py --links   ещё проверить, что видео и аудио уроков открываются (нужна сеть)
-python3 tools/english/build.py --week 3  проверить одну неделю и её слова, ничего не записывая (недели можно собирать параллельно)
-python3 tools/english/build.py --only 1-6,8  собрать, считая готовыми только эти недели (остальные файлы — черновики, их ещё пишут)
-python3 tools/english/build.py --only 1-12 --dry  то же, но только проверить: program.json и words.json не записываются
+Месяц пишется в документе (Claude Docs, Word) и приходит файлом .docx или .md. Его текст хранится в репозитории как
+english/months/mNN.md (читаемый, его можно править), а сайт берёт собранный protected/english/mNN.json.
+
+python3 tools/english/build.py import <файл.docx|файл.md> [--month N]
+        перенести документ месяца в english/months/mNN.md (номер — из заголовка «…месяц N…» или --month) и собрать
+python3 tools/english/build.py           собрать protected/english/m*.json из english/months/m*.md и проверить
+python3 tools/english/build.py --check   только проверить: файлы сайта не записываются (код выхода 1 при ошибках)
 
 Заодно проверяет, что общие стили в public/english.html совпадают с index.html (tools/english/sync_style.py).
 
-Тексты недель правятся в protected/english/wNN.json, программа — только в english/PLAN.md.
-Слова игры — protected/english/words.json: общие наборы (и наборы уроков недели 1) правятся там, а наборы
-недель 2+ лежат в своей неделе (поле packs) — сборка кладёт их в конец words.json по порядку недель.
-Так недели можно собирать по отдельности: каждая трогает только свой файл.
+Формат документа (как у месяца 1):
+  # Заголовок месяца                         — первая строка; дальше вступление
+  ## Как устроен урок, ## Промпт проверки…   — разделы-памятки; в «Промпт проверки» два блока кода: системный
+                                               промпт и шаблон сообщения (их берёт сервер, server/english.py)
+  ## Неделя N. Тема                          — абзац под заголовком — цель недели
+  ### День N. Тема                           — «Грамматика дня: …», таблицы (Фраза | Перевод и другие)
+  **W1D1-T1 · recall · 10 XP**               — задание, под ним пункты «- Задание: …», «- Ключ: …», «- Критерии: …»,
+                                               «- Сцена: …»; блок кода сразу под заданием — начало разговора с Claude
+  **W1D2-B · bonus · 30 XP:** разговор с Claude, тема «my job». Сдать и критерии как в W1D1-B.
+                                             — короткая запись: всё из W1D1-B, тема разговора — новая
+  **Награда:** …, **Награда месяца:** …      — награда за босса недели и за месяц
 """
 import json
 import re
@@ -20,420 +29,449 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PLAN = ROOT / "english" / "PLAN.md"
+SRC = ROOT / "english" / "months"
 OUT = ROOT / "protected" / "english"
-WEEKS_TOTAL = 32
-# виды раундов «Чисел на слух» (numberTask в public/english.js): неделя выбирает свои в numbers.kinds
-NUMBER_KINDS = {"teen", "phone", "spell", "apt", "address", "floor", "room", "price", "money", "time", "year", "date", "weekday",
-                "percent", "temp", "score", "age", "distance"}
+
+TYPES = {"recall", "scene", "speak", "grammar", "bonus", "boss_talk", "roleplay", "test"}
+ITEMIZED = {"recall", "grammar", "test"}  # ответы по пунктам 1) 2) 3)… — у них есть ключ
+CHAT = {"bonus", "roleplay"}  # задание начинается с разговора с Claude
+FIELDS = {"Задание": "task", "Ключ": "key", "Критерии": "criteria", "Сцена": "scene"}
+TASK_HEAD = re.compile(r"^\*\*(?P<id>W(?P<w>\d+)D(?P<d>\d+)-(?P<slot>[A-Z]+\d*))\s*·\s*(?P<type>[a-z_]+)\s*·\s*(?P<xp>\d+)\s*XP(?P<colon>:?)\*\*\s*(?P<rest>.*)$")
+DAY_HEAD = re.compile(r"^### День (\d+)\.\s*(.+)$")
+WEEK_HEAD = re.compile(r"^## Неделя (\d+)\.\s*(.+)$")
+BYLINE = re.compile(r"^[A-Z][a-z]{2} \d{1,2}, \d{4}\s*·")
 
 
-def section(text: str, title: str) -> str:
-    """Текст раздела второго уровня «## N. title» до следующего такого раздела."""
-    m = re.search(rf"^## \d+\. {re.escape(title)}.*?$(.*?)(?=^## |\Z)", text, re.M | re.S)
-    if not m:
-        raise SystemExit(f"в PLAN.md нет раздела «{title}»")
-    return m.group(1)
+# ---------- документ .docx → markdown ----------
+def docx_to_md(path: Path) -> str:
+    """Текст .docx как markdown: заголовки 1–3, абзацы с **жирным**, списки, таблицы, блоки кода (стиль Code)."""
+    import docx  # python-docx: нужен только для импорта
+    from docx.table import Table
+    from docx.text.paragraph import Paragraph
+
+    doc = docx.Document(str(path))
+    W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    formats = {}  # numId → формат первого уровня: decimal (1. 2. 3.) или bullet
+    try:
+        numbering = doc.part.numbering_part.element
+        abstract = {a.get(W + "abstractNumId"): a for a in numbering.iter(W + "abstractNum")}
+        for num in numbering.iter(W + "num"):
+            a = abstract.get(num.find(W + "abstractNumId").get(W + "val"))
+            lvl = a.find(W + "lvl") if a is not None else None
+            fmt = lvl.find(W + "numFmt") if lvl is not None else None
+            formats[num.get(W + "numId")] = fmt.get(W + "val") if fmt is not None else "bullet"
+    except (AttributeError, KeyError, NotImplementedError):
+        pass
+
+    def inline(p) -> str:
+        parts: list[list] = []  # [жирный, текст] подряд идущих кусков
+        for run in p.runs:
+            if run.text:
+                if parts and parts[-1][0] == bool(run.bold):
+                    parts[-1][1] += run.text
+                else:
+                    parts.append([bool(run.bold), run.text])
+        out = ""
+        for bold, text in parts:
+            if bold and text.strip():
+                lead, core, tail = re.match(r"^(\s*)(.*?)(\s*)$", text, re.S).groups()
+                out += f"{lead}**{core}**{tail}"
+            else:
+                out += text
+        return out.replace("\u00a0", " ")
+
+    lines: list[str] = []
+    counters: dict[str, int] = {}
+
+    def block(*rows: str) -> None:
+        if lines and lines[-1] != "":
+            lines.append("")
+        lines.extend(rows)
+
+    prev_list = False
+    for el in doc.element.body.iterchildren():
+        tag = el.tag.split("}")[1]
+        if tag == "tbl":
+            t = Table(el, doc)
+            rows = [[" ".join(c.text.split()).replace("|", "\\|") for c in r.cells] for r in t.rows]
+            block(f"| {' | '.join(rows[0])} |", "|" + " --- |" * len(rows[0]), *[f"| {' | '.join(r)} |" for r in rows[1:]])
+            prev_list = False
+            continue
+        if tag != "p":
+            continue
+        p = Paragraph(el, doc)
+        style = p.style.name if p.style is not None else ""
+        if style == "Code":
+            block("```text", *p.text.replace("\u00a0", " ").split("\n"), "```")
+            prev_list = False
+            continue
+        text = inline(p).strip()
+        if not text:
+            continue
+        if m := re.match(r"Heading (\d)", style):
+            block("#" * min(int(m.group(1)), 3) + " " + p.text.strip())
+            prev_list = False
+            continue
+        num = el.find(f".//{W}numPr")
+        if num is not None:
+            num_id = num.find(W + "numId").get(W + "val") if num.find(W + "numId") is not None else ""
+            if formats.get(num_id) == "decimal":
+                counters[num_id] = counters.get(num_id, 0) + 1
+                item = f"{counters[num_id]}. {text}"
+            else:
+                item = f"- {text}"
+            if prev_list:
+                lines.append(item)
+            else:
+                block(item)
+            prev_list = True
+            continue
+        block(text)
+        prev_list = False
+    return "\n".join(lines).strip() + "\n"
 
 
-def worlds_table(text: str) -> dict[int, dict]:
-    out = {}
-    for row in section(text, "Миры").splitlines():
-        m = re.match(r"\|\s*(\d)\. ([^|]+?)\s*\|\s*([\d–]+)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|", row)
-        if m:
-            n = int(m.group(1))
-            out[n] = {"n": n, "title": m.group(2), "level": m.group(4) if m.group(4) != "—" else "", "can": m.group(5),
-                      "weeks": [], "gate": "", "intro": []}
+# ---------- markdown → блоки ----------
+def blocks_of(text: str) -> list[dict]:
+    """Строки markdown → блоки: h (уровень, текст), p, list (ordered, items), table (head, rows), code."""
+    out: list[dict] = []
+    lines = text.splitlines()
+    i = 0
+    while i < len(lines):
+        line = lines[i].rstrip()
+        if not line.strip():
+            i += 1
+            continue
+        if line.startswith("```"):
+            j = i + 1
+            while j < len(lines) and not lines[j].startswith("```"):
+                j += 1
+            out.append({"type": "code", "text": "\n".join(lines[i + 1:j]).strip("\n")})
+            i = j + 1
+            continue
+        if m := re.match(r"^(#{1,3}) (.+)$", line):
+            out.append({"type": "h", "level": len(m.group(1)), "text": m.group(2).strip()})
+            i += 1
+            continue
+        if line.startswith("|"):
+            rows = []
+            while i < len(lines) and lines[i].startswith("|"):
+                cells = [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", lines[i].strip())[1:-1]]
+                if not all(re.fullmatch(r":?-{3,}:?", c) for c in cells):
+                    rows.append(cells)
+                i += 1
+            out.append({"type": "table", "head": rows[0], "rows": rows[1:]})
+            continue
+        if re.match(r"^(- |\d+\. )", line):
+            ordered = not line.startswith("- ")
+            items = []
+            while i < len(lines) and re.match(r"^(- |\d+\. )", lines[i]) and (not lines[i].startswith("- ")) == ordered:
+                items.append(re.sub(r"^(- |\d+\. )", "", lines[i]).strip())
+                i += 1
+            out.append({"type": "list", "ordered": ordered, "items": items})
+            continue
+        para = [line.strip()]
+        i += 1
+        while i < len(lines) and lines[i].strip() and not re.match(r"^(#{1,3} |```|\||- |\d+\. )", lines[i]):
+            para.append(lines[i].strip())
+            i += 1
+        out.append({"type": "p", "text": " ".join(para)})
     return out
 
 
-def build_program(text: str) -> dict:
-    worlds = worlds_table(text)
-    world = week = None
-    for line in section(text, "Программа по неделям").splitlines():
-        line = line.rstrip()
-        if m := re.match(r"### Мир (\d)\. ", line):
-            world, week = worlds[int(m.group(1))], None
-        elif m := re.match(r"#### Неделя (\d+) · (.+)$", line):
-            if world is None:
-                raise SystemExit(f"неделя вне мира: {line}")
-            week = {"n": int(m.group(1)), "title": m.group(2), "items": []}
-            world["weeks"].append(week)
-        elif world is None or not line or line == "---":
+def numbered(text: str) -> tuple[str, list[str]] | None:
+    """«переведи: 1) … 2) …» → («переведи:», [«…», «…»]): пункты строго по порядку номеров, номер — после пробела."""
+    pos, starts = 0, []
+    k = 1
+    while True:
+        m = re.compile(rf"(?:^|(?<=\s)){k}\)\s").search(text, pos)
+        if not m:
+            break
+        starts.append((m.start(), m.end()))
+        pos, k = m.end(), k + 1
+    if len(starts) < 2:
+        return None
+    items = [text[a:(starts[n + 1][0] if n + 1 < len(starts) else len(text))].strip() for n, (_, a) in enumerate(starts)]
+    return text[:starts[0][0]].strip(), items
+
+
+def quoted_prompt(text: str) -> str:
+    """Начало разговора с Claude из текста задания: то, что в «…» после «Начни так:»."""
+    m = re.search(r"Начни так:\s*«", text)
+    if not m:
+        return ""
+    depth, start = 1, m.end()
+    for j in range(start, len(text)):
+        if text[j] == "«":
+            depth += 1
+        elif text[j] == "»":
+            depth -= 1
+            if not depth:
+                return text[start:j].strip()
+    return ""
+
+
+# сцены: русское название фильма → английское, чтобы поиск на YouTube находил оригинал, а не дубляж
+FILMS = {
+    "Гарри Поттер и философский камень": "Harry Potter and the Sorcerer's Stone",
+    "Железный человек": "Iron Man",
+    "Первый мститель": "Captain America: The First Avenger",
+    "Человек-паук: Возвращение домой": "Spider-Man: Homecoming",
+}
+
+
+def scene_query(scene: str) -> str:
+    """Запрос для поиска сцены на YouTube: английское название фильма (и год), иначе — английские слова описания."""
+    if m := re.search(r"«(.+?)»(?:\s*\((\d{4})\))?", scene):
+        if m.group(1) in FILMS:
+            return f"{FILMS[m.group(1)]} {m.group(2) or ''} scene".replace("  ", " ")
+    words: list[str] = []
+    for w in re.findall(r"[A-Za-z][A-Za-z0-9'-]*(?:\s+\d+)?", scene):
+        w = " ".join(w.split()).strip("-'")
+        if w.lower() != "youtube" and w not in words:
+            words.append(w)
+    return " ".join(words) or scene
+
+
+# ---------- markdown месяца → материалы сайта ----------
+def parse_month(text: str, n: int) -> dict:
+    bl = blocks_of(text)
+    if not bl or bl[0]["type"] != "h" or bl[0]["level"] != 1:
+        raise SystemExit("первая строка месяца — заголовок «# …»")
+    month = {"month": n, "title": bl[0]["text"], "intro": [], "guide": [], "check": {"system": "", "template": ""},
+             "weeks": [], "days": [], "reward": ""}
+    section = week = day = task = None
+    tasks: dict[str, dict] = {}
+
+    def add_task(m: re.Match, where: dict) -> dict:
+        t = {"id": m.group("id"), "slot": m.group("slot"), "type": m.group("type"), "xp": int(m.group("xp")),
+             "week": int(m.group("w")), "day": int(m.group("d"))}
+        rest = m.group("rest").strip()
+        if rest:  # короткая запись: «разговор с Claude, тема «…». Сдать и критерии как в W1D1-B.»
+            t["note"] = rest
+            if ref := re.search(r"как в (W\d+D\d+-[A-Z]+\d*)", rest):
+                base = tasks.get(ref.group(1))
+                if not base:
+                    raise SystemExit(f"{t['id']}: ссылается на {ref.group(1)}, которого выше нет")
+                for k in ("task", "criteria", "key", "chat", "lead", "items", "key_items"):
+                    if k in base:
+                        t[k] = base[k]
+            if topic := re.search(r"тема «(.+?)»(?=[.,;]|\s*$)", rest):
+                t["topic"] = topic.group(1)
+                for k in ("task", "chat"):
+                    if k in t:
+                        t[k] = re.sub(r"Topic: [^.]+\.", f"Topic: {t['topic']}.", t[k])
+        where["tasks"].append(t)
+        tasks[t["id"]] = t
+        return t
+
+    for b in bl[1:]:
+        if b["type"] == "h" and b["level"] == 2:
+            day = task = None
+            if m := WEEK_HEAD.match("## " + b["text"]):
+                week = {"n": int(m.group(1)), "title": m.group(2).strip(), "goal": "", "reward": ""}
+                month["weeks"].append(week)
+                section = "week"
+            else:
+                week = None
+                section = {"title": b["text"], "blocks": []}
+                month["guide"].append(section)
             continue
-        elif line.startswith("- ") and week is not None:
-            m = re.match(r"- \*\*([^*]+?):\*\*\s*(.*)$", line)
-            week["items"].append({"k": m.group(1), "v": m.group(2)} if m else {"k": "", "v": line[2:]})
-        elif line.startswith("**Ворота:**"):
-            world["gate"] = line.removeprefix("**Ворота:**").strip()
-        elif week is None:
-            world["intro"].append(line)
-    numbers = [w["n"] for x in worlds.values() for w in x["weeks"]]
-    if numbers != list(range(1, WEEKS_TOTAL + 1)):
-        raise SystemExit(f"в программе ожидались недели 1–{WEEKS_TOTAL} по порядку, а есть: {numbers}")
-    return {"source": "english/PLAN.md", "worlds": [worlds[n] for n in sorted(worlds) if n > 0]}
-
-
-def week_outline(data: dict) -> dict:
-    """План собранной недели для карты и «Сегодня»: дни, темы и звук — без самих материалов (их сайт грузит по одной неделе)."""
-    topics = [t for d in data["days"] for t in (d.get("grammar", {}).get("title"), d.get("ide", {}).get("title")) if t]
-    return {"days": [{"id": d["id"], "kind": d["kind"], "title": d["title"]} for d in data["days"]],
-            "topics": list(dict.fromkeys(topics)), "sound": data.get("sound", {}).get("title", "")}
-
-
-STR = r'"(?:[^"\\]|\\.)*"'
-
-
-def dump_words(data: dict) -> str:
-    """words.json в его виде: отступ 2, слово [англ., рус., пример, перевод] — одной строкой, если она не длиннее 120."""
-    text = json.dumps(data, ensure_ascii=False, indent=2)
-
-    def one(m: re.Match) -> str:
-        line = f'[{", ".join(m.group(k) for k in range(2, 6))}]'
-        return m.group(1) + line if len(m.group(1)) + len(line) + 1 <= 120 else m.group(0)
-    return re.sub(r"(?m)^( +)\[\n\s+(" + STR + r"),\n\s+(" + STR + r"),\n\s+(" + STR + r"),\n\s+(" + STR + r")\n\s+\]", one, text) + "\n"
-
-
-def merge_packs(weeks: dict[str, dict], write: bool = True) -> dict:
-    """Наборы слов из недель (packs) — в конец words.json по порядку недель; прежние копии этих наборов заменяются."""
-    path = OUT / "words.json"
-    data = json.loads(path.read_text(encoding="utf-8"))
-    from_weeks = [p for stem in sorted(weeks) for p in weeks[stem].get("packs", [])]
-    core = OUT / "core.json"
-    if core.exists():  # «Основа»: наборы слов формул идут в ту же игру
-        from_weeks += json.loads(core.read_text(encoding="utf-8")).get("packs", [])
-    ids = {p["id"] for p in from_weeks}
-    data["packs"] = [p for p in data["packs"] if p["id"] not in ids] + from_weeks
-    text = dump_words(data)
-    if write and text != path.read_text(encoding="utf-8"):
-        path.write_text(text, encoding="utf-8")
-    return data
-
-
-def least(problems: list, where: str, what: str, items, n: int) -> None:
-    """Не беднее недели 1: столько-то вопросов, упражнений, фраз."""
-    if len(items or []) < n:
-        problems.append(f"{where}: {what} — {len(items or [])}, нужно не меньше {n}")
-
-
-def norm(s: str) -> str:
-    return s.replace("’", "'").lower()
-
-
-def check_choice(problems: list, where: str, q: dict) -> None:
-    if not q.get("q") or len(q.get("opts", [])) < 2 or not 0 <= q.get("a", -1) < len(q.get("opts", [])):
-        problems.append(f"{where}: вопрос без вариантов или с неверным номером ответа: {q.get('q')}")
-
-
-def check_dictation(problems: list, where: str, lines: list, transcript: list) -> None:
-    said = [norm(t) for _, t in transcript]
-    for d in lines:
-        if not any(norm(d) in t for t in said):
-            problems.append(f"{where}: фразы диктанта нет в тексте: {d}")
-
-
-def check_talk(problems: list, where: str, talk: dict) -> None:
-    for key in ("title", "goal", "role", "opening", "opening_ru"):
-        if not talk.get(key):
-            problems.append(f"{where}: у разговора нет поля {key}")
-    if not 3 <= talk.get("turns", 0) <= 20:
-        problems.append(f"{where}: turns вне 3–20")
-
-
-def check_grammar(problems: list, where: str, g: dict) -> None:
-    if not g.get("title") or not g.get("rule") or not g.get("tasks"):
-        problems.append(f"{where}: у грамматики нет названия, правила или упражнений")
-        return
-    for ex in g.get("examples", []):
-        if len(ex) != 2 or not all(ex):
-            problems.append(f"{where}: пример грамматики без перевода: {ex}")
-    for t in g["tasks"]:
-        kind = t.get("type")
-        if kind == "choose":
-            check_choice(problems, where, t)
-        elif kind == "order":
-            if len(t.get("words", [])) < 2 or not t.get("ru") or t.get("end", ".") not in (".", "?", "!"):
-                problems.append(f"{where}: неполное задание «собери фразу»: {t.get('ru')}")
-            if set(t.get("extra", [])) & set(t.get("words", [])):
-                problems.append(f"{where}: лишняя плитка совпадает с нужной: {t.get('ru')}")
-        elif kind == "type":
-            if not t.get("ru") or not t.get("accept"):
-                problems.append(f"{where}: у перевода нет ответа: {t.get('ru')}")
-        else:
-            problems.append(f"{where}: неизвестное упражнение {kind}")
-
-
-def check_ide(problems: list, where: str, x: dict) -> None:
-    if not x.get("title") or not x.get("intro") or not x.get("items"):
-        problems.append(f"{where}: в блоке IDE нет названия, вступления или списка")
-    for item in x.get("items", []):
-        if len(item) != 3 or not item[0] or not item[1]:
-            problems.append(f"{where}: строка IDE должна быть [англ., рус., пояснение]: {item}")
-    for q in x.get("tasks", []):
-        check_choice(problems, where, q)
-    if not all(isinstance(line, str) and line.strip() for line in x.get("say", [])):
-        problems.append(f"{where}: пустая фраза для чтения вслух")
-    if "action" in x and not (x["action"].get("title") and x["action"].get("steps")):
-        problems.append(f"{where}: у практики в IDE нет шагов")
-
-
-def check_words(data: dict, weeks: dict[str, dict]) -> list[str]:
-    """Слова игры: у каждого — перевод и пример, слова не повторяются, у каждого урока свой набор."""
-    problems = []
-    seen, seen_core, packs = {}, {}, set()
-    for pack in data["packs"]:
-        if pack["id"] in packs or not pack.get("title") or len(pack.get("words", [])) < 5:
-            problems.append(f"words.json: набор {pack['id']}: повтор, нет названия или меньше 5 слов")
-        packs.add(pack["id"])
-        for w in pack["words"]:
-            if len(w) != 4 or not all(isinstance(x, str) and x.strip() for x in w):
-                problems.append(f"words.json: {pack['id']}: нужно [слово, перевод, пример, перевод примера]: {w}")
+        if b["type"] == "h" and b["level"] == 3:
+            task = None
+            m = DAY_HEAD.match("### " + b["text"])
+            if not m or week is None:
+                raise SystemExit(f"«### {b['text']}»: день — «### День N. Тема» внутри «## Неделя N. Тема»")
+            title = m.group(2).strip()
+            day = {"id": f"m{n}d{m.group(1)}", "n": int(m.group(1)), "week": week["n"],
+                   "kind": "boss" if title.startswith("Босс") else "lesson", "title": title,
+                   "grammar": "", "tables": [], "phrases": [], "notes": [], "tasks": []}
+            month["days"].append(day)
+            continue
+        if day is None:  # вступление, памятки, цель недели, награда месяца
+            if b["type"] == "p" and (m := re.match(r"^\*\*Награда месяца:\*\*\s*(.+)$", b["text"])):
+                month["reward"] = m.group(1)
+            elif isinstance(section, dict):
+                section["blocks"].append(b)
+                if b["type"] == "code":
+                    key = "system" if not month["check"]["system"] else "template"
+                    month["check"][key] = b["text"]
+            elif section == "week" and b["type"] == "p":
+                week["goal"] = (week["goal"] + " " + b["text"]).strip()
+            elif section is None and b["type"] == "p" and not BYLINE.match(b["text"]):
+                month["intro"].append(b["text"])
+            continue
+        # внутри дня
+        if b["type"] == "p":
+            if m := TASK_HEAD.match(b["text"]):
+                task = add_task(m, day)
                 continue
-            key = w[0].lower()
-            if pack.get("core"):  # базовые слова встречаются и в «Основе», и в уроках VOA: прогресс слова общий
-                if key in seen_core:
-                    problems.append(f"words.json: «{w[0]}» повторяется в «Основе»: {seen_core[key]} и {pack['id']}")
-                seen_core[key] = pack["id"]
+            if m := re.match(r"^\*\*Награда месяца:\*\*\s*(.+)$", b["text"]):
+                month["reward"] = m.group(1)
+                task = None
                 continue
-            if key in seen:
-                problems.append(f"words.json: «{w[0]}» и в {seen[key]}, и в {pack['id']}")
-            seen[key] = pack["id"]
-    lesson_days = {d["id"] for week in weeks.values() for d in week.get("days", []) if d.get("kind") == "lesson"}
-    lesson_days |= {d["id"] for d in weeks.get("core", {}).get("lessons", [])}
-    with_pack = {p.get("day") for p in data["packs"] if p.get("day")}
-    for day in sorted(lesson_days - with_pack):
-        problems.append(f"words.json: у урока {day} нет набора слов (pack с day)")
-    for day in sorted(with_pack - lesson_days):
-        problems.append(f"words.json: набор для дня {day}, которого нет в неделях")
+            if m := re.match(r"^\*\*Награда:\*\*\s*(.+)$", b["text"]):
+                day["reward"] = week["reward"] = m.group(1)
+                task = None
+                continue
+            if m := re.match(r"^Грамматика дня:\s*(.+)$", b["text"]):
+                day["grammar"] = m.group(1)
+                continue
+            if task is not None:  # абзац под заданием — продолжение задания
+                task["task"] = (task.get("task", "") + " " + b["text"]).strip()
+            else:
+                day["notes"].append(b["text"])
+            continue
+        if b["type"] == "table":
+            if b["head"][:2] == ["Фраза", "Перевод"]:
+                day["phrases"] += [{"en": r[0], "ru": r[1]} for r in b["rows"] if len(r) >= 2 and r[0]]
+            else:
+                day["tables"].append({"head": b["head"], "rows": b["rows"]})
+            continue
+        if b["type"] == "list" and task is not None:
+            for item in b["items"]:
+                m = re.match(r"^(Задание|Ключ|Критерии|Сцена):\s*(.*)$", item)
+                if m:
+                    k = FIELDS[m.group(1)]
+                    task[k] = (task.get(k, "") + " " + m.group(2)).strip()
+                else:  # «Потом скопируй из чата только свои реплики.»
+                    task["task"] = (task.get("task", "") + " " + item).strip()
+            continue
+        if b["type"] == "code" and task is not None:  # начало разговора с Claude отдельным блоком: «Начни так:» + блок
+            task["chat"] = b["text"]
+            task["task"] = (task.get("task", "") + " «" + " ".join(b["text"].split()) + "»").strip()
+            continue
+        raise SystemExit(f"день {day['n']}: непонятный блок {b['type']} — {str(b)[:120]}")
+
+    for t in tasks.values():
+        if t["type"] in ITEMIZED and "items" not in t and t.get("task"):
+            if got := numbered(t["task"]):
+                t["lead"], t["items"] = got
+            if t.get("key") and (got := numbered(t["key"])):
+                t["key_items"] = got[1]
+        if t["type"] in CHAT and not t.get("chat"):
+            t["chat"] = quoted_prompt(t.get("task", ""))
+        if t.get("scene"):
+            t["search"] = scene_query(t["scene"])
+    return month
+
+
+# ---------- проверка ----------
+def check_month(m: dict) -> list[str]:
+    problems: list[str] = []
+    p = problems.append
+    if not m["check"]["system"] or "STUDENT_ANSWER" not in m["check"]["template"]:
+        p("нет промпта проверки: в разделе «Промпт проверки…» нужны два блока кода — системный промпт и шаблон сообщения")
+    if not m["weeks"]:
+        p("нет недель (## Неделя N. Тема)")
+    nums = [d["n"] for d in m["days"]]
+    if nums != list(range(nums[0] if nums else 1, (nums[0] if nums else 1) + len(nums))):
+        p(f"дни идут не по порядку: {nums}")
+    weeks = [w["n"] for w in m["weeks"]]
+    if weeks != list(range(weeks[0] if weeks else 1, (weeks[0] if weeks else 1) + len(weeks))):
+        p(f"недели идут не по порядку: {weeks}")
+    seen = set()
+    for d in m["days"]:
+        where = f"день {d['n']}"
+        if not d["tasks"]:
+            p(f"{where}: нет заданий")
+        if d["kind"] == "lesson":
+            if not d["grammar"]:
+                p(f"{where}: нет «Грамматика дня: …»")
+            if len(d["phrases"]) < 3:
+                p(f"{where}: в таблице «Фраза | Перевод» меньше 3 фраз")
+            if [t["slot"] for t in d["tasks"]][:4] != ["T1", "T2", "T3", "T4"]:
+                p(f"{where}: урок — это задания T1–T4 по порядку (и бонус B), а здесь {[t['slot'] for t in d['tasks']]}")
+        for t in d["tasks"]:
+            tw = f"{t['id']}"
+            if t["id"] in seen:
+                p(f"{tw}: такой номер задания уже был")
+            seen.add(t["id"])
+            if t["day"] != d["n"] or t["week"] != d["week"]:
+                p(f"{tw}: номер не совпадает с днём {d['n']} недели {d['week']}")
+            if t["type"] not in TYPES:
+                p(f"{tw}: неизвестный тип «{t['type']}» (бывают: {', '.join(sorted(TYPES))})")
+            if not t.get("task"):
+                p(f"{tw}: нет «Задание: …»")
+            if t["type"] in ITEMIZED:
+                if not t.get("key"):
+                    p(f"{tw}: у {t['type']} нужен «Ключ: …»")
+                if len(t.get("items", [])) < 2:
+                    p(f"{tw}: пункты задания не разобраны — нужны «1) … 2) …»")
+                elif len(t.get("key_items", [])) != len(t["items"]):
+                    p(f"{tw}: пунктов в задании {len(t['items'])}, а в ключе {len(t.get('key_items', []))}")
+            elif not t.get("criteria"):
+                p(f"{tw}: у {t['type']} нужны «Критерии: …»")
+            if t["type"] == "scene" and not t.get("scene"):
+                p(f"{tw}: у сцены нужна строка «Сцена: …»")
+            if t["type"] in CHAT and t["slot"] != "REVIEW" and not t.get("chat"):
+                p(f"{tw}: нет начала разговора с Claude («Начни так: «…»» или блок кода под заданием)")
     return problems
 
 
-def check_week(path: Path, program: dict) -> list[str]:
-    data, problems = json.loads(path.read_text(encoding="utf-8")), []
-    n = int(path.stem[1:])
-    if data.get("week") != n:
-        problems.append(f"{path.name}: week = {data.get('week')}")
-    if n == 0:
-        words = [v["w"] for v in data["vocab"]]
-        if len(words) != len(set(words)):
-            problems.append(f"{path.name}: слова повторяются")
-        for v in data["vocab"]:
-            check_choice(problems, path.name, {"q": v["w"], "opts": v["opts"], "a": v["a"]})
-            if not 0 <= v["b"] < len(data["vocab_bands"]):
-                problems.append(f"{path.name}: неизвестная частотная группа у {v['w']}")
-        return problems
-    title = next((w["title"] for x in program["worlds"] for w in x["weeks"] if w["n"] == n), None)
-    if title != data.get("title"):
-        problems.append(f"{path.name}: название «{data.get('title')}», а в плане «{title}»")
-    ids = [d["id"] for d in data["days"]]
-    if ids != [f"w{n}d{i}" for i in range(1, len(ids) + 1)]:
-        problems.append(f"{path.name}: дни должны идти по порядку: {ids}")
-    for day in data["days"]:
-        where = day["id"]
-        kind = day.get("kind")
-        if kind == "lesson":
-            # урок VOA — со ссылками; свой диалог (мир 6) — без них, его озвучивает сайт; media — живое видео по ссылке
-            for key in ("page", "video") if "voa" in day else ():  # audio — если есть (у урока 2-08 mp3 нет)
-                if not str(day["voa"].get(key, "")).startswith("https://"):
-                    problems.append(f"{where}: нет ссылки voa.{key}")
-            if "voa" in day and "audio" in day["voa"] and not str(day["voa"]["audio"]).startswith("https://"):
-                problems.append(f"{where}: ссылка voa.audio не https")
-            if "media" in day and not str(day["media"].get("url", "")).startswith("https://"):
-                problems.append(f"{where}: у media нет ссылки")
-            for q in [day["gist"], *day["questions"]]:
-                check_choice(problems, where, q)
-            check_dictation(problems, where, day["dictation"], day["transcript"])
-            if not all(p.get("en") and p.get("ru") for p in day["phrases"]):
-                problems.append(f"{where}: фраза без перевода")
-            for key in ("grammar", "ide"):
-                if key not in day:
-                    problems.append(f"{where}: у урока нет блока {key}")
-            if not isinstance(day.get("final"), str) or not day["final"].strip():
-                problems.append(f"{where}: нет задания для итога голосом")
-            least(problems, where, "реплик в тексте урока", day["transcript"], 6)
-            least(problems, where, "вопросов по видео", day["questions"], 3)
-            least(problems, where, "фраз урока", day["phrases"], 5)
-            least(problems, where, "упражнений грамматики", day.get("grammar", {}).get("tasks"), 12)
-            least(problems, where, "строк в таблице IDE", day.get("ide", {}).get("items"), 6)
-            least(problems, where, "вопросов по IDE", day.get("ide", {}).get("tasks"), 4)
-            if len(day["dictation"]) != 5:
-                problems.append(f"{where}: в диктанте нужно 5 фраз, а не {len(day['dictation'])}")
-        elif kind == "review":
-            for q in day["questions"]:
-                check_choice(problems, where, q)
-            lessons = {x for d in data["days"] if d.get("kind") == "lesson" for x in (d["id"], d.get("voa", {}).get("n")) if x}
-            if not set(day["replay"]) <= lessons:
-                problems.append(f"{where}: replay ссылается на уроки, которых нет в неделе")
-            nums = day.get("numbers", {})
-            if not 5 <= nums.get("rounds", 0) <= 20 or not all(re.fullmatch(r"[A-Z]{2,8}", n) for n in nums.get("names", [""])):
-                problems.append(f"{where}: у «цифр на слух» нужно 5–20 раундов и имена заглавными латинскими буквами")
-            if not set(nums.get("kinds", [])) <= NUMBER_KINDS:
-                problems.append(f"{where}: неизвестные виды раундов {sorted(set(nums['kinds']) - NUMBER_KINDS)}")
-            least(problems, where, "вопросов по неделе", day["questions"], 4)
-            least(problems, where, "упражнений грамматики", day.get("grammar", {}).get("tasks"), 12)
-        elif kind == "boss":
-            for q in day["listening"]["questions"]:
-                check_choice(problems, where, q)
-            check_dictation(problems, where, day["listening"]["dictation"], day["listening"]["lines"])
-            least(problems, where, "реплик в диалоге босса", day["listening"]["lines"], 8)
-            least(problems, where, "вопросов по диалогу босса", day["listening"]["questions"], 4)
-            least(problems, where, "фраз диктанта босса", day["listening"]["dictation"], 4)
-        elif kind == "light":
-            if not day.get("game", {}).get("xp", 0) > 0:
-                problems.append(f"{where}: в лёгком дне нет цели игры в слова (game.xp)")
-        else:
-            problems.append(f"{where}: неизвестный вид дня {kind}")
-        if "grammar" in day:
-            check_grammar(problems, where, day["grammar"])
-        if "ide" in day:
-            check_ide(problems, where, day["ide"])
-        if "talk" in day:
-            check_talk(problems, where, day["talk"])
-        if "writing" in day and not (day["writing"].get("task") and day["writing"].get("min_words", 0) > 0):
-            problems.append(f"{where}: у письма нет задания или объёма")
-    return problems
+def total_xp(m: dict) -> int:
+    return sum(t["xp"] for d in m["days"] for t in d["tasks"])
 
 
-def check_core(core: dict) -> list[str]:
-    """«Основа»: формула, лестница из 16 заданий по четырём ступеням, фразы вслух, разговор, письмо и слова."""
-    problems, where = [], "core.json"
-    ids = [d["id"] for d in core["lessons"]]
-    if ids != [f"c{i}" for i in range(1, len(ids) + 1)]:
-        problems.append(f"{where}: формулы должны идти c1, c2, … по порядку: {ids}")
-    pack_days = {p.get("day") for p in core["packs"]}
-    for d in core["lessons"]:
-        at = d["id"]
-        f = d.get("formula", {})
-        if not f.get("line") or len(f.get("rule", [])) < 3 or len(f.get("examples", [])) < 5 or not f.get("trap") or not f.get("slots"):
-            problems.append(f"{at}: у формулы нет строки, правила (3+ абзаца), 5+ примеров, ловушки или слотов")
-        for ex in f.get("examples", []):
-            if len(ex) != 2 or not all(ex):
-                problems.append(f"{at}: пример без перевода: {ex}")
-        tasks = d.get("ladder", {}).get("tasks", [])
-        hints = d.get("ladder", {}).get("hints", {})
-        lv = [t.get("lvl") for t in tasks]
-        if lv != sorted(lv) or set(lv) != {1, 2, 3, 4}:
-            problems.append(f"{at}: задания лестницы должны идти по ступеням 1–4: {lv}")
-        if set(hints) != {"1", "2", "3", "4"}:
-            problems.append(f"{at}: нужна подсказка к каждой ступени (hints 1–4)")
-        least(problems, at, "заданий лестницы", tasks, 16)
-        check_grammar(problems, at, {"title": "лестница", "rule": ["-"], "tasks": tasks})
-        for t in tasks:
-            kind = {"choose": 1, "order": 3, "type": 4}[t["type"]]
-            if t["type"] == "choose" and t["lvl"] not in (1, 2) or t["type"] != "choose" and t["lvl"] != kind:
-                problems.append(f"{at}: задание «{t.get('q') or t.get('ru')}» стоит не на своей ступени")
-            if t["type"] == "choose" and not t.get("why"):
-                problems.append(f"{at}: у задания «{t['q']}» нет пояснения (why)")
-        least(problems, at, "фраз вслух", d.get("phrases"), 6)
-        if not all(p.get("en") and p.get("ru") for p in d.get("phrases", [])):
-            problems.append(f"{at}: фраза без перевода")
-        check_talk(problems, at, d.get("talk", {}))
-        if not (d.get("writing", {}).get("task") and d["writing"].get("min_words", 0) > 0):
-            problems.append(f"{at}: у письма нет задания или объёма")
-        if at not in pack_days:
-            problems.append(f"{at}: нет набора слов (pack с day)")
-    return problems
+# ---------- сборка ----------
+def month_number(text: str, path: Path) -> int:
+    if m := re.search(r"месяц\s+(\d+)", text.splitlines()[0] if text else "", re.I):
+        return int(m.group(1))
+    raise SystemExit(f"{path.name}: номер месяца не виден в заголовке («…месяц N…») — укажи --month N")
 
 
-def media_urls(data: dict) -> list[str]:
-    return [url for day in data.get("days", []) for key, url in day.get("voa", {}).items() if key not in ("n", "page")]
-
-
-def check_link(url: str) -> bool:
-    """Первые 100 байт файла через curl (у Python на macOS с этими серверами бывают таймауты TLS)."""
-    for _ in range(3):  # серверы VOA иногда отвечают не с первого раза
-        out = subprocess.run(["curl", "-sSL", "-m", "40", "-r", "0-99", "-o", "/dev/null", "-w", "%{http_code}", url],
-                             capture_output=True, text=True)
-        if out.returncode == 0 and out.stdout.strip() in ("200", "206"):
-            return True
-    return False
-
-
-def check_one(n: int) -> None:
-    """Одна неделя без записи program.json и words.json: материалы, её наборы слов и повторы слов с остальными наборами."""
-    program, path = build_program(PLAN.read_text(encoding="utf-8")), OUT / f"w{n:02d}.json"
-    problems, mine = check_week(path, program), json.loads(path.read_text(encoding="utf-8"))
-    own = {p["id"] for p in mine.get("packs", [])}
-    taken: dict[str, str] = {}  # слово → набор из words.json и других недель
-    sources = [json.loads((OUT / "words.json").read_text(encoding="utf-8"))["packs"]]
-    for f in sorted(OUT.glob("w[0-9][0-9].json")):
-        if f != path and f.stem != "w00":
-            try:
-                sources.append(json.loads(f.read_text(encoding="utf-8")).get("packs", []))
-            except ValueError:
-                problems.append(f"{f.name}: не читается как JSON (если её сейчас пишут — проверь позже)")
-    for pack in (p for packs in sources for p in packs if p["id"] not in own):
-        for w in pack["words"]:
-            taken.setdefault(w[0].lower(), pack["id"])
-    seen: dict[str, str] = {}
-    for pack in mine.get("packs", []):
-        if not pack.get("title") or not 5 <= len(pack.get("words", [])) <= 20:
-            problems.append(f"{path.name}: набор {pack['id']}: нет названия или слов не 5–20")
-        for w in pack.get("words", []):
-            if len(w) != 4 or not all(isinstance(x, str) and x.strip() for x in w):
-                problems.append(f"{path.name}: {pack['id']}: нужно [слово, перевод, пример, перевод примера]: {w}")
-                continue
-            key = w[0].lower()
-            if key in taken or key in seen:
-                problems.append(f"{path.name}: «{w[0]}» уже есть в наборе {taken.get(key) or seen.get(key)}")
-            seen[key] = pack["id"]
-    lesson_days = {d["id"] for d in mine["days"] if d.get("kind") == "lesson"}
-    with_pack = {p.get("day") for p in mine.get("packs", []) if p.get("day")}
-    in_base = {p.get("day") for p in sources[0] if p.get("day") in lesson_days}  # неделя 1: её наборы — в words.json
-    problems += [f"{path.name}: у урока {d} нет набора слов (pack с day)" for d in sorted(lesson_days - with_pack - in_base)]
-    problems += [f"{path.name}: набор для дня {d}, которого нет в неделе" for d in sorted(with_pack - lesson_days)]
-    words = sum(len(p.get("words", [])) for p in mine.get("packs", []))
-    print(f"{path.name}: дней {len(mine['days'])}, наборов {len(own)}, слов {words}")
-    if problems:
-        print("\n".join(problems))
-        raise SystemExit(1)
-    print("проверка недели пройдена")
+def build(write: bool) -> bool:
+    ok = True
+    sources = sorted(SRC.glob("m[0-9][0-9].md"))
+    if not sources:
+        raise SystemExit(f"нет ни одного месяца в {SRC.relative_to(ROOT)}")
+    for src in sources:
+        n = int(src.stem[1:])
+        month = parse_month(src.read_text(encoding="utf-8"), n)
+        problems = check_month(month)
+        days, tasks = len(month["days"]), sum(len(d["tasks"]) for d in month["days"])
+        if problems:
+            ok = False
+            print(f"{src.name}: ошибок {len(problems)}")
+            for x in problems:
+                print("  -", x)
+            continue
+        print(f"{src.name}: недель {len(month['weeks'])}, дней {days}, заданий {tasks}, XP за месяц {total_xp(month)} — проверка пройдена")
+        if write:
+            out = OUT / f"m{n:02d}.json"
+            text = json.dumps(month, ensure_ascii=False, indent=1) + "\n"
+            if not out.exists() or out.read_text(encoding="utf-8") != text:
+                out.write_text(text, encoding="utf-8")
+                print(f"  записано {out.relative_to(ROOT)}")
+    # список месяцев для сайта: какие собраны и сколько в них дней
+    if write and ok:
+        index = {"months": [{"n": int(s.stem[1:]), "file": f"m{int(s.stem[1:]):02d}"} for s in sources]}
+        path = OUT / "months.json"
+        text = json.dumps(index, ensure_ascii=False) + "\n"
+        if not path.exists() or path.read_text(encoding="utf-8") != text:
+            path.write_text(text, encoding="utf-8")
+    style = subprocess.run([sys.executable, str(ROOT / "tools" / "english" / "sync_style.py"), "--check"], capture_output=True, text=True)
+    if style.returncode:
+        ok = False
+        print(style.stdout.strip() or style.stderr.strip())
+    return ok
 
 
 def main() -> None:
-    if "--week" in sys.argv:
-        check_one(int(sys.argv[sys.argv.index("--week") + 1]))
-        return
-    program = build_program(PLAN.read_text(encoding="utf-8"))
-    OUT.mkdir(parents=True, exist_ok=True)
-    only = None  # --only 1-4: остальные файлы недель — черновики, на сайт они не попадают
-    if "--only" in sys.argv:  # «1-6,8-18,21» — диапазоны и номера через запятую
-        only = {0}
-        for part in sys.argv[sys.argv.index("--only") + 1].split(","):
-            a, _, z = part.partition("-")
-            only |= set(range(int(a), int(z or a) + 1))
-    weeks = sorted(p for p in OUT.glob("w[0-9][0-9].json") if only is None or int(p.stem[1:]) in only)
-    data = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in weeks}
-    for week in (w for world in program["worlds"] for w in world["weeks"]):
-        got = data.get(f"w{week['n']:02d}")
-        week["ready"] = got is not None  # сайт открывает только недели с материалами
-        if got and isinstance(got.get("days"), list):
-            week.update(week_outline(got))
-    dry = "--dry" in sys.argv  # только проверить: общие файлы сайта не трогать
-    if not dry:
-        (OUT / "program.json").write_text(json.dumps(program, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    words = merge_packs({k: v for k, v in data.items() if k != "w00"}, write=not dry)
-    problems = []
-    core_file = OUT / "core.json"
-    if core_file.exists():
-        data["core"] = json.loads(core_file.read_text(encoding="utf-8"))
-        problems += check_core(data["core"])
-    for path in weeks:
-        problems += check_week(path, program)
-        if "--links" in sys.argv:
-            problems += [f"{path.name}: не открывается {u}" for u in media_urls(data[path.stem]) if not check_link(u)]
-    problems += check_words(words, data)
-    # оформление общее с Python-курсом: стили из index.html в english.html не должны расходиться
-    style = subprocess.run([sys.executable, str(ROOT / "tools" / "english" / "sync_style.py"), "--check"], capture_output=True, text=True)
-    if style.returncode:
-        problems.append(style.stdout.strip() or style.stderr.strip())
-    total = sum(len(p["words"]) for p in words["packs"])
-    print(f"программа: миров {len(program['worlds'])}, недель {sum(len(w['weeks']) for w in program['worlds'])}")
-    print(f"материалы: {', '.join(p.name for p in weeks)}; слов для игры: {total}{' (проверка без записи)' if dry else ''}")
-    if problems:
-        print("\n".join(problems))
-        raise SystemExit(1)
-    print("проверка пройдена")
+    args = sys.argv[1:]
+    if args[:1] == ["import"]:
+        if len(args) < 2:
+            raise SystemExit("python3 tools/english/build.py import <файл.docx|файл.md> [--month N]")
+        path = Path(args[1])
+        text = docx_to_md(path) if path.suffix.lower() == ".docx" else path.read_text(encoding="utf-8")
+        n = int(args[args.index("--month") + 1]) if "--month" in args else month_number(text, path)
+        SRC.mkdir(parents=True, exist_ok=True)
+        dest = SRC / f"m{n:02d}.md"
+        dest.write_text(text, encoding="utf-8")
+        print(f"записано {dest.relative_to(ROOT)}")
+        args = [a for a in args if a == "--check"]
+    if not build(write="--check" not in args):
+        sys.exit(1)
 
 
 if __name__ == "__main__":

@@ -52,9 +52,9 @@ HISTORY_KEEP = 200  # сколько последних версий храни�
 NOTES_KEY = "notes"
 WRITE_LOCK_ID = 4401  # pg_advisory_xact_lock(WRITE_LOCK_ID, user_id): сохранения аккаунта выполняются строго по одному
 PROTECTED = Path(__file__).resolve().parents[1] / "protected"
-# какие файлы отдаёт /api/content: уроки курса, недели плана, темы roadmap, курс английского
+# какие файлы отдаёт /api/content: уроки курса, недели плана, темы roadmap, месяцы курса английского
 CONTENT_RE = re.compile(r"^(lessons/(index|\d{1,2}-\d{1,2})\.json|content/w\d\d\.json|roadmap/python(\.full)?\.json"
-                        r"|english/(program|words|core|w\d\d)\.json)$")
+                        r"|english/(months|m\d\d)\.json)$")
 
 # roadmap_state и roadmap_history — записи времён до входа: при первой регистрации они копируются
 # в user_state/user_history первого аккаунта и дальше не меняются (остаются как резервная копия)

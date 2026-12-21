@@ -1,6 +1,5 @@
 """English «Сегодня»: the cards of a row are one height, their buttons (and the streak's week) on one line at the bottom;
-on a phone the cards go one under another at their own height. The day's points: «40 из 100 очков» below the goal,
-«490 очков · цель 100 ✓» over it (not «490 из 100»). Local mode, no API."""
+on a phone the cards go one under another at their own height. Local mode, no API."""
 import sys
 from playwright.sync_api import sync_playwright
 res = []
@@ -27,14 +26,6 @@ with sync_playwright() as p:
                 flat = [x for r in rows for x in r]
                 check(f"{E} {w}: на телефоне карточки одна под другой, без пустот внутри", all(a['top'] < b_['top'] for a, b_ in zip(flat, flat[1:])) and all(x['pad'] <= 30 for x in flat), str([(x['top'], x['pad']) for x in flat]))
             pg.screenshot(path=f'shots/en_layout_{E}_{w}.png', full_page=True)
-            if w > 719:
-                badge = pg.locator('main .tile', has=pg.locator('h2', has_text='Слова')).locator('.badge')
-                for xp, want in ((490, '490 очков · цель 100 ✓'), (40, '40 из 100 очков'), (100, '100 очков · цель 100 ✓')):
-                    pg.evaluate(f"state.game.xp[today()]={xp}; render()"); pg.wait_for_function(f"[...document.querySelectorAll('main .badge')].some(b=>b.textContent.startsWith('{xp} '))")
-                    check(f"{E}: «Слова» на «Сегодня» при {xp} очках — «{want}»", badge.inner_text() == want, badge.inner_text())
-                pg.evaluate("state.game.xp[today()]=101; location.hash='#words'"); pg.wait_for_function("document.querySelector('main .lead')?.textContent.includes('сегодня')")
-                t = pg.locator('main .lead').inner_text()
-                check(f"{E}: раздел «Слова» — «сегодня 101 очко · цель 100 ✓»", t.endswith('сегодня 101 очко · цель 100 ✓'), t)
             check(f"{E} {w}: нет ошибок JS", not errs, '; '.join(errs)[:300])
             b.close()
 print(f"\n{sum(res)}/{len(res)}"); sys.exit(0 if all(res) else 1)

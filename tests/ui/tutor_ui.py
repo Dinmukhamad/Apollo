@@ -96,21 +96,15 @@ with sync_playwright() as p:
         ask(pg, 'что не так?'); pg.wait_for_function(f"document.querySelectorAll('.tu-msg.ai').length===2")
         body = sent(api)[-1]
         check(f"{E}: …и вместе с вопросом — код из редактора", body['place'].startswith('Занятие 7.1') and 'Мой код:\nn = int(input())\nprint(n * 2)' in body['work'], body['work'][:80])
-        # английский: тот же чат; место — неделя, день и часть урока; в неделе «только английский» — по-английски
-        pg.goto(SITE + 'english.html#w1d1'); pg.wait_for_selector('#focusFab:not([hidden])'); pg.wait_for_selector('section.step')
+        # английский: тот же чат; место — месяц, день и задание урока
+        pg.goto(SITE + 'english.html#m1d1'); pg.wait_for_selector('#focusFab:not([hidden])'); pg.wait_for_selector('section.step')
         tap(pg, '.focus-btn'); pg.wait_for_function("document.querySelectorAll('.tu-msg.ai').length===2")
         check(f"{E}: английский — та же переписка", pg.locator('.tu-msg.me').count() == 2)
         w = pg.locator('[data-fp-where]').inner_text()
-        check(f"{E}: английский — видит неделю, день и часть", w.startswith('Видит: Неделя 1 · день 1 «') and w.count('·') >= 2, w)
+        check(f"{E}: английский — видит месяц, день и часть урока", w.startswith('Видит: Месяц 1 · день 1 «About me»') and w.count('·') >= 2, w)
         ask(pg, 'what is to be?'); pg.wait_for_function("document.querySelectorAll('.tu-msg.ai').length===3")
         body = sent(api)[-1]
-        check(f"{E}: …вопрос уходит с курсом en и текстом части", body['course'] == 'en' and body['lang'] == 'ru' and body['place'].startswith('Неделя 1 · день 1') and 'Курс английского, неделя 1' in body['page'], body['place'])
-        pg.goto(SITE + 'english.html#w21d1'); pg.wait_for_selector('section.step'); pg.wait_for_timeout(300)
-        if pg.locator('.focus-panel').is_hidden(): tap(pg, '.focus-btn')
-        pg.wait_for_function("document.querySelector('.tu-field textarea').placeholder==='Ask your tutor…'", timeout=5000)
-        check(f"{E}: неделя «только английский» — поле по-английски", pg.get_attribute('.tu-field textarea', 'placeholder') == 'Ask your tutor…')
-        ask(pg, 'Why "have been"?'); pg.wait_for_function("document.querySelectorAll('.tu-msg.ai').length===4")
-        check(f"{E}: …и вопрос уходит с lang=en", sent(api)[-1]['lang'] == 'en')
+        check(f"{E}: …вопрос уходит с курсом en и текстом части", body['course'] == 'en' and body['lang'] == 'ru' and body['place'].startswith('Месяц 1 · день 1') and 'Курс английского, Месяц 1 · день 1' in body['page'] and 'грамматика дня: to be' in body['page'], body['place'])
         check(f"{E}: нет ошибок JS", not errs, errs[:2])
         c.close()
         # телефон: окно целиком на экране, между шапкой и кружком

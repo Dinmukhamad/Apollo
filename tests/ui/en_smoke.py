@@ -1,7 +1,7 @@
 """English page: JS errors and visible «undefined/NaN» on its sections (local mode, no API)."""
 import re
 from playwright.sync_api import sync_playwright
-HASHES=['','#start','#week1','#w1d1','#w1d2','#w1d5','#words','#play','#cards','#blitz','#pairs','#progress','#week0','#w0d1']
+HASHES=['','#month','#m1d1','#m1d2','#m1d5','#m1d10','#m1d15','#m1d18','#m1d20','#cards','#progress','#nothing','#m1d99']
 found=[]
 with sync_playwright() as p:
     for eng in (p.chromium,p.webkit):
