@@ -288,16 +288,24 @@ struct RecoveryCodeView: View {
 struct DevServerField: View {
     @AppStorage("apollo.devAPI") private var address = ""
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text("Сервер для разработки (только в Debug)").font(.footnote.weight(.semibold)).foregroundStyle(Palette.muted)
-            TextField("http://127.0.0.1:8000 — пусто: настоящий сервер", text: $address)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .keyboardType(.URL)
-                .font(.footnote)
-            Text("Сейчас: \(AppModel.apiURL.absoluteString). Меняется после перезапуска приложения.")
-                .font(.caption2).foregroundStyle(Palette.muted)
+        DisclosureGroup("Для разработки") {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Адрес локального сервера, например http://127.0.0.1:8000. Пусто — настоящий сервер.")
+                    .font(.caption).foregroundStyle(Palette.muted)
+                TextField("Адрес сервера", text: $address)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .keyboardType(.URL)
+                    .font(.footnote)
+                    .padding(10)
+                    .background(Palette.surface, in: RoundedRectangle(cornerRadius: 10))
+                Text(verbatim: "Сейчас: \(AppModel.apiURL.absoluteString). Меняется после перезапуска приложения.")
+                    .font(.caption2).foregroundStyle(Palette.muted)
+            }
+            .padding(.top, 6)
         }
+        .font(.footnote)
+        .tint(Palette.muted)
         .padding(.top, 12)
     }
 }

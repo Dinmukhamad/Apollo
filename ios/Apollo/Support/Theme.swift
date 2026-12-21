@@ -14,6 +14,8 @@ enum Palette {
     static let ink = dynamic(0x1D1D1F, 0xF5F5F7)
     static let muted = dynamic(0x6E6E73, 0xA1A1A6)
     static let line = dynamic(0xD2D2D7, 0x424245)
+    /// grey buttons and empty bars: visible on a white tile and on a graphite one
+    static let fill = dynamic(0xE8E8ED, 0x2C2C2E)
     /// the main action: graphite, white in the dark theme
     static let accent = dynamic(0x1D1D1F, 0xF5F5F7)
     static let onAccent = dynamic(0xFFFFFF, 0x1D1D1F)
@@ -79,7 +81,7 @@ struct Meter: View {
     var body: some View {
         GeometryReader { g in
             ZStack(alignment: .leading) {
-                Capsule().fill(Palette.bg2)
+                Capsule().fill(Palette.fill)
                 Capsule().fill(tint).frame(width: max(0, min(1, value)) * g.size.width)
             }
         }
@@ -97,11 +99,13 @@ struct PillButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.body.weight(.semibold))
-            .padding(.horizontal, 18)
+            .lineLimit(1)
+            .minimumScaleFactor(0.75)
+            .padding(.horizontal, 12)
             .padding(.vertical, 12)
             .frame(maxWidth: .infinity)
             .foregroundStyle(primary ? Palette.onAccent : Palette.ink)
-            .background(primary ? Palette.accent : Palette.bg2, in: Capsule())
+            .background(primary ? Palette.accent : Palette.fill, in: Capsule())
             .opacity(enabled ? (configuration.isPressed ? 0.75 : 1) : 0.45)
     }
 }

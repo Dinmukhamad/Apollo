@@ -44,16 +44,15 @@ struct Stat: View {
     let caption: String
 
     var body: some View {
-        HStack(spacing: 8) {
-            icon
-            VStack(alignment: .leading, spacing: 1) {
-                Text(title).font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.8)
-                Text(caption).font(.caption).foregroundStyle(Palette.muted).lineLimit(2)
-            }
+        VStack(alignment: .leading, spacing: 6) {
+            icon.frame(height: 26)
+            Text(title).font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
+            Text(caption).font(.caption).foregroundStyle(Palette.muted).lineLimit(2, reservesSpace: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(10)
         .background(Palette.surface2, in: RoundedRectangle(cornerRadius: 12))
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Palette.line.opacity(0.6), lineWidth: 0.5))
         .accessibilityElement(children: .combine)
     }
 }
@@ -110,9 +109,9 @@ struct PythonCourseCard: View {
             }
             HStack(spacing: 8) {
                 Stat(icon: AnyView(LevelGem(level: s.level)), title: "Уровень \(s.level)", caption: s.rank)
-                Stat(icon: AnyView(Image(systemName: "flame.fill").foregroundStyle(s.streak > 0 ? Palette.now : Palette.muted)),
+                Stat(icon: AnyView(Image(systemName: "flame.fill").font(.title3).foregroundStyle(s.streak > 0 ? Palette.now : Palette.muted)),
                      title: "\(s.streak) \(plural(s.streak, "день", "дня", "дней"))", caption: "серия курса")
-                Stat(icon: AnyView(Image(systemName: "arrow.counterclockwise")),
+                Stat(icon: AnyView(Image(systemName: "arrow.counterclockwise").font(.title3)),
                      title: "\(s.due) \(plural(s.due, "тема", "темы", "тем"))", caption: "повторить сегодня")
             }
             HStack(spacing: 10) {
@@ -166,9 +165,9 @@ struct EnglishCourseCard: View {
             }
             HStack(spacing: 8) {
                 Stat(icon: AnyView(LevelGem(level: s.level)), title: s.rank, caption: "\(s.xp) XP")
-                Stat(icon: AnyView(Image(systemName: "flame.fill").foregroundStyle(s.streak > 0 ? Palette.now : Palette.muted)),
+                Stat(icon: AnyView(Image(systemName: "flame.fill").font(.title3).foregroundStyle(s.streak > 0 ? Palette.now : Palette.muted)),
                      title: "\(s.streak) \(plural(s.streak, "день", "дня", "дней"))", caption: "серия курса")
-                Stat(icon: AnyView(Image(systemName: "rectangle.stack")),
+                Stat(icon: AnyView(Image(systemName: "rectangle.stack").font(.title3)),
                      title: "\(s.due) \(plural(s.due, "карточка", "карточки", "карточек"))", caption: "повторить сегодня")
             }
             NavigationLink(value: CourseRoute.english) { Label(s.started ? "Продолжить" : "Начать курс", systemImage: "play.fill") }
