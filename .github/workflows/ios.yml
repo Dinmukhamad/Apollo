@@ -1,0 +1,124 @@
+# Checks of the iOS app (ios/): runs only for changes in ios/ on the ios-app branch, or by hand.
+# Linux: the records tests of ApolloCore — against the site's own code (Node) and a local copy of the API with
+# PostgreSQL in this job. Never the production server. macOS: the same tests on Apple's Foundation, the app build
+# and a look at it in the simulator (screenshots in the run's artifacts).
+name: iOS app
+
+on:
+  push:
+    branches: [ios-app]
+    paths: ['ios/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    name: Records tests (Linux, local API)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: apollo_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      # a local test database and a made-up invite code that exist only inside this job
+      DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/apollo_test
+      INVITE_CODE: local-ci-invite
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Site resources and fixtures match index.html
+        run: |
+          node ios/tools/extract_site.mjs
+          node ios/tools/make_fixtures.mjs
+          git diff --stat --exit-code -- ios/ApolloCore || { echo "::error::Сайт изменился: запусти node ios/tools/extract_site.mjs и make_fixtures.mjs и закоммить результат"; exit 1; }
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Start the API locally
+        run: |
+          pip install -q -r server/requirements.txt
+          nohup python -m uvicorn server.main:app --host 127.0.0.1 --port 8000 > "$RUNNER_TEMP/api.log" 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:8000/health/db && break; sleep 1; done
+          curl -sf http://127.0.0.1:8000/health/db
+      - name: Swift
+        run: |
+          if ! command -v swift >/dev/null; then echo "::error::no swift on the runner"; exit 1; fi
+          swift --version
+      - name: ApolloCore tests
+        working-directory: ios/ApolloCore
+        env:
+          APOLLO_TEST_API: http://127.0.0.1:8000
+          APOLLO_TEST_INVITE: local-ci-invite
+          APOLLO_DUMP_DIR: ${{ runner.temp }}/dump
+        run: swift test 2>&1 | tee "$RUNNER_TEMP/swift-test.log"; exit ${PIPESTATUS[0]}
+      - name: The site judges what the app produced
+        run: node ios/tools/check_dump.mjs "$RUNNER_TEMP/dump"
+      - name: API log
+        if: always()
+        run: tail -n 80 "$RUNNER_TEMP/api.log" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-logs
+          path: |
+            ${{ runner.temp }}/swift-test.log
+            ${{ runner.temp }}/api.log
+
+  app:
+    name: App build and simulator (macOS)
+    needs: core
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode
+        run: xcodebuild -version
+      - name: ApolloCore tests on Apple Foundation
+        working-directory: ios/ApolloCore
+        run: swift test 2>&1 | tail -n 40; exit ${PIPESTATUS[0]}
+      - name: Pick a simulator
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for r,l in sorted(d.items(), reverse=True) if 'iOS' in r for x in l if x['name'].startswith('iPhone')))")
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          xcrun simctl list devices available | grep "$UDID"
+      - name: Build the app
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/Apollo.xcodeproj -scheme Apollo -configuration Debug \
+            -destination "id=${{ steps.sim.outputs.udid }}" -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error:|warning: .*ios/Apollo|BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" build.log
+      - name: Launch in the simulator and take screenshots
+        run: |
+          UDID=${{ steps.sim.outputs.udid }}
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/Apollo.app
+          mkdir -p shots
+          for look in light dark; do
+            xcrun simctl ui "$UDID" appearance $look
+            xcrun simctl terminate "$UDID" kz.dinmukhamad.apollo || true
+            xcrun simctl launch "$UDID" kz.dinmukhamad.apollo
+            sleep 8
+            xcrun simctl io "$UDID" screenshot "shots/login-$look.png"
+          done
+          xcrun simctl spawn "$UDID" log show --last 2m --predicate 'process == "Apollo"' --style compact | tail -n 40 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: app-shots
+          path: |
+            shots/
+            build.log

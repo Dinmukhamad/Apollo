@@ -1,0 +1,35 @@
+// The app's merge results, judged by the site itself: every record set the Swift tests wrote to the dump folder
+// must be accepted by the site's validate() and give exactly what the site's own merge gives.
+// Usage: node ios/tools/check_dump.mjs <dump folder>   (ApolloCore tests write it when APOLLO_DUMP_DIR is set)
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { loadSite } from './site.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const dir = process.argv[2];
+if (!dir) { console.error('usage: check_dump.mjs <folder>'); process.exit(2); }
+const fixtures = path.resolve(HERE, '../ApolloCore/Tests/ApolloCoreTests/Fixtures');
+const { today, cases } = JSON.parse(fs.readFileSync(path.join(fixtures, 'merge_python.json'), 'utf8'));
+const site = loadSite({ clock: { now: today + 'T09:00:00Z' } });
+const S = site.pick(['validate', 'cj']);
+let failed = 0, checked = 0;
+for (const c of cases) {
+  const file = path.join(dir, `python-${c.name}.json`);
+  if (!fs.existsSync(file)) { console.error('missing', file); failed++; continue; }
+  const app = JSON.parse(fs.readFileSync(file, 'utf8'));
+  let seen;
+  try { seen = S.validate(app); } catch (e) { console.error(c.name, 'the site rejects the app result:', e.message); failed++; continue; }
+  if (S.cj(seen) !== S.cj(c.expected)) { console.error(c.name, 'differs from the site merge'); failed++; continue; }
+  checked++;
+}
+// round trips: what the app read and wrote back must be what it read, as the site sees it
+for (const name of fs.readdirSync(dir).filter(f => f.startsWith('roundtrip-'))) {
+  const { input, output } = JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
+  if (JSON.stringify(sortKeys(input)) !== JSON.stringify(sortKeys(output))) { console.error(name, 'round trip changed the records'); failed++; continue; }
+  try { if (name.startsWith('roundtrip-python')) S.validate(output); } catch (e) { console.error(name, 'site rejects:', e.message); failed++; continue; }
+  checked++;
+}
+function sortKeys(v) { return Array.isArray(v) ? v.map(sortKeys) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, sortKeys(v[k])])) : v; }
+console.log(`site check: ${checked} ok, ${failed} failed`);
+process.exit(failed ? 1 : 0);

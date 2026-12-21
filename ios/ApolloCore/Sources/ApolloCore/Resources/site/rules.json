@@ -1,0 +1,201 @@
+{
+ "site": "Apollo",
+ "course": {
+  "id": "python",
+  "n": 1,
+  "title": "Python Backend",
+  "size": "44 недели · 9 миров · 220 занятий",
+  "about": "От первых строк на Python до своего бэкенда: SQL, HTTP, FastAPI, тесты, Docker и учебный проект Pulse Lite."
+ },
+ "worlds": [
+  {
+   "realm": "Долина основ",
+   "boss": "Змей Условий"
+  },
+  {
+   "realm": "Лес ветвей",
+   "boss": "Хранитель Веток"
+  },
+  {
+   "realm": "Сетевые мосты",
+   "boss": "Страж Протокола"
+  },
+  {
+   "realm": "Глубины данных",
+   "boss": "Левиафан JOIN"
+  },
+  {
+   "realm": "Врата API",
+   "boss": "Привратник API"
+  },
+  {
+   "realm": "Город Pulse",
+   "boss": "Архитектор Pulse"
+  },
+  {
+   "realm": "Контейнерный порт",
+   "boss": "Капитан Контейнеров"
+  },
+  {
+   "realm": "Руины легаси",
+   "boss": "Призрак Легаси"
+  },
+  {
+   "realm": "Пик Junior",
+   "boss": "Финальный собеседующий"
+  }
+ ],
+ "ranks": [
+  "Путник",
+  "Знаток основ",
+  "Мастер инструментов",
+  "Веб-следопыт",
+  "Хранитель данных",
+  "Кузнец API",
+  "Строитель Pulse",
+  "Инженер эксплуатации",
+  "Чтец чужого кода",
+  "Junior Backend"
+ ],
+ "xp": {
+  "lesson": 100,
+  "exam": 150,
+  "ind": 10,
+  "review": 15,
+  "boss": 200,
+  "partial": 80,
+  "fail": 30,
+  "world": 500,
+  "quiz": 30,
+  "task": 30,
+  "taskHint": 20,
+  "taskH3": 10
+ },
+ "taskXp": {
+  "1": [
+   10,
+   8,
+   5
+  ],
+  "2": [
+   20,
+   15,
+   10
+  ],
+  "3": [
+   40,
+   30,
+   20
+  ],
+  "core": [
+   20,
+   15,
+   10
+  ],
+  "extra": [
+   10,
+   5,
+   5
+  ],
+  "project": [
+   30,
+   20,
+   10
+  ],
+  "old": [
+   30,
+   20,
+   10
+  ]
+ },
+ "streakGoal": 5,
+ "plan": {
+  "min": 4,
+  "max": 16,
+  "pick": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   10,
+   12
+  ]
+ },
+ "weights": [
+  {
+   "key": "theory",
+   "title": "Понимание",
+   "max": 20
+  },
+  {
+   "key": "practice",
+   "title": "Практика и качество кода",
+   "max": 25
+  },
+  {
+   "key": "independent",
+   "title": "Самостоятельность",
+   "max": 25
+  },
+  {
+   "key": "debug",
+   "title": "Отладка",
+   "max": 15
+  },
+  {
+   "key": "explain",
+   "title": "Объяснение",
+   "max": 15
+  }
+ ],
+ "merge": {
+  "one": [
+   "start",
+   "activeWeek",
+   "theme",
+   "pauses"
+  ],
+  "maps": [
+   "days",
+   "reviews",
+   "quiz",
+   "tasks",
+   "scores",
+   "gates",
+   "passed",
+   "plan"
+  ],
+  "notes": [
+   "recall",
+   "steps",
+   "code",
+   "journal",
+   "seen",
+   "ai",
+   "iv",
+   "time",
+   "hints",
+   "roadmap",
+   "st",
+   "exam",
+   "tday",
+   "rv",
+   "focus"
+  ],
+  "weekNotes": [
+   "recall",
+   "steps",
+   "code",
+   "journal",
+   "seen",
+   "ai",
+   "iv",
+   "time",
+   "hints"
+  ]
+ },
+ "highlight": "(#[^\\n]*)|((?:[rfb]|rb|br|fr|rf)?(?:\"\"\"[\\s\\S]*?\"\"\"|'''[\\s\\S]*?'''|\"(?:\\\\.|[^\"\\\\\\n])*\"|'(?:\\\\.|[^'\\\\\\n])*'))|\\b(def|return|if|elif|else|for|while|in|not|and|or|break|continue|pass|import|from|as|class|try|except|finally|raise|with|lambda|None|True|False|is|global|nonlocal|yield|del|assert)\\b|\\b(\\d+(?:\\.\\d+)?)\\b|\\b(print|input|len|range|int|str|float|bool|list|dict|set|tuple|min|max|sum|sorted|abs|round|enumerate|zip|type|isinstance|reversed|any|all|map|filter|ord|chr)(?=\\()",
+ "pyodide": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/",
+ "timeZone": "Asia/Qyzylorda"
+}

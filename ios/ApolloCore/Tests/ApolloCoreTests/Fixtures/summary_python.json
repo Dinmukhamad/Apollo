@@ -1,0 +1,7801 @@
+{
+ "states": {
+  "full": {
+   "version": 1,
+   "start": "2026-10-26",
+   "activeWeek": 28,
+   "theme": "dark",
+   "pauses": [
+    {
+     "fromWeek": 3,
+     "weeks": 1,
+     "reason": "отпуск"
+    }
+   ],
+   "plan": {
+    "2026-11-25": 11,
+    "2026-11-26": 10,
+    "2026-12-03": 8,
+    "2026-11-04": 9,
+    "2026-10-30": 10
+   },
+   "days": {
+    "w8d2": {
+     "date": "2026-11-30",
+     "outcome": "ошибка табуляция\tи\nперенос срез ветка индекс",
+     "evidence": "commit 2652",
+     "tests": "pytest 18 passed",
+     "error": "",
+     "commit": "feat-31",
+     "docs": "индекс цикл emoji 🚀",
+     "decision": "emoji 🚀 emoji 🚀",
+     "minutes": "26",
+     "independence": "1",
+     "hint": "H0",
+     "completed": true
+    },
+    "w22d4": {
+     "date": "2026-12-20",
+     "outcome": "JOIN срез индекс ветка Ünïcödé ✓",
+     "evidence": "commit 2521",
+     "tests": "pytest 40 passed",
+     "error": "commit табуляция\tи\nперенос функция вывод",
+     "commit": "feat-55",
+     "docs": "ветка SQL вывод",
+     "decision": "ветка emoji 🚀",
+     "minutes": "71",
+     "independence": "1",
+     "hint": "H2",
+     "completed": true
+    },
+    "w27d4": {
+     "date": "",
+     "outcome": "вывод JOIN",
+     "evidence": "",
+     "tests": "",
+     "error": "",
+     "commit": "",
+     "docs": "",
+     "decision": "",
+     "minutes": "",
+     "independence": "",
+     "hint": "",
+     "completed": false
+    },
+    "w32d3": {
+     "date": "2026-11-11",
+     "outcome": "commit кавычки \"x\" commit функция слэш \\ n",
+     "evidence": "commit 2436",
+     "tests": "pytest 16 passed",
+     "error": "",
+     "commit": "feat-91",
+     "docs": "emoji 🚀 SQL функция",
+     "decision": "вывод SQL",
+     "minutes": "243",
+     "independence": "3",
+     "hint": "H3",
+     "completed": true
+    },
+    "w39d4": {
+     "date": "2026-11-21",
+     "outcome": "табуляция\tи\nперенос ветка JOIN ошибка индекс",
+     "evidence": "commit 3450",
+     "tests": "pytest 7 passed",
+     "error": "",
+     "commit": "feat-22",
+     "docs": "Stepik",
+     "decision": "emoji 🚀 срез",
+     "minutes": "233",
+     "independence": "2",
+     "hint": "H0",
+     "completed": true
+    },
+    "w40d2": {
+     "date": "2026-11-15",
+     "outcome": "табуляция\tи\nперенос тест кавычки \"x\" ветка Ünïcödé ✓",
+     "evidence": "commit 4886",
+     "tests": "pytest 34 passed",
+     "error": "",
+     "commit": "feat-87",
+     "docs": "Stepik",
+     "decision": "кавычки \"x\" табуляция\tи\nперенос",
+     "minutes": "94",
+     "independence": "4",
+     "hint": "H1",
+     "completed": true
+    }
+   },
+   "reviews": {
+    "w9d2@2026-12-05+1": {
+     "date": "2026-12-02",
+     "outcome": "repeat",
+     "note": "слэш \\ n цикл",
+     "attempts": []
+    },
+    "w36d5@2026-11-24+14": {
+     "date": "2026-12-02",
+     "outcome": "passed",
+     "note": "тест commit",
+     "attempts": [
+      {
+       "date": "2026-12-19",
+       "outcome": "repeat",
+       "note": "вывод"
+      }
+     ]
+    },
+    "w31d4@2026-11-26+1": {
+     "date": "2026-12-14",
+     "outcome": "repeat",
+     "note": "SQL emoji 🚀",
+     "attempts": [
+      {
+       "date": "2026-12-12",
+       "outcome": "repeat",
+       "note": "commit"
+      }
+     ]
+    },
+    "w8d2@2026-12-16+1": {
+     "date": "2026-11-30",
+     "outcome": "passed",
+     "note": "вывод JOIN",
+     "attempts": []
+    },
+    "w38d2@2026-11-19+3": {
+     "date": "2026-11-09",
+     "outcome": "passed",
+     "note": "кавычки \"x\" кавычки \"x\"",
+     "attempts": [
+      {
+       "date": "2026-11-05",
+       "outcome": "repeat",
+       "note": "функция"
+      }
+     ]
+    },
+    "w27d5@2026-12-06+1": {
+     "date": "2026-11-06",
+     "outcome": "repeat",
+     "note": "табуляция\tи\nперенос Ünïcödé ✓",
+     "attempts": []
+    }
+   },
+   "scores": {
+    "16": {
+     "date": "2026-12-10",
+     "reviewer": "ИИ-наставник · экзамен недели",
+     "evidence": "Решил задачу экзамена и исправил код с ошибкой",
+     "decision": "SQL кавычки \"x\"",
+     "next": "слэш \\ n ошибка",
+     "theory": "10",
+     "practice": "16",
+     "independent": "24",
+     "debug": "9",
+     "explain": "13"
+    },
+    "18": {
+     "date": "2026-11-30",
+     "reviewer": "ИИ-наставник · экзамен недели",
+     "evidence": "Решил задачу экзамена и исправил код с ошибкой",
+     "decision": "цикл цикл",
+     "next": "тест JOIN",
+     "theory": "20",
+     "practice": "19",
+     "independent": "11",
+     "debug": "5",
+     "explain": "14"
+    },
+    "23": {
+     "date": "2026-12-07",
+     "reviewer": "ИИ-наставник · экзамен недели",
+     "evidence": "Решил задачу экзамена и исправил код с ошибкой",
+     "decision": "кавычки \"x\" ветка",
+     "next": "кавычки \"x\" цикл",
+     "theory": "13",
+     "practice": "18",
+     "independent": "23",
+     "debug": "14",
+     "explain": "6"
+    },
+    "33": {
+     "date": "2026-10-30",
+     "reviewer": "ИИ-наставник · экзамен недели",
+     "evidence": "Решил задачу экзамена и исправил код с ошибкой",
+     "decision": "функция SQL",
+     "next": "кавычки \"x\" ошибка",
+     "theory": "17",
+     "practice": "12",
+     "independent": "24",
+     "debug": "14",
+     "explain": "15"
+    },
+    "40": {
+     "date": "2026-12-03",
+     "reviewer": "ИИ-наставник · экзамен недели",
+     "evidence": "Решил задачу экзамена и исправил код с ошибкой",
+     "decision": "emoji 🚀 JOIN",
+     "next": "кавычки \"x\" индекс",
+     "theory": "15",
+     "practice": "14",
+     "independent": "13",
+     "debug": "6",
+     "explain": "6"
+    },
+    "44": {
+     "date": "2026-12-16",
+     "reviewer": "ИИ-наставник · экзамен недели",
+     "evidence": "Решил задачу экзамена и исправил код с ошибкой",
+     "decision": "кавычки \"x\" Ünïcödé ✓",
+     "next": "табуляция\tи\nперенос вывод",
+     "theory": "14",
+     "practice": "17",
+     "independent": "16",
+     "debug": "7",
+     "explain": "6"
+    }
+   },
+   "gates": {
+    "1": {
+     "0": true,
+     "1": true,
+     "2": true,
+     "3": false
+    },
+    "2": {
+     "0": true,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "3": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "4": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "5": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "6": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "7": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "8": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "9": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    }
+   },
+   "passed": {
+    "1": true,
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false,
+    "6": false,
+    "7": false,
+    "8": false,
+    "9": false
+   },
+   "quiz": {
+    "w29d5": {
+     "first": 33,
+     "best": 35,
+     "last": 51,
+     "attempts": 3,
+     "date": "2026-11-18",
+     "ver": "v1",
+     "qs": [
+      1,
+      0,
+      2
+     ]
+    },
+    "w3d4": {
+     "first": 15,
+     "best": 18,
+     "last": 81,
+     "attempts": 2,
+     "date": "2026-11-14",
+     "ver": "v3"
+    },
+    "w16d2": {
+     "first": 8,
+     "best": 11,
+     "last": 32,
+     "attempts": 3,
+     "date": "2026-11-22",
+     "ver": "v3"
+    },
+    "w24d3": {
+     "first": 27,
+     "best": 51,
+     "last": 35,
+     "attempts": 1,
+     "date": "2026-11-12",
+     "ver": "v1",
+     "qs": [
+      1,
+      0,
+      2
+     ]
+    },
+    "w24d4": {
+     "first": 31,
+     "best": 32,
+     "last": 95,
+     "attempts": 3,
+     "date": "2026-12-17",
+     "ver": "v1",
+     "qs": [
+      1,
+      0,
+      2
+     ]
+    },
+    "w13d5": {
+     "first": 31,
+     "best": 65,
+     "last": 79,
+     "attempts": 1,
+     "date": "2026-12-02",
+     "ver": "v2",
+     "qs": [
+      1,
+      0
+     ]
+    }
+   },
+   "tasks": {
+    "w33d3t05": {
+     "passed": true,
+     "attempts": 8,
+     "hint": "H4",
+     "code": "def f(x):\n    return x * 2  # Ünïcödé ✓",
+     "date": "2026-11-26",
+     "sd": "2026-11-26"
+    },
+    "w2d3t01": {
+     "passed": false,
+     "attempts": 9,
+     "hint": "H0",
+     "code": "def f(x):\n    return x * 2  # emoji 🚀",
+     "date": "2026-11-11",
+     "lvl": 3
+    },
+    "w9d4t09": {
+     "passed": true,
+     "attempts": 9,
+     "hint": "H3",
+     "code": "def f(x):\n    return x * 2  # слэш \\ n",
+     "date": "2026-12-09",
+     "lvl": 3,
+     "sd": "2026-12-09"
+    },
+    "w35d1t3": {
+     "passed": true,
+     "attempts": 3,
+     "hint": "H0",
+     "code": "def f(x):\n    return x * 2  # вывод",
+     "date": "2026-12-15",
+     "lvl": 3,
+     "sd": "2026-12-15"
+    },
+    "w19d4tb1": {
+     "passed": true,
+     "attempts": 8,
+     "hint": "H3",
+     "code": "def f(x):\n    return x * 2  # SQL",
+     "date": "2026-11-22",
+     "lvl": 1,
+     "sd": "2026-11-22"
+    },
+    "w41d3t09": {
+     "passed": true,
+     "attempts": 8,
+     "hint": "H4",
+     "code": "def f(x):\n    return x * 2  # цикл",
+     "date": "2026-10-31",
+     "sd": "2026-10-31"
+    }
+   },
+   "notes": {
+    "recall": {
+     "w20d4": "Ünïcödé ✓ вывод commit",
+     "w7d2": "индекс Ünïcödé ✓ ветка",
+     "w3d5": "ветка цикл функция",
+     "w28d5": "срез Ünïcödé ✓ кавычки \"x\"",
+     "w34d5": "функция commit вывод",
+     "w6d4": "Ünïcödé ✓ ошибка вывод"
+    },
+    "steps": {
+     "w28d4": [
+      true,
+      false,
+      true
+     ],
+     "w43d1": [
+      true,
+      false,
+      true
+     ],
+     "w10d5": [
+      true,
+      false,
+      false
+     ],
+     "w19d4": [
+      true,
+      false,
+      true
+     ],
+     "w44d5": [
+      true,
+      false,
+      true
+     ]
+    },
+    "code": {
+     "w9d5tp": "print(75)",
+     "w44d5tp": "print(98)",
+     "w35d4t3": "print(40)",
+     "w13d4tb3": "print(51)",
+     "w26d4t05": "print(24)",
+     "w42d3t12": "print(47)"
+    },
+    "journal": {
+     "w42d4": {
+      "date": "2026-12-19",
+      "minutes": "196",
+      "independence": "2",
+      "hint": "H1",
+      "outcome": "слэш \\ n тест кавычки \"x\"",
+      "evidence": "",
+      "tests": "",
+      "error": "",
+      "commit": "",
+      "docs": "",
+      "decision": "",
+      "completed": false
+     },
+     "w16d4": {
+      "date": "2026-11-22",
+      "minutes": "56",
+      "independence": "2",
+      "hint": "H1",
+      "outcome": "срез срез кавычки \"x\"",
+      "evidence": "",
+      "tests": "",
+      "error": "",
+      "commit": "",
+      "docs": "",
+      "decision": "",
+      "completed": false
+     },
+     "w17d3": {
+      "date": "2026-12-14",
+      "minutes": "169",
+      "independence": "2",
+      "hint": "H1",
+      "outcome": "SQL тест слэш \\ n",
+      "evidence": "",
+      "tests": "",
+      "error": "",
+      "commit": "",
+      "docs": "",
+      "decision": "",
+      "completed": false
+     },
+     "w8d1": {
+      "date": "2026-12-15",
+      "minutes": "42",
+      "independence": "2",
+      "hint": "H1",
+      "outcome": "ветка Ünïcödé ✓ цикл",
+      "evidence": "",
+      "tests": "",
+      "error": "",
+      "commit": "",
+      "docs": "",
+      "decision": "",
+      "completed": false
+     },
+     "w3d3": {
+      "date": "2026-11-27",
+      "minutes": "186",
+      "independence": "2",
+      "hint": "H1",
+      "outcome": "срез ветка emoji 🚀",
+      "evidence": "",
+      "tests": "",
+      "error": "",
+      "commit": "",
+      "docs": "",
+      "decision": "",
+      "completed": false
+     },
+     "w7d4": {
+      "date": "2026-12-17",
+      "minutes": "133",
+      "independence": "2",
+      "hint": "H1",
+      "outcome": "commit commit слэш \\ n",
+      "evidence": "",
+      "tests": "",
+      "error": "",
+      "commit": "",
+      "docs": "",
+      "decision": "",
+      "completed": false
+     }
+    },
+    "seen": {
+     "w31d4:quiz": true,
+     "w24d5:q3": true,
+     "w6d2:theory": true,
+     "w23d4:log": true,
+     "w39d5:tb1": true,
+     "w37d2:quiz": true
+    },
+    "roadmap": {
+     "list-comprehensions": true,
+     "loops": true,
+     "variables": true,
+     "functions": true,
+     "pip": true
+    },
+    "ai": {
+     "w42d2:warm": {
+      "v": "неверно",
+      "f": "JOIN табуляция\tи\nперенос слэш \\ n Ünïcödé ✓ табуляция\tи\nперенос ветка",
+      "s": "ветка JOIN emoji 🚀",
+      "d": "2026-11-16",
+      "a": "h951"
+     },
+     "w31d5t19": {
+      "v": "частично",
+      "f": "ветка Ünïcödé ✓ слэш \\ n слэш \\ n цикл emoji 🚀",
+      "s": "срез ветка слэш \\ n",
+      "d": "2026-12-08",
+      "a": "h553"
+     },
+     "w37d4tb1": {
+      "v": "верно",
+      "f": "тест индекс цикл функция ветка табуляция\tи\nперенос",
+      "s": "слэш \\ n тест commit",
+      "d": "2026-12-15",
+      "a": "h288"
+     },
+     "w9d4:week": {
+      "v": "частично",
+      "f": "Ünïcödé ✓ срез слэш \\ n SQL срез Ünïcödé ✓",
+      "s": "commit Ünïcödé ✓ commit",
+      "d": "2026-11-19",
+      "a": "h514"
+     },
+     "w36d3t3": {
+      "v": "неверно",
+      "f": "цикл ветка индекс тест индекс ошибка",
+      "s": "срез тест функция",
+      "d": "2026-12-04",
+      "a": "h915"
+     },
+     "w10d1t12": {
+      "v": "частично",
+      "f": "цикл слэш \\ n срез JOIN emoji 🚀 слэш \\ n",
+      "s": "кавычки \"x\" ветка индекс",
+      "d": "2026-11-16",
+      "a": "h782"
+     }
+    },
+    "iv": {
+     "w43d5": "SQL слэш \\ n срез табуляция\tи\nперенос табуляция\tи\nперенос табуляция\tи\nперенос",
+     "w14d2": "цикл SQL commit SQL срез цикл",
+     "w39d5": "срез цикл вывод функция JOIN commit",
+     "w40d2": "ветка функция ветка кавычки \"x\" JOIN индекс",
+     "w30d5": "тест commit индекс вывод цикл цикл"
+    },
+    "st": {
+     "10-1:g5": {
+      "ok": true,
+      "n": 6,
+      "h": 2,
+      "code": "x = 3",
+      "d": "2026-10-31",
+      "ah": [
+       "подсказка вывод табуляция\tи\nперенос"
+      ]
+     },
+     "14-3:q12": {
+      "ok": true,
+      "n": 5,
+      "h": 4,
+      "code": "x = 6",
+      "d": "2026-12-09"
+     },
+     "7-3:t11": {
+      "ok": true,
+      "n": 5,
+      "h": 1,
+      "d": "2026-11-11"
+     },
+     "9-4:g2": {
+      "ok": true,
+      "n": 5,
+      "h": 0,
+      "code": "x = 5",
+      "d": "2026-12-05",
+      "sp": true
+     },
+     "10-2:q10": {
+      "ok": true,
+      "n": 2,
+      "h": 3,
+      "code": "x = 4",
+      "d": "2026-11-07"
+     },
+     "10-4:t9": {
+      "ok": true,
+      "n": 5,
+      "h": 0,
+      "d": "2026-11-02"
+     }
+    },
+    "time": {
+     "w25d5": 139,
+     "w40d5": 453,
+     "w16d4": 580,
+     "w28d2": 568,
+     "w32d3": 325,
+     "w7d5": 88
+    },
+    "tday": {
+     "2026-11-23": 106,
+     "2026-12-05": 456,
+     "2026-11-28": 192,
+     "2026-11-11": 17,
+     "2026-11-27": 24,
+     "2026-11-20": 311
+    },
+    "exam": {
+     "12": {
+      "made": "2026-10-27",
+      "task": {
+       "title": "emoji 🚀 ошибка",
+       "text": "слэш \\ n JOIN функция табуляция\tи\nперенос срез SQL табуляция\tи\nперенос JOIN",
+       "solution": "def f():\n    pass",
+       "tests": [
+        {
+         "in": "1",
+         "out": "2"
+        }
+       ]
+      },
+      "bug": {
+       "text": "ветка функция ошибка",
+       "code": "x=1",
+       "solution": "x=2",
+       "note": "emoji 🚀 тест",
+       "tests": [
+        {
+         "in": "",
+         "out": "2"
+        }
+       ]
+      },
+      "questions": [
+       "SQL цикл ошибка",
+       "commit ветка JOIN",
+       "commit слэш \\ n ошибка"
+      ],
+      "answers": [
+       "тест тест",
+       "цикл индекс",
+       "commit цикл"
+      ],
+      "ans": {
+       "code": "",
+       "fix": "",
+       "why": "",
+       "q": [
+        "",
+        "",
+        ""
+       ]
+      },
+      "res": {
+       "task": -1,
+       "bug": -1,
+       "feedback": "",
+       "graded": ""
+      }
+     },
+     "15": {
+      "made": "2026-12-17",
+      "task": {
+       "title": "тест кавычки \"x\"",
+       "text": "ошибка ошибка табуляция\tи\nперенос функция цикл commit вывод кавычки \"x\"",
+       "solution": "def f():\n    pass",
+       "tests": [
+        {
+         "in": "1",
+         "out": "2"
+        }
+       ]
+      },
+      "bug": {
+       "text": "JOIN табуляция\tи\nперенос функция",
+       "code": "x=1",
+       "solution": "x=2",
+       "note": "табуляция\tи\nперенос слэш \\ n",
+       "tests": [
+        {
+         "in": "",
+         "out": "2"
+        }
+       ]
+      },
+      "questions": [
+       "вывод ошибка индекс",
+       "emoji 🚀 срез ветка",
+       "Ünïcödé ✓ commit тест"
+      ],
+      "answers": [
+       "ошибка срез",
+       "слэш \\ n вывод",
+       "emoji 🚀 вывод"
+      ],
+      "ans": {
+       "code": "",
+       "fix": "",
+       "why": "",
+       "q": [
+        "",
+        "",
+        ""
+       ]
+      },
+      "res": {
+       "task": -1,
+       "bug": -1,
+       "feedback": "",
+       "graded": ""
+      }
+     },
+     "23": {
+      "made": "2026-11-19",
+      "task": {
+       "title": "вывод слэш \\ n",
+       "text": "слэш \\ n commit вывод табуляция\tи\nперенос вывод слэш \\ n SQL цикл",
+       "solution": "def f():\n    pass",
+       "tests": [
+        {
+         "in": "1",
+         "out": "2"
+        }
+       ]
+      },
+      "bug": {
+       "text": "JOIN срез слэш \\ n",
+       "code": "x=1",
+       "solution": "x=2",
+       "note": "цикл SQL",
+       "tests": [
+        {
+         "in": "",
+         "out": "2"
+        }
+       ]
+      },
+      "questions": [
+       "Ünïcödé ✓ слэш \\ n слэш \\ n",
+       "ошибка табуляция\tи\nперенос Ünïcödé ✓",
+       "ошибка слэш \\ n кавычки \"x\""
+      ],
+      "answers": [
+       "emoji 🚀 кавычки \"x\"",
+       "Ünïcödé ✓ Ünïcödé ✓",
+       "JOIN Ünïcödé ✓"
+      ],
+      "ans": {
+       "code": "",
+       "fix": "",
+       "why": "",
+       "q": [
+        "",
+        "",
+        ""
+       ]
+      },
+      "res": {
+       "task": -1,
+       "bug": -1,
+       "feedback": "",
+       "graded": ""
+      }
+     },
+     "30": {
+      "made": "2026-12-15",
+      "task": {
+       "title": "тест JOIN",
+       "text": "индекс кавычки \"x\" табуляция\tи\nперенос JOIN ветка вывод кавычки \"x\" commit",
+       "solution": "def f():\n    pass",
+       "tests": [
+        {
+         "in": "1",
+         "out": "2"
+        }
+       ]
+      },
+      "bug": {
+       "text": "commit индекс индекс",
+       "code": "x=1",
+       "solution": "x=2",
+       "note": "JOIN ошибка",
+       "tests": [
+        {
+         "in": "",
+         "out": "2"
+        }
+       ]
+      },
+      "questions": [
+       "SQL commit commit",
+       "срез слэш \\ n табуляция\tи\nперенос",
+       "индекс commit срез"
+      ],
+      "answers": [
+       "тест срез",
+       "JOIN функция",
+       "ошибка срез"
+      ],
+      "ans": {
+       "code": "",
+       "fix": "",
+       "why": "",
+       "q": [
+        "",
+        "",
+        ""
+       ]
+      },
+      "res": {
+       "task": -1,
+       "bug": -1,
+       "feedback": "",
+       "graded": ""
+      }
+     },
+     "39": {
+      "made": "2026-11-08",
+      "task": {
+       "title": "индекс тест",
+       "text": "тест emoji 🚀 SQL ошибка слэш \\ n кавычки \"x\" слэш \\ n табуляция\tи\nперенос",
+       "solution": "def f():\n    pass",
+       "tests": [
+        {
+         "in": "1",
+         "out": "2"
+        }
+       ]
+      },
+      "bug": {
+       "text": "Ünïcödé ✓ функция функция",
+       "code": "x=1",
+       "solution": "x=2",
+       "note": "ошибка функция",
+       "tests": [
+        {
+         "in": "",
+         "out": "2"
+        }
+       ]
+      },
+      "questions": [
+       "ветка emoji 🚀 табуляция\tи\nперенос",
+       "SQL кавычки \"x\" Ünïcödé ✓",
+       "цикл функция Ünïcödé ✓"
+      ],
+      "answers": [
+       "ошибка Ünïcödé ✓",
+       "commit Ünïcödé ✓",
+       "табуляция\tи\nперенос commit"
+      ],
+      "ans": {
+       "code": "",
+       "fix": "",
+       "why": "",
+       "q": [
+        "",
+        "",
+        ""
+       ]
+      },
+      "res": {
+       "task": -1,
+       "bug": -1,
+       "feedback": "",
+       "graded": ""
+      }
+     },
+     "42": {
+      "made": "2026-12-18",
+      "task": {
+       "title": "ошибка слэш \\ n",
+       "text": "индекс кавычки \"x\" emoji 🚀 ветка JOIN индекс слэш \\ n emoji 🚀",
+       "solution": "def f():\n    pass",
+       "tests": [
+        {
+         "in": "1",
+         "out": "2"
+        }
+       ]
+      },
+      "bug": {
+       "text": "срез ветка табуляция\tи\nперенос",
+       "code": "x=1",
+       "solution": "x=2",
+       "note": "JOIN ошибка",
+       "tests": [
+        {
+         "in": "",
+         "out": "2"
+        }
+       ]
+      },
+      "questions": [
+       "emoji 🚀 тест индекс",
+       "SQL функция индекс",
+       "функция ошибка commit"
+      ],
+      "answers": [
+       "индекс Ünïcödé ✓",
+       "Ünïcödé ✓ вывод",
+       "срез SQL"
+      ],
+      "ans": {
+       "code": "",
+       "fix": "",
+       "why": "",
+       "q": [
+        "",
+        "",
+        ""
+       ]
+      },
+      "res": {
+       "task": -1,
+       "bug": -1,
+       "feedback": "",
+       "graded": ""
+      }
+     }
+    },
+    "rv": {
+     "2026-12-21": {
+      "n": 3,
+      "res": {
+       "w3d2:q": {
+        "ok": true,
+        "tries": 1,
+        "given": "b"
+       }
+      },
+      "code": {
+       "w3d2:t": "print(2)"
+      },
+      "ans": {
+       "w3d2:e": "функция JOIN вывод"
+      },
+      "tries": {
+       "w3d2:t": 2
+      }
+     }
+    },
+    "focus": {
+     "2026-12-15": [
+      {
+       "s": 1765418630193,
+       "m": 25,
+       "f": 1500,
+       "a": 12,
+       "n": 0,
+       "r": "done",
+       "t": 1765867483910
+      }
+     ],
+     "2026-11-14": [
+      {
+       "s": 1765456641797,
+       "m": 25,
+       "f": 1500,
+       "a": 71,
+       "n": 3,
+       "r": "done",
+       "t": 1765137723285
+      }
+     ],
+     "2026-11-21": [
+      {
+       "s": 1765537264970,
+       "m": 25,
+       "f": 1500,
+       "a": 31,
+       "n": 2,
+       "r": "done",
+       "t": 1765228575889
+      }
+     ],
+     "2026-10-30": [
+      {
+       "s": 1765840795134,
+       "m": 25,
+       "f": 1500,
+       "a": 41,
+       "n": 3,
+       "r": "done",
+       "t": 1765390129239
+      }
+     ],
+     "2026-11-17": [
+      {
+       "s": 1765215853184,
+       "m": 25,
+       "f": 1500,
+       "a": 68,
+       "n": 2,
+       "r": "done",
+       "t": 1765726378779
+      }
+     ],
+     "2026-11-27": [
+      {
+       "s": 1765625985899,
+       "m": 25,
+       "f": 1500,
+       "a": 83,
+       "n": 3,
+       "r": "done",
+       "t": 1765474811871
+      }
+     ]
+    },
+    "hints": {
+     "w3d3t7": [
+      "H1: вывод кавычки \"x\" ветка",
+      "H2: ветка кавычки \"x\" Ünïcödé ✓ индекс"
+     ],
+     "w23d3": [
+      "H1: JOIN срез emoji 🚀",
+      "H2: индекс кавычки \"x\" срез кавычки \"x\""
+     ],
+     "w35d5t02": [
+      "H1: функция тест функция",
+      "H2: commit ветка ошибка срез"
+     ],
+     "w27d2tb1": [
+      "H1: табуляция\tи\nперенос функция тест",
+      "H2: кавычки \"x\" emoji 🚀 SQL SQL"
+     ],
+     "w22d3t02": [
+      "H1: цикл SQL слэш \\ n",
+      "H2: commit табуляция\tи\nперенос SQL кавычки \"x\""
+     ],
+     "w43d2": [
+      "H1: функция цикл цикл",
+      "H2: кавычки \"x\" JOIN срез ветка"
+     ]
+    }
+   }
+  },
+  "streaky": {
+   "version": 1,
+   "start": "2026-10-26",
+   "activeWeek": 28,
+   "theme": "dark",
+   "pauses": [
+    {
+     "fromWeek": 3,
+     "weeks": 1,
+     "reason": "отпуск"
+    }
+   ],
+   "plan": {
+    "2026-11-25": 11,
+    "2026-11-26": 10,
+    "2026-12-03": 8,
+    "2026-11-04": 9,
+    "2026-10-30": 10
+   },
+   "days": {
+    "w8d2": {
+     "date": "2026-11-30",
+     "outcome": "ошибка табуляция\tи\nперенос срез ветка индекс",
+     "evidence": "commit 2652",
+     "tests": "pytest 18 passed",
+     "error": "",
+     "commit": "feat-31",
+     "docs": "индекс цикл emoji 🚀",
+     "decision": "emoji 🚀 emoji 🚀",
+     "minutes": "26",
+     "independence": "1",
+     "hint": "H0",
+     "completed": true
+    },
+    "w22d4": {
+     "date": "2026-12-20",
+     "outcome": "JOIN срез индекс ветка Ünïcödé ✓",
+     "evidence": "commit 2521",
+     "tests": "pytest 40 passed",
+     "error": "commit табуляция\tи\nперенос функция вывод",
+     "commit": "feat-55",
+     "docs": "ветка SQL вывод",
+     "decision": "ветка emoji 🚀",
+     "minutes": "71",
+     "independence": "1",
+     "hint": "H2",
+     "completed": true
+    },
+    "w27d4": {
+     "date": "",
+     "outcome": "вывод JOIN",
+     "evidence": "",
+     "tests": "",
+     "error": "",
+     "commit": "",
+     "docs": "",
+     "decision": "",
+     "minutes": "",
+     "independence": "",
+     "hint": "",
+     "completed": false
+    },
+    "w32d3": {
+     "date": "2026-11-11",
+     "outcome": "commit кавычки \"x\" commit функция слэш \\ n",
+     "evidence": "commit 2436",
+     "tests": "pytest 16 passed",
+     "error": "",
+     "commit": "feat-91",
+     "docs": "emoji 🚀 SQL функция",
+     "decision": "вывод SQL",
+     "minutes": "243",
+     "independence": "3",
+     "hint": "H3",
+     "completed": true
+    },
+    "w39d4": {
+     "date": "2026-11-21",
+     "outcome": "табуляция\tи\nперенос ветка JOIN ошибка индекс",
+     "evidence": "commit 3450",
+     "tests": "pytest 7 passed",
+     "error": "",
+     "commit": "feat-22",
+     "docs": "Stepik",
+     "decision": "emoji 🚀 срез",
+     "minutes": "233",
+     "independence": "2",
+     "hint": "H0",
+     "completed": true
+    },
+    "w40d2": {
+     "date": "2026-11-15",
+     "outcome": "табуляция\tи\nперенос тест кавычки \"x\" ветка Ünïcödé ✓",
+     "evidence": "commit 4886",
+     "tests": "pytest 34 passed",
+     "error": "",
+     "commit": "feat-87",
+     "docs": "Stepik",
+     "decision": "кавычки \"x\" табуляция\tи\nперенос",
+     "minutes": "94",
+     "independence": "4",
+     "hint": "H1",
+     "completed": true
+    }
+   },
+   "reviews": {
+    "w9d2@2026-12-05+1": {
+     "date": "2026-12-02",
+     "outcome": "repeat",
+     "note": "слэш \\ n цикл",
+     "attempts": []
+    },
+    "w36d5@2026-11-24+14": {
+     "date": "2026-12-02",
+     "outcome": "passed",
+     "note": "тест commit",
+     "attempts": [
+      {
+       "date": "2026-12-19",
+       "outcome": "repeat",
+       "note": "вывод"
+      }
+     ]
+    },
+    "w31d4@2026-11-26+1": {
+     "date": "2026-12-14",
+     "outcome": "repeat",
+     "note": "SQL emoji 🚀",
+     "attempts": [
+      {
+       "date": "2026-12-12",
+       "outcome": "repeat",
+       "note": "commit"
+      }
+     ]
+    },
+    "w8d2@2026-12-16+1": {
+     "date": "2026-11-30",
+     "outcome": "passed",
+     "note": "вывод JOIN",
+     "attempts": []
+    },
+    "w38d2@2026-11-19+3": {
+     "date": "2026-11-09",
+     "outcome": "passed",
+     "note": "кавычки \"x\" кавычки \"x\"",
+     "attempts": [
+      {
+       "date": "2026-11-05",
+       "outcome": "repeat",
+       "note": "функция"
+      }
+     ]
+    },
+    "w27d5@2026-12-06+1": {
+     "date": "2026-11-06",
+     "outcome": "repeat",
+     "note": "табуляция\tи\nперенос Ünïcödé ✓",
+     "attempts": []
+    }
+   },
+   "scores": {
+    "16": {
+     "date": "2026-12-10",
+     "reviewer": "ИИ-наставник · экзамен недели",
+     "evidence": "Решил задачу экзамена и исправил код с ошибкой",
+     "decision": "SQL кавычки \"x\"",
+     "next": "слэш \\ n ошибка",
+     "theory": "10",
+     "practice": "16",
+     "independent": "24",
+     "debug": "9",
+     "explain": "13"
+    },
+    "18": {
+     "date": "2026-11-30",
+     "reviewer": "ИИ-наставник · экзамен недели",
+     "evidence": "Решил задачу экзамена и исправил код с ошибкой",
+     "decision": "цикл цикл",
+     "next": "тест JOIN",
+     "theory": "20",
+     "practice": "19",
+     "independent": "11",
+     "debug": "5",
+     "explain": "14"
+    },
+    "23": {
+     "date": "2026-12-07",
+     "reviewer": "ИИ-наставник · экзамен недели",
+     "evidence": "Решил задачу экзамена и исправил код с ошибкой",
+     "decision": "кавычки \"x\" ветка",
+     "next": "кавычки \"x\" цикл",
+     "theory": "13",
+     "practice": "18",
+     "independent": "23",
+     "debug": "14",
+     "explain": "6"
+    },
+    "33": {
+     "date": "2026-10-30",
+     "reviewer": "ИИ-наставник · экзамен недели",
+     "evidence": "Решил задачу экзамена и исправил код с ошибкой",
+     "decision": "функция SQL",
+     "next": "кавычки \"x\" ошибка",
+     "theory": "17",
+     "practice": "12",
+     "independent": "24",
+     "debug": "14",
+     "explain": "15"
+    },
+    "40": {
+     "date": "2026-12-03",
+     "reviewer": "ИИ-наставник · экзамен недели",
+     "evidence": "Решил задачу экзамена и исправил код с ошибкой",
+     "decision": "emoji 🚀 JOIN",
+     "next": "кавычки \"x\" индекс",
+     "theory": "15",
+     "practice": "14",
+     "independent": "13",
+     "debug": "6",
+     "explain": "6"
+    },
+    "44": {
+     "date": "2026-12-16",
+     "reviewer": "ИИ-наставник · экзамен недели",
+     "evidence": "Решил задачу экзамена и исправил код с ошибкой",
+     "decision": "кавычки \"x\" Ünïcödé ✓",
+     "next": "табуляция\tи\nперенос вывод",
+     "theory": "14",
+     "practice": "17",
+     "independent": "16",
+     "debug": "7",
+     "explain": "6"
+    }
+   },
+   "gates": {
+    "1": {
+     "0": true,
+     "1": true,
+     "2": true,
+     "3": false
+    },
+    "2": {
+     "0": true,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "3": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "4": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "5": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "6": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "7": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "8": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "9": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    }
+   },
+   "passed": {
+    "1": true,
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false,
+    "6": false,
+    "7": false,
+    "8": false,
+    "9": false
+   },
+   "quiz": {
+    "w29d5": {
+     "first": 33,
+     "best": 35,
+     "last": 51,
+     "attempts": 3,
+     "date": "2026-11-18",
+     "ver": "v1",
+     "qs": [
+      1,
+      0,
+      2
+     ]
+    },
+    "w3d4": {
+     "first": 15,
+     "best": 18,
+     "last": 81,
+     "attempts": 2,
+     "date": "2026-11-14",
+     "ver": "v3"
+    },
+    "w16d2": {
+     "first": 8,
+     "best": 11,
+     "last": 32,
+     "attempts": 3,
+     "date": "2026-11-22",
+     "ver": "v3"
+    },
+    "w24d3": {
+     "first": 27,
+     "best": 51,
+     "last": 35,
+     "attempts": 1,
+     "date": "2026-11-12",
+     "ver": "v1",
+     "qs": [
+      1,
+      0,
+      2
+     ]
+    },
+    "w24d4": {
+     "first": 31,
+     "best": 32,
+     "last": 95,
+     "attempts": 3,
+     "date": "2026-12-17",
+     "ver": "v1",
+     "qs": [
+      1,
+      0,
+      2
+     ]
+    },
+    "w13d5": {
+     "first": 31,
+     "best": 65,
+     "last": 79,
+     "attempts": 1,
+     "date": "2026-12-02",
+     "ver": "v2",
+     "qs": [
+      1,
+      0
+     ]
+    }
+   },
+   "tasks": {
+    "w33d3t05": {
+     "passed": true,
+     "attempts": 8,
+     "hint": "H4",
+     "code": "def f(x):\n    return x * 2  # Ünïcödé ✓",
+     "date": "2026-11-26",
+     "sd": "2026-11-26"
+    },
+    "w2d3t01": {
+     "passed": false,
+     "attempts": 9,
+     "hint": "H0",
+     "code": "def f(x):\n    return x * 2  # emoji 🚀",
+     "date": "2026-11-11",
+     "lvl": 3
+    },
+    "w9d4t09": {
+     "passed": true,
+     "attempts": 9,
+     "hint": "H3",
+     "code": "def f(x):\n    return x * 2  # слэш \\ n",
+     "date": "2026-12-09",
+     "lvl": 3,
+     "sd": "2026-12-09"
+    },
+    "w35d1t3": {
+     "passed": true,
+     "attempts": 3,
+     "hint": "H0",
+     "code": "def f(x):\n    return x * 2  # вывод",
+     "date": "2026-12-15",
+     "lvl": 3,
+     "sd": "2026-12-15"
+    },
+    "w19d4tb1": {
+     "passed": true,
+     "attempts": 8,
+     "hint": "H3",
+     "code": "def f(x):\n    return x * 2  # SQL",
+     "date": "2026-11-22",
+     "lvl": 1,
+     "sd": "2026-11-22"
+    },
+    "w41d3t09": {
+     "passed": true,
+     "attempts": 8,
+     "hint": "H4",
+     "code": "def f(x):\n    return x * 2  # цикл",
+     "date": "2026-10-31",
+     "sd": "2026-10-31"
+    }
+   },
+   "notes": {
+    "recall": {
+     "w20d4": "Ünïcödé ✓ вывод commit",
+     "w7d2": "индекс Ünïcödé ✓ ветка",
+     "w3d5": "ветка цикл функция",
+     "w28d5": "срез Ünïcödé ✓ кавычки \"x\"",
+     "w34d5": "функция commit вывод",
+     "w6d4": "Ünïcödé ✓ ошибка вывод"
+    },
+    "steps": {
+     "w28d4": [
+      true,
+      false,
+      true
+     ],
+     "w43d1": [
+      true,
+      false,
+      true
+     ],
+     "w10d5": [
+      true,
+      false,
+      false
+     ],
+     "w19d4": [
+      true,
+      false,
+      true
+     ],
+     "w44d5": [
+      true,
+      false,
+      true
+     ]
+    },
+    "code": {
+     "w9d5tp": "print(75)",
+     "w44d5tp": "print(98)",
+     "w35d4t3": "print(40)",
+     "w13d4tb3": "print(51)",
+     "w26d4t05": "print(24)",
+     "w42d3t12": "print(47)"
+    },
+    "journal": {
+     "w42d4": {
+      "date": "2026-12-19",
+      "minutes": "196",
+      "independence": "2",
+      "hint": "H1",
+      "outcome": "слэш \\ n тест кавычки \"x\"",
+      "evidence": "",
+      "tests": "",
+      "error": "",
+      "commit": "",
+      "docs": "",
+      "decision": "",
+      "completed": false
+     },
+     "w16d4": {
+      "date": "2026-11-22",
+      "minutes": "56",
+      "independence": "2",
+      "hint": "H1",
+      "outcome": "срез срез кавычки \"x\"",
+      "evidence": "",
+      "tests": "",
+      "error": "",
+      "commit": "",
+      "docs": "",
+      "decision": "",
+      "completed": false
+     },
+     "w17d3": {
+      "date": "2026-12-14",
+      "minutes": "169",
+      "independence": "2",
+      "hint": "H1",
+      "outcome": "SQL тест слэш \\ n",
+      "evidence": "",
+      "tests": "",
+      "error": "",
+      "commit": "",
+      "docs": "",
+      "decision": "",
+      "completed": false
+     },
+     "w8d1": {
+      "date": "2026-12-15",
+      "minutes": "42",
+      "independence": "2",
+      "hint": "H1",
+      "outcome": "ветка Ünïcödé ✓ цикл",
+      "evidence": "",
+      "tests": "",
+      "error": "",
+      "commit": "",
+      "docs": "",
+      "decision": "",
+      "completed": false
+     },
+     "w3d3": {
+      "date": "2026-11-27",
+      "minutes": "186",
+      "independence": "2",
+      "hint": "H1",
+      "outcome": "срез ветка emoji 🚀",
+      "evidence": "",
+      "tests": "",
+      "error": "",
+      "commit": "",
+      "docs": "",
+      "decision": "",
+      "completed": false
+     },
+     "w7d4": {
+      "date": "2026-12-17",
+      "minutes": "133",
+      "independence": "2",
+      "hint": "H1",
+      "outcome": "commit commit слэш \\ n",
+      "evidence": "",
+      "tests": "",
+      "error": "",
+      "commit": "",
+      "docs": "",
+      "decision": "",
+      "completed": false
+     }
+    },
+    "seen": {
+     "w31d4:quiz": true,
+     "w24d5:q3": true,
+     "w6d2:theory": true,
+     "w23d4:log": true,
+     "w39d5:tb1": true,
+     "w37d2:quiz": true
+    },
+    "roadmap": {
+     "list-comprehensions": true,
+     "loops": true,
+     "variables": true,
+     "functions": true,
+     "pip": true
+    },
+    "ai": {
+     "w42d2:warm": {
+      "v": "неверно",
+      "f": "JOIN табуляция\tи\nперенос слэш \\ n Ünïcödé ✓ табуляция\tи\nперенос ветка",
+      "s": "ветка JOIN emoji 🚀",
+      "d": "2026-11-16",
+      "a": "h951"
+     },
+     "w31d5t19": {
+      "v": "частично",
+      "f": "ветка Ünïcödé ✓ слэш \\ n слэш \\ n цикл emoji 🚀",
+      "s": "срез ветка слэш \\ n",
+      "d": "2026-12-08",
+      "a": "h553"
+     },
+     "w37d4tb1": {
+      "v": "верно",
+      "f": "тест индекс цикл функция ветка табуляция\tи\nперенос",
+      "s": "слэш \\ n тест commit",
+      "d": "2026-12-15",
+      "a": "h288"
+     },
+     "w9d4:week": {
+      "v": "частично",
+      "f": "Ünïcödé ✓ срез слэш \\ n SQL срез Ünïcödé ✓",
+      "s": "commit Ünïcödé ✓ commit",
+      "d": "2026-11-19",
+      "a": "h514"
+     },
+     "w36d3t3": {
+      "v": "неверно",
+      "f": "цикл ветка индекс тест индекс ошибка",
+      "s": "срез тест функция",
+      "d": "2026-12-04",
+      "a": "h915"
+     },
+     "w10d1t12": {
+      "v": "частично",
+      "f": "цикл слэш \\ n срез JOIN emoji 🚀 слэш \\ n",
+      "s": "кавычки \"x\" ветка индекс",
+      "d": "2026-11-16",
+      "a": "h782"
+     }
+    },
+    "iv": {
+     "w43d5": "SQL слэш \\ n срез табуляция\tи\nперенос табуляция\tи\nперенос табуляция\tи\nперенос",
+     "w14d2": "цикл SQL commit SQL срез цикл",
+     "w39d5": "срез цикл вывод функция JOIN commit",
+     "w40d2": "ветка функция ветка кавычки \"x\" JOIN индекс",
+     "w30d5": "тест commit индекс вывод цикл цикл"
+    },
+    "st": {
+     "10-1:g5": {
+      "ok": true,
+      "n": 6,
+      "h": 2,
+      "code": "x = 3",
+      "d": "2026-10-31",
+      "ah": [
+       "подсказка вывод табуляция\tи\nперенос"
+      ]
+     },
+     "14-3:q12": {
+      "ok": true,
+      "n": 5,
+      "h": 4,
+      "code": "x = 6",
+      "d": "2026-12-09"
+     },
+     "7-3:t11": {
+      "ok": true,
+      "n": 5,
+      "h": 1,
+      "d": "2026-11-11"
+     },
+     "9-4:g2": {
+      "ok": true,
+      "n": 5,
+      "h": 0,
+      "code": "x = 5",
+      "d": "2026-12-05",
+      "sp": true
+     },
+     "10-2:q10": {
+      "ok": true,
+      "n": 2,
+      "h": 3,
+      "code": "x = 4",
+      "d": "2026-11-07"
+     },
+     "10-4:t9": {
+      "ok": true,
+      "n": 5,
+      "h": 0,
+      "d": "2026-11-02"
+     },
+     "2-2:t1": {
+      "ok": true,
+      "n": 1,
+      "h": 1,
+      "d": "2026-12-21"
+     },
+     "2-3:t2": {
+      "ok": true,
+      "n": 1,
+      "h": 2,
+      "d": "2026-12-21"
+     },
+     "2-1:t3": {
+      "ok": true,
+      "n": 1,
+      "h": 3,
+      "d": "2026-12-21"
+     },
+     "2-2:t4": {
+      "ok": true,
+      "n": 1,
+      "h": 1,
+      "d": "2026-12-11"
+     },
+     "2-3:t5": {
+      "ok": true,
+      "n": 1,
+      "h": 2,
+      "d": "2026-12-11"
+     },
+     "3-2:t2": {
+      "ok": true,
+      "n": 1,
+      "h": 1,
+      "d": "2026-12-20"
+     },
+     "3-3:t3": {
+      "ok": true,
+      "n": 1,
+      "h": 2,
+      "d": "2026-12-20"
+     },
+     "3-1:t4": {
+      "ok": true,
+      "n": 1,
+      "h": 3,
+      "d": "2026-12-20"
+     },
+     "3-2:t5": {
+      "ok": true,
+      "n": 1,
+      "h": 1,
+      "d": "2026-12-10"
+     },
+     "3-3:t6": {
+      "ok": true,
+      "n": 1,
+      "h": 2,
+      "d": "2026-12-10"
+     },
+     "3-1:t7": {
+      "ok": true,
+      "n": 1,
+      "h": 3,
+      "d": "2026-12-10"
+     },
+     "4-2:t3": {
+      "ok": true,
+      "n": 1,
+      "h": 1,
+      "d": "2026-12-19"
+     },
+     "4-3:t4": {
+      "ok": true,
+      "n": 1,
+      "h": 2,
+      "d": "2026-12-19"
+     },
+     "4-1:t5": {
+      "ok": true,
+      "n": 1,
+      "h": 3,
+      "d": "2026-12-19"
+     },
+     "4-2:t6": {
+      "ok": true,
+      "n": 1,
+      "h": 1,
+      "d": "2026-12-09"
+     },
+     "4-3:t7": {
+      "ok": true,
+      "n": 1,
+      "h": 2,
+      "d": "2026-12-09"
+     },
+     "5-2:t4": {
+      "ok": true,
+      "n": 1,
+      "h": 1,
+      "d": "2026-12-18"
+     },
+     "5-3:t5": {
+      "ok": true,
+      "n": 1,
+      "h": 2,
+      "d": "2026-12-18"
+     },
+     "5-1:t6": {
+      "ok": true,
+      "n": 1,
+      "h": 3,
+      "d": "2026-12-18"
+     },
+     "5-2:t7": {
+      "ok": true,
+      "n": 1,
+      "h": 4,
+      "d": "2026-12-18"
+     },
+     "5-3:t8": {
+      "ok": true,
+      "n": 1,
+      "h": 0,
+      "d": "2026-12-18"
+     },
+     "5-1:t9": {
+      "ok": true,
+      "n": 1,
+      "h": 1,
+      "d": "2026-12-18"
+     },
+     "6-2:t5": {
+      "ok": true,
+      "n": 1,
+      "h": 1,
+      "d": "2026-12-17"
+     },
+     "6-3:t6": {
+      "ok": true,
+      "n": 1,
+      "h": 2,
+      "d": "2026-12-17"
+     },
+     "6-1:t7": {
+      "ok": true,
+      "n": 1,
+      "h": 3,
+      "d": "2026-12-17"
+     },
+     "6-2:t8": {
+      "ok": true,
+      "n": 1,
+      "h": 4,
+      "d": "2026-12-17"
+     },
+     "6-3:t9": {
+      "ok": true,
+      "n": 1,
+      "h": 0,
+      "d": "2026-12-17"
+     },
+     "7-2:t6": {
+      "ok": true,
+      "n": 1,
+      "h": 1,
+      "d": "2026-12-16"
+     },
+     "7-3:t7": {
+      "ok": true,
+      "n": 1,
+      "h": 2,
+      "d": "2026-12-16"
+     },
+     "7-1:t8": {
+      "ok": true,
+      "n": 1,
+      "h": 3,
+      "d": "2026-12-16"
+     },
+     "7-2:t9": {
+      "ok": true,
+      "n": 1,
+      "h": 4,
+      "d": "2026-12-16"
+     },
+     "7-3:t10": {
+      "ok": true,
+      "n": 1,
+      "h": 0,
+      "d": "2026-12-16"
+     },
+     "7-1:t11": {
+      "ok": true,
+      "n": 1,
+      "h": 1,
+      "d": "2026-12-16"
+     },
+     "9-2:t1": {
+      "ok": true,
+      "n": 1,
+      "h": 1,
+      "d": "2026-12-14"
+     },
+     "9-3:t2": {
+      "ok": true,
+      "n": 1,
+      "h": 2,
+      "d": "2026-12-14"
+     },
+     "9-1:t3": {
+      "ok": true,
+      "n": 1,
+      "h": 3,
+      "d": "2026-12-14"
+     },
+     "9-2:t4": {
+      "ok": true,
+      "n": 1,
+      "h": 1,
+      "d": "2026-12-04"
+     },
+     "9-3:t5": {
+      "ok": true,
+      "n": 1,
+      "h": 2,
+      "d": "2026-12-04"
+     },
+     "9-1:t6": {
+      "ok": true,
+      "n": 1,
+      "h": 3,
+      "d": "2026-12-04"
+     },
+     "10-2:t2": {
+      "ok": true,
+      "n": 1,
+      "h": 1,
+      "d": "2026-12-13"
+     },
+     "10-3:t3": {
+      "ok": true,
+      "n": 1,
+      "h": 2,
+      "d": "2026-12-13"
+     },
+     "10-1:t4": {
+      "ok": true,
+      "n": 1,
+      "h": 3,
+      "d": "2026-12-13"
+     },
+     "10-2:t5": {
+      "ok": true,
+      "n": 1,
+      "h": 1,
+      "d": "2026-12-03"
+     },
+     "10-3:t6": {
+      "ok": true,
+      "n": 1,
+      "h": 2,
+      "d": "2026-12-03"
+     },
+     "11-2:t3": {
+      "ok": true,
+      "n": 1,
+      "h": 1,
+      "d": "2026-12-12"
+     },
+     "11-3:t4": {
+      "ok": true,
+      "n": 1,
+      "h": 2,
+      "d": "2026-12-12"
+     },
+     "11-1:t5": {
+      "ok": true,
+      "n": 1,
+      "h": 3,
+      "d": "2026-12-12"
+     },
+     "11-2:t6": {
+      "ok": true,
+      "n": 1,
+      "h": 1,
+      "d": "2026-12-02"
+     },
+     "11-3:t7": {
+      "ok": true,
+      "n": 1,
+      "h": 2,
+      "d": "2026-12-02"
+     },
+     "11-1:t8": {
+      "ok": true,
+      "n": 1,
+      "h": 3,
+      "d": "2026-12-02"
+     },
+     "2-1:t6": {
+      "ok": true,
+      "n": 1,
+      "h": 3,
+      "d": "2026-12-11"
+     },
+     "2-2:t7": {
+      "ok": true,
+      "n": 1,
+      "h": 4,
+      "d": "2026-12-11"
+     },
+     "2-3:t8": {
+      "ok": true,
+      "n": 1,
+      "h": 0,
+      "d": "2026-12-11"
+     },
+     "3-2:t8": {
+      "ok": true,
+      "n": 1,
+      "h": 4,
+      "d": "2026-12-10"
+     },
+     "3-3:t9": {
+      "ok": true,
+      "n": 1,
+      "h": 0,
+      "d": "2026-12-10"
+     },
+     "3-1:t10": {
+      "ok": true,
+      "n": 1,
+      "h": 1,
+      "d": "2026-12-10"
+     },
+     "4-1:t8": {
+      "ok": true,
+      "n": 1,
+      "h": 3,
+      "d": "2026-12-09"
+     },
+     "4-2:t9": {
+      "ok": true,
+      "n": 1,
+      "h": 4,
+      "d": "2026-12-09"
+     },
+     "4-3:t10": {
+      "ok": true,
+      "n": 1,
+      "h": 0,
+      "d": "2026-12-09"
+     },
+     "6-2:t1": {
+      "ok": true,
+      "n": 1,
+      "h": 1,
+      "d": "2026-12-07"
+     },
+     "6-3:t2": {
+      "ok": true,
+      "n": 1,
+      "h": 2,
+      "d": "2026-12-07"
+     },
+     "6-1:t3": {
+      "ok": true,
+      "n": 1,
+      "h": 3,
+      "d": "2026-12-07"
+     },
+     "6-2:t4": {
+      "ok": true,
+      "n": 1,
+      "h": 4,
+      "d": "2026-12-07"
+     },
+     "6-3:t5": {
+      "ok": true,
+      "n": 1,
+      "h": 0,
+      "d": "2026-12-07"
+     },
+     "7-2:t2": {
+      "ok": true,
+      "n": 1,
+      "h": 1,
+      "d": "2026-12-06"
+     },
+     "7-3:t3": {
+      "ok": true,
+      "n": 1,
+      "h": 2,
+      "d": "2026-12-06"
+     },
+     "7-1:t4": {
+      "ok": true,
+      "n": 1,
+      "h": 3,
+      "d": "2026-12-06"
+     },
+     "7-2:t5": {
+      "ok": true,
+      "n": 1,
+      "h": 4,
+      "d": "2026-12-06"
+     },
+     "7-3:t6": {
+      "ok": true,
+      "n": 1,
+      "h": 0,
+      "d": "2026-12-06"
+     },
+     "7-1:t7": {
+      "ok": true,
+      "n": 1,
+      "h": 1,
+      "d": "2026-12-06"
+     },
+     "8-2:t3": {
+      "ok": true,
+      "n": 1,
+      "h": 1,
+      "d": "2026-12-05"
+     },
+     "8-3:t4": {
+      "ok": true,
+      "n": 1,
+      "h": 2,
+      "d": "2026-12-05"
+     },
+     "8-1:t5": {
+      "ok": true,
+      "n": 1,
+      "h": 3,
+      "d": "2026-12-05"
+     },
+     "8-2:t6": {
+      "ok": true,
+      "n": 1,
+      "h": 4,
+      "d": "2026-12-05"
+     },
+     "8-3:t7": {
+      "ok": true,
+      "n": 1,
+      "h": 0,
+      "d": "2026-12-05"
+     },
+     "9-2:t7": {
+      "ok": true,
+      "n": 1,
+      "h": 4,
+      "d": "2026-12-04"
+     },
+     "9-3:t8": {
+      "ok": true,
+      "n": 1,
+      "h": 0,
+      "d": "2026-12-04"
+     },
+     "9-1:t9": {
+      "ok": true,
+      "n": 1,
+      "h": 1,
+      "d": "2026-12-04"
+     },
+     "10-1:t7": {
+      "ok": true,
+      "n": 1,
+      "h": 3,
+      "d": "2026-12-03"
+     },
+     "10-2:t8": {
+      "ok": true,
+      "n": 1,
+      "h": 4,
+      "d": "2026-12-03"
+     },
+     "10-3:t9": {
+      "ok": true,
+      "n": 1,
+      "h": 0,
+      "d": "2026-12-03"
+     },
+     "11-2:t9": {
+      "ok": true,
+      "n": 1,
+      "h": 4,
+      "d": "2026-12-02"
+     },
+     "11-3:t10": {
+      "ok": true,
+      "n": 1,
+      "h": 0,
+      "d": "2026-12-02"
+     },
+     "11-1:t11": {
+      "ok": true,
+      "n": 1,
+      "h": 1,
+      "d": "2026-12-02"
+     }
+    },
+    "time": {
+     "w25d5": 139,
+     "w40d5": 453,
+     "w16d4": 580,
+     "w28d2": 568,
+     "w32d3": 325,
+     "w7d5": 88
+    },
+    "tday": {
+     "2026-11-23": 106,
+     "2026-12-05": 456,
+     "2026-11-28": 192,
+     "2026-11-11": 17,
+     "2026-11-27": 24,
+     "2026-11-20": 311
+    },
+    "exam": {
+     "12": {
+      "made": "2026-10-27",
+      "task": {
+       "title": "emoji 🚀 ошибка",
+       "text": "слэш \\ n JOIN функция табуляция\tи\nперенос срез SQL табуляция\tи\nперенос JOIN",
+       "solution": "def f():\n    pass",
+       "tests": [
+        {
+         "in": "1",
+         "out": "2"
+        }
+       ]
+      },
+      "bug": {
+       "text": "ветка функция ошибка",
+       "code": "x=1",
+       "solution": "x=2",
+       "note": "emoji 🚀 тест",
+       "tests": [
+        {
+         "in": "",
+         "out": "2"
+        }
+       ]
+      },
+      "questions": [
+       "SQL цикл ошибка",
+       "commit ветка JOIN",
+       "commit слэш \\ n ошибка"
+      ],
+      "answers": [
+       "тест тест",
+       "цикл индекс",
+       "commit цикл"
+      ],
+      "ans": {
+       "code": "",
+       "fix": "",
+       "why": "",
+       "q": [
+        "",
+        "",
+        ""
+       ]
+      },
+      "res": {
+       "task": -1,
+       "bug": -1,
+       "feedback": "",
+       "graded": ""
+      }
+     },
+     "15": {
+      "made": "2026-12-17",
+      "task": {
+       "title": "тест кавычки \"x\"",
+       "text": "ошибка ошибка табуляция\tи\nперенос функция цикл commit вывод кавычки \"x\"",
+       "solution": "def f():\n    pass",
+       "tests": [
+        {
+         "in": "1",
+         "out": "2"
+        }
+       ]
+      },
+      "bug": {
+       "text": "JOIN табуляция\tи\nперенос функция",
+       "code": "x=1",
+       "solution": "x=2",
+       "note": "табуляция\tи\nперенос слэш \\ n",
+       "tests": [
+        {
+         "in": "",
+         "out": "2"
+        }
+       ]
+      },
+      "questions": [
+       "вывод ошибка индекс",
+       "emoji 🚀 срез ветка",
+       "Ünïcödé ✓ commit тест"
+      ],
+      "answers": [
+       "ошибка срез",
+       "слэш \\ n вывод",
+       "emoji 🚀 вывод"
+      ],
+      "ans": {
+       "code": "",
+       "fix": "",
+       "why": "",
+       "q": [
+        "",
+        "",
+        ""
+       ]
+      },
+      "res": {
+       "task": -1,
+       "bug": -1,
+       "feedback": "",
+       "graded": ""
+      }
+     },
+     "23": {
+      "made": "2026-11-19",
+      "task": {
+       "title": "вывод слэш \\ n",
+       "text": "слэш \\ n commit вывод табуляция\tи\nперенос вывод слэш \\ n SQL цикл",
+       "solution": "def f():\n    pass",
+       "tests": [
+        {
+         "in": "1",
+         "out": "2"
+        }
+       ]
+      },
+      "bug": {
+       "text": "JOIN срез слэш \\ n",
+       "code": "x=1",
+       "solution": "x=2",
+       "note": "цикл SQL",
+       "tests": [
+        {
+         "in": "",
+         "out": "2"
+        }
+       ]
+      },
+      "questions": [
+       "Ünïcödé ✓ слэш \\ n слэш \\ n",
+       "ошибка табуляция\tи\nперенос Ünïcödé ✓",
+       "ошибка слэш \\ n кавычки \"x\""
+      ],
+      "answers": [
+       "emoji 🚀 кавычки \"x\"",
+       "Ünïcödé ✓ Ünïcödé ✓",
+       "JOIN Ünïcödé ✓"
+      ],
+      "ans": {
+       "code": "",
+       "fix": "",
+       "why": "",
+       "q": [
+        "",
+        "",
+        ""
+       ]
+      },
+      "res": {
+       "task": -1,
+       "bug": -1,
+       "feedback": "",
+       "graded": ""
+      }
+     },
+     "30": {
+      "made": "2026-12-15",
+      "task": {
+       "title": "тест JOIN",
+       "text": "индекс кавычки \"x\" табуляция\tи\nперенос JOIN ветка вывод кавычки \"x\" commit",
+       "solution": "def f():\n    pass",
+       "tests": [
+        {
+         "in": "1",
+         "out": "2"
+        }
+       ]
+      },
+      "bug": {
+       "text": "commit индекс индекс",
+       "code": "x=1",
+       "solution": "x=2",
+       "note": "JOIN ошибка",
+       "tests": [
+        {
+         "in": "",
+         "out": "2"
+        }
+       ]
+      },
+      "questions": [
+       "SQL commit commit",
+       "срез слэш \\ n табуляция\tи\nперенос",
+       "индекс commit срез"
+      ],
+      "answers": [
+       "тест срез",
+       "JOIN функция",
+       "ошибка срез"
+      ],
+      "ans": {
+       "code": "",
+       "fix": "",
+       "why": "",
+       "q": [
+        "",
+        "",
+        ""
+       ]
+      },
+      "res": {
+       "task": -1,
+       "bug": -1,
+       "feedback": "",
+       "graded": ""
+      }
+     },
+     "39": {
+      "made": "2026-11-08",
+      "task": {
+       "title": "индекс тест",
+       "text": "тест emoji 🚀 SQL ошибка слэш \\ n кавычки \"x\" слэш \\ n табуляция\tи\nперенос",
+       "solution": "def f():\n    pass",
+       "tests": [
+        {
+         "in": "1",
+         "out": "2"
+        }
+       ]
+      },
+      "bug": {
+       "text": "Ünïcödé ✓ функция функция",
+       "code": "x=1",
+       "solution": "x=2",
+       "note": "ошибка функция",
+       "tests": [
+        {
+         "in": "",
+         "out": "2"
+        }
+       ]
+      },
+      "questions": [
+       "ветка emoji 🚀 табуляция\tи\nперенос",
+       "SQL кавычки \"x\" Ünïcödé ✓",
+       "цикл функция Ünïcödé ✓"
+      ],
+      "answers": [
+       "ошибка Ünïcödé ✓",
+       "commit Ünïcödé ✓",
+       "табуляция\tи\nперенос commit"
+      ],
+      "ans": {
+       "code": "",
+       "fix": "",
+       "why": "",
+       "q": [
+        "",
+        "",
+        ""
+       ]
+      },
+      "res": {
+       "task": -1,
+       "bug": -1,
+       "feedback": "",
+       "graded": ""
+      }
+     },
+     "42": {
+      "made": "2026-12-18",
+      "task": {
+       "title": "ошибка слэш \\ n",
+       "text": "индекс кавычки \"x\" emoji 🚀 ветка JOIN индекс слэш \\ n emoji 🚀",
+       "solution": "def f():\n    pass",
+       "tests": [
+        {
+         "in": "1",
+         "out": "2"
+        }
+       ]
+      },
+      "bug": {
+       "text": "срез ветка табуляция\tи\nперенос",
+       "code": "x=1",
+       "solution": "x=2",
+       "note": "JOIN ошибка",
+       "tests": [
+        {
+         "in": "",
+         "out": "2"
+        }
+       ]
+      },
+      "questions": [
+       "emoji 🚀 тест индекс",
+       "SQL функция индекс",
+       "функция ошибка commit"
+      ],
+      "answers": [
+       "индекс Ünïcödé ✓",
+       "Ünïcödé ✓ вывод",
+       "срез SQL"
+      ],
+      "ans": {
+       "code": "",
+       "fix": "",
+       "why": "",
+       "q": [
+        "",
+        "",
+        ""
+       ]
+      },
+      "res": {
+       "task": -1,
+       "bug": -1,
+       "feedback": "",
+       "graded": ""
+      }
+     }
+    },
+    "rv": {
+     "2026-12-21": {
+      "n": 3,
+      "res": {
+       "w3d2:q": {
+        "ok": true,
+        "tries": 1,
+        "given": "b"
+       }
+      },
+      "code": {
+       "w3d2:t": "print(2)"
+      },
+      "ans": {
+       "w3d2:e": "функция JOIN вывод"
+      },
+      "tries": {
+       "w3d2:t": 2
+      }
+     }
+    },
+    "focus": {
+     "2026-12-15": [
+      {
+       "s": 1765418630193,
+       "m": 25,
+       "f": 1500,
+       "a": 12,
+       "n": 0,
+       "r": "done",
+       "t": 1765867483910
+      }
+     ],
+     "2026-11-14": [
+      {
+       "s": 1765456641797,
+       "m": 25,
+       "f": 1500,
+       "a": 71,
+       "n": 3,
+       "r": "done",
+       "t": 1765137723285
+      }
+     ],
+     "2026-11-21": [
+      {
+       "s": 1765537264970,
+       "m": 25,
+       "f": 1500,
+       "a": 31,
+       "n": 2,
+       "r": "done",
+       "t": 1765228575889
+      }
+     ],
+     "2026-10-30": [
+      {
+       "s": 1765840795134,
+       "m": 25,
+       "f": 1500,
+       "a": 41,
+       "n": 3,
+       "r": "done",
+       "t": 1765390129239
+      }
+     ],
+     "2026-11-17": [
+      {
+       "s": 1765215853184,
+       "m": 25,
+       "f": 1500,
+       "a": 68,
+       "n": 2,
+       "r": "done",
+       "t": 1765726378779
+      }
+     ],
+     "2026-11-27": [
+      {
+       "s": 1765625985899,
+       "m": 25,
+       "f": 1500,
+       "a": 83,
+       "n": 3,
+       "r": "done",
+       "t": 1765474811871
+      }
+     ]
+    },
+    "hints": {
+     "w3d3t7": [
+      "H1: вывод кавычки \"x\" ветка",
+      "H2: ветка кавычки \"x\" Ünïcödé ✓ индекс"
+     ],
+     "w23d3": [
+      "H1: JOIN срез emoji 🚀",
+      "H2: индекс кавычки \"x\" срез кавычки \"x\""
+     ],
+     "w35d5t02": [
+      "H1: функция тест функция",
+      "H2: commit ветка ошибка срез"
+     ],
+     "w27d2tb1": [
+      "H1: табуляция\tи\nперенос функция тест",
+      "H2: кавычки \"x\" emoji 🚀 SQL SQL"
+     ],
+     "w22d3t02": [
+      "H1: цикл SQL слэш \\ n",
+      "H2: commit табуляция\tи\nперенос SQL кавычки \"x\""
+     ],
+     "w43d2": [
+      "H1: функция цикл цикл",
+      "H2: кавычки \"x\" JOIN срез ветка"
+     ]
+    }
+   }
+  },
+  "world": {
+   "version": 1,
+   "start": "2026-10-26",
+   "activeWeek": 28,
+   "theme": "dark",
+   "pauses": [
+    {
+     "fromWeek": 3,
+     "weeks": 1,
+     "reason": "отпуск"
+    }
+   ],
+   "plan": {
+    "2026-11-25": 11,
+    "2026-11-26": 10,
+    "2026-12-03": 8,
+    "2026-11-04": 9,
+    "2026-10-30": 10
+   },
+   "days": {
+    "w8d2": {
+     "date": "2026-11-30",
+     "outcome": "ошибка табуляция\tи\nперенос срез ветка индекс",
+     "evidence": "commit 2652",
+     "tests": "pytest 18 passed",
+     "error": "",
+     "commit": "feat-31",
+     "docs": "индекс цикл emoji 🚀",
+     "decision": "emoji 🚀 emoji 🚀",
+     "minutes": "26",
+     "independence": "1",
+     "hint": "H0",
+     "completed": true
+    },
+    "w22d4": {
+     "date": "2026-12-20",
+     "outcome": "JOIN срез индекс ветка Ünïcödé ✓",
+     "evidence": "commit 2521",
+     "tests": "pytest 40 passed",
+     "error": "commit табуляция\tи\nперенос функция вывод",
+     "commit": "feat-55",
+     "docs": "ветка SQL вывод",
+     "decision": "ветка emoji 🚀",
+     "minutes": "71",
+     "independence": "1",
+     "hint": "H2",
+     "completed": true
+    },
+    "w27d4": {
+     "date": "",
+     "outcome": "вывод JOIN",
+     "evidence": "",
+     "tests": "",
+     "error": "",
+     "commit": "",
+     "docs": "",
+     "decision": "",
+     "minutes": "",
+     "independence": "",
+     "hint": "",
+     "completed": false
+    },
+    "w32d3": {
+     "date": "2026-11-11",
+     "outcome": "commit кавычки \"x\" commit функция слэш \\ n",
+     "evidence": "commit 2436",
+     "tests": "pytest 16 passed",
+     "error": "",
+     "commit": "feat-91",
+     "docs": "emoji 🚀 SQL функция",
+     "decision": "вывод SQL",
+     "minutes": "243",
+     "independence": "3",
+     "hint": "H3",
+     "completed": true
+    },
+    "w39d4": {
+     "date": "2026-11-21",
+     "outcome": "табуляция\tи\nперенос ветка JOIN ошибка индекс",
+     "evidence": "commit 3450",
+     "tests": "pytest 7 passed",
+     "error": "",
+     "commit": "feat-22",
+     "docs": "Stepik",
+     "decision": "emoji 🚀 срез",
+     "minutes": "233",
+     "independence": "2",
+     "hint": "H0",
+     "completed": true
+    },
+    "w40d2": {
+     "date": "2026-11-15",
+     "outcome": "табуляция\tи\nперенос тест кавычки \"x\" ветка Ünïcödé ✓",
+     "evidence": "commit 4886",
+     "tests": "pytest 34 passed",
+     "error": "",
+     "commit": "feat-87",
+     "docs": "Stepik",
+     "decision": "кавычки \"x\" табуляция\tи\nперенос",
+     "minutes": "94",
+     "independence": "4",
+     "hint": "H1",
+     "completed": true
+    },
+    "w1d1": {
+     "date": "2026-11-02",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w1d2": {
+     "date": "2026-11-02",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w1d3": {
+     "date": "2026-11-02",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w1d4": {
+     "date": "2026-11-02",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w1d5": {
+     "date": "2026-11-02",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w2d1": {
+     "date": "2026-11-09",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w2d2": {
+     "date": "2026-11-09",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w2d3": {
+     "date": "2026-11-09",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w2d4": {
+     "date": "2026-11-09",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w2d5": {
+     "date": "2026-11-09",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w3d1": {
+     "date": "2026-11-02",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w3d2": {
+     "date": "2026-11-02",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w3d3": {
+     "date": "2026-11-02",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w3d4": {
+     "date": "2026-11-02",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w3d5": {
+     "date": "2026-11-02",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w4d1": {
+     "date": "2026-11-09",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w4d2": {
+     "date": "2026-11-09",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w4d3": {
+     "date": "2026-11-09",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w4d4": {
+     "date": "2026-11-09",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w4d5": {
+     "date": "2026-11-09",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w5d1": {
+     "date": "2026-11-02",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w5d2": {
+     "date": "2026-11-02",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w5d3": {
+     "date": "2026-11-02",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w5d4": {
+     "date": "2026-11-02",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w5d5": {
+     "date": "2026-11-02",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w6d1": {
+     "date": "2026-11-09",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w6d2": {
+     "date": "2026-11-09",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w6d3": {
+     "date": "2026-11-09",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w6d4": {
+     "date": "2026-11-09",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w6d5": {
+     "date": "2026-11-09",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w7d1": {
+     "date": "2026-11-02",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w7d2": {
+     "date": "2026-11-02",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w7d3": {
+     "date": "2026-11-02",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w7d4": {
+     "date": "2026-11-02",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    },
+    "w7d5": {
+     "date": "2026-11-02",
+     "outcome": "Решил все задачи дня",
+     "evidence": "commit 1",
+     "tests": "pytest 9 passed",
+     "error": "",
+     "commit": "w",
+     "docs": "",
+     "decision": "дальше",
+     "minutes": "90",
+     "independence": "3",
+     "hint": "H1",
+     "completed": true
+    }
+   },
+   "reviews": {
+    "w9d2@2026-12-05+1": {
+     "date": "2026-12-02",
+     "outcome": "repeat",
+     "note": "слэш \\ n цикл",
+     "attempts": []
+    },
+    "w36d5@2026-11-24+14": {
+     "date": "2026-12-02",
+     "outcome": "passed",
+     "note": "тест commit",
+     "attempts": [
+      {
+       "date": "2026-12-19",
+       "outcome": "repeat",
+       "note": "вывод"
+      }
+     ]
+    },
+    "w31d4@2026-11-26+1": {
+     "date": "2026-12-14",
+     "outcome": "repeat",
+     "note": "SQL emoji 🚀",
+     "attempts": [
+      {
+       "date": "2026-12-12",
+       "outcome": "repeat",
+       "note": "commit"
+      }
+     ]
+    },
+    "w8d2@2026-12-16+1": {
+     "date": "2026-11-30",
+     "outcome": "passed",
+     "note": "вывод JOIN",
+     "attempts": []
+    },
+    "w38d2@2026-11-19+3": {
+     "date": "2026-11-09",
+     "outcome": "passed",
+     "note": "кавычки \"x\" кавычки \"x\"",
+     "attempts": [
+      {
+       "date": "2026-11-05",
+       "outcome": "repeat",
+       "note": "функция"
+      }
+     ]
+    },
+    "w27d5@2026-12-06+1": {
+     "date": "2026-11-06",
+     "outcome": "repeat",
+     "note": "табуляция\tи\nперенос Ünïcödé ✓",
+     "attempts": []
+    }
+   },
+   "scores": {
+    "6": {
+     "date": "2026-11-10",
+     "reviewer": "ИИ",
+     "evidence": "Экзамен недели сдан полностью и честно",
+     "decision": "дальше",
+     "next": "мир 2",
+     "theory": "18",
+     "practice": "22",
+     "independent": "22",
+     "debug": "13",
+     "explain": "13"
+    },
+    "16": {
+     "date": "2026-12-10",
+     "reviewer": "ИИ-наставник · экзамен недели",
+     "evidence": "Решил задачу экзамена и исправил код с ошибкой",
+     "decision": "SQL кавычки \"x\"",
+     "next": "слэш \\ n ошибка",
+     "theory": "10",
+     "practice": "16",
+     "independent": "24",
+     "debug": "9",
+     "explain": "13"
+    },
+    "18": {
+     "date": "2026-11-30",
+     "reviewer": "ИИ-наставник · экзамен недели",
+     "evidence": "Решил задачу экзамена и исправил код с ошибкой",
+     "decision": "цикл цикл",
+     "next": "тест JOIN",
+     "theory": "20",
+     "practice": "19",
+     "independent": "11",
+     "debug": "5",
+     "explain": "14"
+    },
+    "23": {
+     "date": "2026-12-07",
+     "reviewer": "ИИ-наставник · экзамен недели",
+     "evidence": "Решил задачу экзамена и исправил код с ошибкой",
+     "decision": "кавычки \"x\" ветка",
+     "next": "кавычки \"x\" цикл",
+     "theory": "13",
+     "practice": "18",
+     "independent": "23",
+     "debug": "14",
+     "explain": "6"
+    },
+    "33": {
+     "date": "2026-10-30",
+     "reviewer": "ИИ-наставник · экзамен недели",
+     "evidence": "Решил задачу экзамена и исправил код с ошибкой",
+     "decision": "функция SQL",
+     "next": "кавычки \"x\" ошибка",
+     "theory": "17",
+     "practice": "12",
+     "independent": "24",
+     "debug": "14",
+     "explain": "15"
+    },
+    "40": {
+     "date": "2026-12-03",
+     "reviewer": "ИИ-наставник · экзамен недели",
+     "evidence": "Решил задачу экзамена и исправил код с ошибкой",
+     "decision": "emoji 🚀 JOIN",
+     "next": "кавычки \"x\" индекс",
+     "theory": "15",
+     "practice": "14",
+     "independent": "13",
+     "debug": "6",
+     "explain": "6"
+    },
+    "44": {
+     "date": "2026-12-16",
+     "reviewer": "ИИ-наставник · экзамен недели",
+     "evidence": "Решил задачу экзамена и исправил код с ошибкой",
+     "decision": "кавычки \"x\" Ünïcödé ✓",
+     "next": "табуляция\tи\nперенос вывод",
+     "theory": "14",
+     "practice": "17",
+     "independent": "16",
+     "debug": "7",
+     "explain": "6"
+    }
+   },
+   "gates": {
+    "1": {
+     "0": true,
+     "1": true,
+     "2": true,
+     "3": true
+    },
+    "2": {
+     "0": true,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "3": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "4": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "5": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "6": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "7": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "8": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "9": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    }
+   },
+   "passed": {
+    "1": true,
+    "2": true,
+    "3": false,
+    "4": false,
+    "5": false,
+    "6": false,
+    "7": false,
+    "8": false,
+    "9": false
+   },
+   "quiz": {
+    "w29d5": {
+     "first": 33,
+     "best": 35,
+     "last": 51,
+     "attempts": 3,
+     "date": "2026-11-18",
+     "ver": "v1",
+     "qs": [
+      1,
+      0,
+      2
+     ]
+    },
+    "w3d4": {
+     "first": 15,
+     "best": 18,
+     "last": 81,
+     "attempts": 2,
+     "date": "2026-11-14",
+     "ver": "v3"
+    },
+    "w16d2": {
+     "first": 8,
+     "best": 11,
+     "last": 32,
+     "attempts": 3,
+     "date": "2026-11-22",
+     "ver": "v3"
+    },
+    "w24d3": {
+     "first": 27,
+     "best": 51,
+     "last": 35,
+     "attempts": 1,
+     "date": "2026-11-12",
+     "ver": "v1",
+     "qs": [
+      1,
+      0,
+      2
+     ]
+    },
+    "w24d4": {
+     "first": 31,
+     "best": 32,
+     "last": 95,
+     "attempts": 3,
+     "date": "2026-12-17",
+     "ver": "v1",
+     "qs": [
+      1,
+      0,
+      2
+     ]
+    },
+    "w13d5": {
+     "first": 31,
+     "best": 65,
+     "last": 79,
+     "attempts": 1,
+     "date": "2026-12-02",
+     "ver": "v2",
+     "qs": [
+      1,
+      0
+     ]
+    }
+   },
+   "tasks": {
+    "w33d3t05": {
+     "passed": true,
+     "attempts": 8,
+     "hint": "H4",
+     "code": "def f(x):\n    return x * 2  # Ünïcödé ✓",
+     "date": "2026-11-26",
+     "sd": "2026-11-26"
+    },
+    "w2d3t01": {
+     "passed": false,
+     "attempts": 9,
+     "hint": "H0",
+     "code": "def f(x):\n    return x * 2  # emoji 🚀",
+     "date": "2026-11-11",
+     "lvl": 3
+    },
+    "w9d4t09": {
+     "passed": true,
+     "attempts": 9,
+     "hint": "H3",
+     "code": "def f(x):\n    return x * 2  # слэш \\ n",
+     "date": "2026-12-09",
+     "lvl": 3,
+     "sd": "2026-12-09"
+    },
+    "w35d1t3": {
+     "passed": true,
+     "attempts": 3,
+     "hint": "H0",
+     "code": "def f(x):\n    return x * 2  # вывод",
+     "date": "2026-12-15",
+     "lvl": 3,
+     "sd": "2026-12-15"
+    },
+    "w19d4tb1": {
+     "passed": true,
+     "attempts": 8,
+     "hint": "H3",
+     "code": "def f(x):\n    return x * 2  # SQL",
+     "date": "2026-11-22",
+     "lvl": 1,
+     "sd": "2026-11-22"
+    },
+    "w41d3t09": {
+     "passed": true,
+     "attempts": 8,
+     "hint": "H4",
+     "code": "def f(x):\n    return x * 2  # цикл",
+     "date": "2026-10-31",
+     "sd": "2026-10-31"
+    }
+   },
+   "notes": {
+    "recall": {
+     "w20d4": "Ünïcödé ✓ вывод commit",
+     "w7d2": "индекс Ünïcödé ✓ ветка",
+     "w3d5": "ветка цикл функция",
+     "w28d5": "срез Ünïcödé ✓ кавычки \"x\"",
+     "w34d5": "функция commit вывод",
+     "w6d4": "Ünïcödé ✓ ошибка вывод"
+    },
+    "steps": {
+     "w28d4": [
+      true,
+      false,
+      true
+     ],
+     "w43d1": [
+      true,
+      false,
+      true
+     ],
+     "w10d5": [
+      true,
+      false,
+      false
+     ],
+     "w19d4": [
+      true,
+      false,
+      true
+     ],
+     "w44d5": [
+      true,
+      false,
+      true
+     ]
+    },
+    "code": {
+     "w9d5tp": "print(75)",
+     "w44d5tp": "print(98)",
+     "w35d4t3": "print(40)",
+     "w13d4tb3": "print(51)",
+     "w26d4t05": "print(24)",
+     "w42d3t12": "print(47)"
+    },
+    "journal": {
+     "w42d4": {
+      "date": "2026-12-19",
+      "minutes": "196",
+      "independence": "2",
+      "hint": "H1",
+      "outcome": "слэш \\ n тест кавычки \"x\"",
+      "evidence": "",
+      "tests": "",
+      "error": "",
+      "commit": "",
+      "docs": "",
+      "decision": "",
+      "completed": false
+     },
+     "w16d4": {
+      "date": "2026-11-22",
+      "minutes": "56",
+      "independence": "2",
+      "hint": "H1",
+      "outcome": "срез срез кавычки \"x\"",
+      "evidence": "",
+      "tests": "",
+      "error": "",
+      "commit": "",
+      "docs": "",
+      "decision": "",
+      "completed": false
+     },
+     "w17d3": {
+      "date": "2026-12-14",
+      "minutes": "169",
+      "independence": "2",
+      "hint": "H1",
+      "outcome": "SQL тест слэш \\ n",
+      "evidence": "",
+      "tests": "",
+      "error": "",
+      "commit": "",
+      "docs": "",
+      "decision": "",
+      "completed": false
+     },
+     "w8d1": {
+      "date": "2026-12-15",
+      "minutes": "42",
+      "independence": "2",
+      "hint": "H1",
+      "outcome": "ветка Ünïcödé ✓ цикл",
+      "evidence": "",
+      "tests": "",
+      "error": "",
+      "commit": "",
+      "docs": "",
+      "decision": "",
+      "completed": false
+     },
+     "w3d3": {
+      "date": "2026-11-27",
+      "minutes": "186",
+      "independence": "2",
+      "hint": "H1",
+      "outcome": "срез ветка emoji 🚀",
+      "evidence": "",
+      "tests": "",
+      "error": "",
+      "commit": "",
+      "docs": "",
+      "decision": "",
+      "completed": false
+     },
+     "w7d4": {
+      "date": "2026-12-17",
+      "minutes": "133",
+      "independence": "2",
+      "hint": "H1",
+      "outcome": "commit commit слэш \\ n",
+      "evidence": "",
+      "tests": "",
+      "error": "",
+      "commit": "",
+      "docs": "",
+      "decision": "",
+      "completed": false
+     }
+    },
+    "seen": {
+     "w31d4:quiz": true,
+     "w24d5:q3": true,
+     "w6d2:theory": true,
+     "w23d4:log": true,
+     "w39d5:tb1": true,
+     "w37d2:quiz": true
+    },
+    "roadmap": {
+     "list-comprehensions": true,
+     "loops": true,
+     "variables": true,
+     "functions": true,
+     "pip": true
+    },
+    "ai": {
+     "w42d2:warm": {
+      "v": "неверно",
+      "f": "JOIN табуляция\tи\nперенос слэш \\ n Ünïcödé ✓ табуляция\tи\nперенос ветка",
+      "s": "ветка JOIN emoji 🚀",
+      "d": "2026-11-16",
+      "a": "h951"
+     },
+     "w31d5t19": {
+      "v": "частично",
+      "f": "ветка Ünïcödé ✓ слэш \\ n слэш \\ n цикл emoji 🚀",
+      "s": "срез ветка слэш \\ n",
+      "d": "2026-12-08",
+      "a": "h553"
+     },
+     "w37d4tb1": {
+      "v": "верно",
+      "f": "тест индекс цикл функция ветка табуляция\tи\nперенос",
+      "s": "слэш \\ n тест commit",
+      "d": "2026-12-15",
+      "a": "h288"
+     },
+     "w9d4:week": {
+      "v": "частично",
+      "f": "Ünïcödé ✓ срез слэш \\ n SQL срез Ünïcödé ✓",
+      "s": "commit Ünïcödé ✓ commit",
+      "d": "2026-11-19",
+      "a": "h514"
+     },
+     "w36d3t3": {
+      "v": "неверно",
+      "f": "цикл ветка индекс тест индекс ошибка",
+      "s": "срез тест функция",
+      "d": "2026-12-04",
+      "a": "h915"
+     },
+     "w10d1t12": {
+      "v": "частично",
+      "f": "цикл слэш \\ n срез JOIN emoji 🚀 слэш \\ n",
+      "s": "кавычки \"x\" ветка индекс",
+      "d": "2026-11-16",
+      "a": "h782"
+     }
+    },
+    "iv": {
+     "w43d5": "SQL слэш \\ n срез табуляция\tи\nперенос табуляция\tи\nперенос табуляция\tи\nперенос",
+     "w14d2": "цикл SQL commit SQL срез цикл",
+     "w39d5": "срез цикл вывод функция JOIN commit",
+     "w40d2": "ветка функция ветка кавычки \"x\" JOIN индекс",
+     "w30d5": "тест commit индекс вывод цикл цикл"
+    },
+    "st": {
+     "10-1:g5": {
+      "ok": true,
+      "n": 6,
+      "h": 2,
+      "code": "x = 3",
+      "d": "2026-10-31",
+      "ah": [
+       "подсказка вывод табуляция\tи\nперенос"
+      ]
+     },
+     "14-3:q12": {
+      "ok": true,
+      "n": 5,
+      "h": 4,
+      "code": "x = 6",
+      "d": "2026-12-09"
+     },
+     "7-3:t11": {
+      "ok": true,
+      "n": 5,
+      "h": 1,
+      "d": "2026-11-11"
+     },
+     "9-4:g2": {
+      "ok": true,
+      "n": 5,
+      "h": 0,
+      "code": "x = 5",
+      "d": "2026-12-05",
+      "sp": true
+     },
+     "10-2:q10": {
+      "ok": true,
+      "n": 2,
+      "h": 3,
+      "code": "x = 4",
+      "d": "2026-11-07"
+     },
+     "10-4:t9": {
+      "ok": true,
+      "n": 5,
+      "h": 0,
+      "d": "2026-11-02"
+     }
+    },
+    "time": {
+     "w25d5": 139,
+     "w40d5": 453,
+     "w16d4": 580,
+     "w28d2": 568,
+     "w32d3": 325,
+     "w7d5": 88
+    },
+    "tday": {
+     "2026-11-23": 106,
+     "2026-12-05": 456,
+     "2026-11-28": 192,
+     "2026-11-11": 17,
+     "2026-11-27": 24,
+     "2026-11-20": 311
+    },
+    "exam": {
+     "12": {
+      "made": "2026-10-27",
+      "task": {
+       "title": "emoji 🚀 ошибка",
+       "text": "слэш \\ n JOIN функция табуляция\tи\nперенос срез SQL табуляция\tи\nперенос JOIN",
+       "solution": "def f():\n    pass",
+       "tests": [
+        {
+         "in": "1",
+         "out": "2"
+        }
+       ]
+      },
+      "bug": {
+       "text": "ветка функция ошибка",
+       "code": "x=1",
+       "solution": "x=2",
+       "note": "emoji 🚀 тест",
+       "tests": [
+        {
+         "in": "",
+         "out": "2"
+        }
+       ]
+      },
+      "questions": [
+       "SQL цикл ошибка",
+       "commit ветка JOIN",
+       "commit слэш \\ n ошибка"
+      ],
+      "answers": [
+       "тест тест",
+       "цикл индекс",
+       "commit цикл"
+      ],
+      "ans": {
+       "code": "",
+       "fix": "",
+       "why": "",
+       "q": [
+        "",
+        "",
+        ""
+       ]
+      },
+      "res": {
+       "task": -1,
+       "bug": -1,
+       "feedback": "",
+       "graded": ""
+      }
+     },
+     "15": {
+      "made": "2026-12-17",
+      "task": {
+       "title": "тест кавычки \"x\"",
+       "text": "ошибка ошибка табуляция\tи\nперенос функция цикл commit вывод кавычки \"x\"",
+       "solution": "def f():\n    pass",
+       "tests": [
+        {
+         "in": "1",
+         "out": "2"
+        }
+       ]
+      },
+      "bug": {
+       "text": "JOIN табуляция\tи\nперенос функция",
+       "code": "x=1",
+       "solution": "x=2",
+       "note": "табуляция\tи\nперенос слэш \\ n",
+       "tests": [
+        {
+         "in": "",
+         "out": "2"
+        }
+       ]
+      },
+      "questions": [
+       "вывод ошибка индекс",
+       "emoji 🚀 срез ветка",
+       "Ünïcödé ✓ commit тест"
+      ],
+      "answers": [
+       "ошибка срез",
+       "слэш \\ n вывод",
+       "emoji 🚀 вывод"
+      ],
+      "ans": {
+       "code": "",
+       "fix": "",
+       "why": "",
+       "q": [
+        "",
+        "",
+        ""
+       ]
+      },
+      "res": {
+       "task": -1,
+       "bug": -1,
+       "feedback": "",
+       "graded": ""
+      }
+     },
+     "23": {
+      "made": "2026-11-19",
+      "task": {
+       "title": "вывод слэш \\ n",
+       "text": "слэш \\ n commit вывод табуляция\tи\nперенос вывод слэш \\ n SQL цикл",
+       "solution": "def f():\n    pass",
+       "tests": [
+        {
+         "in": "1",
+         "out": "2"
+        }
+       ]
+      },
+      "bug": {
+       "text": "JOIN срез слэш \\ n",
+       "code": "x=1",
+       "solution": "x=2",
+       "note": "цикл SQL",
+       "tests": [
+        {
+         "in": "",
+         "out": "2"
+        }
+       ]
+      },
+      "questions": [
+       "Ünïcödé ✓ слэш \\ n слэш \\ n",
+       "ошибка табуляция\tи\nперенос Ünïcödé ✓",
+       "ошибка слэш \\ n кавычки \"x\""
+      ],
+      "answers": [
+       "emoji 🚀 кавычки \"x\"",
+       "Ünïcödé ✓ Ünïcödé ✓",
+       "JOIN Ünïcödé ✓"
+      ],
+      "ans": {
+       "code": "",
+       "fix": "",
+       "why": "",
+       "q": [
+        "",
+        "",
+        ""
+       ]
+      },
+      "res": {
+       "task": -1,
+       "bug": -1,
+       "feedback": "",
+       "graded": ""
+      }
+     },
+     "30": {
+      "made": "2026-12-15",
+      "task": {
+       "title": "тест JOIN",
+       "text": "индекс кавычки \"x\" табуляция\tи\nперенос JOIN ветка вывод кавычки \"x\" commit",
+       "solution": "def f():\n    pass",
+       "tests": [
+        {
+         "in": "1",
+         "out": "2"
+        }
+       ]
+      },
+      "bug": {
+       "text": "commit индекс индекс",
+       "code": "x=1",
+       "solution": "x=2",
+       "note": "JOIN ошибка",
+       "tests": [
+        {
+         "in": "",
+         "out": "2"
+        }
+       ]
+      },
+      "questions": [
+       "SQL commit commit",
+       "срез слэш \\ n табуляция\tи\nперенос",
+       "индекс commit срез"
+      ],
+      "answers": [
+       "тест срез",
+       "JOIN функция",
+       "ошибка срез"
+      ],
+      "ans": {
+       "code": "",
+       "fix": "",
+       "why": "",
+       "q": [
+        "",
+        "",
+        ""
+       ]
+      },
+      "res": {
+       "task": -1,
+       "bug": -1,
+       "feedback": "",
+       "graded": ""
+      }
+     },
+     "39": {
+      "made": "2026-11-08",
+      "task": {
+       "title": "индекс тест",
+       "text": "тест emoji 🚀 SQL ошибка слэш \\ n кавычки \"x\" слэш \\ n табуляция\tи\nперенос",
+       "solution": "def f():\n    pass",
+       "tests": [
+        {
+         "in": "1",
+         "out": "2"
+        }
+       ]
+      },
+      "bug": {
+       "text": "Ünïcödé ✓ функция функция",
+       "code": "x=1",
+       "solution": "x=2",
+       "note": "ошибка функция",
+       "tests": [
+        {
+         "in": "",
+         "out": "2"
+        }
+       ]
+      },
+      "questions": [
+       "ветка emoji 🚀 табуляция\tи\nперенос",
+       "SQL кавычки \"x\" Ünïcödé ✓",
+       "цикл функция Ünïcödé ✓"
+      ],
+      "answers": [
+       "ошибка Ünïcödé ✓",
+       "commit Ünïcödé ✓",
+       "табуляция\tи\nперенос commit"
+      ],
+      "ans": {
+       "code": "",
+       "fix": "",
+       "why": "",
+       "q": [
+        "",
+        "",
+        ""
+       ]
+      },
+      "res": {
+       "task": -1,
+       "bug": -1,
+       "feedback": "",
+       "graded": ""
+      }
+     },
+     "42": {
+      "made": "2026-12-18",
+      "task": {
+       "title": "ошибка слэш \\ n",
+       "text": "индекс кавычки \"x\" emoji 🚀 ветка JOIN индекс слэш \\ n emoji 🚀",
+       "solution": "def f():\n    pass",
+       "tests": [
+        {
+         "in": "1",
+         "out": "2"
+        }
+       ]
+      },
+      "bug": {
+       "text": "срез ветка табуляция\tи\nперенос",
+       "code": "x=1",
+       "solution": "x=2",
+       "note": "JOIN ошибка",
+       "tests": [
+        {
+         "in": "",
+         "out": "2"
+        }
+       ]
+      },
+      "questions": [
+       "emoji 🚀 тест индекс",
+       "SQL функция индекс",
+       "функция ошибка commit"
+      ],
+      "answers": [
+       "индекс Ünïcödé ✓",
+       "Ünïcödé ✓ вывод",
+       "срез SQL"
+      ],
+      "ans": {
+       "code": "",
+       "fix": "",
+       "why": "",
+       "q": [
+        "",
+        "",
+        ""
+       ]
+      },
+      "res": {
+       "task": -1,
+       "bug": -1,
+       "feedback": "",
+       "graded": ""
+      }
+     }
+    },
+    "rv": {
+     "2026-12-21": {
+      "n": 3,
+      "res": {
+       "w3d2:q": {
+        "ok": true,
+        "tries": 1,
+        "given": "b"
+       }
+      },
+      "code": {
+       "w3d2:t": "print(2)"
+      },
+      "ans": {
+       "w3d2:e": "функция JOIN вывод"
+      },
+      "tries": {
+       "w3d2:t": 2
+      }
+     }
+    },
+    "focus": {
+     "2026-12-15": [
+      {
+       "s": 1765418630193,
+       "m": 25,
+       "f": 1500,
+       "a": 12,
+       "n": 0,
+       "r": "done",
+       "t": 1765867483910
+      }
+     ],
+     "2026-11-14": [
+      {
+       "s": 1765456641797,
+       "m": 25,
+       "f": 1500,
+       "a": 71,
+       "n": 3,
+       "r": "done",
+       "t": 1765137723285
+      }
+     ],
+     "2026-11-21": [
+      {
+       "s": 1765537264970,
+       "m": 25,
+       "f": 1500,
+       "a": 31,
+       "n": 2,
+       "r": "done",
+       "t": 1765228575889
+      }
+     ],
+     "2026-10-30": [
+      {
+       "s": 1765840795134,
+       "m": 25,
+       "f": 1500,
+       "a": 41,
+       "n": 3,
+       "r": "done",
+       "t": 1765390129239
+      }
+     ],
+     "2026-11-17": [
+      {
+       "s": 1765215853184,
+       "m": 25,
+       "f": 1500,
+       "a": 68,
+       "n": 2,
+       "r": "done",
+       "t": 1765726378779
+      }
+     ],
+     "2026-11-27": [
+      {
+       "s": 1765625985899,
+       "m": 25,
+       "f": 1500,
+       "a": 83,
+       "n": 3,
+       "r": "done",
+       "t": 1765474811871
+      }
+     ]
+    },
+    "hints": {
+     "w3d3t7": [
+      "H1: вывод кавычки \"x\" ветка",
+      "H2: ветка кавычки \"x\" Ünïcödé ✓ индекс"
+     ],
+     "w23d3": [
+      "H1: JOIN срез emoji 🚀",
+      "H2: индекс кавычки \"x\" срез кавычки \"x\""
+     ],
+     "w35d5t02": [
+      "H1: функция тест функция",
+      "H2: commit ветка ошибка срез"
+     ],
+     "w27d2tb1": [
+      "H1: табуляция\tи\nперенос функция тест",
+      "H2: кавычки \"x\" emoji 🚀 SQL SQL"
+     ],
+     "w22d3t02": [
+      "H1: цикл SQL слэш \\ n",
+      "H2: commit табуляция\tи\nперенос SQL кавычки \"x\""
+     ],
+     "w43d2": [
+      "H1: функция цикл цикл",
+      "H2: кавычки \"x\" JOIN срез ветка"
+     ]
+    }
+   }
+  },
+  "empty": {
+   "version": 1,
+   "start": "2026-10-26",
+   "activeWeek": 1,
+   "theme": "light",
+   "pauses": [],
+   "plan": {},
+   "days": {},
+   "reviews": {},
+   "scores": {},
+   "gates": {
+    "1": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "2": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "3": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "4": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "5": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "6": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "7": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "8": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "9": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    }
+   },
+   "passed": {
+    "1": false,
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false,
+    "6": false,
+    "7": false,
+    "8": false,
+    "9": false
+   },
+   "quiz": {},
+   "tasks": {},
+   "notes": {
+    "recall": {},
+    "steps": {},
+    "code": {},
+    "journal": {},
+    "seen": {},
+    "roadmap": {},
+    "ai": {},
+    "iv": {},
+    "st": {},
+    "time": {},
+    "tday": {},
+    "exam": {},
+    "rv": {},
+    "focus": {},
+    "hints": {}
+   }
+  },
+  "case00": {
+   "version": 1,
+   "start": "2026-10-26",
+   "activeWeek": 40,
+   "theme": "dark",
+   "pauses": [
+    {
+     "fromWeek": 3,
+     "weeks": 1,
+     "reason": "отпуск"
+    }
+   ],
+   "plan": {
+    "2026-11-17": 14
+   },
+   "days": {
+    "w25d2": {
+     "date": "2026-11-21",
+     "outcome": "Ünïcödé ✓ слэш \\ n тест табуляция\tи\nперенос Ünïcödé ✓",
+     "evidence": "commit 4297",
+     "tests": "pytest 4 passed",
+     "error": "ветка табуляция\tи\nперенос табуляция\tи\nперенос вывод",
+     "commit": "feat-30",
+     "docs": "emoji 🚀 Ünïcödé ✓ Ünïcödé ✓",
+     "decision": "Ünïcödé ✓ emoji 🚀",
+     "minutes": "157",
+     "independence": "1",
+     "hint": "H4",
+     "completed": true
+    },
+    "w7d2": {
+     "date": "2026-10-27",
+     "outcome": "emoji 🚀 функция SQL срез ошибка",
+     "evidence": "commit 2180",
+     "tests": "pytest 33 passed",
+     "error": "",
+     "commit": "feat-63",
+     "docs": "Ünïcödé ✓ срез индекс",
+     "decision": "табуляция\tи\nперенос табуляция\tи\nперенос",
+     "minutes": "71",
+     "independence": "4",
+     "hint": "H4",
+     "completed": true
+    }
+   },
+   "reviews": {
+    "w31d3@2026-12-02+1": {
+     "date": "2026-11-04",
+     "outcome": "passed",
+     "note": "commit ветка",
+     "attempts": [
+      {
+       "date": "2026-11-18",
+       "outcome": "repeat",
+       "note": "ветка"
+      }
+     ],
+     "cards": [
+      {
+       "t": "q",
+       "ok": true
+      },
+      {
+       "t": "t",
+       "ok": true
+      },
+      {
+       "t": "e",
+       "ok": true
+      }
+     ]
+    },
+    "w6d4@2026-11-22+3": {
+     "date": "2026-12-19",
+     "outcome": "passed",
+     "note": "слэш \\ n SQL",
+     "attempts": [],
+     "cards": [
+      {
+       "t": "q",
+       "ok": true
+      },
+      {
+       "t": "t",
+       "ok": true
+      },
+      {
+       "t": "e",
+       "ok": true
+      }
+     ]
+    }
+   },
+   "scores": {
+    "1": {
+     "date": "2026-11-09",
+     "reviewer": "ИИ-наставник · экзамен недели",
+     "evidence": "Решил задачу экзамена и исправил код с ошибкой",
+     "decision": "ошибка emoji 🚀",
+     "next": "JOIN кавычки \"x\"",
+     "theory": "14",
+     "practice": "11",
+     "independent": "10",
+     "debug": "7",
+     "explain": "10"
+    },
+    "37": {
+     "date": "2026-12-10",
+     "reviewer": "ИИ-наставник · экзамен недели",
+     "evidence": "Решил задачу экзамена и исправил код с ошибкой",
+     "decision": "индекс цикл",
+     "next": "ветка ошибка",
+     "theory": "19",
+     "practice": "16",
+     "independent": "23",
+     "debug": "6",
+     "explain": "13"
+    }
+   },
+   "gates": {
+    "1": {
+     "0": true,
+     "1": true,
+     "2": true,
+     "3": false
+    },
+    "2": {
+     "0": true,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "3": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "4": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "5": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "6": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "7": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "8": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "9": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    }
+   },
+   "passed": {
+    "1": true,
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false,
+    "6": false,
+    "7": false,
+    "8": false,
+    "9": false
+   },
+   "quiz": {
+    "w12d2": {
+     "first": 3,
+     "best": 8,
+     "last": 32,
+     "attempts": 1,
+     "date": "2026-12-10",
+     "ver": "v1",
+     "qs": [
+      1,
+      0,
+      2
+     ]
+    }
+   },
+   "tasks": {
+    "w21d1t12": {
+     "passed": true,
+     "attempts": 3,
+     "hint": "H0",
+     "code": "def f(x):\n    return x * 2  # JOIN",
+     "date": "2026-10-31",
+     "lvl": 2,
+     "sd": "2026-10-31"
+    }
+   },
+   "notes": {
+    "recall": {
+     "w36d4": "срез кавычки \"x\" JOIN"
+    },
+    "steps": {
+     "w42d2": [
+      true,
+      false,
+      false
+     ]
+    },
+    "code": {
+     "w33d3t01": "print(86)"
+    },
+    "journal": {
+     "w2d5": {
+      "date": "2026-11-20",
+      "minutes": "72",
+      "independence": "2",
+      "hint": "H1",
+      "outcome": "цикл JOIN кавычки \"x\"",
+      "evidence": "",
+      "tests": "",
+      "error": "",
+      "commit": "",
+      "docs": "",
+      "decision": "",
+      "completed": false
+     }
+    },
+    "seen": {
+     "w27d5:warm": true
+    },
+    "roadmap": {
+     "variables": true
+    },
+    "ai": {
+     "w22d5t05": {
+      "v": "верно",
+      "f": "commit цикл вывод вывод срез вывод",
+      "s": "вывод ветка тест",
+      "d": "2026-12-18",
+      "a": "h812"
+     }
+    },
+    "iv": {
+     "w41d5": "индекс вывод Ünïcödé ✓ функция commit цикл"
+    },
+    "st": {
+     "15-1:g9": {
+      "ok": true,
+      "n": 5,
+      "h": 0,
+      "code": "x = 4",
+      "d": "2026-10-29",
+      "sp": true
+     }
+    },
+    "time": {
+     "w9d1": 29
+    },
+    "tday": {
+     "2026-12-08": 55
+    },
+    "exam": {
+     "32": {
+      "made": "2026-11-11",
+      "task": {
+       "title": "слэш \\ n тест",
+       "text": "Ünïcödé ✓ табуляция\tи\nперенос JOIN индекс ветка commit commit emoji 🚀",
+       "solution": "def f():\n    pass",
+       "tests": [
+        {
+         "in": "1",
+         "out": "2"
+        }
+       ]
+      },
+      "bug": {
+       "text": "индекс индекс JOIN",
+       "code": "x=1",
+       "solution": "x=2",
+       "note": "табуляция\tи\nперенос кавычки \"x\"",
+       "tests": [
+        {
+         "in": "",
+         "out": "2"
+        }
+       ]
+      },
+      "questions": [
+       "emoji 🚀 табуляция\tи\nперенос слэш \\ n",
+       "emoji 🚀 слэш \\ n Ünïcödé ✓",
+       "цикл JOIN вывод"
+      ],
+      "answers": [
+       "индекс тест",
+       "табуляция\tи\nперенос ветка",
+       "слэш \\ n функция"
+      ],
+      "ans": {
+       "code": "",
+       "fix": "",
+       "why": "",
+       "q": [
+        "",
+        "",
+        ""
+       ]
+      },
+      "res": {
+       "task": -1,
+       "bug": -1,
+       "feedback": "",
+       "graded": ""
+      }
+     }
+    },
+    "rv": {
+     "2026-12-21": {
+      "n": 3,
+      "res": {
+       "w3d2:q": {
+        "ok": true,
+        "tries": 1,
+        "given": "b"
+       }
+      },
+      "code": {
+       "w3d2:t": "print(2)"
+      },
+      "ans": {
+       "w3d2:e": "ошибка SQL индекс"
+      },
+      "tries": {
+       "w3d2:t": 2
+      }
+     }
+    },
+    "focus": {
+     "2026-12-20": [
+      {
+       "s": 1765518029019,
+       "m": 25,
+       "f": 1500,
+       "a": 81,
+       "n": 2,
+       "r": "done",
+       "t": 1765096511475
+      }
+     ]
+    },
+    "hints": {
+     "w2d4": [
+      "H1: ошибка кавычки \"x\" функция",
+      "H2: тест срез кавычки \"x\" кавычки \"x\""
+     ]
+    }
+   }
+  },
+  "case01": {
+   "version": 1,
+   "start": "2026-10-26",
+   "activeWeek": 6,
+   "theme": "dark",
+   "pauses": [
+    {
+     "fromWeek": 3,
+     "weeks": 1,
+     "reason": "отпуск"
+    }
+   ],
+   "plan": {
+    "2026-11-14": 13,
+    "2026-11-17": 9
+   },
+   "days": {
+    "w15d3": {
+     "date": "2026-11-09",
+     "outcome": "слэш \\ n Ünïcödé ✓ кавычки \"x\" тест кавычки \"x\"",
+     "evidence": "",
+     "tests": "",
+     "error": "",
+     "commit": "",
+     "docs": "",
+     "decision": "",
+     "minutes": "",
+     "independence": "",
+     "hint": "",
+     "completed": true,
+     "aj": true,
+     "auto": true
+    },
+    "w14d5": {
+     "date": "2026-11-10",
+     "outcome": "индекс кавычки \"x\" цикл Ünïcödé ✓ ветка",
+     "evidence": "commit 6750",
+     "tests": "pytest 38 passed",
+     "error": "",
+     "commit": "feat-39",
+     "docs": "вывод Ünïcödé ✓ срез",
+     "decision": "emoji 🚀 Ünïcödé ✓",
+     "minutes": "261",
+     "independence": "2",
+     "hint": "H1",
+     "completed": true
+    }
+   },
+   "reviews": {
+    "w22d3@2026-11-12+7": {
+     "date": "2026-11-29",
+     "outcome": "repeat",
+     "note": "emoji 🚀 Ünïcödé ✓",
+     "attempts": [],
+     "cards": [
+      {
+       "t": "q",
+       "ok": true
+      },
+      {
+       "t": "t",
+       "ok": true
+      },
+      {
+       "t": "e",
+       "ok": true
+      }
+     ]
+    },
+    "w31d2@2026-11-01+1": {
+     "date": "2026-11-02",
+     "outcome": "passed",
+     "note": "emoji 🚀 слэш \\ n",
+     "attempts": [
+      {
+       "date": "2026-10-27",
+       "outcome": "repeat",
+       "note": "функция"
+      }
+     ]
+    }
+   },
+   "scores": {
+    "5": {
+     "date": "2026-11-19",
+     "reviewer": "ИИ-наставник · экзамен недели",
+     "evidence": "Решил задачу экзамена и исправил код с ошибкой",
+     "decision": "слэш \\ n тест",
+     "next": "Ünïcödé ✓ табуляция\tи\nперенос",
+     "theory": "14",
+     "practice": "17",
+     "independent": "14",
+     "debug": "15",
+     "explain": "15"
+    },
+    "22": {
+     "date": "2026-11-22",
+     "reviewer": "ИИ-наставник · экзамен недели",
+     "evidence": "Решил задачу экзамена и исправил код с ошибкой",
+     "decision": "ошибка commit",
+     "next": "цикл кавычки \"x\"",
+     "theory": "15",
+     "practice": "10",
+     "independent": "25",
+     "debug": "7",
+     "explain": "15"
+    }
+   },
+   "gates": {
+    "1": {
+     "0": true,
+     "1": true,
+     "2": true,
+     "3": false
+    },
+    "2": {
+     "0": true,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "3": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "4": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "5": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "6": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "7": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "8": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "9": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    }
+   },
+   "passed": {
+    "1": true,
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false,
+    "6": false,
+    "7": false,
+    "8": false,
+    "9": false
+   },
+   "quiz": {
+    "w6d3": {
+     "first": 8,
+     "best": 23,
+     "last": 4,
+     "attempts": 3,
+     "date": "2026-11-21",
+     "ver": "v3",
+     "qs": [
+      1,
+      0,
+      2
+     ]
+    },
+    "w30d4": {
+     "first": 15,
+     "best": 21,
+     "last": 69,
+     "attempts": 2,
+     "date": "2026-11-09",
+     "ver": "v3",
+     "qs": [
+      1,
+      0,
+      2,
+      3
+     ]
+    }
+   },
+   "tasks": {
+    "w4d2tb3": {
+     "passed": true,
+     "attempts": 3,
+     "hint": "H4",
+     "code": "def f(x):\n    return x * 2  # ошибка",
+     "date": "2026-11-26",
+     "sd": "2026-11-26"
+    },
+    "w19d2t12": {
+     "passed": true,
+     "attempts": 3,
+     "hint": "H0",
+     "code": "def f(x):\n    return x * 2  # вывод",
+     "date": "2026-11-07",
+     "lvl": 2,
+     "sd": "2026-11-07"
+    }
+   },
+   "notes": {
+    "recall": {
+     "w24d5": "ветка emoji 🚀 срез",
+     "w9d2": "слэш \\ n тест commit"
+    },
+    "steps": {
+     "w37d5": [
+      true,
+      false,
+      true
+     ],
+     "w7d1": [
+      true,
+      false,
+      true
+     ]
+    },
+    "code": {
+     "w14d1t09": "print(87)",
+     "w39d4tb3": "print(6)"
+    },
+    "journal": {
+     "w11d1": {
+      "date": "2026-12-11",
+      "minutes": "133",
+      "independence": "2",
+      "hint": "H1",
+      "outcome": "commit SQL индекс",
+      "evidence": "",
+      "tests": "",
+      "error": "",
+      "commit": "",
+      "docs": "",
+      "decision": "",
+      "completed": false
+     },
+     "w17d1": {
+      "date": "2026-11-16",
+      "minutes": "102",
+      "independence": "2",
+      "hint": "H1",
+      "outcome": "SQL табуляция\tи\nперенос emoji 🚀",
+      "evidence": "",
+      "tests": "",
+      "error": "",
+      "commit": "",
+      "docs": "",
+      "decision": "",
+      "completed": false
+     }
+    },
+    "seen": {
+     "w16d5:t02": true,
+     "w6d3:t02": true
+    },
+    "roadmap": {
+     "fastapi": true,
+     "functions": true
+    },
+    "ai": {
+     "w17d4t19": {
+      "v": "частично",
+      "f": "SQL срез срез срез цикл цикл",
+      "s": "вывод JOIN срез",
+      "d": "2026-12-08",
+      "a": "h590"
+     },
+     "w42d2t02": {
+      "v": "верно",
+      "f": "тест индекс функция emoji 🚀 ошибка срез",
+      "s": "ошибка Ünïcödé ✓ табуляция\tи\nперенос",
+      "d": "2026-11-13",
+      "a": "h980"
+     }
+    },
+    "iv": {
+     "w10d5": "emoji 🚀 табуляция\tи\nперенос индекс commit индекс emoji 🚀",
+     "w5d1": "слэш \\ n цикл emoji 🚀 SQL commit табуляция\tи\nперенос"
+    },
+    "st": {
+     "6-3:r11": {
+      "ok": true,
+      "n": 1,
+      "h": 0,
+      "code": "x = 3",
+      "d": "2026-11-02",
+      "sp": true,
+      "ah": [
+       "подсказка тест JOIN"
+      ]
+     },
+     "8-1:r6": {
+      "ok": true,
+      "n": 6,
+      "h": 3,
+      "code": "x = 1",
+      "d": "2026-11-18"
+     }
+    },
+    "time": {
+     "w24d3": 255
+    },
+    "tday": {
+     "2026-11-11": 491,
+     "2026-11-09": 149
+    },
+    "exam": {
+     "5": {
+      "made": "2026-12-04",
+      "task": {
+       "title": "вывод emoji 🚀",
+       "text": "тест цикл функция ошибка функция SQL кавычки \"x\" срез",
+       "solution": "def f():\n    pass",
+       "tests": [
+        {
+         "in": "1",
+         "out": "2"
+        }
+       ]
+      },
+      "bug": {
+       "text": "вывод SQL ветка",
+       "code": "x=1",
+       "solution": "x=2",
+       "note": "ошибка слэш \\ n",
+       "tests": [
+        {
+         "in": "",
+         "out": "2"
+        }
+       ]
+      },
+      "questions": [
+       "тест JOIN JOIN",
+       "кавычки \"x\" ветка слэш \\ n",
+       "commit кавычки \"x\" срез"
+      ],
+      "answers": [
+       "функция ошибка",
+       "слэш \\ n слэш \\ n",
+       "Ünïcödé ✓ слэш \\ n"
+      ],
+      "ans": {
+       "code": "",
+       "fix": "",
+       "why": "",
+       "q": [
+        "",
+        "",
+        ""
+       ]
+      },
+      "res": {
+       "task": -1,
+       "bug": -1,
+       "feedback": "",
+       "graded": ""
+      }
+     },
+     "32": {
+      "made": "2026-11-22",
+      "task": {
+       "title": "слэш \\ n кавычки \"x\"",
+       "text": "кавычки \"x\" SQL функция кавычки \"x\" цикл commit функция индекс",
+       "solution": "def f():\n    pass",
+       "tests": [
+        {
+         "in": "1",
+         "out": "2"
+        }
+       ]
+      },
+      "bug": {
+       "text": "тест табуляция\tи\nперенос срез",
+       "code": "x=1",
+       "solution": "x=2",
+       "note": "ошибка слэш \\ n",
+       "tests": [
+        {
+         "in": "",
+         "out": "2"
+        }
+       ]
+      },
+      "questions": [
+       "табуляция\tи\nперенос ветка кавычки \"x\"",
+       "вывод цикл ошибка",
+       "emoji 🚀 функция commit"
+      ],
+      "answers": [
+       "цикл Ünïcödé ✓",
+       "Ünïcödé ✓ табуляция\tи\nперенос",
+       "ошибка вывод"
+      ],
+      "ans": {
+       "code": "",
+       "fix": "",
+       "why": "",
+       "q": [
+        "",
+        "",
+        ""
+       ]
+      },
+      "res": {
+       "task": -1,
+       "bug": -1,
+       "feedback": "",
+       "graded": ""
+      }
+     }
+    },
+    "rv": {
+     "2026-12-21": {
+      "n": 3,
+      "res": {
+       "w3d2:q": {
+        "ok": true,
+        "tries": 1,
+        "given": "b"
+       }
+      },
+      "code": {
+       "w3d2:t": "print(2)"
+      },
+      "ans": {
+       "w3d2:e": "ветка JOIN Ünïcödé ✓"
+      },
+      "tries": {
+       "w3d2:t": 2
+      }
+     }
+    },
+    "focus": {
+     "2026-11-13": [
+      {
+       "s": 1765128339362,
+       "m": 25,
+       "f": 1500,
+       "a": 43,
+       "n": 2,
+       "r": "done",
+       "t": 1765415587811
+      }
+     ],
+     "2026-12-16": [
+      {
+       "s": 1765681762438,
+       "m": 25,
+       "f": 1500,
+       "a": 69,
+       "n": 3,
+       "r": "done",
+       "t": 1765341910598
+      }
+     ]
+    },
+    "hints": {
+     "w1d3": [
+      "H1: табуляция\tи\nперенос emoji 🚀 Ünïcödé ✓",
+      "H2: кавычки \"x\" срез commit ветка"
+     ],
+     "w37d5t09": [
+      "H1: Ünïcödé ✓ emoji 🚀 ошибка",
+      "H2: commit табуляция\tи\nперенос ошибка срез"
+     ]
+    }
+   }
+  },
+  "case02": {
+   "version": 1,
+   "start": "2026-10-26",
+   "activeWeek": 2,
+   "theme": "light",
+   "pauses": [
+    {
+     "fromWeek": 3,
+     "weeks": 1,
+     "reason": "отпуск"
+    }
+   ],
+   "plan": {
+    "2026-12-16": 4
+   },
+   "days": {
+    "w12d1": {
+     "date": "2026-11-20",
+     "outcome": "функция срез табуляция\tи\nперенос ветка Ünïcödé ✓",
+     "evidence": "",
+     "tests": "",
+     "error": "",
+     "commit": "",
+     "docs": "",
+     "decision": "",
+     "minutes": "",
+     "independence": "",
+     "hint": "",
+     "completed": true,
+     "auto": true
+    }
+   },
+   "reviews": {
+    "w32d1@2026-12-20+7": {
+     "date": "2026-11-24",
+     "outcome": "passed",
+     "note": "Ünïcödé ✓ SQL",
+     "attempts": [],
+     "cards": [
+      {
+       "t": "q",
+       "ok": true
+      },
+      {
+       "t": "t",
+       "ok": false
+      },
+      {
+       "t": "e",
+       "ok": true
+      }
+     ]
+    }
+   },
+   "scores": {
+    "1": {
+     "date": "2026-12-20",
+     "reviewer": "ИИ-наставник · экзамен недели",
+     "evidence": "Решил задачу экзамена и исправил код с ошибкой",
+     "decision": "ошибка индекс",
+     "next": "срез commit",
+     "theory": "14",
+     "practice": "25",
+     "independent": "12",
+     "debug": "12",
+     "explain": "11"
+    }
+   },
+   "gates": {
+    "1": {
+     "0": true,
+     "1": true,
+     "2": true,
+     "3": false
+    },
+    "2": {
+     "0": true,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "3": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "4": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "5": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "6": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "7": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "8": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "9": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    }
+   },
+   "passed": {
+    "1": true,
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false,
+    "6": false,
+    "7": false,
+    "8": false,
+    "9": false
+   },
+   "quiz": {
+    "w28d4": {
+     "first": 21,
+     "best": 33,
+     "last": 65,
+     "attempts": 3,
+     "date": "2026-11-11",
+     "ver": "v1",
+     "qs": [
+      1,
+      0
+     ]
+    }
+   },
+   "tasks": {
+    "w18d3t02": {
+     "passed": false,
+     "attempts": 1,
+     "hint": "H4",
+     "code": "def f(x):\n    return x * 2  # тест",
+     "date": "2026-12-03"
+    }
+   },
+   "notes": {
+    "recall": {
+     "w44d1": "вывод цикл тест",
+     "w39d4": "функция ошибка табуляция\tи\nперенос"
+    },
+    "steps": {},
+    "code": {
+     "w38d2tb3": "print(51)",
+     "w17d3t7": "print(70)"
+    },
+    "journal": {},
+    "seen": {
+     "w38d5:warm": true
+    },
+    "roadmap": {
+     "functions": true
+    },
+    "ai": {
+     "w2d1tb1": {
+      "v": "верно",
+      "f": "тест тест JOIN цикл цикл тест",
+      "s": "индекс Ünïcödé ✓ вывод",
+      "d": "2026-11-06",
+      "a": "h372"
+     }
+    },
+    "iv": {
+     "w30d2": "кавычки \"x\" ветка цикл Ünïcödé ✓ индекс табуляция\tи\nперенос"
+    },
+    "st": {
+     "10-1:t7": {
+      "ok": true,
+      "n": 4,
+      "h": 0,
+      "code": "x = 7",
+      "d": "2026-11-16",
+      "sp": true
+     }
+    },
+    "time": {
+     "w12d3": 570
+    },
+    "tday": {
+     "2026-11-09": 335
+    },
+    "exam": {
+     "6": {
+      "made": "2026-11-17",
+      "task": {
+       "title": "срез ветка",
+       "text": "JOIN Ünïcödé ✓ слэш \\ n кавычки \"x\" ошибка функция слэш \\ n commit",
+       "solution": "def f():\n    pass",
+       "tests": [
+        {
+         "in": "1",
+         "out": "2"
+        }
+       ]
+      },
+      "bug": {
+       "text": "ошибка слэш \\ n ветка",
+       "code": "x=1",
+       "solution": "x=2",
+       "note": "вывод индекс",
+       "tests": [
+        {
+         "in": "",
+         "out": "2"
+        }
+       ]
+      },
+      "questions": [
+       "индекс кавычки \"x\" Ünïcödé ✓",
+       "цикл commit JOIN",
+       "кавычки \"x\" ветка commit"
+      ],
+      "answers": [
+       "кавычки \"x\" табуляция\tи\nперенос",
+       "срез кавычки \"x\"",
+       "тест слэш \\ n"
+      ],
+      "ans": {
+       "code": "",
+       "fix": "",
+       "why": "",
+       "q": [
+        "",
+        "",
+        ""
+       ]
+      },
+      "res": {
+       "task": -1,
+       "bug": -1,
+       "feedback": "",
+       "graded": ""
+      }
+     }
+    },
+    "rv": {
+     "2026-12-21": {
+      "n": 3,
+      "res": {
+       "w3d2:q": {
+        "ok": true,
+        "tries": 1,
+        "given": "b"
+       }
+      },
+      "code": {
+       "w3d2:t": "print(2)"
+      },
+      "ans": {
+       "w3d2:e": "commit табуляция\tи\nперенос цикл"
+      },
+      "tries": {
+       "w3d2:t": 2
+      }
+     }
+    },
+    "focus": {
+     "2026-12-17": [
+      {
+       "s": 1765199916534,
+       "m": 25,
+       "f": 1500,
+       "a": 84,
+       "n": 1,
+       "r": "done",
+       "t": 1765285543567
+      }
+     ]
+    },
+    "hints": {
+     "w36d2": [
+      "H1: Ünïcödé ✓ срез срез",
+      "H2: цикл Ünïcödé ✓ цикл тест"
+     ]
+    }
+   }
+  },
+  "case03": {
+   "version": 1,
+   "start": "2026-10-26",
+   "activeWeek": 18,
+   "theme": "dark",
+   "pauses": [
+    {
+     "fromWeek": 3,
+     "weeks": 1,
+     "reason": "отпуск"
+    }
+   ],
+   "plan": {
+    "2026-12-16": 11
+   },
+   "days": {
+    "w41d3": {
+     "date": "2026-11-29",
+     "outcome": "тест Ünïcödé ✓ SQL кавычки \"x\" Ünïcödé ✓",
+     "evidence": "commit 4731",
+     "tests": "pytest 11 passed",
+     "error": "",
+     "commit": "feat-87",
+     "docs": "Stepik",
+     "decision": "commit функция",
+     "minutes": "245",
+     "independence": "3",
+     "hint": "H0",
+     "completed": true
+    },
+    "w7d2": {
+     "date": "2026-10-28",
+     "outcome": "JOIN вывод табуляция\tи\nперенос commit Ünïcödé ✓",
+     "evidence": "",
+     "tests": "",
+     "error": "",
+     "commit": "",
+     "docs": "",
+     "decision": "",
+     "minutes": "",
+     "independence": "",
+     "hint": "",
+     "completed": true,
+     "aj": true,
+     "auto": true
+    }
+   },
+   "reviews": {},
+   "scores": {
+    "9": {
+     "date": "2026-12-03",
+     "reviewer": "ИИ-наставник · экзамен недели",
+     "evidence": "Решил задачу экзамена и исправил код с ошибкой",
+     "decision": "emoji 🚀 функция",
+     "next": "кавычки \"x\" вывод",
+     "theory": "19",
+     "practice": "19",
+     "independent": "12",
+     "debug": "11",
+     "explain": "8"
+    }
+   },
+   "gates": {
+    "1": {
+     "0": true,
+     "1": true,
+     "2": true,
+     "3": false
+    },
+    "2": {
+     "0": true,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "3": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "4": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "5": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "6": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "7": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "8": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "9": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    }
+   },
+   "passed": {
+    "1": true,
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false,
+    "6": false,
+    "7": false,
+    "8": false,
+    "9": false
+   },
+   "quiz": {
+    "w23d2": {
+     "first": 51,
+     "best": 78,
+     "last": 70,
+     "attempts": 4,
+     "date": "2026-11-08",
+     "ver": "v1",
+     "qs": [
+      1,
+      0,
+      2,
+      3,
+      1
+     ]
+    }
+   },
+   "tasks": {
+    "w16d1t09": {
+     "passed": false,
+     "attempts": 3,
+     "hint": "H1",
+     "code": "def f(x):\n    return x * 2  # функция",
+     "date": "2026-12-01",
+     "lvl": 3
+    }
+   },
+   "notes": {
+    "recall": {
+     "w19d5": "индекс кавычки \"x\" кавычки \"x\""
+    },
+    "steps": {
+     "w31d5": [
+      true,
+      false,
+      true
+     ]
+    },
+    "code": {
+     "w6d2t02": "print(42)"
+    },
+    "journal": {
+     "w11d5": {
+      "date": "2026-12-18",
+      "minutes": "68",
+      "independence": "2",
+      "hint": "H1",
+      "outcome": "вывод ошибка срез",
+      "evidence": "",
+      "tests": "",
+      "error": "",
+      "commit": "",
+      "docs": "",
+      "decision": "",
+      "completed": false
+     }
+    },
+    "seen": {
+     "w2d3:log": true
+    },
+    "roadmap": {
+     "loops": true
+    },
+    "ai": {
+     "w5d4t12": {
+      "v": "частично",
+      "f": "срез ветка SQL цикл SQL тест",
+      "s": "SQL JOIN Ünïcödé ✓",
+      "d": "2026-11-12",
+      "a": "h316"
+     }
+    },
+    "iv": {
+     "w20d5": "цикл срез emoji 🚀 SQL JOIN вывод"
+    },
+    "st": {},
+    "time": {
+     "w31d1": 494
+    },
+    "tday": {
+     "2026-10-30": 17
+    },
+    "exam": {
+     "6": {
+      "made": "2026-11-11",
+      "task": {
+       "title": "JOIN вывод",
+       "text": "JOIN SQL кавычки \"x\" emoji 🚀 вывод вывод commit цикл",
+       "solution": "def f():\n    pass",
+       "tests": [
+        {
+         "in": "1",
+         "out": "2"
+        }
+       ]
+      },
+      "bug": {
+       "text": "слэш \\ n цикл commit",
+       "code": "x=1",
+       "solution": "x=2",
+       "note": "функция JOIN",
+       "tests": [
+        {
+         "in": "",
+         "out": "2"
+        }
+       ]
+      },
+      "questions": [
+       "Ünïcödé ✓ SQL индекс",
+       "SQL commit ошибка",
+       "SQL функция ошибка"
+      ],
+      "answers": [
+       "тест ошибка",
+       "emoji 🚀 кавычки \"x\"",
+       "вывод JOIN"
+      ],
+      "ans": {
+       "code": "",
+       "fix": "",
+       "why": "",
+       "q": [
+        "",
+        "",
+        ""
+       ]
+      },
+      "res": {
+       "task": -1,
+       "bug": -1,
+       "feedback": "",
+       "graded": ""
+      }
+     }
+    },
+    "rv": {
+     "2026-12-21": {
+      "n": 3,
+      "res": {
+       "w3d2:q": {
+        "ok": true,
+        "tries": 1,
+        "given": "b"
+       }
+      },
+      "code": {
+       "w3d2:t": "print(2)"
+      },
+      "ans": {
+       "w3d2:e": "SQL commit SQL"
+      },
+      "tries": {
+       "w3d2:t": 2
+      }
+     }
+    },
+    "focus": {
+     "2026-11-01": [
+      {
+       "s": 1765740173263,
+       "m": 25,
+       "f": 1500,
+       "a": 44,
+       "n": 1,
+       "r": "done",
+       "t": 1765709352297
+      }
+     ]
+    },
+    "hints": {
+     "w1d4": [
+      "H1: индекс тест кавычки \"x\"",
+      "H2: JOIN JOIN emoji 🚀 emoji 🚀"
+     ]
+    }
+   }
+  },
+  "case04": {
+   "version": 1,
+   "start": "2026-10-26",
+   "activeWeek": 13,
+   "theme": "light",
+   "pauses": [
+    {
+     "fromWeek": 3,
+     "weeks": 1,
+     "reason": "отпуск"
+    }
+   ],
+   "plan": {
+    "2026-11-16": 12,
+    "2026-11-06": 16
+   },
+   "days": {
+    "w19d2": {
+     "date": "2026-12-19",
+     "outcome": "emoji 🚀 кавычки \"x\" цикл срез индекс",
+     "evidence": "",
+     "tests": "",
+     "error": "",
+     "commit": "",
+     "docs": "",
+     "decision": "",
+     "minutes": "",
+     "independence": "",
+     "hint": "",
+     "completed": true,
+     "aj": true,
+     "auto": true
+    },
+    "w31d5": {
+     "date": "2026-12-08",
+     "outcome": "ошибка SQL commit emoji 🚀 ошибка",
+     "evidence": "commit 3275",
+     "tests": "pytest 35 passed",
+     "error": "индекс Ünïcödé ✓ SQL emoji 🚀",
+     "commit": "feat-86",
+     "docs": "Stepik",
+     "decision": "цикл тест",
+     "minutes": "239",
+     "independence": "2",
+     "hint": "H3",
+     "completed": true
+    }
+   },
+   "reviews": {
+    "w25d4@2026-11-10+1": {
+     "date": "2026-12-13",
+     "outcome": "repeat",
+     "note": "срез кавычки \"x\"",
+     "attempts": [],
+     "cards": [
+      {
+       "t": "q",
+       "ok": true
+      },
+      {
+       "t": "t",
+       "ok": false
+      },
+      {
+       "t": "e",
+       "ok": true
+      }
+     ]
+    },
+    "w8d1@2026-11-26+3": {
+     "date": "2026-12-01",
+     "outcome": "repeat",
+     "note": "индекс вывод",
+     "attempts": [],
+     "cards": [
+      {
+       "t": "q",
+       "ok": true
+      },
+      {
+       "t": "t",
+       "ok": true
+      },
+      {
+       "t": "e",
+       "ok": true
+      }
+     ]
+    }
+   },
+   "scores": {
+    "12": {
+     "date": "2026-12-10",
+     "reviewer": "ИИ-наставник · экзамен недели",
+     "evidence": "Решил задачу экзамена и исправил код с ошибкой",
+     "decision": "тест commit",
+     "next": "SQL слэш \\ n",
+     "theory": "14",
+     "practice": "25",
+     "independent": "10",
+     "debug": "7",
+     "explain": "13"
+    },
+    "39": {
+     "date": "2026-12-06",
+     "reviewer": "ИИ-наставник · экзамен недели",
+     "evidence": "Решил задачу экзамена и исправил код с ошибкой",
+     "decision": "слэш \\ n SQL",
+     "next": "emoji 🚀 вывод",
+     "theory": "14",
+     "practice": "15",
+     "independent": "25",
+     "debug": "14",
+     "explain": "6"
+    }
+   },
+   "gates": {
+    "1": {
+     "0": true,
+     "1": true,
+     "2": true,
+     "3": false
+    },
+    "2": {
+     "0": true,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "3": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "4": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "5": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "6": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "7": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "8": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "9": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    }
+   },
+   "passed": {
+    "1": true,
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false,
+    "6": false,
+    "7": false,
+    "8": false,
+    "9": false
+   },
+   "quiz": {
+    "w23d4": {
+     "first": 4,
+     "best": 54,
+     "last": 10,
+     "attempts": 5,
+     "date": "2026-12-03",
+     "ver": "v3",
+     "qs": [
+      1,
+      0
+     ]
+    },
+    "w20d2": {
+     "first": 15,
+     "best": 74,
+     "last": 74,
+     "attempts": 2,
+     "date": "2026-11-17",
+     "ver": "v1",
+     "qs": [
+      1,
+      0,
+      2
+     ]
+    }
+   },
+   "tasks": {
+    "w34d5tb3": {
+     "passed": true,
+     "attempts": 9,
+     "hint": "H3",
+     "code": "def f(x):\n    return x * 2  # кавычки \"x\"",
+     "date": "2026-12-16",
+     "lvl": 1,
+     "sd": "2026-12-16"
+    },
+    "w17d1tp": {
+     "passed": true,
+     "attempts": 3,
+     "hint": "H3",
+     "code": "def f(x):\n    return x * 2  # emoji 🚀",
+     "date": "2026-12-06"
+    }
+   },
+   "notes": {
+    "recall": {
+     "w27d2": "SQL SQL вывод",
+     "w44d3": "Ünïcödé ✓ индекс функция"
+    },
+    "steps": {
+     "w22d2": [
+      true,
+      false,
+      true
+     ],
+     "w16d4": [
+      true,
+      false,
+      true
+     ]
+    },
+    "code": {
+     "w34d4t19": "print(85)",
+     "w33d1tb1": "print(34)"
+    },
+    "journal": {
+     "w20d5": {
+      "date": "2026-11-19",
+      "minutes": "43",
+      "independence": "2",
+      "hint": "H1",
+      "outcome": "вывод функция JOIN",
+      "evidence": "",
+      "tests": "",
+      "error": "",
+      "commit": "",
+      "docs": "",
+      "decision": "",
+      "completed": false
+     },
+     "w26d4": {
+      "date": "2026-11-03",
+      "minutes": "187",
+      "independence": "2",
+      "hint": "H1",
+      "outcome": "SQL срез ветка",
+      "evidence": "",
+      "tests": "",
+      "error": "",
+      "commit": "",
+      "docs": "",
+      "decision": "",
+      "completed": false
+     },
+     "w14d2": {
+      "date": "2026-11-25",
+      "minutes": "111",
+      "independence": "2",
+      "hint": "H1",
+      "outcome": "SQL табуляция\tи\nперенос тест",
+      "evidence": "",
+      "tests": "",
+      "error": "",
+      "commit": "",
+      "docs": "",
+      "decision": "",
+      "completed": false
+     }
+    },
+    "seen": {
+     "w2d3:t02": true,
+     "w33d5:tb1": true
+    },
+    "roadmap": {
+     "decorators": true,
+     "loops": true
+    },
+    "ai": {
+     "w17d2t09": {
+      "v": "верно",
+      "f": "вывод табуляция\tи\nперенос функция функция commit ошибка",
+      "s": "ошибка индекс срез",
+      "d": "2026-12-16",
+      "a": "h299"
+     },
+     "w13d1t3": {
+      "v": "неверно",
+      "f": "вывод Ünïcödé ✓ emoji 🚀 ветка срез тест",
+      "s": "индекс функция commit",
+      "d": "2026-12-08",
+      "a": "h681"
+     }
+    },
+    "iv": {
+     "w21d5": "слэш \\ n emoji 🚀 вывод индекс кавычки \"x\" ошибка",
+     "w41d4": "кавычки \"x\" вывод ошибка тест срез тест"
+    },
+    "st": {
+     "4-1:t7": {
+      "ok": false,
+      "n": 6,
+      "h": 2,
+      "ah": [
+       "подсказка цикл срез"
+      ]
+     },
+     "3-2:t2": {
+      "ok": true,
+      "n": 3,
+      "h": 3,
+      "code": "x = 8",
+      "d": "2026-12-04",
+      "ah": [
+       "подсказка JOIN табуляция\tи\nперенос"
+      ]
+     }
+    },
+    "time": {
+     "w10d2": 121,
+     "w4d4": 181
+    },
+    "tday": {
+     "2026-12-18": 474
+    },
+    "exam": {
+     "16": {
+      "made": "2026-12-06",
+      "task": {
+       "title": "срез табуляция\tи\nперенос",
+       "text": "тест ошибка табуляция\tи\nперенос вывод вывод индекс emoji 🚀 тест",
+       "solution": "def f():\n    pass",
+       "tests": [
+        {
+         "in": "1",
+         "out": "2"
+        }
+       ]
+      },
+      "bug": {
+       "text": "кавычки \"x\" функция тест",
+       "code": "x=1",
+       "solution": "x=2",
+       "note": "цикл ветка",
+       "tests": [
+        {
+         "in": "",
+         "out": "2"
+        }
+       ]
+      },
+      "questions": [
+       "табуляция\tи\nперенос цикл функция",
+       "функция цикл срез",
+       "функция табуляция\tи\nперенос emoji 🚀"
+      ],
+      "answers": [
+       "срез emoji 🚀",
+       "слэш \\ n срез",
+       "ошибка emoji 🚀"
+      ],
+      "ans": {
+       "code": "",
+       "fix": "",
+       "why": "",
+       "q": [
+        "",
+        "",
+        ""
+       ]
+      },
+      "res": {
+       "task": -1,
+       "bug": -1,
+       "feedback": "",
+       "graded": ""
+      }
+     },
+     "36": {
+      "made": "2026-11-12",
+      "task": {
+       "title": "срез тест",
+       "text": "ошибка кавычки \"x\" SQL индекс Ünïcödé ✓ commit функция SQL",
+       "solution": "def f():\n    pass",
+       "tests": [
+        {
+         "in": "1",
+         "out": "2"
+        }
+       ]
+      },
+      "bug": {
+       "text": "вывод commit индекс",
+       "code": "x=1",
+       "solution": "x=2",
+       "note": "функция вывод",
+       "tests": [
+        {
+         "in": "",
+         "out": "2"
+        }
+       ]
+      },
+      "questions": [
+       "табуляция\tи\nперенос Ünïcödé ✓ срез",
+       "JOIN тест ошибка",
+       "слэш \\ n табуляция\tи\nперенос функция"
+      ],
+      "answers": [
+       "функция кавычки \"x\"",
+       "ошибка ошибка",
+       "Ünïcödé ✓ JOIN"
+      ],
+      "ans": {
+       "code": "",
+       "fix": "",
+       "why": "",
+       "q": [
+        "",
+        "",
+        ""
+       ]
+      },
+      "res": {
+       "task": -1,
+       "bug": -1,
+       "feedback": "",
+       "graded": ""
+      }
+     }
+    },
+    "rv": {
+     "2026-12-21": {
+      "n": 3,
+      "res": {
+       "w3d2:q": {
+        "ok": true,
+        "tries": 1,
+        "given": "b"
+       }
+      },
+      "code": {
+       "w3d2:t": "print(2)"
+      },
+      "ans": {
+       "w3d2:e": "emoji 🚀 ветка тест"
+      },
+      "tries": {
+       "w3d2:t": 2
+      }
+     }
+    },
+    "focus": {
+     "2026-10-29": [
+      {
+       "s": 1765508919363,
+       "m": 25,
+       "f": 1500,
+       "a": 4,
+       "n": 1,
+       "r": "done",
+       "t": 1765681868570
+      }
+     ],
+     "2026-12-17": [
+      {
+       "s": 1765584989150,
+       "m": 25,
+       "f": 1500,
+       "a": 43,
+       "n": 1,
+       "r": "done",
+       "t": 1765390284572
+      }
+     ]
+    },
+    "hints": {
+     "w20d5t09": [
+      "H1: тест срез commit",
+      "H2: ошибка commit JOIN emoji 🚀"
+     ],
+     "w26d5t7": [
+      "H1: кавычки \"x\" вывод ветка",
+      "H2: Ünïcödé ✓ вывод SQL тест"
+     ]
+    }
+   }
+  },
+  "case05": {
+   "version": 1,
+   "start": "2026-10-26",
+   "activeWeek": 11,
+   "theme": "light",
+   "pauses": [
+    {
+     "fromWeek": 3,
+     "weeks": 1,
+     "reason": "отпуск"
+    }
+   ],
+   "plan": {
+    "2026-12-18": 14,
+    "2026-12-15": 12
+   },
+   "days": {
+    "w26d2": {
+     "date": "2026-11-24",
+     "outcome": "функция слэш \\ n тест JOIN табуляция\tи\nперенос",
+     "evidence": "",
+     "tests": "",
+     "error": "",
+     "commit": "",
+     "docs": "",
+     "decision": "",
+     "minutes": "",
+     "independence": "",
+     "hint": "",
+     "completed": true,
+     "aj": true,
+     "auto": true
+    },
+    "w31d3": {
+     "date": "2026-11-25",
+     "outcome": "цикл индекс ошибка табуляция\tи\nперенос SQL",
+     "evidence": "",
+     "tests": "",
+     "error": "",
+     "commit": "",
+     "docs": "",
+     "decision": "",
+     "minutes": "",
+     "independence": "",
+     "hint": "",
+     "completed": true,
+     "aj": true,
+     "auto": true
+    }
+   },
+   "reviews": {
+    "w32d5@2026-11-25+14": {
+     "date": "2026-11-06",
+     "outcome": "passed",
+     "note": "срез цикл",
+     "attempts": [],
+     "cards": [
+      {
+       "t": "q",
+       "ok": true
+      },
+      {
+       "t": "t",
+       "ok": false
+      },
+      {
+       "t": "e",
+       "ok": true
+      }
+     ]
+    },
+    "w42d4@2026-12-01+1": {
+     "date": "2026-11-13",
+     "outcome": "passed",
+     "note": "тест ветка",
+     "attempts": [
+      {
+       "date": "2026-12-06",
+       "outcome": "repeat",
+       "note": "ошибка"
+      }
+     ],
+     "cards": [
+      {
+       "t": "q",
+       "ok": true
+      },
+      {
+       "t": "t",
+       "ok": true
+      },
+      {
+       "t": "e",
+       "ok": true
+      }
+     ]
+    }
+   },
+   "scores": {
+    "6": {
+     "date": "2026-12-08",
+     "reviewer": "ИИ-наставник · экзамен недели",
+     "evidence": "Решил задачу экзамена и исправил код с ошибкой",
+     "decision": "тест срез",
+     "next": "индекс тест",
+     "theory": "17",
+     "practice": "21",
+     "independent": "17",
+     "debug": "11",
+     "explain": "10"
+    },
+    "23": {
+     "date": "2026-11-02",
+     "reviewer": "ИИ-наставник · экзамен недели",
+     "evidence": "Решил задачу экзамена и исправил код с ошибкой",
+     "decision": "табуляция\tи\nперенос ветка",
+     "next": "тест срез",
+     "theory": "13",
+     "practice": "18",
+     "independent": "10",
+     "debug": "6",
+     "explain": "10"
+    }
+   },
+   "gates": {
+    "1": {
+     "0": true,
+     "1": true,
+     "2": true,
+     "3": false
+    },
+    "2": {
+     "0": true,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "3": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "4": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "5": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "6": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "7": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "8": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "9": {
+     "0": false,
+     "1": false,
+     "2": false,
+     "3": false
+    }
+   },
+   "passed": {
+    "1": true,
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false,
+    "6": false,
+    "7": false,
+    "8": false,
+    "9": false
+   },
+   "quiz": {
+    "w22d4": {
+     "first": 3,
+     "best": 79,
+     "last": 26,
+     "attempts": 1,
+     "date": "2026-11-09",
+     "ver": "v3"
+    },
+    "w1d5": {
+     "first": 1,
+     "best": 2,
+     "last": 91,
+     "attempts": 4,
+     "date": "2026-10-28",
+     "ver": "v3",
+     "qs": [
+      1,
+      0
+     ]
+    }
+   },
+   "tasks": {
+    "w27d3t02": {
+     "passed": false,
+     "attempts": 8,
+     "hint": "H3",
+     "code": "def f(x):\n    return x * 2  # Ünïcödé ✓",
+     "date": "2026-12-06",
+     "lvl": 2
+    }
+   },
+   "notes": {
+    "recall": {
+     "w18d4": "цикл цикл кавычки \"x\"",
+     "w28d1": "JOIN функция ветка"
+    },
+    "steps": {
+     "w33d4": [
+      true,
+      false,
+      true
+     ],
+     "w22d3": [
+      true,
+      false,
+      true
+     ]
+    },
+    "code": {
+     "w9d4tb1": "print(20)",
+     "w44d3tb1": "print(80)"
+    },
+    "journal": {
+     "w42d4": {
+      "date": "2026-11-20",
+      "minutes": "197",
+      "independence": "2",
+      "hint": "H1",
+      "outcome": "функция цикл Ünïcödé ✓",
+      "evidence": "",
+      "tests": "",
+      "error": "",
+      "commit": "",
+      "docs": "",
+      "decision": "",
+      "completed": false
+     },
+     "w12d1": {
+      "date": "2026-12-05",
+      "minutes": "39",
+      "independence": "2",
+      "hint": "H1",
+      "outcome": "функция цикл SQL",
+      "evidence": "",
+      "tests": "",
+      "error": "",
+      "commit": "",
+      "docs": "",
+      "decision": "",
+      "completed": false
+     }
+    },
+    "seen": {
+     "w8d4:tb1": true,
+     "w10d4:q3": true
+    },
+    "roadmap": {
+     "testing": true,
+     "decorators": true
+    },
+    "ai": {
+     "w33d2t3": {
+      "v": "верно",
+      "f": "функция срез вывод кавычки \"x\" ветка JOIN",
+      "s": "ветка срез кавычки \"x\"",
+      "d": "2026-11-26",
+      "a": "h610"
+     },
+     "w34d5t02": {
+      "v": "неверно",
+      "f": "тест табуляция\tи\nперенос тест commit SQL тест",
+      "s": "ветка функция ошибка",
+      "d": "2026-11-21",
+      "a": "h254"
+     }
+    },
+    "iv": {
+     "w31d4": "цикл JOIN кавычки \"x\" ветка Ünïcödé ✓ табуляция\tи\nперенос",
+     "w12d4": "цикл commit emoji 🚀 вывод индекс ошибка",
+     "w33d3": "вывод вывод вывод ветка табуляция\tи\nперенос ветка"
+    },
+    "st": {
+     "4-3:g6": {
+      "ok": true,
+      "n": 2,
+      "h": 0,
+      "code": "x = 2",
+      "d": "2026-12-01",
+      "sp": true,
+      "ah": [
+       "подсказка JOIN табуляция\tи\nперенос"
+      ]
+     },
+     "4-2:t12": {
+      "ok": true,
+      "n": 1,
+      "h": 4,
+      "code": "x = 1",
+      "d": "2026-12-19"
+     }
+    },
+    "time": {
+     "w31d4": 584,
+     "w42d1": 114
+    },
+    "tday": {
+     "2026-12-17": 253,
+     "2026-10-31": 409,
+     "2026-11-22": 38
+    },
+    "exam": {
+     "22": {
+      "made": "2026-12-09",
+      "task": {
+       "title": "срез табуляция\tи\nперенос",
+       "text": "слэш \\ n Ünïcödé ✓ табуляция\tи\nперенос слэш \\ n ветка commit emoji 🚀 Ünïcödé ✓",
+       "solution": "def f():\n    pass",
+       "tests": [
+        {
+         "in": "1",
+         "out": "2"
+        }
+       ]
+      },
+      "bug": {
+       "text": "ошибка кавычки \"x\" кавычки \"x\"",
+       "code": "x=1",
+       "solution": "x=2",
+       "note": "цикл табуляция\tи\nперенос",
+       "tests": [
+        {
+         "in": "",
+         "out": "2"
+        }
+       ]
+      },
+      "questions": [
+       "ветка кавычки \"x\" ошибка",
+       "тест функция ошибка",
+       "тест ветка срез"
+      ],
+      "answers": [
+       "commit commit",
+       "Ünïcödé ✓ цикл",
+       "кавычки \"x\" Ünïcödé ✓"
+      ],
+      "ans": {
+       "code": "",
+       "fix": "",
+       "why": "",
+       "q": [
+        "",
+        "",
+        ""
+       ]
+      },
+      "res": {
+       "task": -1,
+       "bug": -1,
+       "feedback": "",
+       "graded": ""
+      }
+     },
+     "33": {
+      "made": "2026-11-26",
+      "task": {
+       "title": "цикл ветка",
+       "text": "вывод commit тест цикл ошибка emoji 🚀 функция срез",
+       "solution": "def f():\n    pass",
+       "tests": [
+        {
+         "in": "1",
+         "out": "2"
+        }
+       ]
+      },
+      "bug": {
+       "text": "вывод ошибка тест",
+       "code": "x=1",
+       "solution": "x=2",
+       "note": "слэш \\ n тест",
+       "tests": [
+        {
+         "in": "",
+         "out": "2"
+        }
+       ]
+      },
+      "questions": [
+       "emoji 🚀 кавычки \"x\" commit",
+       "ветка цикл срез",
+       "тест индекс тест"
+      ],
+      "answers": [
+       "emoji 🚀 индекс",
+       "вывод emoji 🚀",
+       "цикл тест"
+      ],
+      "ans": {
+       "code": "",
+       "fix": "",
+       "why": "",
+       "q": [
+        "",
+        "",
+        ""
+       ]
+      },
+      "res": {
+       "task": -1,
+       "bug": -1,
+       "feedback": "",
+       "graded": ""
+      }
+     }
+    },
+    "rv": {
+     "2026-12-21": {
+      "n": 3,
+      "res": {
+       "w3d2:q": {
+        "ok": true,
+        "tries": 1,
+        "given": "b"
+       }
+      },
+      "code": {
+       "w3d2:t": "print(2)"
+      },
+      "ans": {
+       "w3d2:e": "кавычки \"x\" индекс тест"
+      },
+      "tries": {
+       "w3d2:t": 2
+      }
+     }
+    },
+    "focus": {
+     "2026-12-12": [
+      {
+       "s": 1765287616331,
+       "m": 25,
+       "f": 1500,
+       "a": 41,
+       "n": 0,
+       "r": "done",
+       "t": 1765165251951
+      }
+     ]
+    },
+    "hints": {
+     "w12d2": [
+      "H1: commit индекс цикл",
+      "H2: commit срез индекс Ünïcödé ✓"
+     ],
+     "w34d5t02": [
+      "H1: commit кавычки \"x\" ветка",
+      "H2: индекс тест срез вывод"
+     ]
+    }
+   }
+  }
+ },
+ "cases": [
+  {
+   "name": "full@2026-12-21",
+   "state": "full",
+   "today": "2026-12-21",
+   "expected": {
+    "done": 5,
+    "week": 28,
+    "phase": 6,
+    "day": 0,
+    "allDone": false,
+    "xp": 1276,
+    "level": 4,
+    "into": 76,
+    "need": 600,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 9
+   }
+  },
+  {
+   "name": "full@2026-12-24",
+   "state": "full",
+   "today": "2026-12-24",
+   "expected": {
+    "done": 5,
+    "week": 28,
+    "phase": 6,
+    "day": 0,
+    "allDone": false,
+    "xp": 1276,
+    "level": 4,
+    "into": 76,
+    "need": 600,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 10
+   }
+  },
+  {
+   "name": "full@2026-12-26",
+   "state": "full",
+   "today": "2026-12-26",
+   "expected": {
+    "done": 5,
+    "week": 28,
+    "phase": 6,
+    "day": 0,
+    "allDone": false,
+    "xp": 1276,
+    "level": 4,
+    "into": 76,
+    "need": 600,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 10
+   }
+  },
+  {
+   "name": "full@2027-02-01",
+   "state": "full",
+   "today": "2027-02-01",
+   "expected": {
+    "done": 5,
+    "week": 28,
+    "phase": 6,
+    "day": 0,
+    "allDone": false,
+    "xp": 1276,
+    "level": 4,
+    "into": 76,
+    "need": 600,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 12
+   }
+  },
+  {
+   "name": "streaky@2026-12-21",
+   "state": "streaky",
+   "today": "2026-12-21",
+   "expected": {
+    "done": 5,
+    "week": 28,
+    "phase": 6,
+    "day": 0,
+    "allDone": false,
+    "xp": 2116,
+    "level": 5,
+    "into": 316,
+    "need": 700,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 3,
+    "best": 6,
+    "today": 3,
+    "due": 9
+   }
+  },
+  {
+   "name": "streaky@2026-12-24",
+   "state": "streaky",
+   "today": "2026-12-24",
+   "expected": {
+    "done": 5,
+    "week": 28,
+    "phase": 6,
+    "day": 0,
+    "allDone": false,
+    "xp": 2116,
+    "level": 5,
+    "into": 316,
+    "need": 700,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 6,
+    "today": 0,
+    "due": 10
+   }
+  },
+  {
+   "name": "streaky@2026-12-26",
+   "state": "streaky",
+   "today": "2026-12-26",
+   "expected": {
+    "done": 5,
+    "week": 28,
+    "phase": 6,
+    "day": 0,
+    "allDone": false,
+    "xp": 2116,
+    "level": 5,
+    "into": 316,
+    "need": 700,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 6,
+    "today": 0,
+    "due": 10
+   }
+  },
+  {
+   "name": "streaky@2027-02-01",
+   "state": "streaky",
+   "today": "2027-02-01",
+   "expected": {
+    "done": 5,
+    "week": 28,
+    "phase": 6,
+    "day": 0,
+    "allDone": false,
+    "xp": 2116,
+    "level": 5,
+    "into": 316,
+    "need": 700,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 6,
+    "today": 0,
+    "due": 12
+   }
+  },
+  {
+   "name": "world@2026-12-21",
+   "state": "world",
+   "today": "2026-12-21",
+   "expected": {
+    "done": 40,
+    "week": 28,
+    "phase": 6,
+    "day": 0,
+    "allDone": false,
+    "xp": 6876,
+    "level": 10,
+    "into": 576,
+    "need": 1200,
+    "rank": "Знаток основ",
+    "passed": [
+     1
+    ],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 149
+   }
+  },
+  {
+   "name": "world@2026-12-24",
+   "state": "world",
+   "today": "2026-12-24",
+   "expected": {
+    "done": 40,
+    "week": 28,
+    "phase": 6,
+    "day": 0,
+    "allDone": false,
+    "xp": 6876,
+    "level": 10,
+    "into": 576,
+    "need": 1200,
+    "rank": "Знаток основ",
+    "passed": [
+     1
+    ],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 150
+   }
+  },
+  {
+   "name": "world@2026-12-26",
+   "state": "world",
+   "today": "2026-12-26",
+   "expected": {
+    "done": 40,
+    "week": 28,
+    "phase": 6,
+    "day": 0,
+    "allDone": false,
+    "xp": 6876,
+    "level": 10,
+    "into": 576,
+    "need": 1200,
+    "rank": "Знаток основ",
+    "passed": [
+     1
+    ],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 150
+   }
+  },
+  {
+   "name": "world@2027-02-01",
+   "state": "world",
+   "today": "2027-02-01",
+   "expected": {
+    "done": 40,
+    "week": 28,
+    "phase": 6,
+    "day": 0,
+    "allDone": false,
+    "xp": 6876,
+    "level": 10,
+    "into": 576,
+    "need": 1200,
+    "rank": "Знаток основ",
+    "passed": [
+     1
+    ],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 152
+   }
+  },
+  {
+   "name": "empty@2026-12-21",
+   "state": "empty",
+   "today": "2026-12-21",
+   "expected": {
+    "done": 0,
+    "week": 1,
+    "phase": 1,
+    "day": 0,
+    "allDone": false,
+    "xp": 0,
+    "level": 1,
+    "into": 0,
+    "need": 300,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 0
+   }
+  },
+  {
+   "name": "empty@2026-12-24",
+   "state": "empty",
+   "today": "2026-12-24",
+   "expected": {
+    "done": 0,
+    "week": 1,
+    "phase": 1,
+    "day": 0,
+    "allDone": false,
+    "xp": 0,
+    "level": 1,
+    "into": 0,
+    "need": 300,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 0
+   }
+  },
+  {
+   "name": "empty@2026-12-26",
+   "state": "empty",
+   "today": "2026-12-26",
+   "expected": {
+    "done": 0,
+    "week": 1,
+    "phase": 1,
+    "day": 0,
+    "allDone": false,
+    "xp": 0,
+    "level": 1,
+    "into": 0,
+    "need": 300,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 0
+   }
+  },
+  {
+   "name": "empty@2027-02-01",
+   "state": "empty",
+   "today": "2027-02-01",
+   "expected": {
+    "done": 0,
+    "week": 1,
+    "phase": 1,
+    "day": 0,
+    "allDone": false,
+    "xp": 0,
+    "level": 1,
+    "into": 0,
+    "need": 300,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 0
+   }
+  },
+  {
+   "name": "case00@2026-12-21",
+   "state": "case00",
+   "today": "2026-12-21",
+   "expected": {
+    "done": 2,
+    "week": 40,
+    "phase": 8,
+    "day": 0,
+    "allDone": false,
+    "xp": 380,
+    "level": 2,
+    "into": 80,
+    "need": 400,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 8
+   }
+  },
+  {
+   "name": "case00@2026-12-24",
+   "state": "case00",
+   "today": "2026-12-24",
+   "expected": {
+    "done": 2,
+    "week": 40,
+    "phase": 8,
+    "day": 0,
+    "allDone": false,
+    "xp": 380,
+    "level": 2,
+    "into": 80,
+    "need": 400,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 8
+   }
+  },
+  {
+   "name": "case00@2026-12-26",
+   "state": "case00",
+   "today": "2026-12-26",
+   "expected": {
+    "done": 2,
+    "week": 40,
+    "phase": 8,
+    "day": 0,
+    "allDone": false,
+    "xp": 380,
+    "level": 2,
+    "into": 80,
+    "need": 400,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 8
+   }
+  },
+  {
+   "name": "case00@2027-02-01",
+   "state": "case00",
+   "today": "2027-02-01",
+   "expected": {
+    "done": 2,
+    "week": 40,
+    "phase": 8,
+    "day": 0,
+    "allDone": false,
+    "xp": 380,
+    "level": 2,
+    "into": 80,
+    "need": 400,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 8
+   }
+  },
+  {
+   "name": "case01@2026-12-21",
+   "state": "case01",
+   "today": "2026-12-21",
+   "expected": {
+    "done": 2,
+    "week": 6,
+    "phase": 1,
+    "day": 0,
+    "allDone": false,
+    "xp": 455,
+    "level": 2,
+    "into": 155,
+    "need": 400,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 8
+   }
+  },
+  {
+   "name": "case01@2026-12-24",
+   "state": "case01",
+   "today": "2026-12-24",
+   "expected": {
+    "done": 2,
+    "week": 6,
+    "phase": 1,
+    "day": 0,
+    "allDone": false,
+    "xp": 455,
+    "level": 2,
+    "into": 155,
+    "need": 400,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 8
+   }
+  },
+  {
+   "name": "case01@2026-12-26",
+   "state": "case01",
+   "today": "2026-12-26",
+   "expected": {
+    "done": 2,
+    "week": 6,
+    "phase": 1,
+    "day": 0,
+    "allDone": false,
+    "xp": 455,
+    "level": 2,
+    "into": 155,
+    "need": 400,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 8
+   }
+  },
+  {
+   "name": "case01@2027-02-01",
+   "state": "case01",
+   "today": "2027-02-01",
+   "expected": {
+    "done": 2,
+    "week": 6,
+    "phase": 1,
+    "day": 0,
+    "allDone": false,
+    "xp": 455,
+    "level": 2,
+    "into": 155,
+    "need": 400,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 8
+   }
+  },
+  {
+   "name": "case02@2026-12-21",
+   "state": "case02",
+   "today": "2026-12-21",
+   "expected": {
+    "done": 1,
+    "week": 2,
+    "phase": 1,
+    "day": 0,
+    "allDone": false,
+    "xp": 195,
+    "level": 1,
+    "into": 195,
+    "need": 300,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 4
+   }
+  },
+  {
+   "name": "case02@2026-12-24",
+   "state": "case02",
+   "today": "2026-12-24",
+   "expected": {
+    "done": 1,
+    "week": 2,
+    "phase": 1,
+    "day": 0,
+    "allDone": false,
+    "xp": 195,
+    "level": 1,
+    "into": 195,
+    "need": 300,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 4
+   }
+  },
+  {
+   "name": "case02@2026-12-26",
+   "state": "case02",
+   "today": "2026-12-26",
+   "expected": {
+    "done": 1,
+    "week": 2,
+    "phase": 1,
+    "day": 0,
+    "allDone": false,
+    "xp": 195,
+    "level": 1,
+    "into": 195,
+    "need": 300,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 4
+   }
+  },
+  {
+   "name": "case02@2027-02-01",
+   "state": "case02",
+   "today": "2027-02-01",
+   "expected": {
+    "done": 1,
+    "week": 2,
+    "phase": 1,
+    "day": 0,
+    "allDone": false,
+    "xp": 195,
+    "level": 1,
+    "into": 195,
+    "need": 300,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 4
+   }
+  },
+  {
+   "name": "case03@2026-12-21",
+   "state": "case03",
+   "today": "2026-12-21",
+   "expected": {
+    "done": 2,
+    "week": 18,
+    "phase": 4,
+    "day": 0,
+    "allDone": false,
+    "xp": 310,
+    "level": 2,
+    "into": 10,
+    "need": 400,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 4
+   }
+  },
+  {
+   "name": "case03@2026-12-24",
+   "state": "case03",
+   "today": "2026-12-24",
+   "expected": {
+    "done": 2,
+    "week": 18,
+    "phase": 4,
+    "day": 0,
+    "allDone": false,
+    "xp": 310,
+    "level": 2,
+    "into": 10,
+    "need": 400,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 4
+   }
+  },
+  {
+   "name": "case03@2026-12-26",
+   "state": "case03",
+   "today": "2026-12-26",
+   "expected": {
+    "done": 2,
+    "week": 18,
+    "phase": 4,
+    "day": 0,
+    "allDone": false,
+    "xp": 310,
+    "level": 2,
+    "into": 10,
+    "need": 400,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 4
+   }
+  },
+  {
+   "name": "case03@2027-02-01",
+   "state": "case03",
+   "today": "2027-02-01",
+   "expected": {
+    "done": 2,
+    "week": 18,
+    "phase": 4,
+    "day": 0,
+    "allDone": false,
+    "xp": 310,
+    "level": 2,
+    "into": 10,
+    "need": 400,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 4
+   }
+  },
+  {
+   "name": "case04@2026-12-21",
+   "state": "case04",
+   "today": "2026-12-21",
+   "expected": {
+    "done": 2,
+    "week": 13,
+    "phase": 3,
+    "day": 0,
+    "allDone": false,
+    "xp": 455,
+    "level": 2,
+    "into": 155,
+    "need": 400,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 1
+   }
+  },
+  {
+   "name": "case04@2026-12-24",
+   "state": "case04",
+   "today": "2026-12-24",
+   "expected": {
+    "done": 2,
+    "week": 13,
+    "phase": 3,
+    "day": 0,
+    "allDone": false,
+    "xp": 455,
+    "level": 2,
+    "into": 155,
+    "need": 400,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 2
+   }
+  },
+  {
+   "name": "case04@2026-12-26",
+   "state": "case04",
+   "today": "2026-12-26",
+   "expected": {
+    "done": 2,
+    "week": 13,
+    "phase": 3,
+    "day": 0,
+    "allDone": false,
+    "xp": 455,
+    "level": 2,
+    "into": 155,
+    "need": 400,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 3
+   }
+  },
+  {
+   "name": "case04@2027-02-01",
+   "state": "case04",
+   "today": "2027-02-01",
+   "expected": {
+    "done": 2,
+    "week": 13,
+    "phase": 3,
+    "day": 0,
+    "allDone": false,
+    "xp": 455,
+    "level": 2,
+    "into": 155,
+    "need": 400,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 4
+   }
+  },
+  {
+   "name": "case05@2026-12-21",
+   "state": "case05",
+   "today": "2026-12-21",
+   "expected": {
+    "done": 2,
+    "week": 11,
+    "phase": 2,
+    "day": 0,
+    "allDone": false,
+    "xp": 315,
+    "level": 2,
+    "into": 15,
+    "need": 400,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 8
+   }
+  },
+  {
+   "name": "case05@2026-12-24",
+   "state": "case05",
+   "today": "2026-12-24",
+   "expected": {
+    "done": 2,
+    "week": 11,
+    "phase": 2,
+    "day": 0,
+    "allDone": false,
+    "xp": 315,
+    "level": 2,
+    "into": 15,
+    "need": 400,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 8
+   }
+  },
+  {
+   "name": "case05@2026-12-26",
+   "state": "case05",
+   "today": "2026-12-26",
+   "expected": {
+    "done": 2,
+    "week": 11,
+    "phase": 2,
+    "day": 0,
+    "allDone": false,
+    "xp": 315,
+    "level": 2,
+    "into": 15,
+    "need": 400,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 8
+   }
+  },
+  {
+   "name": "case05@2027-02-01",
+   "state": "case05",
+   "today": "2027-02-01",
+   "expected": {
+    "done": 2,
+    "week": 11,
+    "phase": 2,
+    "day": 0,
+    "allDone": false,
+    "xp": 315,
+    "level": 2,
+    "into": 15,
+    "need": 400,
+    "rank": "Путник",
+    "passed": [],
+    "streak": 0,
+    "best": 0,
+    "today": 0,
+    "due": 8
+   }
+  }
+ ]
+}

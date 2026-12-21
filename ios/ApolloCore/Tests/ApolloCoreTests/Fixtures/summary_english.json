@@ -1,0 +1,1786 @@
+{
+ "states": {
+  "full": {
+   "version": 1,
+   "start": "2026-12-08",
+   "steps": {
+    "W1D11-T1": {
+     "tries": 1,
+     "result": {
+      "score": 4,
+      "passed": true
+     },
+     "answer": "табуляция\tи\nперенос emoji 🚀 emoji 🚀 тест ветка",
+     "upd": 1765125203581
+    },
+    "W2D20-T4": {
+     "tries": 1,
+     "result": {
+      "score": 8,
+      "passed": false
+     },
+     "answer": "ветка emoji 🚀 ошибка commit функция",
+     "passed": true,
+     "xp": 53,
+     "at": "2026-11-04",
+     "upd": 1765436869525
+    },
+    "W4D8-T3": {
+     "tries": 3,
+     "result": {
+      "score": 9,
+      "passed": true
+     },
+     "answer": "commit слэш \\ n Ünïcödé ✓ функция SQL",
+     "upd": 1765069923055
+    },
+    "W1D10-T1": {
+     "tries": 1,
+     "result": {
+      "score": 3,
+      "passed": true
+     },
+     "answer": "индекс ветка слэш \\ n JOIN Ünïcödé ✓",
+     "passed": true,
+     "xp": 48,
+     "at": "2026-11-25",
+     "upd": 1765846680589
+    },
+    "W3D1-T4": {
+     "done": true,
+     "at": "2026-12-03",
+     "upd": 1765780786752
+    },
+    "m1d10:complete": {
+     "tries": 2,
+     "result": {
+      "score": 6,
+      "passed": true
+     },
+     "answer": "индекс функция emoji 🚀 вывод цикл",
+     "upd": 1765069979562
+    },
+    "W4D13-T4": {
+     "tries": 3,
+     "result": {
+      "score": 0,
+      "passed": true
+     },
+     "answer": "вывод цикл JOIN вывод табуляция\tи\nперенос",
+     "upd": 1765114536825
+    },
+    "m1d13:complete": {
+     "tries": 2,
+     "result": {
+      "score": 2,
+      "passed": true
+     },
+     "answer": "цикл тест ошибка срез слэш \\ n",
+     "passed": true,
+     "xp": 59,
+     "at": "2026-11-16",
+     "upd": 1765255801876
+    }
+   },
+   "cards": {
+    "c1309": {
+     "en": "I am табуляция\tи\nперенос",
+     "ru": "JOIN вывод",
+     "from": "m1d12",
+     "step": 2,
+     "due": "2026-12-24",
+     "upd": 1765127939461
+    },
+    "c7277": {
+     "en": "I am SQL",
+     "ru": "ошибка ошибка",
+     "from": "m1d13",
+     "step": 2,
+     "due": "2026-12-25",
+     "upd": 1765318566153
+    },
+    "c8861": {
+     "en": "I am SQL",
+     "ru": "Ünïcödé ✓ функция",
+     "from": "m1d5",
+     "step": 2,
+     "due": "2026-12-17",
+     "upd": 1765133632162
+    },
+    "c3222": {
+     "en": "I am кавычки \"x\"",
+     "ru": "цикл ошибка",
+     "from": "m1d6",
+     "step": 4,
+     "due": "2026-12-21",
+     "upd": 1765377098793
+    },
+    "c3689": {
+     "en": "I am Ünïcödé ✓",
+     "ru": "функция слэш \\ n",
+     "from": "m1d1",
+     "step": 3,
+     "due": "2026-12-24",
+     "upd": 1765089838773
+    },
+    "c9009": {
+     "en": "I am ошибка",
+     "ru": "ошибка JOIN",
+     "from": "m1d20",
+     "step": 1,
+     "due": "2026-12-27",
+     "upd": 1765182491048
+    },
+    "c1257": {
+     "en": "I am цикл",
+     "ru": "цикл JOIN",
+     "from": "m1d1",
+     "step": 1,
+     "due": "2026-12-21",
+     "upd": 1765383025181
+    },
+    "c8651": {
+     "en": "I am emoji 🚀",
+     "ru": "commit табуляция\tи\nперенос",
+     "from": "m1d15",
+     "step": 0,
+     "due": "2026-12-23",
+     "upd": 1765735935313
+    }
+   },
+   "errors": {
+    "e6100": {
+     "said": "I has",
+     "better": "I have",
+     "why": "ошибка вывод",
+     "from": "W1D1-T3",
+     "at": "2026-11-03",
+     "upd": 1765648862843
+    },
+    "e7413": {
+     "said": "I has",
+     "better": "I have",
+     "why": "ошибка JOIN",
+     "from": "W1D1-T3",
+     "at": "2026-12-03",
+     "upd": 1765843044113
+    },
+    "e6156": {
+     "said": "I has",
+     "better": "I have",
+     "why": "emoji 🚀 ошибка",
+     "from": "W1D1-T3",
+     "at": "2026-11-01",
+     "upd": 1765812153463
+    },
+    "e9612": {
+     "said": "I has",
+     "better": "I have",
+     "why": "слэш \\ n цикл",
+     "from": "W1D1-T3",
+     "at": "2026-12-10",
+     "upd": 1765190711145
+    },
+    "e5425": {
+     "said": "I has",
+     "better": "I have",
+     "why": "commit Ünïcödé ✓",
+     "from": "W1D1-T3",
+     "at": "2026-12-13",
+     "upd": 1765637588836
+    },
+    "e3367": {
+     "said": "I has",
+     "better": "I have",
+     "why": "Ünïcödé ✓ слэш \\ n",
+     "from": "W1D1-T3",
+     "at": "2026-11-29",
+     "upd": 1765674803445
+    },
+    "e2426": {
+     "said": "I has",
+     "better": "I have",
+     "why": "табуляция\tи\nперенос цикл",
+     "from": "W1D1-T3",
+     "at": "2026-12-11",
+     "upd": 1765013799665
+    },
+    "e3101": {
+     "said": "I has",
+     "better": "I have",
+     "why": "функция цикл",
+     "from": "W1D1-T3",
+     "at": "2026-10-30",
+     "upd": 1765236896163
+    }
+   },
+   "time": {
+    "2026-12-09": 60,
+    "2026-12-10": 36,
+    "2026-12-20": 34,
+    "2026-12-14": 58,
+    "2026-12-18": 40,
+    "2026-12-15": 24,
+    "2026-12-11": 19,
+    "2026-12-16": 34
+   },
+   "days": {
+    "2026-12-12": true,
+    "2026-12-18": true,
+    "2026-12-17": true,
+    "2026-12-14": true,
+    "2026-12-10": true,
+    "2026-12-09": true,
+    "2026-12-15": true
+   },
+   "settings": {
+    "rate": 0.9,
+    "goal": 30,
+    "upd": 1765000000000
+   },
+   "summary": {
+    "at": "2026-12-20",
+    "xp": 588,
+    "rank": "Оператор",
+    "level": 2,
+    "done": 16,
+    "total": 20,
+    "debts": 0,
+    "next": {
+     "month": 1,
+     "week": 2,
+     "day": 7,
+     "title": "What I can do",
+     "kind": "урок"
+    }
+   },
+   "futureEnglish": {
+    "keep": [
+     "me",
+     1.25
+    ]
+   }
+  },
+  "empty": {
+   "version": 1,
+   "start": "2026-12-21",
+   "steps": {},
+   "cards": {},
+   "errors": {},
+   "time": {},
+   "days": {},
+   "settings": {}
+  },
+  "en00": {
+   "version": 1,
+   "start": "2026-12-01",
+   "steps": {
+    "m1d13:complete": {
+     "tries": 2,
+     "result": {
+      "score": 8,
+      "passed": true
+     },
+     "answer": "функция emoji 🚀 Ünïcödé ✓ emoji 🚀 функция",
+     "upd": 1765317833808
+    },
+    "m1d19:complete": {
+     "tries": 1,
+     "result": {
+      "score": 8,
+      "passed": false
+     },
+     "answer": "SQL emoji 🚀 вывод ветка кавычки \"x\"",
+     "upd": 1765883754450
+    },
+    "m1d12:complete": {
+     "done": true,
+     "at": "2026-12-08",
+     "upd": 1765075531943
+    },
+    "m1d7:complete": {
+     "tries": 2,
+     "result": {
+      "score": 8,
+      "passed": false
+     },
+     "answer": "SQL ветка цикл срез тест",
+     "upd": 1765087020897
+    },
+    "m1d8:complete": {
+     "done": true,
+     "at": "2026-12-19",
+     "upd": 1765082526668
+    },
+    "W2D4-T3": {
+     "tries": 2,
+     "result": {
+      "score": 8,
+      "passed": false
+     },
+     "answer": "JOIN вывод JOIN Ünïcödé ✓ табуляция\tи\nперенос",
+     "passed": true,
+     "xp": 22,
+     "at": "2026-11-04",
+     "upd": 1765197632910
+    }
+   },
+   "cards": {
+    "c4607": {
+     "en": "I am commit",
+     "ru": "кавычки \"x\" кавычки \"x\"",
+     "from": "m1d14",
+     "step": 3,
+     "due": "2026-12-25",
+     "upd": 1765002504968
+    },
+    "c4016": {
+     "en": "I am SQL",
+     "ru": "ошибка тест",
+     "from": "m1d4",
+     "step": 4,
+     "due": "2026-12-18",
+     "upd": 1765648917699
+    },
+    "c8008": {
+     "en": "I am SQL",
+     "ru": "ошибка commit",
+     "from": "m1d5",
+     "step": 1,
+     "due": "2026-12-22",
+     "upd": 1765426659843
+    },
+    "c6588": {
+     "en": "I am срез",
+     "ru": "JOIN тест",
+     "from": "m1d19",
+     "step": 0,
+     "due": "2026-12-18",
+     "upd": 1765007424750
+    },
+    "c6817": {
+     "en": "I am слэш \\ n",
+     "ru": "табуляция\tи\nперенос вывод",
+     "from": "m1d20",
+     "step": 1,
+     "due": "2026-12-19",
+     "upd": 1765668000848
+    },
+    "c6123": {
+     "en": "I am слэш \\ n",
+     "ru": "вывод ошибка",
+     "from": "m1d4",
+     "step": 2,
+     "due": "2026-12-29",
+     "upd": 1765130169754
+    }
+   },
+   "errors": {
+    "e4720": {
+     "said": "I has",
+     "better": "I have",
+     "why": "ошибка слэш \\ n",
+     "from": "W1D1-T3",
+     "at": "2026-12-12",
+     "upd": 1765171217130
+    },
+    "e1839": {
+     "said": "I has",
+     "better": "I have",
+     "why": "индекс вывод",
+     "from": "W1D1-T3",
+     "at": "2026-12-13",
+     "upd": 1765828920073
+    },
+    "e7385": {
+     "said": "I has",
+     "better": "I have",
+     "why": "JOIN JOIN",
+     "from": "W1D1-T3",
+     "at": "2026-11-17",
+     "upd": 1765283157948
+    },
+    "e9142": {
+     "said": "I has",
+     "better": "I have",
+     "why": "цикл SQL",
+     "from": "W1D1-T3",
+     "at": "2026-12-20",
+     "upd": 1765198099131
+    },
+    "e9647": {
+     "said": "I has",
+     "better": "I have",
+     "why": "индекс тест",
+     "from": "W1D1-T3",
+     "at": "2026-12-20",
+     "upd": 1765344482200
+    }
+   },
+   "time": {
+    "2026-12-08": 31,
+    "2026-12-11": 36,
+    "2026-12-21": 40,
+    "2026-12-18": 55,
+    "2026-12-10": 48,
+    "2026-12-13": 30
+   },
+   "days": {
+    "2026-12-10": true,
+    "2026-12-11": true,
+    "2026-12-16": true,
+    "2026-12-15": true,
+    "2026-12-17": true,
+    "2026-12-21": true
+   },
+   "settings": {
+    "rate": 1.1,
+    "goal": 30,
+    "upd": 1766000000000
+   },
+   "summary": {
+    "at": "2026-12-20",
+    "xp": 11,
+    "rank": "Оператор",
+    "level": 2,
+    "done": 0,
+    "total": 20,
+    "debts": 1,
+    "next": {
+     "month": 1,
+     "week": 2,
+     "day": 7,
+     "title": "What I can do",
+     "kind": "урок"
+    }
+   },
+   "remoteOnly": {
+    "i": 0
+   }
+  },
+  "en01": {
+   "version": 1,
+   "start": "2026-12-08",
+   "steps": {
+    "m1d20:complete": {
+     "done": true,
+     "at": "2026-12-19",
+     "upd": 1765311367532
+    },
+    "W3D5-T1": {
+     "tries": 2,
+     "result": {
+      "score": 2,
+      "passed": false
+     },
+     "answer": "кавычки \"x\" commit ошибка цикл commit",
+     "upd": 1765541368531
+    },
+    "m1d17:complete": {
+     "tries": 2,
+     "result": {
+      "score": 7,
+      "passed": false
+     },
+     "answer": "ошибка ошибка emoji 🚀 кавычки \"x\" Ünïcödé ✓",
+     "passed": true,
+     "xp": 43,
+     "at": "2026-11-27",
+     "upd": 1765239733375
+    },
+    "m1d9:complete": {
+     "done": true,
+     "at": "2026-12-11",
+     "upd": 1765411381259
+    },
+    "W1D9-T4": {
+     "tries": 1,
+     "result": {
+      "score": 6,
+      "passed": true
+     },
+     "answer": "функция тест тест тест тест",
+     "passed": true,
+     "xp": 37,
+     "at": "2026-11-28",
+     "upd": 1765615447307
+    },
+    "W4D5-T1": {
+     "tries": 3,
+     "result": {
+      "score": 3,
+      "passed": true
+     },
+     "answer": "вывод срез табуляция\tи\nперенос кавычки \"x\" срез",
+     "upd": 1765674292655
+    },
+    "W3D20-T1": {
+     "done": true,
+     "at": "2026-10-29",
+     "upd": 1765681132506
+    }
+   },
+   "cards": {
+    "c1464": {
+     "en": "I am commit",
+     "ru": "SQL вывод",
+     "from": "m1d9",
+     "step": 3,
+     "due": "2026-12-28",
+     "upd": 1765428633684
+    },
+    "c8925": {
+     "en": "I am тест",
+     "ru": "функция ветка",
+     "from": "m1d19",
+     "step": 1,
+     "due": "2026-12-28",
+     "upd": 1765444061691
+    },
+    "c5530": {
+     "en": "I am функция",
+     "ru": "цикл тест",
+     "from": "m1d5",
+     "step": 3,
+     "due": "2026-12-30",
+     "upd": 1765822585589
+    },
+    "c2646": {
+     "en": "I am Ünïcödé ✓",
+     "ru": "ветка функция",
+     "from": "m1d19",
+     "step": 3,
+     "due": "2026-12-23",
+     "upd": 1765719895429
+    },
+    "c6602": {
+     "en": "I am SQL",
+     "ru": "индекс emoji 🚀",
+     "from": "m1d2",
+     "step": 0,
+     "due": "2026-12-26",
+     "upd": 1765395651101
+    }
+   },
+   "errors": {
+    "e2429": {
+     "said": "I has",
+     "better": "I have",
+     "why": "кавычки \"x\" функция",
+     "from": "W1D1-T3",
+     "at": "2026-11-29",
+     "upd": 1765769045753
+    },
+    "e6228": {
+     "said": "I has",
+     "better": "I have",
+     "why": "кавычки \"x\" функция",
+     "from": "W1D1-T3",
+     "at": "2026-11-23",
+     "upd": 1765859128658
+    },
+    "e7854": {
+     "said": "I has",
+     "better": "I have",
+     "why": "emoji 🚀 срез",
+     "from": "W1D1-T3",
+     "at": "2026-11-28",
+     "upd": 1765345387989
+    },
+    "e5612": {
+     "said": "I has",
+     "better": "I have",
+     "why": "commit Ünïcödé ✓",
+     "from": "W1D1-T3",
+     "at": "2026-11-01",
+     "upd": 1765184357679
+    },
+    "e7687": {
+     "said": "I has",
+     "better": "I have",
+     "why": "ошибка индекс",
+     "from": "W1D1-T3",
+     "at": "2026-11-07",
+     "upd": 1765430052329
+    },
+    "e5497": {
+     "said": "I has",
+     "better": "I have",
+     "why": "функция ветка",
+     "from": "W1D1-T3",
+     "at": "2026-12-13",
+     "upd": 1765164611659
+    },
+    "e6610": {
+     "said": "I has",
+     "better": "I have",
+     "why": "цикл табуляция\tи\nперенос",
+     "from": "W1D1-T3",
+     "at": "2026-11-18",
+     "upd": 1765162982234
+    }
+   },
+   "time": {
+    "2026-12-21": 29,
+    "2026-12-17": 55,
+    "2026-12-16": 35
+   },
+   "days": {
+    "2026-12-14": true,
+    "2026-12-12": true,
+    "2026-12-18": true,
+    "2026-12-21": true
+   },
+   "settings": {
+    "rate": 0.9,
+    "goal": 30,
+    "upd": 1765000000000
+   },
+   "summary": {
+    "at": "2026-12-20",
+    "xp": 367,
+    "rank": "Оператор",
+    "level": 2,
+    "done": 14,
+    "total": 20,
+    "debts": 0,
+    "next": {
+     "month": 1,
+     "week": 2,
+     "day": 7,
+     "title": "What I can do",
+     "kind": "урок"
+    }
+   }
+  },
+  "en02": {
+   "version": 1,
+   "start": "2026-12-08",
+   "steps": {
+    "W3D6-T3": {
+     "tries": 3,
+     "result": {
+      "score": 4,
+      "passed": true
+     },
+     "answer": "вывод ошибка слэш \\ n срез цикл",
+     "upd": 1765362478196
+    },
+    "W4D11-T4": {
+     "done": true,
+     "at": "2026-11-29",
+     "upd": 1765514613649
+    },
+    "W2D14-T4": {
+     "done": true,
+     "at": "2026-11-07",
+     "upd": 1765672781342
+    },
+    "W1D19-T3": {
+     "tries": 2,
+     "result": {
+      "score": 4,
+      "passed": true
+     },
+     "answer": "кавычки \"x\" ошибка вывод ветка Ünïcödé ✓",
+     "upd": 1765482972920
+    },
+    "W2D13-T2": {
+     "done": true,
+     "at": "2026-11-02",
+     "upd": 1765891291777
+    }
+   },
+   "cards": {
+    "c5801": {
+     "en": "I am индекс",
+     "ru": "слэш \\ n табуляция\tи\nперенос",
+     "from": "m1d16",
+     "step": 0,
+     "due": "2026-12-21",
+     "upd": 1765813576917
+    },
+    "c7452": {
+     "en": "I am Ünïcödé ✓",
+     "ru": "emoji 🚀 цикл",
+     "from": "m1d9",
+     "step": 1,
+     "due": "2026-12-23",
+     "upd": 1765481289753
+    },
+    "c9832": {
+     "en": "I am Ünïcödé ✓",
+     "ru": "слэш \\ n слэш \\ n",
+     "from": "m1d16",
+     "step": 4,
+     "due": "2026-12-30",
+     "upd": 1765707114783
+    },
+    "c2221": {
+     "en": "I am JOIN",
+     "ru": "слэш \\ n табуляция\tи\nперенос",
+     "from": "m1d20",
+     "step": 3,
+     "due": "2026-12-19",
+     "upd": 1765268735776
+    },
+    "c9726": {
+     "en": "I am SQL",
+     "ru": "функция кавычки \"x\"",
+     "from": "m1d8",
+     "step": 4,
+     "due": "2026-12-25",
+     "upd": 1765442643441
+    },
+    "c4695": {
+     "en": "I am Ünïcödé ✓",
+     "ru": "цикл emoji 🚀",
+     "from": "m1d16",
+     "step": 1,
+     "due": "2026-12-30",
+     "upd": 1765199570525
+    }
+   },
+   "errors": {
+    "e6815": {
+     "said": "I has",
+     "better": "I have",
+     "why": "JOIN индекс",
+     "from": "W1D1-T3",
+     "at": "2026-11-22",
+     "upd": 1765330218461
+    },
+    "e6670": {
+     "said": "I has",
+     "better": "I have",
+     "why": "табуляция\tи\nперенос вывод",
+     "from": "W1D1-T3",
+     "at": "2026-11-14",
+     "upd": 1765113096455
+    },
+    "e6460": {
+     "said": "I has",
+     "better": "I have",
+     "why": "кавычки \"x\" функция",
+     "from": "W1D1-T3",
+     "at": "2026-11-08",
+     "upd": 1765122423421
+    },
+    "e8873": {
+     "said": "I has",
+     "better": "I have",
+     "why": "ошибка индекс",
+     "from": "W1D1-T3",
+     "at": "2026-10-27",
+     "upd": 1765682722300
+    },
+    "e1746": {
+     "said": "I has",
+     "better": "I have",
+     "why": "Ünïcödé ✓ срез",
+     "from": "W1D1-T3",
+     "at": "2026-11-15",
+     "upd": 1765222029928
+    },
+    "e5317": {
+     "said": "I has",
+     "better": "I have",
+     "why": "JOIN кавычки \"x\"",
+     "from": "W1D1-T3",
+     "at": "2026-10-28",
+     "upd": 1765854389441
+    },
+    "e5125": {
+     "said": "I has",
+     "better": "I have",
+     "why": "SQL табуляция\tи\nперенос",
+     "from": "W1D1-T3",
+     "at": "2026-11-27",
+     "upd": 1765453754603
+    }
+   },
+   "time": {
+    "2026-12-08": 64,
+    "2026-12-18": 10,
+    "2026-12-21": 44,
+    "2026-12-19": 68,
+    "2026-12-10": 48
+   },
+   "days": {
+    "2026-12-15": true,
+    "2026-12-13": true,
+    "2026-12-11": true,
+    "2026-12-12": true,
+    "2026-12-18": true,
+    "2026-12-20": true
+   },
+   "settings": {
+    "rate": 0.9,
+    "goal": 30,
+    "upd": 1765000000000
+   },
+   "summary": {
+    "at": "2026-12-20",
+    "xp": 505,
+    "rank": "Оператор",
+    "level": 2,
+    "done": 4,
+    "total": 20,
+    "debts": 1,
+    "next": {
+     "month": 1,
+     "week": 2,
+     "day": 7,
+     "title": "What I can do",
+     "kind": "урок"
+    }
+   },
+   "remoteOnly": {
+    "i": 2
+   }
+  },
+  "en03": {
+   "version": 1,
+   "start": "2026-12-08",
+   "steps": {
+    "m1d2:complete": {
+     "tries": 2,
+     "result": {
+      "score": 0,
+      "passed": false
+     },
+     "answer": "срез срез вывод ошибка функция",
+     "upd": 1765355266863
+    },
+    "m1d12:complete": {
+     "tries": 3,
+     "result": {
+      "score": 3,
+      "passed": false
+     },
+     "answer": "JOIN цикл Ünïcödé ✓ табуляция\tи\nперенос индекс",
+     "upd": 1765151629586
+    },
+    "m1d15:complete": {
+     "done": true,
+     "at": "2026-11-06",
+     "upd": 1765056320009
+    }
+   },
+   "cards": {
+    "c1303": {
+     "en": "I am commit",
+     "ru": "commit срез",
+     "from": "m1d15",
+     "step": 1,
+     "due": "2026-12-28",
+     "upd": 1765533584475
+    },
+    "c7480": {
+     "en": "I am слэш \\ n",
+     "ru": "emoji 🚀 Ünïcödé ✓",
+     "from": "m1d4",
+     "step": 1,
+     "due": "2026-12-21",
+     "upd": 1765421217422
+    },
+    "c5432": {
+     "en": "I am ошибка",
+     "ru": "кавычки \"x\" emoji 🚀",
+     "from": "m1d17",
+     "step": 4,
+     "due": "2026-12-26",
+     "upd": 1765356927131
+    }
+   },
+   "errors": {
+    "e9467": {
+     "said": "I has",
+     "better": "I have",
+     "why": "ветка JOIN",
+     "from": "W1D1-T3",
+     "at": "2026-12-15",
+     "upd": 1765827075054
+    },
+    "e9135": {
+     "said": "I has",
+     "better": "I have",
+     "why": "ошибка срез",
+     "from": "W1D1-T3",
+     "at": "2026-11-30",
+     "upd": 1765872375685
+    },
+    "e7727": {
+     "said": "I has",
+     "better": "I have",
+     "why": "Ünïcödé ✓ вывод",
+     "from": "W1D1-T3",
+     "at": "2026-12-10",
+     "upd": 1765740646508
+    },
+    "e6633": {
+     "said": "I has",
+     "better": "I have",
+     "why": "тест ошибка",
+     "from": "W1D1-T3",
+     "at": "2026-10-29",
+     "upd": 1765858112916
+    }
+   },
+   "time": {
+    "2026-12-20": 56,
+    "2026-12-11": 1,
+    "2026-12-12": 22,
+    "2026-12-09": 83
+   },
+   "days": {
+    "2026-12-14": true,
+    "2026-12-11": true,
+    "2026-12-20": true,
+    "2026-12-21": true
+   },
+   "settings": {
+    "rate": 0.9,
+    "goal": 30,
+    "upd": 1765000000000
+   },
+   "summary": {
+    "at": "2026-12-20",
+    "xp": 80,
+    "rank": "Оператор",
+    "level": 2,
+    "done": 16,
+    "total": 20,
+    "debts": 1,
+    "next": {
+     "month": 1,
+     "week": 2,
+     "day": 7,
+     "title": "What I can do",
+     "kind": "урок"
+    }
+   }
+  },
+  "en04": {
+   "version": 1,
+   "start": "2026-12-01",
+   "steps": {
+    "m1d6:complete": {
+     "tries": 2,
+     "result": {
+      "score": 7,
+      "passed": false
+     },
+     "answer": "табуляция\tи\nперенос функция слэш \\ n кавычки \"x\" цикл",
+     "passed": true,
+     "xp": 30,
+     "at": "2026-11-28",
+     "upd": 1765894284038
+    },
+    "m1d8:complete": {
+     "done": true,
+     "at": "2026-11-28",
+     "upd": 1765812422557
+    },
+    "m1d7:complete": {
+     "tries": 2,
+     "result": {
+      "score": 10,
+      "passed": true
+     },
+     "answer": "индекс ветка SQL commit JOIN",
+     "passed": true,
+     "xp": 45,
+     "at": "2026-11-24",
+     "upd": 1765545929300
+    }
+   },
+   "cards": {
+    "c7277": {
+     "en": "I am цикл",
+     "ru": "ветка JOIN",
+     "from": "m1d3",
+     "step": 4,
+     "due": "2026-12-20",
+     "upd": 1765025861505
+    },
+    "c2841": {
+     "en": "I am вывод",
+     "ru": "табуляция\tи\nперенос срез",
+     "from": "m1d8",
+     "step": 3,
+     "due": "2026-12-26",
+     "upd": 1765273007841
+    },
+    "c7481": {
+     "en": "I am SQL",
+     "ru": "цикл слэш \\ n",
+     "from": "m1d4",
+     "step": 1,
+     "due": "2026-12-28",
+     "upd": 1765607255015
+    },
+    "c2405": {
+     "en": "I am кавычки \"x\"",
+     "ru": "вывод функция",
+     "from": "m1d8",
+     "step": 0,
+     "due": "2026-12-18",
+     "upd": 1765454004386
+    }
+   },
+   "errors": {
+    "e8663": {
+     "said": "I has",
+     "better": "I have",
+     "why": "commit ошибка",
+     "from": "W1D1-T3",
+     "at": "2026-11-24",
+     "upd": 1765122088670
+    },
+    "e4759": {
+     "said": "I has",
+     "better": "I have",
+     "why": "табуляция\tи\nперенос вывод",
+     "from": "W1D1-T3",
+     "at": "2026-11-15",
+     "upd": 1765015614282
+    },
+    "e1476": {
+     "said": "I has",
+     "better": "I have",
+     "why": "JOIN тест",
+     "from": "W1D1-T3",
+     "at": "2026-12-10",
+     "upd": 1765570975865
+    },
+    "e3864": {
+     "said": "I has",
+     "better": "I have",
+     "why": "JOIN срез",
+     "from": "W1D1-T3",
+     "at": "2026-11-16",
+     "upd": 1765274564197
+    }
+   },
+   "time": {
+    "2026-12-18": 62,
+    "2026-12-17": 39,
+    "2026-12-12": 62,
+    "2026-12-09": 7
+   },
+   "days": {
+    "2026-12-19": true,
+    "2026-12-15": true,
+    "2026-12-10": true,
+    "2026-12-12": true,
+    "2026-12-21": true
+   },
+   "settings": {
+    "rate": 0.9,
+    "goal": 30,
+    "upd": 1765000000000
+   },
+   "summary": {
+    "at": "2026-12-20",
+    "xp": 892,
+    "rank": "Оператор",
+    "level": 2,
+    "done": 11,
+    "total": 20,
+    "debts": 1,
+    "next": {
+     "month": 1,
+     "week": 2,
+     "day": 7,
+     "title": "What I can do",
+     "kind": "урок"
+    }
+   },
+   "remoteOnly": {
+    "i": 4
+   }
+  },
+  "en05": {
+   "version": 1,
+   "start": "2026-12-08",
+   "steps": {
+    "m1d18:complete": {
+     "tries": 1,
+     "result": {
+      "score": 5,
+      "passed": true
+     },
+     "answer": "индекс ошибка функция вывод JOIN",
+     "upd": 1765792873689
+    },
+    "m1d2:complete": {
+     "done": true,
+     "at": "2026-11-05",
+     "upd": 1765377739160
+    },
+    "W1D13-T2": {
+     "tries": 2,
+     "result": {
+      "score": 9,
+      "passed": false
+     },
+     "answer": "функция слэш \\ n JOIN ошибка JOIN",
+     "upd": 1765815671513
+    },
+    "m1d7:complete": {
+     "tries": 1,
+     "result": {
+      "score": 5,
+      "passed": true
+     },
+     "answer": "тест emoji 🚀 индекс emoji 🚀 Ünïcödé ✓",
+     "upd": 1765645855656
+    }
+   },
+   "cards": {
+    "c1404": {
+     "en": "I am JOIN",
+     "ru": "emoji 🚀 срез",
+     "from": "m1d11",
+     "step": 3,
+     "due": "2026-12-16",
+     "upd": 1765129964143
+    },
+    "c6429": {
+     "en": "I am табуляция\tи\nперенос",
+     "ru": "ветка emoji 🚀",
+     "from": "m1d14",
+     "step": 3,
+     "due": "2026-12-30",
+     "upd": 1765862082000
+    },
+    "c2592": {
+     "en": "I am SQL",
+     "ru": "цикл срез",
+     "from": "m1d13",
+     "step": 1,
+     "due": "2026-12-23",
+     "upd": 1765206921925
+    }
+   },
+   "errors": {
+    "e6484": {
+     "said": "I has",
+     "better": "I have",
+     "why": "кавычки \"x\" Ünïcödé ✓",
+     "from": "W1D1-T3",
+     "at": "2026-11-10",
+     "upd": 1765702175609
+    },
+    "e9866": {
+     "said": "I has",
+     "better": "I have",
+     "why": "JOIN слэш \\ n",
+     "from": "W1D1-T3",
+     "at": "2026-10-27",
+     "upd": 1765672424671
+    },
+    "e5218": {
+     "said": "I has",
+     "better": "I have",
+     "why": "кавычки \"x\" табуляция\tи\nперенос",
+     "from": "W1D1-T3",
+     "at": "2026-11-03",
+     "upd": 1765677764826
+    }
+   },
+   "time": {
+    "2026-12-11": 59,
+    "2026-12-13": 70,
+    "2026-12-12": 27
+   },
+   "days": {
+    "2026-12-19": true,
+    "2026-12-21": true,
+    "2026-12-10": true
+   },
+   "settings": {
+    "rate": 1.1,
+    "goal": 30,
+    "upd": 1766000000000
+   },
+   "summary": {
+    "at": "2026-12-20",
+    "xp": 238,
+    "rank": "Оператор",
+    "level": 2,
+    "done": 20,
+    "total": 20,
+    "debts": 2,
+    "next": {
+     "month": 1,
+     "week": 2,
+     "day": 7,
+     "title": "What I can do",
+     "kind": "урок"
+    }
+   }
+  }
+ },
+ "cases": [
+  {
+   "name": "full@2026-12-10",
+   "state": "full",
+   "today": "2026-12-10",
+   "expected": {
+    "started": true,
+    "done": 0,
+    "total": 20,
+    "xp": 588,
+    "rank": "Оператор",
+    "level": 2,
+    "debts": 0,
+    "next": {
+     "month": 1,
+     "week": 2,
+     "day": 7,
+     "title": "What I can do",
+     "kind": "урок"
+    },
+    "streak": 2,
+    "streakToday": true,
+    "due": 0
+   }
+  },
+  {
+   "name": "full@2026-12-21",
+   "state": "full",
+   "today": "2026-12-21",
+   "expected": {
+    "started": true,
+    "done": 0,
+    "total": 20,
+    "xp": 588,
+    "rank": "Оператор",
+    "level": 2,
+    "debts": 0,
+    "next": {
+     "month": 1,
+     "week": 2,
+     "day": 7,
+     "title": "What I can do",
+     "kind": "урок"
+    },
+    "streak": 0,
+    "streakToday": false,
+    "due": 3
+   }
+  },
+  {
+   "name": "full@2026-12-30",
+   "state": "full",
+   "today": "2026-12-30",
+   "expected": {
+    "started": true,
+    "done": 0,
+    "total": 20,
+    "xp": 588,
+    "rank": "Оператор",
+    "level": 2,
+    "debts": 0,
+    "next": {
+     "month": 1,
+     "week": 2,
+     "day": 7,
+     "title": "What I can do",
+     "kind": "урок"
+    },
+    "streak": 0,
+    "streakToday": false,
+    "due": 8
+   }
+  },
+  {
+   "name": "empty@2026-12-10",
+   "state": "empty",
+   "today": "2026-12-10",
+   "expected": {
+    "started": false,
+    "done": 0,
+    "total": 20,
+    "xp": 0,
+    "rank": "Стажёр",
+    "level": 1,
+    "debts": 0,
+    "next": null,
+    "streak": 0,
+    "streakToday": false,
+    "due": 0
+   }
+  },
+  {
+   "name": "empty@2026-12-21",
+   "state": "empty",
+   "today": "2026-12-21",
+   "expected": {
+    "started": false,
+    "done": 0,
+    "total": 20,
+    "xp": 0,
+    "rank": "Стажёр",
+    "level": 1,
+    "debts": 0,
+    "next": null,
+    "streak": 0,
+    "streakToday": false,
+    "due": 0
+   }
+  },
+  {
+   "name": "empty@2026-12-30",
+   "state": "empty",
+   "today": "2026-12-30",
+   "expected": {
+    "started": false,
+    "done": 0,
+    "total": 20,
+    "xp": 0,
+    "rank": "Стажёр",
+    "level": 1,
+    "debts": 0,
+    "next": null,
+    "streak": 0,
+    "streakToday": false,
+    "due": 0
+   }
+  },
+  {
+   "name": "en00@2026-12-10",
+   "state": "en00",
+   "today": "2026-12-10",
+   "expected": {
+    "started": true,
+    "done": 2,
+    "total": 20,
+    "xp": 11,
+    "rank": "Оператор",
+    "level": 2,
+    "debts": 1,
+    "next": {
+     "month": 1,
+     "week": 2,
+     "day": 7,
+     "title": "What I can do",
+     "kind": "урок"
+    },
+    "streak": 2,
+    "streakToday": true,
+    "due": 0
+   }
+  },
+  {
+   "name": "en00@2026-12-21",
+   "state": "en00",
+   "today": "2026-12-21",
+   "expected": {
+    "started": true,
+    "done": 2,
+    "total": 20,
+    "xp": 11,
+    "rank": "Оператор",
+    "level": 2,
+    "debts": 1,
+    "next": {
+     "month": 1,
+     "week": 2,
+     "day": 7,
+     "title": "What I can do",
+     "kind": "урок"
+    },
+    "streak": 1,
+    "streakToday": true,
+    "due": 3
+   }
+  },
+  {
+   "name": "en00@2026-12-30",
+   "state": "en00",
+   "today": "2026-12-30",
+   "expected": {
+    "started": true,
+    "done": 2,
+    "total": 20,
+    "xp": 11,
+    "rank": "Оператор",
+    "level": 2,
+    "debts": 1,
+    "next": {
+     "month": 1,
+     "week": 2,
+     "day": 7,
+     "title": "What I can do",
+     "kind": "урок"
+    },
+    "streak": 0,
+    "streakToday": false,
+    "due": 6
+   }
+  },
+  {
+   "name": "en01@2026-12-10",
+   "state": "en01",
+   "today": "2026-12-10",
+   "expected": {
+    "started": true,
+    "done": 2,
+    "total": 20,
+    "xp": 367,
+    "rank": "Оператор",
+    "level": 2,
+    "debts": 0,
+    "next": {
+     "month": 1,
+     "week": 2,
+     "day": 7,
+     "title": "What I can do",
+     "kind": "урок"
+    },
+    "streak": 0,
+    "streakToday": false,
+    "due": 0
+   }
+  },
+  {
+   "name": "en01@2026-12-21",
+   "state": "en01",
+   "today": "2026-12-21",
+   "expected": {
+    "started": true,
+    "done": 2,
+    "total": 20,
+    "xp": 367,
+    "rank": "Оператор",
+    "level": 2,
+    "debts": 0,
+    "next": {
+     "month": 1,
+     "week": 2,
+     "day": 7,
+     "title": "What I can do",
+     "kind": "урок"
+    },
+    "streak": 3,
+    "streakToday": true,
+    "due": 0
+   }
+  },
+  {
+   "name": "en01@2026-12-30",
+   "state": "en01",
+   "today": "2026-12-30",
+   "expected": {
+    "started": true,
+    "done": 2,
+    "total": 20,
+    "xp": 367,
+    "rank": "Оператор",
+    "level": 2,
+    "debts": 0,
+    "next": {
+     "month": 1,
+     "week": 2,
+     "day": 7,
+     "title": "What I can do",
+     "kind": "урок"
+    },
+    "streak": 0,
+    "streakToday": false,
+    "due": 5
+   }
+  },
+  {
+   "name": "en02@2026-12-10",
+   "state": "en02",
+   "today": "2026-12-10",
+   "expected": {
+    "started": false,
+    "done": 0,
+    "total": 20,
+    "xp": 505,
+    "rank": "Оператор",
+    "level": 2,
+    "debts": 1,
+    "next": {
+     "month": 1,
+     "week": 2,
+     "day": 7,
+     "title": "What I can do",
+     "kind": "урок"
+    },
+    "streak": 0,
+    "streakToday": false,
+    "due": 0
+   }
+  },
+  {
+   "name": "en02@2026-12-21",
+   "state": "en02",
+   "today": "2026-12-21",
+   "expected": {
+    "started": false,
+    "done": 0,
+    "total": 20,
+    "xp": 505,
+    "rank": "Оператор",
+    "level": 2,
+    "debts": 1,
+    "next": {
+     "month": 1,
+     "week": 2,
+     "day": 7,
+     "title": "What I can do",
+     "kind": "урок"
+    },
+    "streak": 2,
+    "streakToday": false,
+    "due": 2
+   }
+  },
+  {
+   "name": "en02@2026-12-30",
+   "state": "en02",
+   "today": "2026-12-30",
+   "expected": {
+    "started": false,
+    "done": 0,
+    "total": 20,
+    "xp": 505,
+    "rank": "Оператор",
+    "level": 2,
+    "debts": 1,
+    "next": {
+     "month": 1,
+     "week": 2,
+     "day": 7,
+     "title": "What I can do",
+     "kind": "урок"
+    },
+    "streak": 0,
+    "streakToday": false,
+    "due": 6
+   }
+  },
+  {
+   "name": "en03@2026-12-10",
+   "state": "en03",
+   "today": "2026-12-10",
+   "expected": {
+    "started": true,
+    "done": 1,
+    "total": 20,
+    "xp": 80,
+    "rank": "Оператор",
+    "level": 2,
+    "debts": 1,
+    "next": {
+     "month": 1,
+     "week": 2,
+     "day": 7,
+     "title": "What I can do",
+     "kind": "урок"
+    },
+    "streak": 0,
+    "streakToday": false,
+    "due": 0
+   }
+  },
+  {
+   "name": "en03@2026-12-21",
+   "state": "en03",
+   "today": "2026-12-21",
+   "expected": {
+    "started": true,
+    "done": 1,
+    "total": 20,
+    "xp": 80,
+    "rank": "Оператор",
+    "level": 2,
+    "debts": 1,
+    "next": {
+     "month": 1,
+     "week": 2,
+     "day": 7,
+     "title": "What I can do",
+     "kind": "урок"
+    },
+    "streak": 2,
+    "streakToday": true,
+    "due": 1
+   }
+  },
+  {
+   "name": "en03@2026-12-30",
+   "state": "en03",
+   "today": "2026-12-30",
+   "expected": {
+    "started": true,
+    "done": 1,
+    "total": 20,
+    "xp": 80,
+    "rank": "Оператор",
+    "level": 2,
+    "debts": 1,
+    "next": {
+     "month": 1,
+     "week": 2,
+     "day": 7,
+     "title": "What I can do",
+     "kind": "урок"
+    },
+    "streak": 0,
+    "streakToday": false,
+    "due": 3
+   }
+  },
+  {
+   "name": "en04@2026-12-10",
+   "state": "en04",
+   "today": "2026-12-10",
+   "expected": {
+    "started": true,
+    "done": 1,
+    "total": 20,
+    "xp": 892,
+    "rank": "Оператор",
+    "level": 2,
+    "debts": 1,
+    "next": {
+     "month": 1,
+     "week": 2,
+     "day": 7,
+     "title": "What I can do",
+     "kind": "урок"
+    },
+    "streak": 1,
+    "streakToday": true,
+    "due": 0
+   }
+  },
+  {
+   "name": "en04@2026-12-21",
+   "state": "en04",
+   "today": "2026-12-21",
+   "expected": {
+    "started": true,
+    "done": 1,
+    "total": 20,
+    "xp": 892,
+    "rank": "Оператор",
+    "level": 2,
+    "debts": 1,
+    "next": {
+     "month": 1,
+     "week": 2,
+     "day": 7,
+     "title": "What I can do",
+     "kind": "урок"
+    },
+    "streak": 2,
+    "streakToday": true,
+    "due": 2
+   }
+  },
+  {
+   "name": "en04@2026-12-30",
+   "state": "en04",
+   "today": "2026-12-30",
+   "expected": {
+    "started": true,
+    "done": 1,
+    "total": 20,
+    "xp": 892,
+    "rank": "Оператор",
+    "level": 2,
+    "debts": 1,
+    "next": {
+     "month": 1,
+     "week": 2,
+     "day": 7,
+     "title": "What I can do",
+     "kind": "урок"
+    },
+    "streak": 0,
+    "streakToday": false,
+    "due": 4
+   }
+  },
+  {
+   "name": "en05@2026-12-10",
+   "state": "en05",
+   "today": "2026-12-10",
+   "expected": {
+    "started": true,
+    "done": 1,
+    "total": 20,
+    "xp": 238,
+    "rank": "Оператор",
+    "level": 2,
+    "debts": 2,
+    "next": {
+     "month": 1,
+     "week": 2,
+     "day": 7,
+     "title": "What I can do",
+     "kind": "урок"
+    },
+    "streak": 1,
+    "streakToday": true,
+    "due": 0
+   }
+  },
+  {
+   "name": "en05@2026-12-21",
+   "state": "en05",
+   "today": "2026-12-21",
+   "expected": {
+    "started": true,
+    "done": 1,
+    "total": 20,
+    "xp": 238,
+    "rank": "Оператор",
+    "level": 2,
+    "debts": 2,
+    "next": {
+     "month": 1,
+     "week": 2,
+     "day": 7,
+     "title": "What I can do",
+     "kind": "урок"
+    },
+    "streak": 2,
+    "streakToday": true,
+    "due": 1
+   }
+  },
+  {
+   "name": "en05@2026-12-30",
+   "state": "en05",
+   "today": "2026-12-30",
+   "expected": {
+    "started": true,
+    "done": 1,
+    "total": 20,
+    "xp": 238,
+    "rank": "Оператор",
+    "level": 2,
+    "debts": 2,
+    "next": {
+     "month": 1,
+     "week": 2,
+     "day": 7,
+     "title": "What I can do",
+     "kind": "урок"
+    },
+    "streak": 0,
+    "streakToday": false,
+    "due": 3
+   }
+  }
+ ]
+}
