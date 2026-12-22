@@ -201,7 +201,7 @@ struct EnProgressSection: View {
             Tile {
                 Label("Звание", systemImage: "crown").font(.caption.weight(.semibold)).foregroundStyle(Palette.now)
                 Text(lv.name).font(.title2.weight(.bold))
-                Text("\(xp) XP").font(.title3.monospacedDigit())
+                Text(verbatim: "\(xp) XP").font(.title3.monospacedDigit())
                 Meter(value: lv.pct, tint: Palette.sun)
                 Text((lv.next.map { "До «\($0.name)» — \($0.xp - xp) XP." } ?? "Высшее звание.") + " Сдано с первого раза — XP задания, с повтора — половина.")
                     .font(.caption).foregroundStyle(Palette.muted)
@@ -211,7 +211,7 @@ struct EnProgressSection: View {
                             .foregroundStyle(i + 1 <= lv.level ? Palette.ok : Palette.muted)
                         Text(r.name).fontWeight(i + 1 == lv.level ? .semibold : .regular)
                         Spacer()
-                        Text("\(r.xp) XP").font(.caption.monospacedDigit()).foregroundStyle(Palette.muted)
+                        Text(verbatim: "\(r.xp) XP").font(.caption.monospacedDigit()).foregroundStyle(Palette.muted)
                     }
                     .font(.subheadline)
                 }
