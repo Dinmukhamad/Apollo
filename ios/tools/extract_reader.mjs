@@ -41,7 +41,16 @@ fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, 'reader_book.js'), head + "'use strict';\n" + BOOK.map(declare).join('\n') + '\n');
 
 // the reader's styles: every rule of the site's library styles about the text of a book
-const css = [...src.matchAll(/^(\.(?:lb-text|lb-sans \.lb-text|pv-flow)[^\n]*)$/gm)].map(m => m[1]);
+const css = [];
+for (const m of src.matchAll(/^\.(?:lb-text|lb-sans \.lb-text|pv-flow)\b/gm)) {
+  // a rule, or several on one line, up to the line where its braces close
+  let i = m.index, depth = 0, seen = false;
+  for (; i < src.length; i++) {
+    if (src[i] === '{') { depth++; seen = true; } else if (src[i] === '}') depth--;
+    if (seen && depth === 0 && (src[i + 1] === '\n' || src[i + 1] === '`')) { i++; break; }
+  }
+  css.push(src.slice(m.index, i));
+}
 if (css.length < 20) throw new Error('library.js: the reader styles not found');
 fs.writeFileSync(path.join(OUT, 'reader_book.css'), head.replace('//', '/*').replace('\n', ' */\n') + css.join('\n') + '\n');
 

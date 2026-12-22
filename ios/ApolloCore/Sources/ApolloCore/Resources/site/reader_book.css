@@ -22,6 +22,7 @@
 .lb-text pre{white-space:pre-wrap;font-size:.85em;font-family:var(--font-mono)}
 .lb-text hr{border:0;border-top:1px solid var(--line);margin:1.5em 20%}
 .pv-flow{position:absolute;left:0;top:0;max-width:none;margin:0;padding:0;width:var(--pv-w);height:var(--pv-h);column-width:var(--pv-w);column-gap:var(--pv-gap);column-fill:auto;
+  color:var(--bk-ink);line-height:1.58;text-align:justify;-webkit-hyphens:auto;hyphens:auto;widows:2;orphans:2;will-change:transform;font-kerning:normal;text-wrap:pretty}
 .pv-flow p{margin:0}
 .pv-flow :is(h1,h2,h3,h4,h5,h6){break-after:avoid;-webkit-hyphens:manual;hyphens:manual}
 .pv-flow>:is(h1,h2,h3):first-child,.pv-flow>:is(section,div):first-child>:is(h1,h2,h3):first-child{margin-top:calc(var(--pv-h) * .1)}
