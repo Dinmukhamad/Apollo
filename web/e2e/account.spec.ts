@@ -7,6 +7,11 @@ import { API } from '../playwright.config';
 const PASSWORD = 'correct horse battery';
 const name = (prefix: string) => `${prefix}-${randomBytes(5).toString('hex')}`;
 
+/* Снимок экрана вставляет в страницу свой стиль, и Safari сообщает, что CSP его запретил. Это не ошибка сайта:
+   пропускаем только такое сообщение и только во время снимка. */
+const shooting = new WeakSet<Page>();
+const FROM_SHOT = /^Refused to apply a stylesheet because its hash/;
+
 /* У каждого теста свой адрес: иначе сработает ограничение регистраций с одного адреса. Ошибки страницы — провал теста. */
 const test = base.extend<{ ip: string; errors: string[] }>({
   // eslint-disable-next-line no-empty-pattern
@@ -15,7 +20,10 @@ const test = base.extend<{ ip: string; errors: string[] }>({
     await page.route(`${API}/**`, (route) => route.continue({ headers: { ...route.request().headers(), 'x-forwarded-for': ip } }));
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    page.on('console', (m) => { if (m.type() === 'error' && /Content Security|Warning:|React/i.test(m.text())) errors.push(m.text()); });
+    page.on('console', (m) => {
+      if (shooting.has(page) && FROM_SHOT.test(m.text())) return;
+      if (m.type() === 'error' && /Content Security|Warning:|React/i.test(m.text())) errors.push(m.text());
+    });
     await use(errors);
     expect(errors).toEqual([]);
   }, { auto: true }],
@@ -26,7 +34,10 @@ async function check(page: Page, title: string) {
   const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
   expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`), title).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${title}: ширина`).toBeLessThanOrEqual(0);
+  shooting.add(page);
   await page.screenshot({ path: `e2e/shots/${test.info().project.name}-${title}.png`, fullPage: true });
+  await page.evaluate(() => 0); // сообщения снимка уже дошли
+  shooting.delete(page);
 }
 
 async function register(page: Page, login: string) {
