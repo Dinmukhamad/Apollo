@@ -476,6 +476,7 @@ python tools/lessons/build_lessons.py     # сборка public/lessons/*.json �
 | `public/rename.js` | Переносит копии в браузере с прежнего имени сайта (`stepl_…`, базы `stepl-library`, `stepl-en-audio`) на `apollo_…`; подключается первым на обеих страницах |
 | `public/vendor/pdfjs-4.10.38/` | pdf.js (Apache-2.0) для чтения PDF в библиотеке, версия в имени папки |
 | `english/months/`, `protected/english/`, `tools/english/` | Месяцы курса английского (текст документа), собранные материалы, импорт и сборка с проверкой, перенос общих стилей из `index.html` |
+| `docs/` | Платформа курсов: промпт с этапами (`platform-prompt.md`), план этапа 0 (`stage-0-plan.md`), права на материалы (`content-rights.md`) |
 | `tools/brand/apollo_icons.mjs` | Логотип Apollo: 15 вариантов значка, лист превью и замена значка сайта (файлы, адреса, `#brand`, `VERSION` в `sw.js`) |
 | `.claude/skills/backend-quest-lessons/SKILL.md` | Скилл для ИИ: как готовить и проверять материал недели (задачи трёх уровней, проект Pulse Lite, собеседование) и публиковать его |
 
