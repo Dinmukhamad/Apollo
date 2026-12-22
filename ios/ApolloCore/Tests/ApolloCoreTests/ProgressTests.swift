@@ -9,7 +9,7 @@ final class ProgressTests: XCTestCase {
     struct Data_ { let file: JSONValue; let content: [Int: JSONValue]; let index: LessonsIndex; let lessons: [String: JSONValue] }
     static var cache: Data_?
 
-    static func load() throws -> Data_ {
+    static func fixtures() throws -> Data_ {
         if let c = cache { return c }
         let file = try Fixture.json("progress_python.json")
         var content: [Int: JSONValue] = [:]
@@ -27,7 +27,7 @@ final class ProgressTests: XCTestCase {
     var today: String { Self.cache!.file["today"]!.string! }
 
     func course(_ state: JSONValue) throws -> PythonCourse {
-        let d = try Self.load()
+        let d = try Self.fixtures()
         return PythonCourse(state: state, today: d.file["today"]!.string!, content: d.content, index: d.index)
     }
 
@@ -40,7 +40,7 @@ final class ProgressTests: XCTestCase {
     }
 
     func testXPAchievementsStreakWorldsMatchSite() throws {
-        let d = try Self.load()
+        let d = try Self.fixtures()
         let cases = try XCTUnwrap(d.file["cases"]?.array)
         XCTAssertGreaterThan(cases.count, 10)
         for (c, k) in cases.enumerated() {
@@ -90,7 +90,7 @@ final class ProgressTests: XCTestCase {
     }
 
     func testReviewsMatchSite() throws {
-        let d = try Self.load()
+        let d = try Self.fixtures()
         var topics = 0, cardsChecked = 0
         for (c, k) in d.file["cases"]!.array!.enumerated() {
             let name = "case \(c)"
@@ -138,7 +138,7 @@ final class ProgressTests: XCTestCase {
 
     /// the answers of the cards, as the session writes them: the site keeps every field
     func testReviewAnswersAreSiteShaped() throws {
-        let d = try Self.load()
+        let d = try Self.fixtures()
         let k = d.file["cases"]!.array![1]
         var pc = try course(k["state"]!)
         let tried = Set(pc.rules.reviewItems().map(\.key))
@@ -150,7 +150,7 @@ final class ProgressTests: XCTestCase {
                 kinds.insert(c.src.rawValue + c.kind.rawValue)
                 switch c.kind {
                 case .q:
-                    let choosing = c.src == .quiz ? c.item["t"] != .string("out") : c.item["type"] == .string("choice")
+                    let choosing = c.src == .quiz ? c.item["t"] != JSONValue.string("out") : c.item["type"] == JSONValue.string("choice")
                     XCTAssertEqual(pc.reviewCheck(c, picked: [], text: ""), CheckResult.refused(choosing ? "Сначала выбери ответ." : "Сначала напиши ответ."))
                     _ = choosing ? pc.reviewCheck(c, picked: [0], text: "") : pc.reviewCheck(c, picked: [], text: " 42 ")
                 case .t:
@@ -192,7 +192,7 @@ final class ProgressTests: XCTestCase {
     }
 
     func testWeekCheckWorldCheckAndMinutes() throws {
-        let d = try Self.load()
+        let d = try Self.fixtures()
         var pc = try course(d.file["cases"]!.array![1]["state"]!)
         // the world check: a tick off takes the world's mark off
         let before = pc.rules.isPassed(1)
