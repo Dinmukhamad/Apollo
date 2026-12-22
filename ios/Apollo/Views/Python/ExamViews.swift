@@ -115,8 +115,15 @@ struct ExamView: View {
         .background(Palette.bg)
         .navigationTitle("Экзамен недели \(n)")
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear {
-            guard !loaded, let a = ex?["ans"] else { return }
+        .onAppear { load() }
+        .task { load() }
+        .onDisappear { flush() }
+    }
+
+    /// the answers kept with the exam, into the fields (once per opening of the screen)
+    func load() {
+        let ex = model.pythonCourse.exam(n)
+        guard !loaded, let a = ex?["ans"] else { return }
             code = JS.text(a["code"]); fix = JS.text(a["fix"]); why = JS.text(a["why"])
             let qs = a["q"]?.array ?? []
             q = (0..<3).map { $0 < qs.count ? JS.text(qs[$0]) : "" }
@@ -124,8 +131,6 @@ struct ExamView: View {
             if JS.number(res?["task"]) >= 0 { taskOut = "тесты: \(Int(JS.number(res?["task"]))) из \(ex?["task"]?["tests"]?.array?.count ?? 0)" }
             if JS.number(res?["bug"]) >= 0 { bugOut = "тесты: \(Int(JS.number(res?["bug"]))) из \(ex?["bug"]?["tests"]?.array?.count ?? 0)" }
             loaded = true
-        }
-        .onDisappear { flush() }
     }
 
     func part<C: View>(_ title: String, @ViewBuilder _ c: () -> C) -> some View {

@@ -409,7 +409,7 @@ struct TutorChat: View {
         let can = model.aiOn
         return VStack(spacing: 4) {
             HStack(alignment: .bottom, spacing: 8) {
-                TextField(can ? "Спроси наставника…" : "Нет связи с сервером", text: $text, axis: .vertical)
+                TextField(can ? "Спроси наставника…" : model.demo ? "В демо наставник не отвечает" : "Нет связи с сервером", text: $text, axis: .vertical)
                     .lineLimit(1...6)
                     .focused($typing)
                     .padding(.horizontal, 14).padding(.vertical, 9)
