@@ -120,9 +120,18 @@ struct StepPager: View {
                             .id(steps[k].key)
                             .padding(16)
                             .frame(maxWidth: .infinity, alignment: .leading)
+                        Color.clear.frame(height: 1).id("bottom")
                     }
                     .scrollDismissesKeyboard(.interactively)
                     .onChange(of: k) { _, _ in proxy.scrollTo(steps[k].key, anchor: .top) }
+                    #if DEBUG
+                    // simulator screenshots: the end of the step (the AI's review under a task)
+                    .task {
+                        guard model.demo, ProcessInfo.processInfo.arguments.contains("-ApolloDemoBottom") else { return }
+                        try? await Task.sleep(nanoseconds: 2_500_000_000)
+                        proxy.scrollTo("bottom", anchor: .bottom)
+                    }
+                    #endif
                 }
                 HStack(spacing: 10) {
                     Button { index = k - 1 } label: { Label("Назад", systemImage: "chevron.left") }
@@ -155,9 +164,55 @@ struct StepPager: View {
             let key = steps[k].key
             // an opened step counts as seen, as on the site
             model.editPython { $0.markSeen(n, i, key) }
+            tellTutor(steps[k])
         }
+        .onDisappear { model.screen = TutorContext(); model.screenWork = { "" } }
         .task { await model.loadWeek(n) }
         .task { if n <= 6 { await model.loadIndex() } }
         .onAppear { model.place = .day(n, i) }
+    }
+}
+
+extension StepPager {
+    /// the mentor sees this step: where it is, its text and what was typed in it (tutorContext of the site)
+    func tellTutor(_ st: LessonStep) {
+        let course = model.pythonCourse, title = Site.curriculum.week(n)?.days[i].title ?? ""
+        let L = course.lessonData(n, i) ?? .emptyObject, id = PythonCourse.dkey(n, i)
+        var page = "Неделя \(n), занятие \(n).\(i + 1). Шаг: \(st.name)\n\n"
+        switch st.key {
+        case "warm": page += PythonCourse.numberedText(L["recall"])
+        case "iv": page += (L["interview"]?.array ?? []).enumerated().map { "\($0 + 1). \(JS.text($1["q"]))" }.joined(separator: "\n")
+        case "log": page += "Журнал занятия: результат, доказательство, проверки, ошибка, самостоятельность."
+        default:
+            if let t = st.task {
+                page += [JS.text(t["title"]), JS.text(t["text"]), JS.text(t["input"]), JS.text(t["output"])].filter { !$0.isEmpty }.joined(separator: "\n\n")
+            } else if let q = st.question, let x = L["quiz"]?.array?[safe: q] {
+                page += JS.text(x["q"]) + (x["code"].map { "\n\n" + JS.text($0) } ?? "")
+                    + (x["o"]?.array.map { "\n" + $0.map { "• " + JS.text($0) }.joined(separator: "\n") } ?? "")
+            } else if let p = L["project"], st.key == "project" || st.key == "boss" {
+                page += [JS.text(p["title"]), JS.text(p["brief"])].joined(separator: "\n\n")
+            } else {
+                page += (Site.curriculum.week(n)?.days[i].learn ?? []).joined(separator: "; ")
+            }
+        }
+        model.screen = TutorContext(course: "py", place: "Занятие \(n).\(i + 1) «\(title)» · \(st.name)", kind: "step", page: page.jsPrefix(7700))
+        let task = st.task, key = st.key
+        let app = model
+        model.screenWork = { [weak app] in
+            guard let s = app?.pythonState else { return "" }
+            if let task {
+                let tid = PythonCourse.taskId(n, i, task)
+                let code = s["notes"]?["code"]?[tid]?.string ?? s["tasks"]?[tid]?["code"]?.string ?? ""
+                return code.isEmpty ? "" : (task["kind"] == .string("answer") ? "Мой ответ:\n" : "Мой код:\n") + code
+            }
+            let text = key == "warm" ? JS.text(s["notes"]?["recall"]?[id]) : key == "iv" ? JS.text(s["notes"]?["iv"]?[id]) : ""
+            return text.isEmpty ? "" : "Мой ответ:\n" + text
+        }
+    }
+}
+
+extension PythonCourse {
+    static func numberedText(_ v: JSONValue?) -> String {
+        (v?.array ?? []).enumerated().map { "\($0 + 1). \(JS.text($1))" }.joined(separator: "\n")
     }
 }

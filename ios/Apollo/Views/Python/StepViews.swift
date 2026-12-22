@@ -110,6 +110,7 @@ struct WarmStep: View {
         }
         NotesEditor(title: "Твои ответы или предположения", initial: JS.text(model.pythonState?["notes"]?["recall"]?[id]),
                     placeholder: "Сначала по памяти…") { v in model.editPython { $0.setRecall(n, i, v) } }
+        AICheckBox(key: id + ":warm") { model.pythonCourse.aiWarmBody(n, i) }
     }
 }
 
@@ -372,7 +373,11 @@ struct TaskStep: View {
                 }
             }
             hintsView(hints: hints, shown: shown, attempts: attempts, passed: passed)
+            aiHintsView(tid: tid, shown: shown, attempts: attempts, passed: passed)
             solutionView(hint: hint, attempts: attempts)
+            AICheckBox(key: tid, project: t["id"] == .string("p")) {
+                model.pythonCourse.aiTaskBody(n, i, t, current: kind == "answer" ? answer : code)
+            }
             Text(passed ? "✓ Получен 1 балл" : "1 балл за решение").font(.subheadline).foregroundStyle(passed ? Palette.ok : Palette.muted)
         }
         .onAppear {
@@ -406,13 +411,14 @@ struct TaskStep: View {
         Task {
             guard let r = await model.runPython(PyJobs.test(task, code: src), limit: PyJobs.testLimit(task), show: { output = $0 }) else { return }
             model.editPython { $0.recordTaskRun(dn, di, task, code: src, allPassed: r.allPassed) }
+            if r.allPassed == true { model.projectPassed(dn, di, task, code: src) }
             if r.timeout {
                 output = .message("Время вышло: код работает дольше 8 секунд на всех тестах. Скорее всего, цикл не заканчивается.", ok: false)
             } else if let f = r.fatal {
                 output = .message(f, ok: false)
             } else {
                 output = .tests(r, solvedNote: task["id"] == .string("p")
-                    ? "Шаг проекта на сайте ещё проверяет ИИ; в приложении эта проверка появится на этапе с ИИ-наставником."
+                    ? "Тесты пройдены. Шаг проекта засчитается, когда ИИ-наставник скажет «верно»."
                     : "Задача решена!")
             }
         }
@@ -500,6 +506,23 @@ struct TaskStep: View {
                     Note { Text(attributed([Inline("H\(k + 1) · \(Self.hintNames[min(k, 2)]). ", bold: true)] + RichText.markdown(h))) }
                 }
             }
+        }
+    }
+
+    /// the AI hints of this task (notes.hints) and the hint of the next level (hcHtml), until the task is solved
+    @ViewBuilder
+    func aiHintsView(tid: String, shown: Int, attempts: Int, passed: Bool) -> some View {
+        let ah = model.pythonCourse.aiHints(tid)
+        ForEach(Array(ah.prefix(shown).enumerated()), id: \.offset) { k, h in AIHintNote(level: k + 1, text: h) }
+        if model.aiOn && !passed && shown < 4 {
+            let (dn, di, task) = (n, i, t)
+            HintChat(level: shown + 1, locked: attempts == 0, request: {
+                model.pythonCourse.taskHintBody(dn, di, task, level: shown + 1, code: task["kind"] == .string("answer") ? answer : code, output: output?.plainText ?? "")
+            }, done: { text, level in
+                let typed = task["kind"] == .string("answer") ? answer : code
+                model.editPython { $0.recordTaskHint(dn, di, task, level: level, text: text, code: typed) }
+            })
+            .id("\(tid)-\(shown)")
         }
     }
 
@@ -615,8 +638,9 @@ struct InterviewList: View {
         }
         NotesEditor(title: "Твои ответы — коротко, своими словами", initial: JS.text(model.pythonState?["notes"]?["iv"]?[id]),
                     placeholder: "1. …\n2. …") { v in model.editPython { $0.setInterview(n, i, v) } }
-        Text("Ответы сохраняются вместе с записями. Проверка ответов ИИ появится в приложении на этапе с ИИ-наставником.")
+        Text("Ответы сохраняются вместе с записями. ИИ-наставник сверит их с ответами курса и скажет, чего не хватает.")
             .font(.caption).foregroundStyle(Palette.muted)
+        AICheckBox(key: id + ":iv") { model.pythonCourse.aiInterviewBody(n, i) }
     }
 }
 

@@ -67,7 +67,32 @@ enum DemoData {
                         "pauses": .array([]), "plan": .object([StudyDate.today(): .number(6)]), "days": .object(days), "reviews": .object(reviews),
                         "scores": .object(["5": score(15, 18, 17, 11, 11), "6": score(18, 22, 21, 13, 14)]),
                         "gates": .object(gates), "passed": .object(passed), "quiz": .emptyObject, "tasks": .object(tasks),
-                        "notes": .object(["st": .object(st), "tday": .object(tday), "seen": .object(["w7d2:warm": .bool(true), "w7d2:theory": .bool(true)])])])
+                        "notes": .object(["st": .object(st), "tday": .object(tday), "seen": .object(["w7d2:warm": .bool(true), "w7d2:theory": .bool(true)]),
+                                          "ai": .object(["w7d2t02": .object(["v": .string("частично"), "f": .string("Программа верно делит строку на слова, но на пустом вводе `max()` падает с ValueError.\n\nПроверь, что функция возвращает значение, а не печатает его: вызывающий код складывает результат с числом."),
+                                                                             "s": .string("Добавь проверку пустого списка и тест на строку из одного слова."), "d": .string(day(0)), "a": .string("demo")])]),
+                                          "hints": .object(["w7d2t02": .array([.string("Что вернёт твоя функция, если в ней нет `return`? Попробуй вызвать её и напечатать результат.")])]),
+                                          "exam": .object(["6": demoExam()])])])
+    }
+
+    /// a week exam the AI made, half answered (simulator screenshots)
+    static func demoExam() -> JSONValue {
+        .object([
+            "made": .string(day(1)),
+            "task": .object(["title": .string("Самое длинное слово"), "text": .string("В строке через пробел записаны слова. Выведи самое длинное слово; если таких несколько — первое из них."),
+                             "solution": .string("words = input().split()\nprint(max(words, key=len))"),
+                             "tests": .array([.object(["in": .string("кот собака ёж"), "out": .string("собака")]), .object(["in": .string("a bb cc"), "out": .string("bb")]),
+                                              .object(["in": .string("one"), "out": .string("one")]), .object(["in": .string("x yy zzz yy"), "out": .string("zzz")])])]),
+            "bug": .object(["text": .string("Функция должна вернуть сумму чисел строки, но вызывающий код получает None. Найди и исправь ошибку."),
+                            "code": .string("def total(line):\n    s = sum(map(int, line.split()))\n    print(s)\n\nprint(total(input()) + 0)"),
+                            "solution": .string("def total(line):\n    return sum(map(int, line.split()))\n\nprint(total(input()) + 0)"),
+                            "note": .string("print вместо return."),
+                            "tests": .array([.object(["in": .string("1 2 3"), "out": .string("6")]), .object(["in": .string("10"), "out": .string("10")])])]),
+            "questions": .array([.string("Чем `return` отличается от `print`?"), .string("Что делает аргумент `key` у `max`?"), .string("Что вернёт функция без `return`?")]),
+            "answers": .array([.string("return отдаёт значение"), .string("задаёт, по чему сравнивать"), .string("None")]),
+            "ans": .object(["code": .string("words = input().split()\nprint(max(words, key=len))"), "fix": .string("def total(line):\n    s = sum(map(int, line.split()))\n    print(s)\n\nprint(total(input()) + 0)"),
+                            "why": .string(""), "q": .array([.string("return возвращает значение вызывающему коду, print только показывает его."), .string(""), .string("")])]),
+            "res": .object(["task": .number(4), "bug": .number(-1), "feedback": .string(""), "graded": .string("")]),
+        ])
     }
 
     static func english() -> JSONValue {

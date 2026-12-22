@@ -115,3 +115,20 @@ extension AppModel {
         }
     }
 }
+
+extension RunOutput {
+    /// what the output box says, as text (the site sends its innerText with an AI hint)
+    var plainText: String {
+        switch self {
+        case .loading: return ""
+        case .message(let m, _): return m
+        case .run(let r, _): return [r.out.map { "Вывод:\n" + $0 } ?? "", r.err.map { "Ошибка:\n" + $0 } ?? ""].filter { !$0.isEmpty }.joined(separator: "\n")
+        case .tests(let r, _):
+            if r.timeout { return "Время вышло." }
+            if let f = r.fatal { return f }
+            var s = "\(r.passed) из \(r.results.count) тестов пройдено."
+            if let k = r.firstFailed { let x = r.results[k]; s += "\nТест \(k + 1) не пройден. Получено:\n\(x.got)" + (x.err.map { "\nОшибка:\n" + $0 } ?? "") }
+            return s
+        }
+    }
+}

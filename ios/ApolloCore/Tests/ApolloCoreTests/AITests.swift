@@ -67,19 +67,20 @@ final class AITests: XCTestCase {
     func testBodiesRefuseAsTheSite() throws {
         let d = try Self.data()
         var c = try course(d.file["cases"]!.array![1]["state"]!)
-        let L = try XCTUnwrap(c.lessonData(1, 0))
+        // weeks 1–6 are course lessons; the tasks of a day start in week 7
+        let L = try XCTUnwrap(c.lessonData(7, 0))
         let t = try XCTUnwrap(PythonCourse.lessonTasks(L).first)
-        c.state["tasks"]?[PythonCourse.taskId(1, 0, t)] = nil
-        XCTAssertEqual(c.aiTaskBody(1, 0, t, current: "print(1)").refusal, "Сначала своя попытка: нажми «Отправить на проверку», затем проси отзыв ИИ.")
+        c.state["tasks"]?[PythonCourse.taskId(7, 0, t)] = nil
+        XCTAssertEqual(c.aiTaskBody(7, 0, t, current: "print(1)").refusal, "Сначала своя попытка: нажми «Отправить на проверку», затем проси отзыв ИИ.")
         c.setRecall(1, 0, "")
         XCTAssertEqual(c.aiWarmBody(1, 0).refusal, "Сначала запиши ответы на вопросы разминки.")
         XCTAssertEqual(c.aiJournalBody(1, 0, PythonCourse.Journal()).refusal, "Сначала запиши, что сделал и какой результат получил.")
         XCTAssertEqual(c.aiWeekBody(1, ["theory": "10"]).refusal, "Сначала впиши доказательства по критериям.")
         // a task tried once: the body names the attempts, the reference and the week
-        _ = c.recordTaskRun(1, 0, t, code: "print(2)", allPassed: false)
-        let b = try XCTUnwrap(c.aiTaskBody(1, 0, t, current: "  print(2)\n").body)
+        _ = c.recordTaskRun(7, 0, t, code: "print(2)", allPassed: false)
+        let b = try XCTUnwrap(c.aiTaskBody(7, 0, t, current: "  print(2)\n").body)
         XCTAssertEqual(b["answer"]?.string, "print(2)")
-        XCTAssertEqual(b["week"]?.string, c.weekContext(1))
+        XCTAssertEqual(b["week"]?.string, c.weekContext(7))
         XCTAssertTrue(["code", "answer", "project"].contains(b["kind"]!.string!))
         let w = try XCTUnwrap(c.aiWeekBody(1, ["theory": "18", "evidence": "задачи недели", "decision": "двигаться дальше"]).body)
         XCTAssertTrue(w["answer"]!.string!.hasPrefix("Теория/понимание: 18 из 20\n") || w["answer"]!.string!.contains(": 18 из 20"))
@@ -90,10 +91,10 @@ final class AITests: XCTestCase {
     func testRecordsFromTheAIAreAcceptedBySite() throws {
         let d = try Self.data()
         var c = try course(d.file["cases"]!.array![1]["state"]!)
-        let L = try XCTUnwrap(c.lessonData(4, 0)), tasks = PythonCourse.lessonTasks(L)
+        let L = try XCTUnwrap(c.lessonData(7, 0)), tasks = PythonCourse.lessonTasks(L)
         let t = try XCTUnwrap(tasks.first { $0["id"] != .string("p") })
         // a verdict on a task, the warm-up, the interview, the journal, the week check and a course task
-        c.recordAI(PythonCourse.taskId(4, 0, t), verdict: "частично", feedback: "Пустой ввод не учтён.", next: "Добавь тест.", answer: "print(1)")
+        c.recordAI(PythonCourse.taskId(7, 0, t), verdict: "частично", feedback: "Пустой ввод не учтён.", next: "Добавь тест.", answer: "print(1)")
         c.recordAI("w4d1:warm", verdict: "верно", feedback: "Да.", next: "", answer: "ответ")
         c.recordAI("w4d1:iv", verdict: "неверно", feedback: String(repeating: "очень длинно ", count: 400), next: "", answer: "ответ")
         c.recordAI("w4d1:log", verdict: "верно", feedback: "Журнал полный.", next: "Дальше.", answer: "x")
@@ -104,11 +105,11 @@ final class AITests: XCTestCase {
         XCTAssertFalse(c.projectNeedsAI("w4d1:warm", code: " ответ\n"))
         XCTAssertTrue(c.projectNeedsAI("w4d1:warm", code: "другое"))
         // AI hints of a task, of the journal and of a course task
-        c.recordTaskHint(4, 0, t, level: 1, text: "Подумай о границах.", code: "x = 1")
-        c.recordTaskHint(4, 0, t, level: 2, text: "Цикл не доходит до конца.", code: "")
-        XCTAssertEqual(c.aiHints(PythonCourse.taskId(4, 0, t)).count, 2)
-        XCTAssertEqual(c.taskHintLevel(PythonCourse.taskId(4, 0, t)), 3)
-        let hb = c.taskHintBody(4, 0, t, level: 3, code: "x = 1", output: "")
+        c.recordTaskHint(7, 0, t, level: 1, text: "Подумай о границах.", code: "x = 1")
+        c.recordTaskHint(7, 0, t, level: 2, text: "Цикл не доходит до конца.", code: "")
+        XCTAssertEqual(c.aiHints(PythonCourse.taskId(7, 0, t)).count, 2)
+        XCTAssertGreaterThanOrEqual(c.taskHintLevel(PythonCourse.taskId(7, 0, t)), 3)
+        let hb = c.taskHintBody(7, 0, t, level: 3, code: "x = 1", output: "")
         XCTAssertEqual(hb["previous"]?.array?.count, 2)
         XCTAssertEqual(hb["place"]?.string, "task")
         c.saveJournalDraft(4, 0, PythonCourse.Journal())

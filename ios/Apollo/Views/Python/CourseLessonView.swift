@@ -67,11 +67,25 @@ struct CourseLessonView: View {
         .task { error = await model.loadLesson(id); await model.loadIndex() }
         .onAppear { model.place = .lesson(id) }
         .task(id: "\(k)-\(steps.count)") {
-            guard k < steps.count else { return }
+            guard k < steps.count, let L else { return }
             let lesson = id, step = steps[k]
             // reading steps count as read when opened (lsMarkRead)
             model.editPython { $0.markCourseRead(lesson, step) }
+            // the mentor sees the lesson's step and what was typed in it
+            let html = step["html"]?.string ?? ""
+            let text = html.isEmpty ? [JS.text(step["text"]), JS.text(step["input"]), JS.text(step["output"])].filter { !$0.isEmpty }.joined(separator: "\n\n")
+                : RichText.textContent(html)
+            model.screen = TutorContext(course: "py", place: "Урок \(JS.text(L["num"])) «\(JS.text(L["title"]))» · шаг \(k + 1) из \(steps.count)", kind: "step",
+                                        page: "Курс «Поколение Python», раздел «\(JS.text(L["section"]))». Шаг: \(JS.text(step["title"]))\n\n\(text)".jsPrefix(7700))
+            let sid = JS.text(step["id"])
+            let app = model
+            model.screenWork = { [weak app] in
+                guard let c = app?.pythonCourse else { return "" }
+                let code = JS.text(c.courseRecord(lesson, sid)["code"])
+                return code.isEmpty ? "" : "Мой код:\n" + code
+            }
         }
+        .onDisappear { model.screen = TutorContext(); model.screenWork = { "" } }
     }
 }
 
@@ -408,18 +422,58 @@ struct CourseStepView: View {
                 [("ввод", showIn(JS.text(x["in"]))), ("ожидалось", JS.text(x["out"])), ("получено", r.got.isEmpty ? "(пусто)" : r.got)]
             }
         }
-        if !hints.isEmpty || JS.truthy(rec["n"]) {
-            if h > 0 {
-                ForEach(Array(hints.prefix(min(h, hints.count)).enumerated()), id: \.offset) { k, t in
-                    Note { Text(attributed([Inline("Подсказка \(k + 1). ", bold: true)] + RichText.markdown(t))) }
-                }
-            }
-            Button("Подсказка") {
+        let tried = JS.truthy(rec["n"])
+        // lsTaskHtml(): a lesson's own hints, or — without them — H1–H4 from the AI mentor; H4 opens the solution
+        let ai = hints.isEmpty && model.aiOn && !JS.truthy(rec["ok"])
+        let aiH = model.pythonCourse.courseAIHints(lesson, sid)
+        ForEach(Array(hints.prefix(min(h, 3)).enumerated()), id: \.offset) { k, t in
+            Note { Text(attributed([Inline("Подсказка \(k + 1). ", bold: true)] + RichText.markdown(t))) }
+        }
+        if hints.isEmpty { ForEach(Array(aiH.prefix(min(h, 4)).enumerated()), id: \.offset) { k, t in AIHintNote(level: k + 1, text: t) } }
+        if h < 4 && !ai && (!hints.isEmpty || tried) {
+            Button(h < hints.count ? "Подсказка · H\(h + 1)" : "H4 · Решение") {
                 let (l, step) = (lesson, s)
                 if case .refused(let why) = model.editPython({ $0.courseHint(l, step) }) { model.notice = why }
             }
             .buttonStyle(.bordered)
-            .disabled(!JS.truthy(rec["n"]) || h >= 4)
+            .disabled(!tried)
+            if !tried { Text("Подсказки откроются после своей попытки.").font(.caption).foregroundStyle(Palette.muted) }
         }
+        if ai && h < 4, let L = model.courseLessons[lesson] {
+            let (l, step, sid) = (lesson, s, self.sid)
+            HintChat(level: h + 1, locked: !tried, request: {
+                model.pythonCourse.courseHintBody(L, step, level: h + 1, code: code, output: output?.plainText ?? "")
+            }, done: { text, level in model.editPython { $0.recordCourseHint(l, sid, level: level, text: text) } })
+            .id("\(lesson):\(sid)-\(h)")
+        }
+        if h >= 4, let sol = s["solution"]?.string, !sol.isEmpty {
+            SolutionBox(title: aiH.count >= 4 ? "Эталонное решение" : "H4 · Решение", code: sol, open: aiH.count < 4,
+                        warn: aiH.count >= 4 ? "Сначала собери решение сам по разбору H4. Подглядел — закрой и напиши заново своими словами."
+                            : "Закрой решение и напиши заново своими словами.")
+        }
+        if let L = model.courseLessons[lesson] {
+            AICheckBox(key: PythonCourse.courseAIKey(lesson, sid)) { model.pythonCourse.aiCourseBody(L, s, current: code) }
+        }
+    }
+}
+
+/// the solution of a course task, under its heading (open at once when there was no AI walkthrough)
+struct SolutionBox: View {
+    let title: String
+    let code: String
+    let open: Bool
+    let warn: String
+    @State private var shown: Bool?
+
+    var body: some View {
+        DisclosureGroup(title, isExpanded: Binding(get: { shown ?? open }, set: { shown = $0 })) {
+            VStack(alignment: .leading, spacing: 8) {
+                CodeBlock(code: code)
+                Note(tint: Palette.now) { Text(warn) }
+            }
+            .padding(.top, 8)
+        }
+        .padding(12)
+        .background(Palette.surface, in: RoundedRectangle(cornerRadius: 14))
     }
 }

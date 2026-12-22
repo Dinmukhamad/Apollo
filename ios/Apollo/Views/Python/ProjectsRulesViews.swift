@@ -257,6 +257,7 @@ struct RulesView: View {
                         }
                     }
                 }
+                MentorRules()
                 Tile {
                     Text("Что пока не расширяем").font(.headline)
                     Text("Один основной курс за раз. SQL — до ORM, HTTP — до FastAPI, сложный async — после устойчивой базы. Микросервисы, переписывание всего Pulse, дополнительные языки и новые большие модули в учебный MVP не входят. Java и Django не возвращаются в расписание автоматически: для них нужна отдельная цель.")
@@ -318,5 +319,42 @@ struct RulesView: View {
 
     func xpRow(_ a: String, _ b: String) -> some View {
         HStack(alignment: .firstTextBaseline) { Text(a).font(.subheadline); Spacer(); Text(b).font(.subheadline.weight(.semibold)).multilineTextAlignment(.trailing) }
+    }
+}
+
+/// mentorSection(): what the AI mentor does, and its prompt — the rules it works by (GET /api/ai/prompt)
+struct MentorRules: View {
+    @Environment(AppModel.self) private var model
+    @State private var prompt: String?
+    @State private var failed = false
+
+    static let points = [
+        "**Журнал занятия пишет сам**, когда занятие сделано: решены уроки курса (или задачи дня), шаг проекта принят, ответы собеседования проверены. Время — твои активные минуты. Журнал можно поправить.",
+        "**Шаг Pulse Lite проверяет сам** сразу после автотестов: требования карточки, читаемость, граничные случаи. Шаг засчитывается только с «верно».",
+        "**Вопросы собеседования** (недели 1–6) открываются после уроков дня: отвечаешь своими словами, ИИ проверяет.",
+        "**Экзамен недели** составляет и проверяет он: новая задача, код с ошибкой и три вопроса. Баллы по пяти критериям и решение он записывает в проверку недели сам.",
+        "**Готовых решений не даёт**: отзыв называет, что не так, и следующий шаг.",
+    ]
+
+    var body: some View {
+        Tile {
+            Label("ИИ-наставник", systemImage: "sparkles").font(.headline)
+            ForEach(Array(Self.points.enumerated()), id: \.offset) { _, t in
+                HStack(alignment: .firstTextBaseline, spacing: 8) { Image(systemName: "checkmark").font(.caption); MDText(text: t, font: .subheadline) }
+            }
+            DisclosureGroup("Промт наставника — правила, по которым работает ИИ") {
+                Group {
+                    if let prompt { MentorText(text: prompt, font: .footnote).textSelection(.enabled) }
+                    else if failed || !model.aiOn { Text(model.demo ? "В демо промт не загружается." : "Промт доступен после входа и со связью с сервером.").font(.footnote).foregroundStyle(Palette.muted) }
+                    else { HStack { ProgressView(); Text("Загружаю…").foregroundStyle(Palette.muted) } }
+                }
+                .padding(.top, 8)
+            }
+            .font(.subheadline)
+        }
+        .task {
+            guard model.aiOn, prompt == nil else { return }
+            do { prompt = try await model.api.mentorPrompt() } catch { failed = true }
+        }
     }
 }

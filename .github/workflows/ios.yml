@@ -141,14 +141,12 @@ jobs:
           DEMO="-ApolloDemo -ApolloDemoContent $DATA/Documents/protected"
           shot courses-light light $DEMO
           WAIT=12 shot today-light light $DEMO -ApolloDemoRoute today
-          WAIT=15 shot review-light light $DEMO -ApolloDemoRoute review
-          WAIT=10 shot log-dark dark $DEMO -ApolloDemoRoute log
-          WAIT=10 shot streak-light light $DEMO -ApolloDemoRoute today -ApolloDemoSheet streak
+          # the AI mentor: its chat in the circle's window, a task with its review and hint, the week exam
+          WAIT=10 shot tutor-light light $DEMO -ApolloDemoRoute today -ApolloDemoFocus -ApolloDemoSheet focus
+          WAIT=10 shot tutor-dark dark $DEMO -ApolloDemoRoute today -ApolloDemoSheet focus
+          WAIT=14 shot task-ai-light light $DEMO -ApolloDemoRoute step:7:1:11 -ApolloDemoBottom
           WAIT=10 shot score-light light $DEMO -ApolloDemoRoute today -ApolloDemoSheet score:6
-          WAIT=10 shot gate-dark dark $DEMO -ApolloDemoRoute today -ApolloDemoSheet gate:1
-          WAIT=12 shot projects-light light $DEMO -ApolloDemoRoute projects
-          shot rules-dark dark $DEMO -ApolloDemoRoute rules
-          WAIT=10 shot focus-light light $DEMO -ApolloDemoRoute today -ApolloDemoFocus -ApolloDemoSheet focus
+          WAIT=12 shot exam-dark dark $DEMO -ApolloDemoRoute today -ApolloDemoSheet score:6 -ApolloDemoExam
           # Python in the app: the site's runner in a hidden web view; tasks of three kinds with their reference solutions
           xcrun simctl terminate "$UDID" kz.dinmukhamad.apollo || true
           rm -f "$DATA/Documents/pyselftest.json"

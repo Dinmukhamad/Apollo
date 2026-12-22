@@ -334,6 +334,7 @@ struct WeekCheckSheet: View {
     @State private var form: [String: String] = [:]
     @State private var error: String?
     @State private var date = Date()
+    @State private var examOpen = false
 
     var body: some View {
         let w = Site.curriculum.week(n)!
@@ -347,12 +348,8 @@ struct WeekCheckSheet: View {
                         Text(w.title).font(.title3.weight(.bold))
                     }
                     gauge(total)
-                    if let ex = model.pythonState?["notes"]?["exam"]?[String(n)], JS.truthy(ex["res"]?["graded"]) {
-                        Label("Экзамен сдан \(fmtDay(JS.text(ex["res"]?["graded"]))) · проверил ИИ-наставник", systemImage: "sparkles").font(.subheadline)
-                    }
-                    Text("Экзамен недели с ИИ-наставником появится в приложении на следующем этапе. Пока проверку можно записать вручную — как на сайте.")
-                        .font(.caption).foregroundStyle(Palette.muted)
                 }
+                Section { ExamCard(n: n, open: $examOpen) }
                 Section("Задачи проверки") {
                     Text("Сначала код, самостоятельная задача, отладка и объяснение. Проверяющий вручную ставит баллы.").font(.caption).foregroundStyle(Palette.muted)
                     LabeledContent("Задача") { Text(JS.text(raw?["exam"])).font(.subheadline).multilineTextAlignment(.trailing) }
@@ -376,6 +373,9 @@ struct WeekCheckSheet: View {
                     TextField("Ссылки/файлы и факты: задача, код, проверки, отладка, объяснение, помощь, документация.", text: bind("evidence"), axis: .vertical)
                         .lineLimit(3...8)
                 }
+                Section("Отзыв ИИ на проверку") {
+                    AICheckBox(key: "w\(n)d5:week") { model.pythonCourse.aiWeekBody(n, form) }
+                }
                 Section("Решение по результату") {
                     Picker("Решение", selection: bind("decision")) {
                         ForEach(PythonCourse.scoreDecisions, id: \.self) { Text($0).tag($0) }
@@ -395,7 +395,12 @@ struct WeekCheckSheet: View {
             .navigationTitle("Проверка недели")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Закрыть") { dismiss() } } }
+            .navigationDestination(isPresented: $examOpen) { ExamView(n: n) }
+            .onChange(of: model.pythonState?["scores"]?[String(n)]) { _, _ in form = model.pythonCourse.score(n) }
             .onAppear {
+                #if DEBUG
+                if model.demo, ProcessInfo.processInfo.arguments.contains("-ApolloDemoExam") { examOpen = true }
+                #endif
                 form = model.pythonCourse.score(n)
                 if let d = StudyDate.noon(form["date"] ?? "") { date = d }
             }

@@ -11,6 +11,8 @@ struct JournalStep: View {
     @State private var error: String?
     @State private var done: String?
     @State private var debounce = Debounce()
+    @State private var drafting = false
+    @State private var draftNote: String?
 
     var body: some View {
         let course = model.pythonCourse
@@ -35,6 +37,10 @@ struct JournalStep: View {
             Text("Запиши результат и помощь честно. Занятие можно сохранить в работе. Для отметки «выполнено» нужны дата, время, результат, код/файл и проверенные случаи.")
                 .font(.caption).foregroundStyle(Palette.muted)
             if j.draft && !edited { Note(tint: Palette.now) { Text("Восстановлен черновик этого занятия.") } }
+            if model.aiOn || model.demo {
+                draftBox
+                helpBox
+            }
             fields
             Note { Text("После H3/H4: объяснить решение, закрыть пример, написать заново, решить похожую задачу, назвать ошибку. Отметка занятия не заменяет проверку этих действий.") }
             Toggle("Занятие выполнено; результат и проверки записаны. Назначить повторения +1 / +3 / +7 / +14 дней.", isOn: bindDone)
@@ -46,6 +52,7 @@ struct JournalStep: View {
             }
             .buttonStyle(PillButtonStyle(primary: true))
             Text("Повторения считаются от фактической даты завершения, а не от плановой.").font(.caption).foregroundStyle(Palette.muted)
+            AICheckBox(key: PythonCourse.dkey(n, i) + ":log") { model.pythonCourse.aiJournalBody(n, i, form) }
         }
         .onAppear {
             guard !loaded else { return }
@@ -57,6 +64,70 @@ struct JournalStep: View {
             let (dn, di) = (n, i)
             debounce.run { model.editPython { $0.saveJournalDraft(dn, di, f) } }
         }
+    }
+
+    /// aiDraftHtml(): the AI drafts the journal from the site's facts; the learner's own fields stay as they are
+    var draftBox: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Button {
+                Task { await draft() }
+            } label: { Label(drafting ? "Собираю черновик…" : "Черновик журнала с ИИ", systemImage: "sparkles") }
+            .buttonStyle(.bordered)
+            .disabled(drafting)
+            Text(draftNote ?? "Только из фактов сайта; чего сайт не знает — пометка «[допиши: …]». Заполненные тобой поля не меняются.")
+                .font(.caption).foregroundStyle(draftNote == nil ? Palette.muted : Palette.ink)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Palette.line, style: StrokeStyle(lineWidth: 1, dash: [5, 4])))
+    }
+
+    func draft() async {
+        let (dn, di) = (n, i)
+        let fieldNotes = [("Результат", "outcome"), ("Доказательство", "evidence"), ("Проверки", "tests"), ("Ошибка", "error"), ("Commit", "commit"), ("Документация", "docs")]
+            .compactMap { t, k -> String? in let v = form[k].trimmingCharacters(in: .whitespacesAndNewlines); return v.isEmpty ? nil : "\(t): \(v)" }
+            .joined(separator: "\n")
+        drafting = true
+        draftNote = "Собираю черновик… Первый запрос после паузы может идти до минуты."
+        defer { drafting = false }
+        do {
+            let body = model.pythonCourse.journalDraftBody(dn, di, lessons: model.courseLessons, notes: fieldNotes, checks: true)
+            let data = try await model.aiPost("/api/ai/draft", body)
+            var f = form
+            let filled = model.pythonCourse.applyDraft(dn, di, &f, data)
+            form = f
+            if !filled.isEmpty { edited = true }
+            let missing = (data["missing"]?.array ?? []).map { JS.text($0) }.filter { !$0.isEmpty }
+            draftNote = filled.isEmpty ? "Все поля уже заполнены тобой — черновик ничего не изменил."
+                : "Заполнено: \(filled.joined(separator: ", ")). Проверь каждое поле и исправь своими словами." + (missing.isEmpty ? "" : " Допиши сам: \(missing.joined(separator: "; ")).") + " Самостоятельность выбери сам."
+        } catch {
+            draftNote = String(describing: error)
+        }
+    }
+
+    /// journalHelpHtml(): where one is stuck, in one's own words; the mentor works out the task and hints H1–H4
+    var helpBox: some View {
+        let id = PythonCourse.dkey(n, i), ah = model.pythonCourse.aiHints(id)
+        return VStack(alignment: .leading, spacing: 8) {
+            Label("Подсказка ИИ по занятию", systemImage: "sparkles").font(.headline)
+            Text("Напиши, где застрял: какая задача, что пробовал, что непонятно. ИИ сначала разберётся и, если нужно, спросит, потом подскажет по ступеням H1–H4 — без готового решения. Ступень попадёт в «Максимальную помощь».")
+                .font(.caption).foregroundStyle(Palette.muted)
+            ForEach(Array(ah.enumerated()), id: \.offset) { k, h in AIHintNote(level: k + 1, text: h) }
+            if ah.count < 4 && model.aiOn {
+                let (dn, di) = (n, i)
+                HintChat(level: ah.count + 1, label: "Подсказка", request: { model.pythonCourse.journalHintBody(dn, di, level: ah.count + 1) },
+                         done: { text, level in
+                    model.editPython { $0.recordJournalHint(dn, di, level: level, text: text) }
+                    if (PythonCourse.hintOrder.firstIndex(of: form["hint"].isEmpty ? "H0" : form["hint"]) ?? 0) < level {
+                        form["hint"] = "H\(level)"; edited = true
+                    }
+                })
+                .id("j\(id)-\(ah.count)")
+            }
+        }
+        .padding(12)
+        .background(Palette.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 
     func bind(_ field: String) -> Binding<String> {

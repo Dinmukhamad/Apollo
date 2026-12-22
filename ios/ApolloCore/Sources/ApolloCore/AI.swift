@@ -443,6 +443,16 @@ extension PythonCourse {
         AIReview(note("ai", id))?.hash != Self.h53(code.trimmingCharacters(in: .whitespacesAndNewlines))
     }
 
+    /// rvAi(c): an interview card of «Повторение дня» checked by the mentor
+    public func reviewAIBody(_ c: ReviewCard, week n: Int, title: String, answer: String) -> [String: JSONValue] {
+        ["kind": .string("interview"), "topic": .string(title), "week": .string(weekContext(n).jsPrefix(6000)),
+         "task": .string("1. \(JS.text(c.item["q"]))"), "reference": .string("1. \(JS.text(c.item["a"]))"), "answer": .string("1. \(answer)")]
+    }
+
+    public mutating func reviewAI(_ c: ReviewCard, verdict: String, feedback: String, next: String) {
+        reviewSet(c, .object(["ok": .bool(verdict == "верно"), "v": .string(verdict), "f": .string(feedback.jsPrefix(3000)), "s": .string(next.jsPrefix(1000))]))
+    }
+
     // MARK: AI hints H1–H4 (HC_SRC of the site)
 
     /// the next level of an AI hint for a task of the weeks

@@ -336,9 +336,9 @@ struct TutorChat: View {
                       + "Спроси, что непонятно, — объясню на примерах. Готовое решение задачи не дам, но помогу дойти до него самому.", chips: c.chips)
             }
         } else {
-            ForEach(Self.marked(t.messages), id: \.0.id) { m, showPlace in
-                if showPlace { placeMark(m.place) }
-                bubble(m.text, mine: m.mine)
+            ForEach(Self.marked(t.messages)) { x in
+                if x.show { placeMark(x.m.place) }
+                bubble(x.m.text, mine: x.m.mine)
             }
             if let s = t.sending {
                 if !s.place.isEmpty && s.place != t.messages.last(where: \.mine)?.place { placeMark(s.place) }
@@ -359,12 +359,14 @@ struct TutorChat: View {
     }
 
     /// a question shows where it was asked when the place changed (the site's mark between messages)
-    static func marked(_ list: [TutorMessage]) -> [(TutorMessage, Bool)] {
+    struct Marked: Identifiable { let m: TutorMessage; let show: Bool; var id: Int { m.id } }
+
+    static func marked(_ list: [TutorMessage]) -> [Marked] {
         var last = ""
         return list.map { m in
             let show = m.mine && !m.place.isEmpty && m.place != last
             if m.mine && !m.place.isEmpty { last = m.place }
-            return (m, show)
+            return Marked(m: m, show: show)
         }
     }
 
@@ -374,7 +376,7 @@ struct TutorChat: View {
                 .frame(width: 44, height: 44).background(Palette.accent, in: Circle())
             Text("Привет! Я ИИ-наставник.").font(.headline)
             MDText(text: line, font: .subheadline).foregroundStyle(Palette.muted)
-            FlowLayout {
+            FlowLayout(spacing: 6) {
                 ForEach(Array(chips.enumerated()), id: \.offset) { _, x in
                     Button(x.label) { Task { await model.tutor.send(x.ask) } }
                         .font(.subheadline.weight(.medium)).buttonStyle(.bordered).disabled(!model.aiOn)

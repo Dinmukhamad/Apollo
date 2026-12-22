@@ -122,6 +122,8 @@ struct ReviewCardView: View {
     @State private var reveal = false
     @State private var debounce = Debounce()
     @State private var loaded = false
+    @State private var aiBusy = false
+    @State private var aiNote: String?
 
     var body: some View {
         let course = model.pythonCourse
@@ -358,7 +360,7 @@ struct ReviewCardView: View {
     func explain(_ res: JSONValue?) -> some View {
         let q = card.item, done = res != nil
         MDText(text: JS.text(q["q"]))
-        Text("Ответь своими словами за 1–2 минуты: суть, пример и где это важно. Потом сверишь с ответом курса.")
+        Text("Ответь своими словами за 1–2 минуты: суть, пример и где это важно. " + (model.aiOn ? "Ответ проверит ИИ-наставник." : "Потом сверишь с ответом курса."))
             .font(.subheadline).foregroundStyle(Palette.muted)
         Tile {
             TextField("Своими словами…", text: $text, axis: .vertical)
@@ -371,8 +373,8 @@ struct ReviewCardView: View {
                     debounce.run { model.editPython { $0.reviewAnswer(c, v) } }
                 }
             if done {
-                if let v = res?["v"]?.string {
-                    Note(tint: v == "верно" ? Palette.ok : Palette.bad) { Text("ИИ-наставник: \(v)").font(.subheadline.weight(.bold)); MDText(text: JS.text(res?["f"])) }
+                if let v = res?["v"]?.string, let review = AIReview(.object(["v": .string(v), "f": res?["f"] ?? .string(""), "s": res?["s"] ?? .string(""), "d": .string(StudyDate.today())])) {
+                    AIReviewCard(review: review)
                 } else {
                     Note(tint: JS.truthy(res?["ok"]) ? Palette.ok : Palette.bad) { Text(JS.truthy(res?["ok"]) ? "Верно. Отмечено тобой после сверки." : "Неверно. Отмечено тобой после сверки.") }
                 }
@@ -387,7 +389,12 @@ struct ReviewCardView: View {
                         .buttonStyle(PillButtonStyle())
                 }
             } else {
-                Button("Показать ответ курса") {
+                if model.aiOn {
+                    Button { Task { await checkWithAI() } } label: { Label(aiBusy ? "ИИ проверяет…" : "Проверить ИИ", systemImage: "sparkles") }
+                        .buttonStyle(PillButtonStyle(primary: true))
+                        .disabled(aiBusy)
+                }
+                Button(model.aiOn ? "Без ИИ — сверить самому" : "Показать ответ курса") {
                     if text.trimmingCharacters(in: .whitespacesAndNewlines).utf16.count < 15 {
                         model.showToast("Сначала ответь сам — хотя бы одним-двумя предложениями.")
                     } else {
@@ -396,9 +403,31 @@ struct ReviewCardView: View {
                         reveal = true
                     }
                 }
-                .buttonStyle(PillButtonStyle(primary: true))
-                Text("Проверка ответа ИИ-наставником появится в приложении на следующем этапе.").font(.caption).foregroundStyle(Palette.muted)
+                .buttonStyle(PillButtonStyle(primary: !model.aiOn))
+                .disabled(aiBusy)
+                if let aiNote { Text(aiNote).font(.caption).foregroundStyle(Palette.muted) }
             }
+        }
+    }
+
+    /// rvAi(c): the answer goes to the mentor; its verdict answers the card
+    func checkWithAI() async {
+        let answer = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard answer.utf16.count >= 15 else { model.showToast("Напиши ответ хотя бы одним-двумя предложениями."); return }
+        let c = card, v = text
+        model.editPython { $0.reviewAnswer(c, v) }
+        aiBusy = true
+        aiNote = "Первый запрос после паузы может идти до минуты: сервер просыпается."
+        defer { aiBusy = false }
+        let w = topic.log.week, body = model.pythonCourse.reviewAIBody(c, week: w.n, title: w.days[topic.log.index].title, answer: answer)
+        do {
+            let d = try await model.aiPost("/api/ai/check", body)
+            let verdict = JS.text(d["verdict"]), f = JS.text(d["feedback"]), s = JS.text(d["next_step"])
+            model.editPython { $0.reviewAI(c, verdict: verdict, feedback: f, next: s) }
+            aiNote = nil
+            showing = c.k
+        } catch {
+            aiNote = "\(error) Можно сверить самому."
         }
     }
 
