@@ -1,4 +1,5 @@
 import { createContext, use, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { flushAll, forgetDrafts } from './teach/autosave';
 import { api, call, getToken, onSessionLost, onTokenChange, setToken, type Profile } from './api/client';
 
 type State =
@@ -54,7 +55,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       await reload();
     },
     async signOut() {
+      await flushAll();
       await call(api.POST('/api/auth/logout'));
+      forgetDrafts();
       setToken(null);
       setState({ status: 'guest' });
     },

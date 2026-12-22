@@ -1,4 +1,4 @@
-import { Component, useEffect, useRef, type ReactNode } from 'react';
+import { Component, lazy, Suspense, useEffect, useRef, type ReactNode } from 'react';
 import { Link, Navigate, Outlet, Route, Routes, useLocation, useSearchParams } from 'react-router';
 import type { Profile } from './api/client';
 import { safeNext } from './lib/rules';
@@ -8,7 +8,16 @@ import { InvitePage } from './pages/invite';
 import { ProfilePage } from './pages/profile';
 import { useSession } from './session';
 import { Logo } from './ui/icons';
-import { Button, Status, useSlow } from './ui/kit';
+import { Button, Loading, Status, useSlow } from './ui/kit';
+
+/* Конструктор и экраны администратора грузятся, только когда их открыли. */
+const CoursesPage = lazy(() => import('./teach/courses'));
+const CourseLayout = lazy(() => import('./teach/course'));
+const PublishPage = lazy(() => import('./teach/publish'));
+const AboutPage = lazy(() => import('./teach/about'));
+const LessonPage = lazy(() => import('./teach/lesson'));
+const PreviewPage = lazy(() => import('./teach/preview'));
+const InvitesPage = lazy(() => import('./pages/invites'));
 
 export function App() {
   const { state, recovery, confirmRecovery, reload } = useSession();
@@ -33,6 +42,17 @@ export function App() {
       <Route element={<Shell />}>
         <Route index element={<HomePage />} />
         <Route path="/profile" element={<SignedIn>{(user) => <ProfilePage user={user} />}</SignedIn>} />
+        <Route element={<RoleOnly roles={['teacher', 'admin']} />}>
+          <Route path="/teach" element={<CoursesPage />} />
+          <Route path="/teach/:course" element={<CourseLayout />}>
+            <Route index element={<PublishPage />} />
+            <Route path="about" element={<AboutPage />} />
+            <Route path="lessons/:lesson" element={<LessonPage />} />
+          </Route>
+          <Route path="/teach/:course/view/:version" element={<PreviewPage />} />
+          <Route path="/teach/:course/view/:version/:lesson" element={<PreviewPage />} />
+        </Route>
+        <Route element={<RoleOnly roles={['admin']} />}><Route path="/admin/invites" element={<InvitesPage />} /></Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
@@ -52,6 +72,11 @@ function SignedIn({ children }: { children: (user: Profile) => ReactNode }) {
   return <Navigate to={`/login?next=${encodeURIComponent(pathname + search)}`} replace />;
 }
 
+/** Раздел не для этой роли выглядит как несуществующая страница. Данные всё равно защищает сервер. */
+function RoleOnly({ roles }: { roles: Profile['role'][] }) {
+  return <SignedIn>{(user) => (roles.includes(user.role) ? <Outlet /> : <NotFoundPage />)}</SignedIn>;
+}
+
 function Shell() {
   const { state } = useSession();
   const user = state.status === 'user' ? state.user : null;
@@ -61,27 +86,44 @@ function Shell() {
       <header className="top">
         <Link className="brand" to="/"><Logo /><span translate="no">Apollo</span></Link>
         {user
-          ? <Link className="me" to="/profile" aria-label="Профиль"><span aria-hidden="true">{[...(user.name || user.login)][0]?.toUpperCase()}</span></Link>
+          ? (
+            <nav className="top-nav" aria-label="Разделы">
+              {user.role !== 'student' && <Link to="/teach">Мои курсы</Link>}
+              <Link className="me" to="/profile" aria-label="Профиль"><span aria-hidden="true">{[...(user.name || user.login)][0]?.toUpperCase()}</span></Link>
+            </nav>
+          )
           : <Link className="btn btn-secondary btn-small" to="/login">Войти</Link>}
       </header>
-      <main id="main" tabIndex={-1}><Outlet /></main>
+      <main id="main" tabIndex={-1}><Suspense fallback={<Loading />}><Outlet /></Suspense></main>
     </>
   );
 }
 
 /** Новая страница начинается сверху, а экранный диктор читает её заголовок. */
 function useRouteFocus(ready: boolean) {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const previous = useRef<string | null>(null);
   useEffect(() => {
     if (!ready) return;
     const moved = previous.current !== null && previous.current !== pathname;
     previous.current = pathname;
-    if (!moved) return;
+    if (!moved || hash) return; // адрес с # ведёт к своему месту на странице
     scrollTo(0, 0);
-    const heading = document.querySelector<HTMLElement>('main h1');
-    if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
-  }, [pathname, ready]);
+    const focus = () => {
+      const heading = document.querySelector<HTMLElement>('main h1');
+      if (!heading) return false;
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+      return true;
+    };
+    if (focus()) return;
+    // заголовок появится вместе с данными; если человек уже начал что-то делать, фокус не отбираем
+    const waiting = new MutationObserver(() => {
+      if (![document.body, document.getElementById('main')].includes(document.activeElement as HTMLElement) || focus()) waiting.disconnect();
+    });
+    waiting.observe(document.body, { childList: true, subtree: true });
+    return () => waiting.disconnect();
+  }, [pathname, hash, ready]);
 }
 
 export class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {

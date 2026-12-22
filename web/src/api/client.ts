@@ -1,7 +1,18 @@
 import createClient, { type Middleware } from 'openapi-fetch';
 import type { components, paths } from './schema';
 
-export type Profile = components['schemas']['ProfileOut'];
+type Schemas = components['schemas'];
+export type Profile = Schemas['ProfileOut'];
+export type Course = Schemas['CourseOut'];
+export type CoursePatch = Schemas['CoursePatch'];
+export type CourseView = Schemas['CourseView'];
+export type Lesson = Schemas['LessonOut'];
+export type LessonDraft = Schemas['LessonDraft'];
+export type Block = Lesson['blocks'][number];
+export type Doc = Schemas['Doc'];
+export type FileInfo = Schemas['FileOut'];
+
+export const fileUrl = (file: FileInfo) => import.meta.env.VITE_API_URL + file.url;
 
 const KEY = 'apollo_token';
 let memory: string | null = null; // если хранилище закрыто, вход живёт до закрытия вкладки

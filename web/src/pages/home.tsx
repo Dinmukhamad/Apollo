@@ -22,13 +22,20 @@ export function HomePage() {
   return (
     <section className="page">
       <h1>{user.name ? `Привет, ${user.name}` : 'Привет'}</h1>
+      {user.role !== 'student' && (
+        <div className="panel">
+          <h2>Преподавание</h2>
+          <p>Создавай курсы прямо в браузере: текст, картинки, файлы и видео. Ученики видят только то, что ты опубликовал.</p>
+          <p className="actions"><Link className="btn btn-primary" to="/teach">Мои курсы</Link></p>
+        </div>
+      )}
       {user.legacy ? (
         <div className="panel">
           <h2>Твои курсы</h2>
           <p>Python Backend и English пока открываются на прежнем сайте. Войди там с тем же логином и паролем: прогресс на месте.</p>
-          <p className="actions"><a className="btn btn-primary" href={import.meta.env.VITE_OLD_SITE_URL}>Открыть курсы</a></p>
+          <p className="actions"><a className={user.role === 'student' ? 'btn btn-primary' : 'btn btn-secondary'} href={import.meta.env.VITE_OLD_SITE_URL}>Открыть курсы</a></p>
         </div>
-      ) : (
+      ) : user.role === 'student' && (
         <div className="panel">
           <h2>Курсов пока нет</h2>
           <p>Аккаунт готов. Когда выйдет первый курс, он появится здесь.</p>
