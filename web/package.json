@@ -11,7 +11,7 @@
     "preview": "vite preview",
     "types": "openapi-typescript src/api/openapi.json -o src/api/schema.d.ts",
     "lint": "eslint .",
-    "test": "vitest run",
+    "test": "vitest run --dir src",
     "e2e": "playwright test"
   },
   "dependencies": {
