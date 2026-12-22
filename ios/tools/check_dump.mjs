@@ -38,6 +38,25 @@ for (const name of fs.readdirSync(dir).filter(f => f.startsWith('lesson-'))) {
   if (JSON.stringify(sortKeys(seen)) !== JSON.stringify(sortKeys(app))) { console.error(name, 'the site changes what the app wrote'); failed++; continue; }
   checked++;
 }
+// English: the site's own english.js takes the records the app wrote as they are (its merge keeps them whole)
+// and counts the same «где я» for «Мои курсы» from them
+const english = fs.readdirSync(dir).filter(f => f.startsWith('english-'));
+if (english.length) {
+  const en = JSON.parse(fs.readFileSync(path.join(fixtures, 'english_course.json'), 'utf8'));
+  const E = loadSite({ clock: { now: new Date(en.now).toISOString() }, script: fs.readFileSync(path.resolve(HERE, '../../public/english.js'), 'utf8') });
+  E.context.__month = en.month;
+  E.run('course=[{n:1,data:__month}]');
+  for (const name of english) {
+    const app = JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
+    E.context.__app = app;
+    const merged = JSON.parse(E.run('JSON.stringify(merge(JSON.parse(JSON.stringify(__app)),JSON.parse(JSON.stringify(__app))))'));
+    if (JSON.stringify(sortKeys(merged)) !== JSON.stringify(sortKeys(app))) { console.error(name, 'the English site changes what the app wrote'); failed++; continue; }
+    E.run('box.state=state=tidy({...initial(),...JSON.parse(JSON.stringify(__app))})');
+    const { at, ...mine } = app.summary || {}, { at: _, ...site } = JSON.parse(E.run('JSON.stringify(summary())'));
+    if (app.summary && JSON.stringify(sortKeys(mine)) !== JSON.stringify(sortKeys(site))) { console.error(name, 'English summary differs:', JSON.stringify(mine), JSON.stringify(site)); failed++; continue; }
+    checked++;
+  }
+}
 function sortKeys(v) { return Array.isArray(v) ? v.map(sortKeys) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, sortKeys(v[k])])) : v; }
 console.log(`site check: ${checked} ok, ${failed} failed`);
 process.exit(failed ? 1 : 0);

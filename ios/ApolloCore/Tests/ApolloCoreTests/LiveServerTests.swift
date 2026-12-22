@@ -174,4 +174,43 @@ final class LiveServerTests: XCTestCase {
         let empty = try await api.tutorMessages()
         XCTAssertTrue(empty.isEmpty)
     }
+
+    /// The English course through the server's own code: the materials from /api/content, a check by Claude and a
+    /// conversation (the AI is the CI stand-in), the result kept as the site keeps it, saved and read back unchanged.
+    func testEnglishOnARealServer() async throws {
+        guard ProcessInfo.processInfo.environment["APOLLO_TEST_AI"] == "1" else { throw XCTSkip("ИИ на локальном сервере не настроен") }
+        let api = try await newAccount()
+        let store = ContentStore(api: api, folder: FileManager.default.temporaryDirectory.appendingPathComponent("en-" + UUID().uuidString))
+        let list = EnMonth.list(try await store.json("english/months.json"))
+        XCTAssertEqual(list.first?.file, "m01")
+        let months = [EnMonth(n: list[0].n, json: try await store.json("english/\(list[0].file).json"))]
+        var c = EnglishCourse(state: nil, months: months)
+        let now = Date().timeIntervalSince1970 * 1000
+        let t = months[0].days[0].tasks.first { $0.type == "speak" }!, key = EnglishCourse.key(1, t)
+        c.setDraft(key, "My name is Dinmukhamad. I am work in sales and I live in Almaty.", now: now)
+        let answer = c.answer(1, t)
+        let r = try await api.englishCheck(month: 1, taskId: t.id, answer: answer)
+        XCTAssertEqual(r["task_id"]?.string, t.id)
+        XCTAssertEqual(r["passed"]?.bool, true)
+        XCTAssertEqual(r["xp"]?.number, Double(t.xp))
+        let done = try XCTUnwrap(c.record(key, answer: answer, data: r, now: now))
+        XCTAssertEqual(done.xp, t.xp)
+        XCTAssertEqual(c.errors.count, 1)
+        XCTAssertNil(c.rec(key)["result"]?["model"])
+        // an empty answer: the server's own words
+        do { _ = try await api.englishCheck(month: 1, taskId: t.id, answer: "...") ; XCTFail("пустой ответ принят") }
+        catch let e as APIError { XCTAssertTrue("\(e)".contains("Ответ пустой"), "\(e)") }
+        // a conversation
+        let chat = months[0].days.flatMap(\.tasks).first { $0.chat != nil }!, ck = EnglishCourse.key(1, chat)
+        let reply = try await api.englishTalk(c.talkBody(ck, chat, text: "Hi! I am Dinmukhamad."))
+        XCTAssertFalse(JS.text(reply["reply"]).isEmpty)
+        c.recordTalk(ck, mine: "Hi! I am Dinmukhamad.", reply: reply, now: now)
+        XCTAssertEqual(c.log(ck).count, 2)
+        // saved and read back
+        let v = try await api.call("PUT", Course.english.path, json: .object(["state": c.state, "base_revision": .number(0)]))
+        XCTAssertEqual(v["revision"]?.int, 1)
+        let back = try await api.call("GET", Course.english.path)
+        XCTAssertNil(firstDifference(back["state"], c.state))
+        Fixture.dump("english-live", c.state)
+    }
 }

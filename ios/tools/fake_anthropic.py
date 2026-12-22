@@ -50,7 +50,18 @@ class Handler(BaseHTTPRequestHandler):
         body = json.loads(self.rfile.read(int(self.headers.get("content-length", 0))) or b"{}")
         last = text_of((body.get("messages") or [{}])[-1].get("content", ""))
         role = (re.search(r"<role>(\w+)</role>", last) or [None, ""])[1]
-        if role == "tutor":
+        if "STUDENT_ANSWER:" in last:  # the English course's check (server/english.py, schema Checked)
+            tid = (re.search(r"TASK_ID: (\S+)", last) or [None, ""])[1]
+            words = int((re.search(r"WORDS_IN_ANSWER: (\d+)", last) or [None, "0"])[1])
+            score = 8 if words >= 5 else 4
+            out = json.dumps({"task_id": tid, "score": score, "passed": score >= 7, "xp": 0,
+                              "counts": [{"name": "words", "value": words}], "criteria": [{"name": "Ответ по заданию", "met": score >= 7}],
+                              "mistakes": [{"wrong": "I am work", "right": "I work", "why_ru": "to be с глаголом не нужен."}],
+                              "pronunciation": [], "good_ru": "Понятно и по делу.", "tip_ru": "Добавь фразы дня."}, ensure_ascii=False)
+        elif role == "talk":  # the English conversation (schema TalkReply)
+            out = json.dumps({"reply": "Nice to meet you! Where do you work?", "reply_ru": "Приятно познакомиться! Где ты работаешь?",
+                              "done": False}, ensure_ascii=False)
+        elif role == "tutor":
             q = (re.search(r"<question>\n(.*?)\n</question>", last, re.S) or [None, ""])[1]
             out = f"Срез `a[::-1]` идёт с конца. Ты спросил: {q}"
         elif role == "hint":

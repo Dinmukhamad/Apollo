@@ -34,7 +34,7 @@ function stub(name = 'stub') {
   });
 }
 
-export function loadSite({ file, clock = { now: null }, web = false } = {}) {
+export function loadSite({ file, clock = { now: null }, web = false, script = null } = {}) {
   const store = new Map();
   const localStorage = {
     getItem: k => (store.has(k) ? store.get(k) : null),
@@ -62,7 +62,7 @@ export function loadSite({ file, clock = { now: null }, web = false } = {}) {
     matchMedia: () => ({ matches: false, addEventListener() {}, addListener() {} }),
     setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, clearInterval() {},
     requestAnimationFrame: () => 0, cancelAnimationFrame() {}, requestIdleCallback: () => 0,
-    fetch: () => new Promise(() => {}), addEventListener() {}, removeEventListener() {},
+    fetch: () => new Promise(() => {}), addEventListener() {}, removeEventListener() {}, confirm: () => true, alert() {},
     getComputedStyle: () => stub('style'), getSelection: () => stub('selection'),
     Date: FixedDate, Intl, Math, JSON, Promise, Map, Set, WeakMap, Proxy, Reflect, Symbol, Error, TypeError,
     URL, URLSearchParams, Blob: class {}, Worker: web ? class { postMessage() {} terminate() {} } : undefined, WebAssembly: web ? {} : undefined,
@@ -76,7 +76,7 @@ export function loadSite({ file, clock = { now: null }, web = false } = {}) {
   const context = vm.createContext(window);
   const errors = [];
   try {
-    vm.runInContext(siteScript(file), context, { filename: 'index.html' });
+    vm.runInContext(script ?? siteScript(file), context, { filename: script ? 'english.js' : 'index.html' });
   } catch (e) {
     errors.push(e);
   }
