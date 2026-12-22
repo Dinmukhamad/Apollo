@@ -7,6 +7,9 @@ enum CourseRoute: Hashable {
     case pythonLog
     case pythonProjects
     case english
+    case englishMonth
+    case englishCards
+    case englishProgress
 }
 
 /// «Мои курсы»: the site's home page. Each course keeps its own level, streak and reviews, so they are on its card.
@@ -40,7 +43,15 @@ struct CoursesView: View {
                 case .pythonMap: PythonCourseView(section: .map)
                 case .pythonLog: PythonCourseView(section: .log)
                 case .pythonProjects: PythonCourseView(section: .projects)
-                case .english: CourseComingView(route: route)
+                case .english: EnglishCourseView(section: .today)
+                case .englishMonth: EnglishCourseView(section: .month)
+                case .englishCards: EnglishCourseView(section: .cards)
+                case .englishProgress: EnglishCourseView(section: .progress)
+                }
+            }
+            .navigationDestination(for: EnRoute.self) { route in
+                switch route {
+                case .day(let m, let n): EnDayView(m: m, n: n)
                 }
             }
             .navigationDestination(for: PyRoute.self) { route in
@@ -79,6 +90,11 @@ struct CoursesView: View {
         case "day" where parts.count == 3: router.path.append(PyRoute.day(Int(parts[1]) ?? 7, Int(parts[2]) ?? 0))
         case "step" where parts.count == 4: router.path.append(PyRoute.step(Int(parts[1]) ?? 7, Int(parts[2]) ?? 0, Int(parts[3]) ?? 0))
         case "lesson" where parts.count == 3: router.path.append(PyRoute.lesson(parts[1], Int(parts[2]) ?? 0))
+        case "en": router.path.append(CourseRoute.english)
+        case "en-month": router.path.append(CourseRoute.englishMonth)
+        case "en-cards": router.path.append(CourseRoute.englishCards)
+        case "en-progress": router.path.append(CourseRoute.englishProgress)
+        case "en-day" where parts.count == 3: router.path.append(EnRoute.day(Int(parts[1]) ?? 1, Int(parts[2]) ?? 1))
         default: break
         }
         #endif
@@ -220,31 +236,5 @@ struct EnglishCourseCard: View {
             NavigationLink(value: CourseRoute.english) { Label(s.started ? "Продолжить" : "Начать курс", systemImage: "play.fill") }
                 .buttonStyle(PillButtonStyle(primary: true))
         }
-    }
-}
-
-/// The course screens come in the next stages of the app; until then the course goes on on the site.
-struct CourseComingView: View {
-    let route: CourseRoute
-    static let site = URL(string: "https://python-backend-quest-zycn.onrender.com")!
-
-    var body: some View {
-        VStack(spacing: 16) {
-            Image(systemName: "hammer").font(.largeTitle).foregroundStyle(Palette.muted)
-            Text(route == .english ? "Курс English появится в приложении позже" : "Экраны курса появятся в следующей версии")
-                .font(.title3.weight(.semibold)).multilineTextAlignment(.center)
-            Text("Твой прогресс уже здесь: карточка курса считает его так же, как сайт. Заниматься пока можно на сайте — записи общие.")
-                .foregroundStyle(Palette.muted).multilineTextAlignment(.center)
-            Link(destination: route == .english ? Self.site.appendingPathComponent("english.html") : Self.site) {
-                Label("Открыть сайт", systemImage: "safari")
-            }
-            .buttonStyle(PillButtonStyle(primary: true))
-            .frame(maxWidth: 280)
-        }
-        .padding(24)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Palette.bg)
-        .navigationTitle(route == .english ? "English" : "Python Backend")
-        .navigationBarTitleDisplayMode(.inline)
     }
 }

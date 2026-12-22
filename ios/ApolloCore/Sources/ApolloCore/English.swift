@@ -435,7 +435,8 @@ public struct EnglishCourse: Sendable {
         }
     }
 
-    func lessonOn(_ d: String) -> Bool {
+    /// a lesson was handed in on that day
+    public func lessonOn(_ d: String) -> Bool {
         steps.contains { k, v in k.hasSuffix(":complete") && JS.truthy(v["done"]) && v["at"]?.string == d }
     }
     func goalMet(_ d: String) -> Bool { minutes(on: d) >= goal || lessonOn(d) }
@@ -652,6 +653,7 @@ public struct EnglishCourse: Sendable {
         public var who: String
         public var text: String
         public var ru: String?
+        public init(id: Int, who: String, text: String, ru: String? = nil) { self.id = id; self.who = who; self.text = text; self.ru = ru }
     }
 
     public func log(_ key: String) -> [Line] {

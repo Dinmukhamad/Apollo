@@ -14,7 +14,7 @@ final class AppModel {
     private(set) var login: String?
     private(set) var account: AccountInfo?
     private(set) var python: PythonSummary?
-    private(set) var english: EnglishSummary?
+    var english: EnglishSummary?
     private(set) var pythonStarted = false
     /// the server has not answered for 1.5 s: it is probably waking up (the free plan sleeps) — not an error
     private(set) var waking = false
@@ -34,7 +34,7 @@ final class AppModel {
     private(set) var weekErrors: [Int: String] = [:]
     /// a day recorded by itself (all its parts done): shown once
     var recorded: String?
-    private var content: ContentStore?
+    private(set) var content: ContentStore?
     private var pushTask: Task<Void, Never>?
     private var lastEdit: Task<Void, Never>?
     /// changes made on the screens and not yet in the records on the phone
@@ -46,13 +46,23 @@ final class AppModel {
     let focus = FocusModel()
 
     /// where the learner is: study minutes go to the lesson day open now (timeDay() of the site)
-    enum Place: Equatable { case courses, python, review, day(Int, Int), lesson(String), other }
+    enum Place: Equatable { case courses, python, review, day(Int, Int), lesson(String), english, other }
     var place: Place = .courses
     /// a short message at the bottom of the screen (the site's toast)
     private(set) var toast: String?
     @ObservationIgnored private var toastTask: Task<Void, Never>?
     /// topics of «Повторение дня» whose material was looked for (RV.tried)
     var reviewTried: Set<String> = []
+    // the English course: its records as the screens see them, the months loaded, checks and conversations under way
+    var englishState: JSONValue?
+    var enMonths: [EnMonth] = []
+    var enMonthsError: String?
+    var enChecking: Set<String> = []
+    var enSending: [String: String] = [:]
+    @ObservationIgnored var enLastEdit: Task<Void, Never>?
+    @ObservationIgnored var enPending = 0
+    let speech = Speech()
+
     /// the AI mentor: checks under way, their messages, the journals the AI writes, the exam, the tutor chat
     var aiBusy: Set<String> = []
     var aiMessages: [String: String] = [:]
@@ -72,7 +82,7 @@ final class AppModel {
     @ObservationIgnored private var studied: Double = 0
 
     private(set) var api: APIClient
-    private var syncers: [Course: Syncer] = [:]
+    private(set) var syncers: [Course: Syncer] = [:]
     private var storage: FileSyncStorage?
     private var refreshing = false
     private var retry: Task<Void, Never>?
@@ -175,6 +185,7 @@ final class AppModel {
             switch place {
             case .courses: c.place = "Мои курсы"
             case .review: c.place = "Повторение · неделя \(pythonRules.activeWeek)"
+            case .english: c.place = "Английский · Курс"; c.course = "en"
             default: c.place = "Python Backend · неделя \(pythonRules.activeWeek)"
             }
         }
@@ -183,7 +194,7 @@ final class AppModel {
         return c
     }
 
-    private func sessionLost() {
+    func sessionLost() {
         Keychain.delete()
         api.token = nil
         syncers = [:]
@@ -267,7 +278,8 @@ final class AppModel {
             python = PythonRules(state: .object(["start": .string(Site.curriculum.start), "days": .emptyObject, "notes": .emptyObject]), today: today).summary()
             pythonStarted = false
         }
-        english = EnglishSummary(state: await syncers[.english]?.state, today: today)
+        if enPending == 0 { englishState = await syncers[.english]?.state }
+        english = EnglishSummary(state: englishState, today: today)
         await Reminders.schedule(pythonRules)
     }
 
@@ -293,7 +305,7 @@ final class AppModel {
         focus.open(folder: nil, api: nil)
         tutor.model = self
         tutor.demo()
-        Task { await recount() }
+        Task { await recount(); await loadEnglish() }
     }
     #endif
 
@@ -366,6 +378,13 @@ extension AppModel {
 
     fileprivate func clearCourse() {
         tutor.reset()
+        speech.stop()
+        englishState = nil
+        enMonths = []
+        enMonthsError = nil
+        enChecking = []
+        enSending = [:]
+        enLastEdit?.cancel()
         journalFailed = []
         aiMessages = [:]
         examSay = [:]
@@ -486,9 +505,11 @@ extension AppModel {
     func pushNow() async {
         guard !demo, let sy = syncers[.python] else { return }
         await lastEdit?.value
+        await enLastEdit?.value
         do {
             try await sy.push()
-            if pendingEdits == 0 { await recount() }
+            try await syncers[.english]?.push()
+            if pendingEdits == 0 && enPending == 0 { await recount() }
         } catch APIError.unauthorized {
             sessionLost()
         } catch APIError.offline {
@@ -516,7 +537,7 @@ extension AppModel {
     /// «Повторение дня» and «Мои курсы»
     func timeDay() -> String? {
         switch place {
-        case .review, .courses: return nil
+        case .review, .courses, .english: return nil
         case .day(let n, let i): return PythonCourse.dkey(n, i)
         case .lesson(let id): return lessonsIndex?.meta[id]?.days.first ?? pythonCourse.questDay()
         case .python, .other: return pythonCourse.questDay()
@@ -526,6 +547,8 @@ extension AppModel {
     /// minutes of study on a date, to the records (notes.tday, and today the lesson day's notes.time)
     func creditStudy(_ minutes: Int, on date: String) {
         guard minutes > 0, phase == .signedIn else { return }
+        // minutes on the English screens are the English course's (focusCredit() of english.js)
+        if place == .english { editEnglish { c, now in c.credit(minutes, on: date, now: now) }; return }
         let day = timeDay()
         editPython { $0.creditMinutes(minutes, on: date, day: day) }
     }

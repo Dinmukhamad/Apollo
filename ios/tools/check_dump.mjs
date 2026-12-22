@@ -40,7 +40,7 @@ for (const name of fs.readdirSync(dir).filter(f => f.startsWith('lesson-'))) {
 }
 // English: the site's own english.js takes the records the app wrote as they are (its merge keeps them whole)
 // and counts the same «где я» for «Мои курсы» from them
-const english = fs.readdirSync(dir).filter(f => f.startsWith('english-'));
+const english = fs.readdirSync(dir).filter(f => f.startsWith('encourse-'));
 if (english.length) {
   const en = JSON.parse(fs.readFileSync(path.join(fixtures, 'english_course.json'), 'utf8'));
   const E = loadSite({ clock: { now: new Date(en.now).toISOString() }, script: fs.readFileSync(path.resolve(HERE, '../../public/english.js'), 'utf8') });

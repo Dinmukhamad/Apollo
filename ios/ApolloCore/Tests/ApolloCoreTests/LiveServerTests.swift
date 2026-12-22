@@ -211,6 +211,6 @@ final class LiveServerTests: XCTestCase {
         XCTAssertEqual(v["revision"]?.int, 1)
         let back = try await api.call("GET", Course.english.path)
         XCTAssertNil(firstDifference(back["state"], c.state))
-        Fixture.dump("english-live", c.state)
+        Fixture.dump("encourse-live", c.state)
     }
 }

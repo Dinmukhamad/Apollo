@@ -96,15 +96,69 @@ enum DemoData {
     }
 
     static func english() -> JSONValue {
+        let now = (Date().timeIntervalSince1970 * 1000).rounded()
+        func n(_ x: Int) -> JSONValue { .number(Double(x)) }
+        func tries(_ list: [(Int, Int, Bool, Int)]) -> JSONValue {
+            .array(list.map { .object(["at": .string(day($0.0)), "score": n($0.1), "passed": .bool($0.2), "xp": n($0.3)]) })
+        }
         var steps: [String: JSONValue] = [:]
-        for d in 1...6 { steps["m1d\(d):complete"] = .object(["done": .bool(true), "at": .string(day(6 - d)), "upd": .number(1)]) }
+        let days: [(String, Int, [(String, Int)])] = [
+            ("m1d1", 9, [("W1D1-T1", 10), ("W1D1-T2", 20), ("W1D1-T3", 30), ("W1D1-T4", 10), ("W1D1-B", 30)]),
+            ("m1d2", 8, [("W1D2-T1", 10), ("W1D2-T2", 20), ("W1D2-T3", 30), ("W1D2-T4", 10)]),
+            ("m1d3", 6, [("W1D3-T1", 10), ("W1D3-T2", 20), ("W1D3-T3", 30), ("W1D3-T4", 10), ("W1D3-B", 30)]),
+            ("m1d4", 5, [("W1D4-T1", 10), ("W1D4-T2", 20), ("W1D4-T3", 30), ("W1D4-T4", 10)]),
+            ("m1d5", 3, [("W1D5-BOSS1", 100), ("W1D5-TEST", 20)]),
+            ("m1d6", 1, [("W2D6-T1", 10), ("W2D6-T2", 20), ("W2D6-T4", 10), ("W2D6-B", 30)]),
+        ]
+        for (id, ago, tasks) in days {
+            for (t, xp) in tasks {
+                steps["m1:\(t)"] = .object(["tries": tries([(ago, 8, true, xp)]), "passed": .bool(true), "xp": n(xp), "at": .string(day(ago)),
+                                           "answer": .string("I’m from Almaty. I work in sales."), "upd": .number(now),
+                                           "result": .object(["score": n(8), "passed": .bool(true), "words": n(7)])])
+            }
+            steps["\(id):complete"] = .object(["done": .bool(true), "at": .string(day(ago)), "upd": .number(now)])
+        }
+        steps["m1d5:reward"] = .object(["done": .bool(true), "at": .string(day(3)), "upd": .number(now)])
+        // a task not passed yesterday: today it is a debt
+        steps["m1:W2D6-T3"] = .object(["tries": tries([(1, 5, false, 0)]), "answer": .string("I can write code. I am work with databases."), "upd": .number(now),
+                                      "draft": .string("I can write code. I am work with databases."),
+                                      "result": .object(["score": n(5), "passed": .bool(false), "words": n(9),
+                                                         "criteria": .array([.object(["name": .string("не меньше 40 слов"), "met": .bool(false)])]),
+                                                         "mistakes": .array([.object(["wrong": .string("I am work"), "right": .string("I work"), "why_ru": .string("С глаголом **to be** не нужен.")])])])])
+        // today: day 7 started
+        steps["m1:W2D7-T1"] = .object(["tries": tries([(0, 9, true, 10)]), "passed": .bool(true), "xp": n(10), "at": .string(day(0)), "upd": .number(now),
+                                      "items": .array(["I like watching films.", "I love Formula 1.", "My favourite film is Harry Potter.", "", ""].map(JSONValue.string)),
+                                      "answer": .string("1) I like watching films.\n2) I love Formula 1."),
+                                      "result": .object(["task_id": .string("W2D7-T1"), "score": n(9), "passed": .bool(true), "xp": n(10), "words": n(14),
+                                                         "counts": .object(["phrases": n(5)]),
+                                                         "criteria": .array([.object(["name": .string("5 переводов"), "met": .bool(true)]),
+                                                                             .object(["name": .string("Present Simple"), "met": .bool(true)])]),
+                                                         "mistakes": .array([.object(["wrong": .string("I like watch films"), "right": .string("I like watching films"), "why_ru": .string("После **like** — глагол с -ing.")])]),
+                                                         "pronunciation": .array([.string("favourite → /ˈfeɪvərɪt/")]),
+                                                         "good_ru": .string("Все пять фраз понятны."), "tip_ru": .string("Скажи их вслух ещё раз завтра утром.")])])
+        steps["m1:W2D7-T3"] = .object(["draft": .string("I like watching films. My favourite film is Harry Potter. I watch Formula 1 on Sundays with my friends."), "upd": .number(now)])
+        steps["m1:W2D7-B"] = .object(["upd": .number(now), "log": .array([
+            .object(["who": .string("me"), "text": .string("Hi! Nice to meet you.")]),
+            .object(["who": .string("ai"), "text": .string("Nice to meet you too! What films do you like?"), "ru": .string("Мне тоже приятно! Какие фильмы тебе нравятся?")]),
+            .object(["who": .string("me"), "text": .string("I like Harry Potter and Marvel films.")]),
+            .object(["who": .string("ai"), "text": .string("Great choice! Who is your favourite Formula 1 driver?"), "ru": .string("Отличный выбор! Кто твой любимый пилот Формулы-1?")]),
+        ])])
         var cards: [String: JSONValue] = [:]
-        for c in 1...7 { cards["c\(c)"] = .object(["en": .string("phrase \(c)"), "ru": .string("фраза"), "due": .string(day(c % 3)), "upd": .number(1)]) }
-        return .object(["version": .number(1), "start": .string(day(10)), "steps": .object(steps), "cards": .object(cards),
-                        "errors": .emptyObject, "time": .emptyObject, "days": .emptyObject,
-                        "summary": .object(["xp": .number(610), "rank": .string("Стажёр"), "level": .number(1), "done": .number(6), "total": .number(20),
-                                            "debts": .number(1), "next": .object(["month": .number(1), "week": .number(2), "day": .number(7),
-                                                                                    "title": .string("What I can do"), "kind": .string("урок")])])])
+        let phrases = [("My name is Dinmukhamad.", "Меня зовут Динмухамад.", 0), ("I’m from Almaty.", "Я из Алматы.", 0), ("I work in sales.", "Я работаю в продажах.", 0),
+                       ("Is it a good time to talk?", "Удобно сейчас говорить?", 0), ("I work", "Исправь: I am work", 0), ("I wake up at 7.", "Я просыпаюсь в 7.", 2),
+                       ("I call clients every day.", "Я звоню клиентам каждый день.", -3)]
+        for (en, ru, due) in phrases {
+            cards["c" + EnglishCourse.hash(en.lowercased())] = .object(["en": .string(en), "ru": .string(ru), "from": .string("m1d1"), "step": n(1),
+                                                                       "due": .string(day(due)), "upd": .number(now)])
+        }
+        var time: [String: JSONValue] = [:], flames: [String: JSONValue] = [:]
+        for k in [0, 1, 2, 4, 6, 7, 8, 9] { time[day(k)] = n(k == 0 ? 18 : 32) }
+        for k in [1, 2, 4, 6, 7, 8, 9, 10, 11] { flames[day(k)] = n(1) }
+        let errors: JSONValue = .object(["e" + EnglishCourse.hash("I am work>I work"): .object(["said": .string("I am work"), "better": .string("I work"),
+            "why": .string("С глаголом **to be** не нужен."), "from": .string("m1:W2D6-T3"), "at": .string(day(1)), "upd": .number(now)])])
+        return .object(["version": .number(1), "start": .string(day(12)), "steps": .object(steps), "cards": .object(cards),
+                        "errors": errors, "time": .object(time), "days": .object(flames),
+                        "settings": .object(["rate": .number(0.9), "goal": n(30), "upd": .number(now)])])
     }
 }
 #endif

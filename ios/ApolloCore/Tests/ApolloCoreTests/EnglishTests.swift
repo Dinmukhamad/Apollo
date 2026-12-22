@@ -92,7 +92,7 @@ final class EnglishTests: XCTestCase {
                 if let diff = firstDifference(c.state, a["after"]) { XCTFail("\(name): \(diff)"); return }
             }
             if let diff = firstDifference(computed(c, today: today, now: now), comparable(k["end"]!, c.state)) { XCTFail("case \(i) end: \(diff)") }
-            Fixture.dump("english-\(i)", c.state)
+            Fixture.dump("encourse-\(i)", c.state)
         }
         XCTAssertGreaterThan(checks, 25)
         XCTAssertGreaterThan(passed, 10)
