@@ -45,13 +45,20 @@ jobs:
           node ios/tools/make_pyjobs.mjs
           node ios/tools/make_progress.mjs
           node ios/tools/make_focus.mjs
+          node ios/tools/make_ai.mjs
           git diff --stat --exit-code -- ios/ApolloCore || { echo "::error::Сайт изменился: запусти node ios/tools/extract_site.mjs и make_fixtures.mjs и закоммить результат"; exit 1; }
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Start the API locally
+        env:
+          # the AI of this local API is a stand-in on this machine (ios/tools/fake_anthropic.py): no real key, nothing paid
+          ANTHROPIC_API_KEY: ci-stand-in-not-a-key
+          ANTHROPIC_BASE_URL: http://127.0.0.1:8099
+          AI_DAILY_LIMIT: '500'
         run: |
           pip install -q -r server/requirements.txt
+          nohup python ios/tools/fake_anthropic.py 8099 > "$RUNNER_TEMP/fake-ai.log" 2>&1 &
           nohup python -m uvicorn server.main:app --host 127.0.0.1 --port 8000 > "$RUNNER_TEMP/api.log" 2>&1 &
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:8000/health/db && break; sleep 1; done
           curl -sf http://127.0.0.1:8000/health/db
@@ -64,6 +71,7 @@ jobs:
         env:
           APOLLO_TEST_API: http://127.0.0.1:8000
           APOLLO_TEST_INVITE: local-ci-invite
+          APOLLO_TEST_AI: '1'
           APOLLO_DUMP_DIR: ${{ runner.temp }}/dump
         run: swift test 2>&1 | tee "$RUNNER_TEMP/swift-test.log"; exit ${PIPESTATUS[0]}
       - name: The site judges what the app produced

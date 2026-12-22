@@ -138,8 +138,9 @@ public final class APIClient: @unchecked Sendable {
         let detail = body?["detail"]
         let message = detail?.string ?? detail?["message"]?.string ?? "Ошибка сервера (\(status))."
         if status == 401 { return .unauthorized(message) }
-        // Render and its proxy answer 502–504 while the free service wakes up: the same as no answer
-        if status == 502 || status == 503 && detail == nil || status == 504 { return .offline }
+        // Render and its proxy answer 502–504 while the free service wakes up: the same as no answer. The API's own 502 and
+        // 503 (the AI did not answer, no key on the server) come with its words in detail and are shown as they are.
+        if (status == 502 || status == 503 || status == 504) && detail?.string == nil { return .offline }
         return .server(status: status, message: message, body: body)
     }
 

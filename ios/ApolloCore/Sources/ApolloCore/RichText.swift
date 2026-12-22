@@ -228,6 +228,12 @@ public enum RichText {
         return [Inline(plain(b))]
     }
 
+    /// element.textContent of the DOM: every text, entities decoded, tags dropped (a <br> gives nothing)
+    public static func textContent(_ html: String) -> String {
+        func walk(_ n: Node) -> String { n.text ?? n.children.map(walk).joined() }
+        return walk(parseTree(html))
+    }
+
     static func contains(_ n: Node, _ name: String) -> Bool {
         n.children.contains { $0.name == name || contains($0, name) }
     }

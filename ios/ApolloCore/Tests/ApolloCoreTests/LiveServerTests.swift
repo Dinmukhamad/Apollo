@@ -114,4 +114,64 @@ final class LiveServerTests: XCTestCase {
         XCTAssertEqual(b.c?["en"], 300)
         XCTAssertNotNil(b.c?["py"])
     }
+
+    /// The AI part of the API with the app's own bodies. The local server's AI is a stand-in (ios/tools/fake_anthropic.py,
+    /// set by APOLLO_TEST_AI=1 in CI): the server's code, limits and tables are real, the model's answers are fixed.
+    func testAIMentorOnARealServer() async throws {
+        guard ProcessInfo.processInfo.environment["APOLLO_TEST_AI"] == "1" else { throw XCTSkip("ИИ на локальном сервере не настроен") }
+        let api = try await newAccount()
+        let d = try AITests.data()
+        var c = PythonCourse(state: d.file["cases"]!.array![1]["state"]!, today: StudyDate.today(), content: d.content, index: d.index)
+        let L = try XCTUnwrap(c.lessonData(4, 0)), t = try XCTUnwrap(PythonCourse.lessonTasks(L).first)
+        _ = c.recordTaskRun(4, 0, t, code: "print(1)", allPassed: false)
+        // «Проверить ИИ»: a verdict that the records keep
+        let body = try XCTUnwrap(c.aiTaskBody(4, 0, t, current: "print(1)").body)
+        let r = try await api.ai("/api/ai/check", body)
+        XCTAssertTrue(PythonCourse.aiVerdicts.contains(r["verdict"]?.string ?? ""))
+        let today = try XCTUnwrap(AIToday(r["today"]))
+        XCTAssertGreaterThan(today.limit, 0)
+        c.recordAI(PythonCourse.taskId(4, 0, t), verdict: r["verdict"]!.string!, feedback: JS.text(r["feedback"]), next: JS.text(r["next_step"]), answer: body["answer"]!.string!)
+        XCTAssertNotNil(c.aiReview(PythonCourse.taskId(4, 0, t)))
+        for b in [c.aiWarmBody(4, 0), c.aiInterviewBody(4, 0)] { if let b = b.body { _ = try await api.ai("/api/ai/check", b) } }
+        // a hint: the mentor first asks, the answer to its question brings the hint
+        var hb = c.taskHintBody(4, 0, t, level: 1, code: "print(1)", output: "")
+        hb["ask"] = .string("не понимаю условие"); hb["dialog"] = .array([])
+        let q = try await api.ai("/api/ai/hint", hb)
+        XCTAssertEqual(q["questions"]?.array?.count, 1)
+        XCTAssertEqual(q["hint"]?.string, "")
+        hb["dialog"] = .array([.object(["who": .string("ai"), "text": q["questions"]!.array![0]]), .object(["who": .string("me"), "text": .string("второй тест")])])
+        let h = try await api.ai("/api/ai/hint", hb)
+        let text = try XCTUnwrap(h["hint"]?.string)
+        XCTAssertFalse(text.isEmpty)
+        c.recordTaskHint(4, 0, t, level: 1, text: text, code: "print(1)")
+        _ = try await api.ai("/api/ai/hint", c.journalHintBody(4, 0, level: 1))
+        // the journal: a draft and the journal written whole
+        let draft = try await api.ai("/api/ai/draft", c.journalDraftBody(4, 0, lessons: d.lessons, notes: "", checks: true))
+        var f = PythonCourse.Journal()
+        XCTAssertFalse(c.applyDraft(4, 0, &f, draft).isEmpty)
+        let j = try await api.ai("/api/ai/journal", c.journalDraftBody(4, 0, lessons: d.lessons))
+        XCTAssertNotNil(j["independence"]?.number)
+        // the week exam: made, graded, written as the week check
+        let ex = try await api.ai("/api/ai/exam", c.examBody(4))
+        XCTAssertGreaterThanOrEqual(ex["task"]?["tests"]?.array?.count ?? 0, 4)
+        let tests = (ex["task"]?["tests"]?.array ?? []).map { JSONValue.object(["in": $0, "out": .string("0")]) }
+        c.startExam(4, ex, taskTests: tests, bugTests: [.object(["in": .string("9 10"), "out": .string("10")])])
+        c.examAnswer(4, "code", "print(0)"); c.examAnswer(4, "why", "строки"); for k in 0..<3 { c.examAnswer(4, "q\(k)", "ответ") }
+        XCTAssertNil(c.examMissing(4))
+        let g = try await api.ai("/api/ai/grade", c.gradeBody(4, tp: 3, bp: 1))
+        c.applyGrade(4, g, tp: 3, bp: 1)
+        XCTAssertEqual(c.rules.scoreTotal(c.state["scores"]?["4"]), JS.number(g["total"]))
+        Fixture.dump("lesson-ai-live", c.state)
+        // the prompt and the tutor chat
+        let prompt = try await api.mentorPrompt()
+        XCTAssertGreaterThan(prompt.count, 200)
+        let ask = try await api.askTutor("Что такое срез?", TutorContext(place: "Занятие 4.1", kind: "step", page: "Срезы", work: "a[::-1]"))
+        XCTAssertEqual(ask.messages.map(\.role), ["user", "assistant"])
+        XCTAssertEqual(ask.messages.first?.place, "Занятие 4.1")
+        let chat = try await api.tutorMessages()
+        XCTAssertEqual(chat.count, 2)
+        try await api.clearTutor()
+        let empty = try await api.tutorMessages()
+        XCTAssertTrue(empty.isEmpty)
+    }
 }
