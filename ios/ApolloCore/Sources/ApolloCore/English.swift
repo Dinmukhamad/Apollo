@@ -29,7 +29,7 @@ public struct EnTask: Equatable, Sendable, Identifiable {
     init(_ v: JSONValue) {
         func s(_ k: String) -> String? { v[k]?.string.flatMap { $0.isEmpty ? nil : $0 } }
         id = JS.text(v["id"]); slot = JS.text(v["slot"]); type = JS.text(v["type"])
-        xp = Int(JS.number(v["xp"])); week = Int(JS.number(v["week"])); day = Int(JS.number(v["day"]))
+        xp = EnglishCourse.int(v["xp"]); week = EnglishCourse.int(v["week"]); day = EnglishCourse.int(v["day"])
         task = JS.text(v["task"]); key = s("key"); lead = s("lead"); scene = s("scene"); criteria = s("criteria")
         search = s("search"); chat = s("chat")
         items = v["items"]?.array?.map { JS.text($0) }
@@ -58,7 +58,7 @@ public struct EnDay: Equatable, Sendable, Identifiable {
     public var reward: String?
 
     init(_ v: JSONValue) {
-        id = JS.text(v["id"]); n = Int(JS.number(v["n"])); week = Int(JS.number(v["week"]))
+        id = JS.text(v["id"]); n = EnglishCourse.int(v["n"]); week = EnglishCourse.int(v["week"])
         kind = JS.text(v["kind"]); title = JS.text(v["title"]); grammar = JS.text(v["grammar"])
         tables = (v["tables"]?.array ?? []).map(EnglishCourse.table)
         phrases = (v["phrases"]?.array ?? []).map { EnPhrase(en: JS.text($0["en"]), ru: JS.text($0["ru"])) }
@@ -124,7 +124,7 @@ public struct EnMonth: Equatable, Sendable {
             })
         }
         weeks = (v["weeks"]?.array ?? []).map {
-            EnWeek(n: Int(JS.number($0["n"])), title: JS.text($0["title"]), goal: JS.text($0["goal"]),
+            EnWeek(n: EnglishCourse.int($0["n"]), title: JS.text($0["title"]), goal: JS.text($0["goal"]),
                    reward: $0["reward"]?.string.flatMap { $0.isEmpty ? nil : $0 })
         }
         days = (v["days"]?.array ?? []).map(EnDay.init)
@@ -143,7 +143,7 @@ public struct EnMonth: Equatable, Sendable {
         (v["months"]?.array ?? []).compactMap { m in
             let file = JS.text(m["file"])
             guard file.range(of: #"^m\d+$"#, options: .regularExpression) != nil else { return nil }
-            return (Int(JS.number(m["n"])), file)
+            return (EnglishCourse.int(m["n"]), file)
         }
     }
 }
@@ -188,6 +188,12 @@ public struct EnglishCourse: Sendable {
 
     static func table(_ v: JSONValue) -> EnTable {
         EnTable(head: (v["head"]?.array ?? []).map { JS.text($0) }, rows: (v["rows"]?.array ?? []).map { ($0.array ?? []).map { JS.text($0) } })
+    }
+
+    /// a number of the records as an Int (missing or not a number — 0, as `v.xp || 0`)
+    public static func int(_ v: JSONValue?) -> Int {
+        let d = JS.number(v)
+        return d.isFinite ? Int(d.rounded(.towardZero)) : 0
     }
 
     public static func today(_ now: Double) -> String { StudyDate.today(Date(timeIntervalSince1970: now / 1000)) }
@@ -258,8 +264,8 @@ public struct EnglishCourse: Sendable {
     public var errors: [String: JSONValue] { state["errors"]?.object ?? [:] }
     public var settings: JSONValue { state["settings"] ?? .emptyObject }
     public var rate: Double { JS.truthy(settings["rate"]) ? JS.number(settings["rate"]) : 0.9 }
-    public var goal: Int { JS.truthy(settings["goal"]) ? Int(JS.number(settings["goal"])) : 30 }
-    public func minutes(on d: String) -> Int { JS.truthy(state["time"]?[d]) ? Int(JS.number(state["time"]?[d])) : 0 }
+    public var goal: Int { JS.truthy(settings["goal"]) ? EnglishCourse.int(settings["goal"]) : 30 }
+    public func minutes(on d: String) -> Int { JS.truthy(state["time"]?[d]) ? EnglishCourse.int(state["time"]?[d]) : 0 }
 
     mutating func setField(_ field: String, _ key: String, _ value: JSONValue) {
         var map = state[field]?.object ?? [:]
@@ -269,6 +275,12 @@ public struct EnglishCourse: Sendable {
 
     /// save(): the records carry «где я» for «Мои курсы»
     mutating func save(_ now: Double) { state["summary"] = summary(now) }
+
+    /// render() of the site: «где я» saved when it changed, and the day's goal checked (minutes may have come from elsewhere)
+    public mutating func settle(now: Double) {
+        if !months.isEmpty, state["summary"] != summary(now) { save(now) }
+        checkDayGoal(now: now)
+    }
 
     /// setRec(key, patch): the record's other fields stay, upd is now
     @discardableResult
@@ -304,12 +316,12 @@ public struct EnglishCourse: Sendable {
         let retryOn = tries.last.flatMap { last in passed ? nil : StudyDate.add(JS.text(last["at"]), 1) }
         return TaskState(tries: tries, passed: passed, tried: !tries.isEmpty, failed: !tries.isEmpty && !passed, retryOn: retryOn,
                          open: !passed && (retryOn == nil || !JS.less(today, retryOn!)), xpNext: tries.isEmpty ? t.xp : Self.half(t.xp),
-                         xp: Int(JS.number(r["xp"])), result: r["result"].flatMap { JS.truthy($0) ? $0 : nil })
+                         xp: EnglishCourse.int(r["xp"]), result: r["result"].flatMap { JS.truthy($0) ? $0 : nil })
     }
 
     public func dayDone(_ m: Int, _ d: EnDay, today: String) -> Bool { d.required.allSatisfy { taskState(m, $0, today: today).tried } }
     public func dayPassed(_ m: Int, _ d: EnDay, today: String) -> Bool { d.required.allSatisfy { taskState(m, $0, today: today).passed } }
-    public func dayXP(_ m: Int, _ d: EnDay) -> Int { d.tasks.reduce(0) { $0 + Int(JS.number(rec(Self.key(m, $1))["xp"])) } }
+    public func dayXP(_ m: Int, _ d: EnDay) -> Int { d.tasks.reduce(0) { $0 + EnglishCourse.int(rec(Self.key(m, $1))["xp"]) } }
     public func tried(_ m: Int, _ d: EnDay) -> Bool { d.tasks.contains { !(rec(Self.key(m, $0))["tries"]?.array ?? []).isEmpty } }
 
     static func myLines(_ log: JSONValue?) -> [String] {
@@ -378,13 +390,22 @@ public struct EnglishCourse: Sendable {
     public func month(_ m: Int) -> EnMonth? { months.first { $0.n == m } }
     public func xpTotal() -> Int {
         steps.reduce(0) { a, kv in
-            a + (kv.key.range(of: #"^m\d+:W\d+D\d+-"#, options: .regularExpression) != nil ? Int(JS.number(kv.value["xp"])) : 0)
+            a + (kv.key.range(of: #"^m\d+:W\d+D\d+-"#, options: .regularExpression) != nil ? EnglishCourse.int(kv.value["xp"]) : 0)
         }
     }
 
     /// summary(): what the site's «Мои курсы» shows of English
     public func summary(_ now: Double) -> JSONValue {
-        let t = Self.today(now), xp = xpTotal(), r = Self.rank(xp), w = whereAmI(today: t)
+        let t = Self.today(now), xp = xpTotal(), r = Self.rank(xp)
+        if months.isEmpty {
+            // the material is not loaded yet: «где я» stays as it was saved (the site's summary() without course)
+            let old = state["summary"]
+            func kept(_ k: String, _ d: Double) -> JSONValue { old?[k].flatMap { $0.isNull ? nil : $0 } ?? .number(d) }
+            return .object(["at": .string(t), "xp": .number(Double(xp)), "rank": .string(r.name), "level": .number(Double(r.level)),
+                            "done": kept("done", 0), "total": kept("total", 20), "debts": .number(0),
+                            "next": old?["next"].flatMap { JS.truthy($0) ? $0 : nil } ?? .null])
+        }
+        let w = whereAmI(today: t)
         var next = JSONValue.null
         if let at = w.at {
             next = .object(["month": .number(Double(at.m)), "week": .number(Double(at.day.week)), "day": .number(Double(at.day.n)),
@@ -535,7 +556,7 @@ public struct EnglishCourse: Sendable {
     /// answerCard(id, knew): «знал» — the next interval, «не знал» — from the start (tomorrow)
     public mutating func answerCard(_ id: String, knew: Bool, now: Double) {
         guard var c = cards[id]?.object else { return }
-        let step = knew ? min(Int(JS.number(c["step"])) + 1, Self.intervals.count - 1) : 0
+        let step = knew ? min(EnglishCourse.int(c["step"]) + 1, Self.intervals.count - 1) : 0
         c["step"] = .number(Double(step))
         c["due"] = .string(StudyDate.add(Self.today(now), Self.intervals[step]) ?? Self.today(now))
         c["upd"] = .number(now)
@@ -586,7 +607,7 @@ public struct EnglishCourse: Sendable {
                      why: JS.truthy(x["why_ru"]) ? JS.text(x["why_ru"]) : "", from: key, now: now)
         }
         let settled = settleDay(m, d, month, now: now)
-        return Checked(passed: passed, score: Int(JS.number(data["score"])), xp: xp, dayDone: settled.done, reward: settled.reward, lit: settled.lit)
+        return Checked(passed: passed, score: EnglishCourse.int(data["score"]), xp: xp, dayDone: settled.done, reward: settled.reward, lit: settled.lit)
     }
 
     /// settleDay(): a lesson handed in — the day's mark and its phrases into the cards; a boss passed whole — the reward
@@ -680,8 +701,8 @@ public struct EnglishCourse: Sendable {
         steps.filter { $0.key.range(of: #"^m\d+:W\d+D\d+-"#, options: .regularExpression) != nil }
             .flatMap { k, v -> [(at: String, id: String, score: Int, xp: Int, passed: Bool)] in
                 (v["tries"]?.array ?? []).map { x -> (at: String, id: String, score: Int, xp: Int, passed: Bool) in
-                    (JS.text(x["at"]), String(k.split(separator: ":", maxSplits: 1).last ?? ""), Int(JS.number(x["score"])),
-                     Int(JS.number(x["xp"])), JS.truthy(x["passed"]))
+                    (JS.text(x["at"]), String(k.split(separator: ":", maxSplits: 1).last ?? ""), EnglishCourse.int(x["score"]),
+                     EnglishCourse.int(x["xp"]), JS.truthy(x["passed"]))
                 }
             }
             .sorted { a, b in a.at != b.at ? JS.less(b.at, a.at) : JS.less(b.id, a.id) }
@@ -718,7 +739,7 @@ extension APIClient {
     /// GET /api/en/audio: voice recordings of the earlier course that are still in the database
     public func englishOldAudio() async throws -> (count: Int, bytes: Int) {
         let v = try await call("GET", "/api/en/audio")
-        return (v["items"]?.array?.count ?? 0, Int(JS.number(v["used"])))
+        return (v["items"]?.array?.count ?? 0, EnglishCourse.int(v["used"]))
     }
 
     public func dropEnglishOldAudio() async throws -> Int { Int(JS.number(try await call("DELETE", "/api/en/audio")["deleted"])) }
