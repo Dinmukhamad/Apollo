@@ -43,6 +43,7 @@ from server.files import ChunkOut, FileIn, FileOut, Files, UploadOut, read_chunk
 
 MAX_COURSES, MAX_MODULES, MAX_LESSONS = 100, 100, 500
 MAX_LESSON_BYTES = 500_000
+SLUG_LOCK_ID = 4413  # pg_advisory_xact_lock: два курса с одним названием не выберут один адрес, даже если их публикуют сразу
 
 Category = Literal["", "programming", "data", "languages", "design", "business", "science", "other"]
 Level = Literal["", "beginner", "intermediate", "advanced"]
@@ -131,6 +132,7 @@ class CourseCard(BaseModel):
     title: str
     status: CourseStatus
     lessons: int
+    students: int
     changed: bool  # есть правки, которых нет в опубликованной версии
     changed_at: datetime
     published_at: datetime | None
@@ -142,6 +144,7 @@ class CoursesOut(BaseModel):
 
 class CourseOut(CourseFields):
     id: UUID
+    slug: str | None  # адрес страницы курса, есть после первой публикации
     status: CourseStatus
     revision: int
     version: int | None  # номер опубликованной версии
@@ -281,12 +284,25 @@ def write_version(conn, course_id: UUID, user_id: int) -> int:
         "insert into course_versions (course_id, number, outline, published_by)"
         " values (%s, (select coalesce(max(number), 0) + 1 from course_versions where course_id = %s), %s, %s) returning id, number",
         (course_id, course_id, Jsonb({**fields, "modules": outline}), user_id)).fetchone()
+    conn.execute("select pg_advisory_xact_lock(%s::int)", (SLUG_LOCK_ID,))
     slug = base = make_slug(fields["title"])
     while conn.execute("select 1 from courses where slug = %s and id <> %s", (slug, course_id)).fetchone():
         slug = f"{base}-{secrets.token_hex(2)}"
     conn.execute("update courses set status = 'published', published_version_id = %s, published_at = clock_timestamp(),"
                  " slug = coalesce(slug, %s) where id = %s", (version_id, slug, course_id))
     return number
+
+
+def mark_finished(conn, course_id: UUID, user_id: int | None = None) -> None:
+    """Отмечает окончание курса всем, у кого пройдены все уроки нынешней версии. Зовётся после урока и после публикации:
+    преподаватель мог убрать последний непройденный урок."""
+    conn.execute(
+        """
+        update enrollments e set completed_at = now() from courses c join course_versions v on v.id = c.published_version_id
+        where c.id = %(course)s and e.course_id = c.id and e.completed_at is null and (%(user)s::int is null or e.user_id = %(user)s)
+          and not exists (select 1 from jsonb_path_query(v.outline, '$.modules[*].lessons[*].id') l where not exists
+                          (select 1 from lesson_progress p where p.user_id = e.user_id and p.lesson_id = (l #>> '{}')::uuid))
+        """, {"course": course_id, "user": user_id})
 
 
 def make_courses_router(db: Callable, require_user: Callable) -> APIRouter:
@@ -328,9 +344,9 @@ def make_courses_router(db: Callable, require_user: Callable) -> APIRouter:
         return {**fields, "cover": files.ready(conn, course_id, [cover]).get(str(cover)) if cover else None}
 
     def course_out(conn, course_id: UUID) -> dict:
-        row = conn.execute("select c.status, c.revision, v.number, c.published_at is not null and c.changed_at > c.published_at, c.published_at"
+        row = conn.execute("select c.status, c.revision, v.number, c.published_at is not null and c.changed_at > c.published_at, c.published_at, c.slug"
                            " from courses c left join course_versions v on v.id = c.published_version_id where c.id = %s", (course_id,)).fetchone()
-        return {"id": course_id, "status": row[0], "revision": row[1], "version": row[2], "changed": row[3], "published_at": row[4],
+        return {"id": course_id, "status": row[0], "revision": row[1], "version": row[2], "changed": row[3], "published_at": row[4], "slug": row[5],
                 **with_cover(conn, course_id, draft_fields(conn, course_id)), "modules": draft_outline(conn, course_id)}
 
     # ---- курсы ----
@@ -340,9 +356,11 @@ def make_courses_router(db: Callable, require_user: Callable) -> APIRouter:
             rows = conn.execute(
                 "select c.id, c.title, c.status, c.published_at is not null and c.changed_at > c.published_at, c.changed_at, c.published_at,"
                 " (select count(*) from lessons l join modules m on m.id = l.module_id"
-                "  where l.course_id = c.id and l.deleted_at is null and m.deleted_at is null)"
+                "  where l.course_id = c.id and l.deleted_at is null and m.deleted_at is null),"
+                " (select count(*) from enrollments e where e.course_id = c.id and e.user_id <> c.owner_id)"
                 " from courses c where c.owner_id = %s and c.deleted_at is null order by c.changed_at desc", (user["id"],)).fetchall()
-        return {"courses": [{"id": r[0], "title": r[1], "status": r[2], "changed": r[3], "changed_at": r[4], "published_at": r[5], "lessons": r[6]}
+        return {"courses": [{"id": r[0], "title": r[1], "status": r[2], "changed": r[3], "changed_at": r[4], "published_at": r[5], "lessons": r[6],
+                             "students": r[7]}
                             for r in rows]}
 
     @router.post("/teach/courses", response_model=CourseOut)
@@ -527,6 +545,7 @@ def make_courses_router(db: Callable, require_user: Callable) -> APIRouter:
             if find_problems(conn, files, course_id):
                 raise HTTPException(409, "Курс ещё не готов: проверь список замечаний.")
             number = write_version(conn, course_id, user["id"])
+            mark_finished(conn, course_id)
             audit(conn, user["id"], "course.publish", "course", course_id, version=number)
             return course_out(conn, course_id)
 

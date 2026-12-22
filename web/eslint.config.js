@@ -9,6 +9,7 @@ export default defineConfig(
   js.configs.recommended,
   ts.configs.strict,
   { files: ['src/**/*.{ts,tsx}'], extends: [hooks.configs.flat['recommended-latest'], a11y.flatConfigs.strict] },
+  { files: ['src/sw.js'], languageOptions: { globals: Object.fromEntries(['self', 'caches', 'location', 'fetch', 'Request', 'Response', 'URL'].map((g) => [g, 'readonly'])) } },
   {
     rules: {
       '@typescript-eslint/no-non-null-assertion': 'off',

@@ -21,7 +21,7 @@ export default function CoursesPage() {
             <li key={c.id}><Link className="card" to={`/teach/${c.id}`}>
               <b>{c.title}</b>
               <span>{STATUS[c.status]}{c.changed && ', есть неопубликованные правки'}</span>
-              <small>{plural(c.lessons, 'урок', 'урока', 'уроков')} · изменён {when(c.changed_at)}</small>
+              <small>{plural(c.lessons, 'урок', 'урока', 'уроков')}{c.published_at && `, ${plural(c.students, 'ученик', 'ученика', 'учеников')}`}, изменён {when(c.changed_at)}</small>
             </Link></li>
           ))}
         </ul>

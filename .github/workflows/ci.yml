@@ -34,15 +34,19 @@ jobs:
   web:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Образ с готовыми Chromium и WebKit: установка их зависимостей из зеркала Ubuntu занимала до 13 минут.
+    # Номер — тот же, что у @playwright/test в web/package.json.
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --ipc=host --init
     services:
       postgres:
         image: postgres:16
         env:
           POSTGRES_PASSWORD: test
-        ports: ["5432:5432"]
         options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     env:
-      TEST_DATABASE_URL: postgresql://postgres:test@127.0.0.1:5432/postgres
+      TEST_DATABASE_URL: postgresql://postgres:test@postgres:5432/postgres
     defaults:
       run:
         working-directory: web
@@ -60,11 +64,11 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: pip install -r ../server/requirements.txt
       - run: npm ci
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE" # файлы репозитория принадлежат не тому, кто работает в контейнере
       - run: npm run types && git diff --exit-code src/api/schema.d.ts
       - run: npx tsc
       - run: npm run lint
       - run: npm test
-      - run: npx playwright install --with-deps chromium webkit
       - run: npm run e2e
       - uses: actions/upload-artifact@v4
         if: always()

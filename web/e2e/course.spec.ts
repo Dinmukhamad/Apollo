@@ -1,22 +1,6 @@
-import { crc32, deflateSync } from 'node:zlib';
 import { type APIRequestContext, type Page } from '@playwright/test';
 import { API, PASSWORD, admin, check, cutOff, expect, name, signIn, test } from './helpers';
-
-/** Картинка нужного размера одним цветом. */
-function png(width: number, height: number) {
-  const chunk = (type: string, data: Buffer) => {
-    const body = Buffer.concat([Buffer.from(type), data]), size = Buffer.alloc(4), sum = Buffer.alloc(4);
-    size.writeUInt32BE(data.length);
-    sum.writeUInt32BE(crc32(body));
-    return Buffer.concat([size, body, sum]);
-  };
-  const head = Buffer.from([0, 0, 0, 0, 0, 0, 0, 0, 8, 2, 0, 0, 0]);
-  head.writeUInt32BE(width, 0);
-  head.writeUInt32BE(height, 4);
-  const row = Buffer.concat([Buffer.from([0]), Buffer.alloc(width * 3, Buffer.from([255, 159, 10]))]);
-  const rows = deflateSync(Buffer.concat(Array.from({ length: height }, () => row)));
-  return Buffer.concat([Buffer.from('89504e470d0a1a0a', 'hex'), chunk('IHDR', head), chunk('IDAT', rows), chunk('IEND', Buffer.alloc(0))]);
-}
+import { png } from './teacher';
 
 /** Сам создаёт курсы и видит только их. Администратор может то же, что преподаватель. */
 async function teacher(page: Page, request: APIRequestContext, ip: string) {
@@ -325,5 +309,5 @@ test('ученик не видит конструктор', async ({ page, reque
   await page.goto('/login?next=/teach');
   await signIn(page, login);
   await expect(page.getByRole('heading', { name: 'Такой страницы нет' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Мои курсы' })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Преподавание' })).toHaveCount(0);
 });

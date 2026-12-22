@@ -194,8 +194,9 @@ def bearer(authorization: str | None) -> str | None:
     return None
 
 
-def make_auth(db: Callable) -> tuple[APIRouter, Callable, Callable]:
-    """Возвращает маршруты /api/auth/* и зависимости: require_user — вошедший, require_legacy — вошедший на прежний сайт."""
+def make_auth(db: Callable) -> tuple[APIRouter, Callable, Callable, Callable]:
+    """Возвращает маршруты /api/auth/*, зависимости require_user (вошедший) и require_legacy (вошедший на прежний сайт)
+    и confirm_password — проверку пароля вошедшего перед необратимым действием."""
     router = APIRouter()
     invite_fails = Window(INVITE_TRIES, INVITE_WINDOW, "Слишком много неверных кодов приглашения. Попробуй позже.")
     login_fails = Window(LOGIN_TRIES, LOGIN_WINDOW, "С этого адреса слишком много неверных попыток. Попробуй позже.")
@@ -262,6 +263,9 @@ def make_auth(db: Callable) -> tuple[APIRouter, Callable, Callable]:
         if status == "blocked":  # узнаёт только тот, кто знает пароль
             raise HTTPException(403, BLOCKED)
         return user_id, stored
+
+    def confirm_password(user: dict, password: str) -> None:
+        verified(user["login"], password, "password_hash", "Пароль неверный.")
 
     def failed(conn, user_id: int) -> None:
         # после MAX_FAILS неверных попыток подряд аккаунт закрывается на LOCK_MINUTES, счётчик начинается заново
@@ -370,4 +374,4 @@ def make_auth(db: Callable) -> tuple[APIRouter, Callable, Callable]:
             row = conn.execute("select created_at from users where id = %s", (user["id"],)).fetchone()
         return {"login": user["login"], "created_at": row[0].isoformat() if row and row[0] else None}
 
-    return router, require_user, require_legacy
+    return router, require_user, require_legacy, confirm_password

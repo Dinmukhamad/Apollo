@@ -140,6 +140,16 @@ class Files:
                             " where course_id = %s and status = 'ready' and id = any(%s::uuid[])", (course_id, ids)).fetchall()
         return {str(r[0]): self.out(conn, r) for r in rows}
 
+    def covers(self, conn, wanted: dict[UUID, str | None]) -> dict[UUID, FileOut]:
+        """Обложки нескольких курсов одним запросом: курс → файл. Чужой файл обложкой не станет."""
+        pairs = [(course_id, cover) for course_id, cover in wanted.items() if cover]
+        if not pairs:
+            return {}
+        rows = conn.execute("select f.course_id, f.id, f.name, f.mime, f.size, f.width, f.height from files f"
+                            " join unnest(%s::uuid[], %s::uuid[]) as w (course_id, file_id) on w.course_id = f.course_id and w.file_id = f.id"
+                            " where f.status = 'ready'", tuple(map(list, zip(*pairs)))).fetchall()
+        return {r[0]: self.out(conn, r[1:]) for r in rows}
+
     # ---- загрузка ----
     def _free_unused(self, conn, owner_id: int) -> None:
         """Файлы старше суток, которых нет ни в черновиках, ни в опубликованных версиях."""

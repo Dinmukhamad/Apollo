@@ -346,6 +346,15 @@ def test_status_and_delete(site):  # noqa: F811
 
 
 @needs_db
+def test_same_titles_published_at_once_get_different_addresses(site):  # noqa: F811
+    t = Teacher(site)
+    courses = [t.ready("Основы")[0] for _ in range(4)]
+    with ThreadPoolExecutor(4) as pool:
+        slugs = list(pool.map(lambda c: t("POST", f"/courses/{c}/publish")["slug"], courses))
+    assert len(set(slugs)) == 4 and "osnovy" in slugs
+
+
+@needs_db
 def test_problems_before_publication(site):  # noqa: F811
     t = Teacher(site)
     course = t.course()

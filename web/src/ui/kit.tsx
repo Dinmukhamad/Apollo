@@ -90,8 +90,9 @@ export function Confirm({ title, action, busy, onConfirm, onClose, children }: {
   );
 }
 
-/** Данные с сервера для страницы. load пересоздаётся, когда меняется адрес: тогда данные берутся заново. */
-export function useLoad<T>(load: () => Promise<Result<T>>) {
+/** Данные с сервера для страницы. load пересоздаётся, когда меняется адрес: тогда данные берутся заново.
+    keep — пока идёт новый ответ, показывать прежний. */
+export function useLoad<T>(load: () => Promise<Result<T>>, keep = false) {
   const [result, setResult] = useState<{ load: unknown; value: Result<T> } | null>(null);
   const [round, setRound] = useState(0);
   useEffect(() => {
@@ -99,9 +100,10 @@ export function useLoad<T>(load: () => Promise<Result<T>>) {
     void load().then((value) => { if (current) setResult({ load, value }); });
     return () => { current = false; };
   }, [load, round]);
-  const value = result?.load === load ? result.value : null;
+  const fresh = result?.load === load;
+  const value = fresh || keep ? result?.value : null;
   const reload = useCallback(() => setRound((n) => n + 1), []);
-  return { data: value?.data, error: value?.error, reload };
+  return { data: value?.data, error: value?.error, status: value && 'status' in value ? value.status : undefined, busy: !fresh, reload };
 }
 
 /** Пока данных нет: загрузка или ошибка с повтором. */

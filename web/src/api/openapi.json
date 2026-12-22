@@ -2424,6 +2424,544 @@
      }
     }
    }
+  },
+  "/api/v1/catalog": {
+   "get": {
+    "summary": "Catalog",
+    "operationId": "catalog_api_v1_catalog_get",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "maxLength": 100,
+       "default": "",
+       "title": "Q"
+      }
+     },
+     {
+      "name": "category",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "enum": [
+        "",
+        "programming",
+        "data",
+        "languages",
+        "design",
+        "business",
+        "science",
+        "other"
+       ],
+       "type": "string",
+       "default": "",
+       "title": "Category"
+      }
+     },
+     {
+      "name": "level",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "enum": [
+        "",
+        "beginner",
+        "intermediate",
+        "advanced"
+       ],
+       "type": "string",
+       "default": "",
+       "title": "Level"
+      }
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "enum": [
+        "new",
+        "popular",
+        "title"
+       ],
+       "type": "string",
+       "default": "new",
+       "title": "Sort"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 500,
+       "minimum": 1,
+       "default": 24,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CatalogOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/catalog/{slug}": {
+   "get": {
+    "summary": "Course Page",
+    "operationId": "course_page_api_v1_catalog__slug__get",
+    "parameters": [
+     {
+      "name": "slug",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Slug"
+      }
+     },
+     {
+      "name": "authorization",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CatalogCourse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/courses/{course_id}/enroll": {
+   "post": {
+    "summary": "Enroll",
+    "operationId": "enroll_api_v1_courses__course_id__enroll_post",
+    "parameters": [
+     {
+      "name": "course_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Course Id"
+      }
+     },
+     {
+      "name": "authorization",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Enrolled"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/me/courses": {
+   "get": {
+    "summary": "My Learning",
+    "operationId": "my_learning_api_v1_me_courses_get",
+    "parameters": [
+     {
+      "name": "authorization",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MyCoursesOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/learn/{slug}": {
+   "get": {
+    "summary": "Course Map",
+    "operationId": "course_map_api_v1_learn__slug__get",
+    "parameters": [
+     {
+      "name": "slug",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Slug"
+      }
+     },
+     {
+      "name": "authorization",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LearnCourse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/learn/{slug}/lessons/{lesson_id}": {
+   "get": {
+    "summary": "Lesson Page",
+    "operationId": "lesson_page_api_v1_learn__slug__lessons__lesson_id__get",
+    "parameters": [
+     {
+      "name": "slug",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Slug"
+      }
+     },
+     {
+      "name": "lesson_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Lesson Id"
+      }
+     },
+     {
+      "name": "authorization",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LessonOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/learn/lessons/{lesson_id}/complete": {
+   "post": {
+    "summary": "Complete",
+    "description": "Принимает и урок, которого в новой версии уже нет: человек мог пройти его без сети до публикации.",
+    "operationId": "complete_api_v1_learn_lessons__lesson_id__complete_post",
+    "parameters": [
+     {
+      "name": "lesson_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Lesson Id"
+      }
+     },
+     {
+      "name": "authorization",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProgressOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/me/export": {
+   "get": {
+    "summary": "Export",
+    "operationId": "export_api_v1_me_export_get",
+    "parameters": [
+     {
+      "name": "authorization",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/me/delete": {
+   "post": {
+    "summary": "Delete",
+    "operationId": "delete_api_v1_me_delete_post",
+    "parameters": [
+     {
+      "name": "authorization",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DeleteIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ok"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
   }
  },
  "components": {
@@ -2491,6 +3029,239 @@
      "kind"
     ],
     "title": "CalloutAttrs"
+   },
+   "CatalogCard": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "slug": {
+      "type": "string",
+      "title": "Slug"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "summary": {
+      "type": "string",
+      "title": "Summary"
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "",
+       "programming",
+       "data",
+       "languages",
+       "design",
+       "business",
+       "science",
+       "other"
+      ],
+      "title": "Category"
+     },
+     "level": {
+      "type": "string",
+      "enum": [
+       "",
+       "beginner",
+       "intermediate",
+       "advanced"
+      ],
+      "title": "Level"
+     },
+     "hours": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hours"
+     },
+     "lessons": {
+      "type": "integer",
+      "title": "Lessons"
+     },
+     "author": {
+      "type": "string",
+      "title": "Author"
+     },
+     "cover": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/FileOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "slug",
+     "title",
+     "summary",
+     "category",
+     "level",
+     "hours",
+     "lessons",
+     "author",
+     "cover"
+    ],
+    "title": "CatalogCard"
+   },
+   "CatalogCourse": {
+    "properties": {
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "summary": {
+      "type": "string",
+      "title": "Summary"
+     },
+     "description": {
+      "type": "string",
+      "title": "Description"
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "",
+       "programming",
+       "data",
+       "languages",
+       "design",
+       "business",
+       "science",
+       "other"
+      ],
+      "title": "Category"
+     },
+     "level": {
+      "type": "string",
+      "enum": [
+       "",
+       "beginner",
+       "intermediate",
+       "advanced"
+      ],
+      "title": "Level"
+     },
+     "language": {
+      "type": "string",
+      "title": "Language"
+     },
+     "outcomes": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Outcomes"
+     },
+     "requirements": {
+      "type": "string",
+      "title": "Requirements"
+     },
+     "hours": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hours"
+     },
+     "cover": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/FileOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "modules": {
+      "items": {
+       "$ref": "#/components/schemas/ModuleOut"
+      },
+      "type": "array",
+      "title": "Modules"
+     },
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "slug": {
+      "type": "string",
+      "title": "Slug"
+     },
+     "author": {
+      "type": "string",
+      "title": "Author"
+     },
+     "enrolled": {
+      "type": "boolean",
+      "title": "Enrolled"
+     },
+     "open": {
+      "type": "boolean",
+      "title": "Open"
+     }
+    },
+    "type": "object",
+    "required": [
+     "title",
+     "summary",
+     "description",
+     "category",
+     "level",
+     "language",
+     "outcomes",
+     "requirements",
+     "hours",
+     "cover",
+     "modules",
+     "id",
+     "slug",
+     "author",
+     "enrolled",
+     "open"
+    ],
+    "title": "CatalogCourse"
+   },
+   "CatalogOut": {
+    "properties": {
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "courses": {
+      "items": {
+       "$ref": "#/components/schemas/CatalogCard"
+      },
+      "type": "array",
+      "title": "Courses"
+     }
+    },
+    "type": "object",
+    "required": [
+     "total",
+     "courses"
+    ],
+    "title": "CatalogOut"
    },
    "CheckOut": {
     "properties": {
@@ -2601,6 +3372,10 @@
       "type": "integer",
       "title": "Lessons"
      },
+     "students": {
+      "type": "integer",
+      "title": "Students"
+     },
      "changed": {
       "type": "boolean",
       "title": "Changed"
@@ -2629,6 +3404,7 @@
      "title",
      "status",
      "lessons",
+     "students",
      "changed",
      "changed_at",
      "published_at"
@@ -2714,6 +3490,17 @@
       "format": "uuid",
       "title": "Id"
      },
+     "slug": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Slug"
+     },
      "status": {
       "type": "string",
       "enum": [
@@ -2776,6 +3563,7 @@
      "hours",
      "cover",
      "id",
+     "slug",
      "status",
      "revision",
      "version",
@@ -3056,6 +3844,20 @@
     ],
     "title": "CoursesOut"
    },
+   "DeleteIn": {
+    "properties": {
+     "password": {
+      "type": "string",
+      "maxLength": 200,
+      "title": "Password"
+     }
+    },
+    "type": "object",
+    "required": [
+     "password"
+    ],
+    "title": "DeleteIn"
+   },
    "Doc": {
     "properties": {
      "type": {
@@ -3110,6 +3912,19 @@
      "type"
     ],
     "title": "Doc"
+   },
+   "Enrolled": {
+    "properties": {
+     "slug": {
+      "type": "string",
+      "title": "Slug"
+     }
+    },
+    "type": "object",
+    "required": [
+     "slug"
+    ],
+    "title": "Enrolled"
    },
    "FileBlock": {
     "properties": {
@@ -3485,6 +4300,113 @@
      "invites"
     ],
     "title": "InvitesOut"
+   },
+   "LearnCourse": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "slug": {
+      "type": "string",
+      "title": "Slug"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "modules": {
+      "items": {
+       "$ref": "#/components/schemas/LearnModule"
+      },
+      "type": "array",
+      "title": "Modules"
+     },
+     "next": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/LessonRow"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "completed_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Completed At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "slug",
+     "title",
+     "modules",
+     "next",
+     "completed_at"
+    ],
+    "title": "LearnCourse"
+   },
+   "LearnLesson": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "done": {
+      "type": "boolean",
+      "title": "Done"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "done"
+    ],
+    "title": "LearnLesson"
+   },
+   "LearnModule": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "lessons": {
+      "items": {
+       "$ref": "#/components/schemas/LearnLesson"
+      },
+      "type": "array",
+      "title": "Lessons"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "lessons"
+    ],
+    "title": "LearnModule"
    },
    "LessonDraft": {
     "properties": {
@@ -3864,6 +4786,96 @@
     ],
     "title": "ModuleOut"
    },
+   "MyCourse": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "slug": {
+      "type": "string",
+      "title": "Slug"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "cover": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/FileOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "available": {
+      "type": "boolean",
+      "title": "Available"
+     },
+     "lessons": {
+      "type": "integer",
+      "title": "Lessons"
+     },
+     "done": {
+      "type": "integer",
+      "title": "Done"
+     },
+     "next": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/LessonRow"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "completed_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Completed At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "slug",
+     "title",
+     "cover",
+     "available",
+     "lessons",
+     "done",
+     "next",
+     "completed_at"
+    ],
+    "title": "MyCourse"
+   },
+   "MyCoursesOut": {
+    "properties": {
+     "courses": {
+      "items": {
+       "$ref": "#/components/schemas/MyCourse"
+      },
+      "type": "array",
+      "title": "Courses"
+     }
+    },
+    "type": "object",
+    "required": [
+     "courses"
+    ],
+    "title": "MyCoursesOut"
+   },
    "Ok": {
     "properties": {
      "ok": {
@@ -4092,6 +5104,37 @@
     },
     "type": "object",
     "title": "ProfilePatch"
+   },
+   "ProgressOut": {
+    "properties": {
+     "lessons": {
+      "type": "integer",
+      "title": "Lessons"
+     },
+     "done": {
+      "type": "integer",
+      "title": "Done"
+     },
+     "completed_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Completed At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "lessons",
+     "done",
+     "completed_at"
+    ],
+    "title": "ProgressOut"
    },
    "RecoverOut": {
     "properties": {

@@ -2,12 +2,14 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { api, call } from '../api/client';
 import { plural, when } from '../lesson/labels';
+import { useSession } from '../session';
 import { Button, Confirm, Loading, Status, useLoad, useTitle } from '../ui/kit';
 import { flushAll } from './autosave';
 import { useTeach } from './context';
 
 export default function PublishPage() {
   const { course, setCourse, notify } = useTeach();
+  const { state: session } = useSession();
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState('');
@@ -55,7 +57,7 @@ export default function PublishPage() {
   }
 
   const { status, version, changed } = course;
-  const state = status === 'removed' ? 'Курс снят администратором. Новые ученики его не видят.'
+  const state = status === 'removed' ? 'Курс снят администратором. Ученикам он закрыт, их прогресс сохранён.'
     : status === 'hidden' ? 'Курс скрыт: новых записей нет, а записанные ученики продолжают учиться.'
     : status === 'draft' ? 'Это черновик. Его видишь только ты.'
     : changed ? `Ученики видят версию ${version}. Твои новые правки им не видны, пока ты их не опубликуешь.`
@@ -87,7 +89,9 @@ export default function PublishPage() {
               <Button kind="primary" busy={busy} onClick={() => act('publish', 'Курс опубликован.')}>{status === 'published' ? 'Опубликовать правки' : 'Опубликовать'}</Button>
             )}
             <Link className="btn btn-secondary" to={`/teach/${id}/view/draft`}>Посмотреть как ученик</Link>
+            {status === 'published' && <Link className="btn btn-secondary" to={`/courses/${course.slug}`}>Страница в каталоге</Link>}
           </p>
+          {session.status === 'user' && !session.user.name && <p className="note">Ученики видят имя автора, а у тебя его пока нет. <Link to="/profile">Добавить имя</Link></p>}
           {data.versions.length > 0 && (
             <section className="section"><h2>Версии</h2>
               <ul className="versions">

@@ -1,4 +1,5 @@
 import createClient, { type Middleware } from 'openapi-fetch';
+import { forgetCopies, keeping } from './keep';
 import type { components, paths } from './schema';
 
 type Schemas = components['schemas'];
@@ -11,6 +12,9 @@ export type LessonDraft = Schemas['LessonDraft'];
 export type Block = Lesson['blocks'][number];
 export type Doc = Schemas['Doc'];
 export type FileInfo = Schemas['FileOut'];
+export type CatalogCard = Schemas['CatalogCard'];
+export type MyCourse = Schemas['MyCourse'];
+export type LearnCourse = Schemas['LearnCourse'];
 
 export const fileUrl = (file: FileInfo) => import.meta.env.VITE_API_URL + file.url;
 
@@ -21,6 +25,7 @@ export function getToken(): string | null {
   try { return localStorage.getItem(KEY) ?? memory; } catch { return memory; }
 }
 export function setToken(token: string | null) {
+  if (token !== getToken()) forgetCopies();
   memory = token;
   try {
     if (token) localStorage.setItem(KEY, token);
@@ -34,6 +39,8 @@ export function onTokenChange(fn: () => void) {
   return () => removeEventListener('storage', listener);
 }
 
+/* здесь 401 значит «неверный пароль», сессия при этом цела */
+const ASKS_PASSWORD = ['/api/auth/password', '/api/v1/me/delete'];
 let sessionLost = () => {};
 export const onSessionLost = (fn: () => void) => { sessionLost = fn; };
 
@@ -44,13 +51,12 @@ const session: Middleware = {
     return request;
   },
   onResponse({ request, response, schemaPath }) {
-    // смена пароля отвечает 401 на неверный текущий пароль: сессия при этом цела
     const sent = request.headers.get('Authorization');
-    if (response.status === 401 && sent && sent === `Bearer ${getToken()}` && schemaPath !== '/api/auth/password') sessionLost();
+    if (response.status === 401 && sent && sent === `Bearer ${getToken()}` && !ASKS_PASSWORD.includes(schemaPath)) sessionLost();
   },
 };
 
-export const api = createClient<paths>({ baseUrl: import.meta.env.VITE_API_URL, credentials: 'omit' });
+export const api = createClient<paths>({ baseUrl: import.meta.env.VITE_API_URL, credentials: 'omit', fetch: keeping(getToken) });
 api.use(session);
 
 export type Result<T> = { data: T; error?: undefined } | { data?: undefined; error: string; status: number };

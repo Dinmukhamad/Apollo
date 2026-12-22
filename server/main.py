@@ -49,8 +49,10 @@ from server.auth import SCHEMA as AUTH_SCHEMA, make_auth
 from server.courses import make_courses_router
 from server.english import PgStore, make_english_router
 from server.focus import FOCUS_SCHEMA, make_focus_router
+from server.learning import make_learning_router
 from server.library import LIBRARY_SCHEMA, make_library_router
 from server.migrate import migrate
+from server.personal import make_personal_router
 from server.tutor import TUTOR_SCHEMA, make_tutor_router
 
 MAX_BODY_BYTES = 3 * 1024 * 1024
@@ -178,10 +180,12 @@ def reserve_ai_check(limit: int) -> int:
     return used
 
 
-auth_router, require_user, require_legacy = make_auth(db)
+auth_router, require_user, require_legacy, confirm_password = make_auth(db)
 app.include_router(auth_router)
 app.include_router(make_accounts_router(lambda: db(), require_user))  # платформа: регистрация, роли, приглашения
 app.include_router(make_courses_router(lambda: db(), require_user))  # платформа: конструктор курсов
+app.include_router(make_learning_router(lambda: db(), require_user))  # платформа: каталог, запись, уроки, прогресс
+app.include_router(make_personal_router(lambda: db(), require_user, confirm_password))  # платформа: скачать данные, удалить аккаунт
 # Всё ниже — прежний сайт: только аккаунтам с legacy_access, ученикам платформы отвечает 403.
 app.include_router(make_router(reserve_ai_check, require_legacy))
 app.include_router(make_english_router(PgStore(db), require_legacy))  # свои таблицы — при первом обращении

@@ -16,7 +16,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   workers: 4,
   reporter: 'list',
-  use: { baseURL: site, trace: 'off' },
+  use: { baseURL: site, trace: 'off', actionTimeout: 10_000, serviceWorkers: 'block' }, // через sw.js запросы идут мимо page.route; его проверяет offline.spec.ts
   projects: [
     { name: 'computer', use: { ...devices['Desktop Chrome'], ...chromium } },
     { name: 'android-dark', use: { ...devices['Pixel 7'], ...chromium, colorScheme: 'dark' } },

@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from 'react';
+import { Link } from 'react-router';
 import { api, call, type Profile } from '../api/client';
 import { passwordProblem } from '../lib/rules';
 import { setTheme, useTheme, type Theme } from '../lib/theme';
 import { useSession } from '../session';
-import { Button, Field, focusFirst, Status, useTitle } from '../ui/kit';
+import { Button, Confirm, Field, focusFirst, Status, useTitle } from '../ui/kit';
 
 const ROLES = { student: 'Ученик', teacher: 'Преподаватель', admin: 'Администратор' } as const;
 const THEMES: [Theme, string][] = [['system', 'Как в системе'], ['light', 'Светлая'], ['dark', 'Тёмная']];
@@ -26,6 +27,12 @@ export function ProfilePage({ user }: { user: Profile }) {
         <div><dt>Роль</dt><dd>{ROLES[user.role]}</dd></div>
         <div><dt>В Apollo с</dt><dd>{since}</dd></div>
       </dl>
+      {user.role !== 'student' && (
+        <section className="section"><h2>Преподавание</h2><div>
+          <p>Твои курсы: черновики, публикация, число учеников.</p>
+          <Link className="btn btn-secondary" to="/teach">Мои курсы</Link>
+        </div></section>
+      )}
       <AboutForm user={user} />
       <ThemeChoice />
       <PasswordForm login={user.login} />
@@ -33,6 +40,7 @@ export function ProfilePage({ user }: { user: Profile }) {
         <p>На других устройствах вход сохранится.</p>
         <Button busy={leaving} onClick={() => { setLeaving(true); void signOut(); }}>Выйти</Button>
       </div></section>
+      <MyData user={user} />
     </div>
   );
 }
@@ -118,5 +126,67 @@ function PasswordForm({ login }: { login: string }) {
         <Button type="submit" busy={busy}>Сменить пароль</Button>
       </form>
     </section>
+  );
+}
+
+function MyData({ user }: { user: Profile }) {
+  const [busy, setBusy] = useState(false);
+  const [failure, setFailure] = useState('');
+  const [deleting, setDeleting] = useState(false);
+  async function download() {
+    setBusy(true);
+    setFailure('');
+    const r = await call(api.GET('/api/v1/me/export', { parseAs: 'blob' }));
+    setBusy(false);
+    if (!r.data) return setFailure(r.error);
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(r.data as Blob);
+    link.download = `apollo-${user.login}.json`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
+  }
+  return (
+    <>
+      <section className="section"><h2>Мои данные</h2><div>
+        <p>Один файл: профиль, курсы и пройденные уроки{user.role !== 'student' && ', тексты твоих курсов'}{user.legacy && ', записи прежнего сайта, кроме самих книг и голосовых'}.</p>
+        <Button busy={busy} onClick={() => void download()}>Скачать данные</Button>
+        <Status tone="bad">{failure}</Status>
+      </div></section>
+      <section className="section"><h2>Удаление аккаунта</h2><div>
+        <p>Аккаунт и весь прогресс исчезнут навсегда.</p>
+        <Button onClick={() => setDeleting(true)}>Удалить аккаунт</Button>
+      </div></section>
+      {deleting && <DeleteAccount user={user} onClose={() => setDeleting(false)} />}
+    </>
+  );
+}
+
+function DeleteAccount({ user, onClose }: { user: Profile; onClose: () => void }) {
+  const { accountDeleted } = useSession();
+  const [password, setPassword] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [failure, setFailure] = useState('');
+  async function remove() {
+    if (busy) return;
+    setFailure('');
+    if (!password) return setError('Введи пароль.');
+    setError('');
+    setBusy(true);
+    const r = await call(api.POST('/api/v1/me/delete', { body: { password } }));
+    setBusy(false);
+    if (r.data) accountDeleted();
+    else if (r.status === 401) setError(r.error);
+    else setFailure(r.error);
+  }
+  return (
+    <Confirm title="Удалить аккаунт?" action="Удалить навсегда" busy={busy} onConfirm={() => void remove()} onClose={onClose}>
+      <p>Вернуть его нельзя. Исчезнут имя, логин, записи на курсы и прогресс{user.role !== 'student' && ', неопубликованные курсы'}{user.legacy && ', а также записи и библиотека прежнего сайта'}.</p>
+      <form noValidate onSubmit={(e) => { e.preventDefault(); void remove(); }}>
+        <input type="text" name="username" autoComplete="username" value={user.login} readOnly hidden />
+        <Field label="Твой пароль" name="password" type="password" autoComplete="current-password" maxLength={200} value={password} onChange={(e) => setPassword(e.target.value)} error={error} />
+      </form>
+      <Status tone="bad">{failure}</Status>
+    </Confirm>
   );
 }

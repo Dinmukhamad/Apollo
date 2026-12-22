@@ -1,15 +1,22 @@
 import { Component, lazy, Suspense, useEffect, useRef, type ReactNode } from 'react';
 import { Link, Navigate, Outlet, Route, Routes, useLocation, useSearchParams } from 'react-router';
 import type { Profile } from './api/client';
+import { useOffline } from './api/keep';
+import { MyLearningPage } from './learn/mine';
 import { safeNext } from './lib/rules';
 import { LoginPage, RecoverPage, RecoveryScreen, RegisterPage } from './pages/auth';
 import { HomePage, NotFoundPage } from './pages/home';
 import { InvitePage } from './pages/invite';
 import { ProfilePage } from './pages/profile';
 import { useSession } from './session';
-import { Logo } from './ui/icons';
+import { Icon, Logo } from './ui/icons';
 import { Button, Loading, Status, useSlow } from './ui/kit';
 
+const CatalogPage = lazy(() => import('./learn/catalog'));
+const PublicCoursePage = lazy(() => import('./learn/course'));
+const StudyLayout = lazy(() => import('./learn/study'));
+const CourseMap = lazy(() => import('./learn/study').then((m) => ({ default: m.CourseMap })));
+const StudyLesson = lazy(() => import('./learn/study').then((m) => ({ default: m.StudyLesson })));
 /* Конструктор и экраны администратора грузятся, только когда их открыли. */
 const CoursesPage = lazy(() => import('./teach/courses'));
 const CourseLayout = lazy(() => import('./teach/course'));
@@ -41,6 +48,13 @@ export function App() {
       <Route path="/invite/:code" element={<InvitePage />} />
       <Route element={<Shell />}>
         <Route index element={<HomePage />} />
+        <Route path="/catalog" element={<CatalogPage />} />
+        <Route path="/courses/:slug" element={<PublicCoursePage />} />
+        <Route path="/learn" element={<SignedIn>{() => <MyLearningPage />}</SignedIn>} />
+        <Route path="/learn/:course" element={<SignedIn>{() => <StudyLayout />}</SignedIn>}>
+          <Route index element={<CourseMap />} />
+          <Route path=":lesson" element={<StudyLesson />} />
+        </Route>
         <Route path="/profile" element={<SignedIn>{(user) => <ProfilePage user={user} />}</SignedIn>} />
         <Route element={<RoleOnly roles={['teacher', 'admin']} />}>
           <Route path="/teach" element={<CoursesPage />} />
@@ -77,24 +91,46 @@ function RoleOnly({ roles }: { roles: Profile['role'][] }) {
   return <SignedIn>{(user) => (roles.includes(user.role) ? <Outlet /> : <NotFoundPage />)}</SignedIn>;
 }
 
+/* Разделы ученика: в шапке на компьютере, внизу под большим пальцем на телефоне. */
+const PLACES = [
+  { to: '/learn', label: 'Обучение', icon: 'learn', at: /^\/learn/ },
+  { to: '/catalog', label: 'Каталог', icon: 'catalog', at: /^\/(catalog|courses)/ },
+  { to: '/profile', label: 'Профиль', icon: 'user', at: /^\/profile/ },
+] as const;
+
 function Shell() {
   const { state } = useSession();
+  const { pathname } = useLocation();
+  const offline = useOffline();
   const user = state.status === 'user' ? state.user : null;
+  const here = (at: RegExp) => (at.test(pathname) ? 'page' : undefined);
+  const making = /^\/(teach|admin)/.test(pathname); // у конструктора свои сообщения о связи
   return (
     <>
       <a className="skip" href="#main">К содержанию</a>
       <header className="top">
         <Link className="brand" to="/"><Logo /><span translate="no">Apollo</span></Link>
-        {user
-          ? (
-            <nav className="top-nav" aria-label="Разделы">
-              {user.role !== 'student' && <Link to="/teach">Мои курсы</Link>}
-              <Link className="me" to="/profile" aria-label="Профиль"><span aria-hidden="true">{[...(user.name || user.login)][0]?.toUpperCase()}</span></Link>
-            </nav>
-          )
-          : <Link className="btn btn-secondary btn-small" to="/login">Войти</Link>}
+        {user ? (
+          <nav className="top-nav" aria-label="Разделы">
+            <Link to="/learn" aria-current={here(PLACES[0].at)}>Обучение</Link>
+            <Link to="/catalog" aria-current={here(PLACES[1].at)}>Каталог</Link>
+            {user.role !== 'student' && <Link to="/teach" aria-current={here(/^\/teach/)}>Преподавание</Link>}
+            <Link className="me" to="/profile" aria-label="Профиль" aria-current={here(PLACES[2].at)}><span aria-hidden="true">{[...(user.name || user.login)][0]?.toUpperCase()}</span></Link>
+          </nav>
+        ) : (
+          <nav className="top-guest" aria-label="Разделы">
+            <Link to="/catalog" aria-current={here(PLACES[1].at)}>Каталог</Link>
+            <Link className="btn btn-secondary btn-small" to="/login">Войти</Link>
+          </nav>
+        )}
       </header>
+      <div className="net" role="status">{offline && !making && <p>Нет связи с сервером. Открытые раньше уроки доступны.</p>}</div>
       <main id="main" tabIndex={-1}><Suspense fallback={<Loading />}><Outlet /></Suspense></main>
+      {user && (
+        <nav className="tabs" aria-label="Разделы">
+          {PLACES.map((p) => <Link key={p.to} to={p.to} aria-current={here(p.at)}><Icon name={p.icon} />{p.label}</Link>)}
+        </nav>
+      )}
     </>
   );
 }

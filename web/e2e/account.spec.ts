@@ -10,10 +10,10 @@ test('нынешний аккаунт входит и видит ссылку н
   await signIn(page, login, 'wrong password');
   await expect(page.getByRole('alert')).toHaveText('Неверный логин или пароль.');
   await signIn(page, login);
-  await expect(page.getByRole('link', { name: 'Открыть курсы' })).toHaveAttribute('href', /python-backend-quest/);
+  await expect(page.getByRole('link', { name: 'Открыть прежний сайт' })).toHaveAttribute('href', /python-backend-quest/);
   await check(page, 'главная-вошёл');
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Твои курсы' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Python Backend и English' })).toBeVisible();
 });
 
 test('регистрация, код восстановления и новый пароль', async ({ page }) => {
@@ -30,7 +30,7 @@ test('регистрация, код восстановления и новый 
   await expect(page.getByRole('alert').filter({ hasText: 'Сначала сохрани код' })).toBeVisible();
   await confirmCode(page);
   await expect(page.getByRole('heading', { name: 'Привет, Дина' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Курсов пока нет' })).toBeVisible();
+  await expect(page.getByText('Ты пока не записан ни на один курс.')).toBeVisible();
 
   await page.getByRole('link', { name: 'Профиль' }).click();
   await page.getByRole('button', { name: 'Выйти' }).click();
@@ -111,7 +111,7 @@ test('нет сети: вход не теряется', async ({ page, request, 
   await expect(page.getByRole('alert')).toContainText('Нет связи с сервером');
   await page.unroute(`${API}/api/v1/me`);
   await page.getByRole('button', { name: 'Попробовать ещё раз' }).click();
-  await expect(page.getByRole('heading', { name: 'Твои курсы' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Python Backend и English' })).toBeVisible();
 });
 
 test('закрытая сессия, чужой адрес возврата и неизвестная страница', async ({ page, request, ip }) => {
@@ -123,7 +123,7 @@ test('закрытая сессия, чужой адрес возврата и �
   await oldAccount(request, login, ip);
   await page.goto('/login?next=//evil.example');
   await signIn(page, login);
-  await expect(page.getByRole('heading', { name: 'Твои курсы' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Python Backend и English' })).toBeVisible();
   await page.goto('/нет-такой');
   await check(page, 'нет-страницы');
 });
