@@ -152,12 +152,13 @@ final class AITests: XCTestCase {
         let g = c.gradeBody(4, tp: 2, bp: 1)
         XCTAssertTrue(g["answer"]!.string!.hasPrefix("Код задачи (тесты: 2 из 2):\n"))
         XCTAssertTrue(g["exam"]!.string!.contains("Вопрос 3: sum([])?\nЭталон ответа: 0"))
-        c.state["passed"]?["2"] = .bool(true)
+        let world = String(Site.curriculum.week(4)!.phase)
+        c.state["passed"]?[world] = .bool(true)
         c.applyGrade(4, .object(["theory": .number(15), "practice": .number(20), "independent": .number(18), "debug": .number(10), "explain": .number(9),
                                  "total": .number(72), "evidence": .string("Задача решена."), "decision": .string("частично повторить"),
                                  "next_step": .string("Повтори генераторы."), "feedback": .string("Неплохо.")]), tp: 2, bp: 1)
         XCTAssertEqual(c.state["scores"]?["4"]?["practice"]?.string, "20")
-        XCTAssertEqual(c.state["passed"]?["2"], .bool(false))
+        XCTAssertEqual(c.state["passed"]?[world], .bool(false))
         XCTAssertEqual(c.exam(4)?["res"]?["graded"]?.string, c.today)
         XCTAssertEqual(c.rules.scoreTotal(c.state["scores"]?["4"]), 72)
         Fixture.dump("lesson-ai-records", c.state)
