@@ -3,7 +3,7 @@
 У каждого аккаунта свои записи (тот же JSON, что сайт экспортирует в резервную копию) и своя история
 последних сохранений: последние 200 версий и последняя версия каждого дня. Всё, кроме входа и регистрации,
 требует сессии (Authorization: Bearer …, см. server/auth.py). Материалы курса — уроки Stepik, недели плана,
-темы roadmap.sh — лежат в папке protected/ и отдаются только вошедшему (GET /api/content/…): статический
+темы roadmap.sh — лежат в папке protected/ и отдаются только вошедшему на прежний сайт (GET /api/content/…): статический
 сайт их больше не публикует.
 
 Раздел notes (код в редакторах, ответы разминки, отметки шагов проекта, черновики занятий)
@@ -21,7 +21,8 @@
 
 Переменные окружения:
     DATABASE_URL  строка подключения к PostgreSQL.
-    INVITE_CODE   код приглашения для регистрации; без него регистрация закрыта.
+    INVITE_CODE   код приглашения для регистрации на прежнем сайте; без него она закрыта.
+    OPEN_REGISTRATION  1 — открытая регистрация учеников платформы (server/accounts.py); по умолчанию закрыта.
     ИИ-проверка заданий (POST /api/ai/check): ANTHROPIC_API_KEY, AI_CHECK_KEY, AI_DAILY_LIMIT — см. server/ai_check.py.
     LIBRARY_QUOTA_MB  место под библиотеку одного аккаунта (по умолчанию 300 МБ) — см. server/library.py.
 """
@@ -40,11 +41,13 @@ from psycopg.types.json import Jsonb
 from psycopg_pool import ConnectionPool
 from pydantic import BaseModel, Field
 
+from server.accounts import make_accounts_router
 from server.ai_check import make_router
 from server.auth import SCHEMA as AUTH_SCHEMA, make_auth
 from server.english import PgStore, make_english_router
 from server.focus import FOCUS_SCHEMA, make_focus_router
 from server.library import LIBRARY_SCHEMA, make_library_router
+from server.migrate import migrate
 from server.tutor import TUTOR_SCHEMA, make_tutor_router
 
 MAX_BODY_BYTES = 3 * 1024 * 1024
@@ -115,6 +118,8 @@ async def lifespan(app: FastAPI):
         with db() as conn:
             for statement in SCHEMA + AUTH_SCHEMA + PREFS_SCHEMA + FOCUS_SCHEMA + TUTOR_SCHEMA + LIBRARY_SCHEMA:
                 conn.execute(statement)
+            for name in migrate(conn):
+                print(f"Применена миграция {name}", flush=True)
     else:
         print("DATABASE_URL не задан: API отвечает 503, пока базу не подключат.", flush=True)
     yield
@@ -146,7 +151,7 @@ app.add_middleware(GZipExceptMedia, minimum_size=1024)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_methods=["GET", "HEAD", "PUT", "POST", "DELETE", "OPTIONS"],  # DELETE — голосовые английского и книги
+    allow_methods=["GET", "HEAD", "PUT", "POST", "PATCH", "DELETE", "OPTIONS"],  # DELETE — голосовые английского и книги
     allow_headers=["Authorization", "Content-Type", "X-AI-Key"],
     max_age=86400,
 )
@@ -164,13 +169,15 @@ def reserve_ai_check(limit: int) -> int:
     return used
 
 
-auth_router, require_user = make_auth(db)
+auth_router, require_user, require_legacy = make_auth(db)
 app.include_router(auth_router)
-app.include_router(make_router(reserve_ai_check, require_user))
-app.include_router(make_english_router(PgStore(db), require_user))  # свои таблицы — при первом обращении
-app.include_router(make_focus_router(lambda: db(), require_user))  # db — через имя модуля: тесты подменяют server.main.db
-app.include_router(make_tutor_router(lambda: db(), lambda limit: reserve_ai_check(limit), require_user))  # чат наставника
-app.include_router(make_library_router(lambda: db(), require_user))  # книги и аудиокниги
+app.include_router(make_accounts_router(lambda: db(), require_user))  # платформа: регистрация, роли, приглашения
+# Всё ниже — прежний сайт: только аккаунтам с legacy_access, ученикам платформы отвечает 403.
+app.include_router(make_router(reserve_ai_check, require_legacy))
+app.include_router(make_english_router(PgStore(db), require_legacy))  # свои таблицы — при первом обращении
+app.include_router(make_focus_router(lambda: db(), require_legacy))  # db — через имя модуля: тесты подменяют server.main.db
+app.include_router(make_tutor_router(lambda: db(), lambda limit: reserve_ai_check(limit), require_legacy))  # чат наставника
+app.include_router(make_library_router(lambda: db(), require_legacy))  # книги и аудиокниги
 
 
 @app.middleware("http")
@@ -237,7 +244,7 @@ def health_db():
 
 
 @app.get("/api/state")
-def get_state(user: dict = Depends(require_user)):
+def get_state(user: dict = Depends(require_legacy)):
     with db() as conn:
         row = conn.execute(
             "select data, revision, client_saved_at, updated_at from user_state where user_id = %s", (user["id"],)
@@ -248,7 +255,7 @@ def get_state(user: dict = Depends(require_user)):
 
 
 @app.put("/api/state")
-def put_state(body: SaveRequest, user: dict = Depends(require_user)):
+def put_state(body: SaveRequest, user: dict = Depends(require_legacy)):
     check_state(body.state)
     uid = user["id"]
     with db() as conn, conn.transaction():
@@ -306,7 +313,7 @@ def put_state(body: SaveRequest, user: dict = Depends(require_user)):
 
 
 @app.get("/api/history")
-def list_history(limit: int = 20, daily: int = 30, user: dict = Depends(require_user)):
+def list_history(limit: int = 20, daily: int = 30, user: dict = Depends(require_legacy)):
     """Последние версии и последняя версия каждого из прошлых дней (не больше daily дней)."""
     limit = max(1, min(limit, HISTORY_KEEP))
     daily = max(0, min(daily, 366))
@@ -331,7 +338,7 @@ def list_history(limit: int = 20, daily: int = 30, user: dict = Depends(require_
 
 
 @app.get("/api/history/{revision}")
-def get_history(revision: int, user: dict = Depends(require_user)):
+def get_history(revision: int, user: dict = Depends(require_legacy)):
     with db() as conn:
         row = conn.execute(
             "select data, revision, client_saved_at, saved_at from user_history where user_id = %s and revision = %s",
@@ -384,14 +391,14 @@ def clean_prefs(raw: dict) -> dict:
 
 
 @app.get("/api/prefs")
-def get_prefs(user: dict = Depends(require_user)):
+def get_prefs(user: dict = Depends(require_legacy)):
     with db() as conn:
         row = conn.execute("select data from user_prefs where user_id = %s", (user["id"],)).fetchone()
     return {"prefs": row[0] if row else {}}
 
 
 @app.put("/api/prefs")
-def put_prefs(body: PrefsRequest, user: dict = Depends(require_user)):
+def put_prefs(body: PrefsRequest, user: dict = Depends(require_legacy)):
     """Меняет только присланные настройки (остальные остаются как были) и возвращает все."""
     patch = clean_prefs(body.prefs)
     with db() as conn:
@@ -405,7 +412,7 @@ def put_prefs(body: PrefsRequest, user: dict = Depends(require_user)):
 
 
 @app.get("/api/content/{path:path}")
-def get_content(path: str, request: Request, user: dict = Depends(require_user)):
+def get_content(path: str, request: Request, user: dict = Depends(require_legacy)):
     """Материалы курса — только вошедшему. ETag по времени изменения и размеру: повторная загрузка — 304."""
     if not CONTENT_RE.match(path):
         raise HTTPException(404, "Нет такого материала.")

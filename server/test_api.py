@@ -33,13 +33,13 @@ def anon(monkeypatch):
         yield c
 
 
-def register(c, login="me", password=PASSWORD, invite=INVITE):
+def register(c, login="mee", password=PASSWORD, invite=INVITE):
     return c.post("/api/auth/register", json={"login": login, "password": password, "invite": invite})
 
 
 @pytest.fixture()
 def client(anon):
-    """Клиент вошедшего аккаунта «me»."""
+    """Клиент вошедшего аккаунта «mee»."""
     r = register(anon)
     assert r.status_code == 200, r.text
     anon.headers["Authorization"] = "Bearer " + r.json()["token"]
@@ -89,13 +89,13 @@ def test_password_and_recovery_are_stored_as_hashes(anon):
 
 def test_login_logout_and_me(anon):
     register(anon)
-    assert anon.post("/api/auth/login", json={"login": "me", "password": "wrong password"}).status_code == 401
+    assert anon.post("/api/auth/login", json={"login": "mee", "password": "wrong password"}).status_code == 401
     assert anon.post("/api/auth/login", json={"login": "nobody", "password": PASSWORD}).status_code == 401
-    r = anon.post("/api/auth/login", json={"login": "ME", "password": PASSWORD})
+    r = anon.post("/api/auth/login", json={"login": "MEE", "password": PASSWORD})
     assert r.status_code == 200
     auth = {"Authorization": "Bearer " + r.json()["token"]}
     me = anon.get("/api/auth/me", headers=auth).json()
-    assert me["login"] == "me" and me["created_at"][:4].isdigit()  # дата регистрации для карточки аккаунта
+    assert me["login"] == "mee" and me["created_at"][:4].isdigit()  # дата регистрации для карточки аккаунта
     assert anon.post("/api/auth/logout", headers=auth).status_code == 200
     assert anon.get("/api/auth/me", headers=auth).status_code == 401
 
@@ -103,12 +103,12 @@ def test_login_logout_and_me(anon):
 def test_too_many_wrong_passwords_lock_the_account(anon):
     register(anon)
     for _ in range(8):
-        assert anon.post("/api/auth/login", json={"login": "me", "password": "wrong password"}).status_code == 401
-    locked = anon.post("/api/auth/login", json={"login": "me", "password": PASSWORD})
+        assert anon.post("/api/auth/login", json={"login": "mee", "password": "wrong password"}).status_code == 401
+    locked = anon.post("/api/auth/login", json={"login": "mee", "password": PASSWORD})
     assert locked.status_code == 429 and "мин" in locked.json()["detail"]
     with psycopg.connect(URL, autocommit=True) as conn:
         conn.execute("update users set locked_until = now() - interval '1 second'")
-    assert anon.post("/api/auth/login", json={"login": "me", "password": PASSWORD}).status_code == 200
+    assert anon.post("/api/auth/login", json={"login": "mee", "password": PASSWORD}).status_code == 200
 
 
 def test_expired_session_is_refused(client):
@@ -120,23 +120,23 @@ def test_expired_session_is_refused(client):
 def test_recovery_code_resets_the_password(anon):
     first = register(anon).json()
     old_auth = {"Authorization": "Bearer " + first["token"]}
-    bad = anon.post("/api/auth/recover", json={"login": "me", "recovery": "AAAAA-AAAAA-AAAAA-AAAAA", "password": "a new long password"})
+    bad = anon.post("/api/auth/recover", json={"login": "mee", "recovery": "AAAAA-AAAAA-AAAAA-AAAAA", "password": "a new long password"})
     assert bad.status_code == 401
     code = first["recovery"].lower().replace("-", " ")  # регистр и разделители не важны
-    r = anon.post("/api/auth/recover", json={"login": "me", "recovery": code, "password": "a new long password"})
+    r = anon.post("/api/auth/recover", json={"login": "mee", "recovery": code, "password": "a new long password"})
     assert r.status_code == 200
     body = r.json()
     assert body["recovery"] != first["recovery"]
     assert anon.get("/api/auth/me", headers=old_auth).status_code == 401  # прежние входы закрыты
-    assert anon.post("/api/auth/login", json={"login": "me", "password": PASSWORD}).status_code == 401
-    assert anon.post("/api/auth/login", json={"login": "me", "password": "a new long password"}).status_code == 200
+    assert anon.post("/api/auth/login", json={"login": "mee", "password": PASSWORD}).status_code == 401
+    assert anon.post("/api/auth/login", json={"login": "mee", "password": "a new long password"}).status_code == 200
     # старый код восстановления больше не работает
-    again = anon.post("/api/auth/recover", json={"login": "me", "recovery": first["recovery"], "password": "x" * 12})
+    again = anon.post("/api/auth/recover", json={"login": "mee", "recovery": first["recovery"], "password": "x" * 12})
     assert again.status_code == 401
 
 
 def test_change_password_signs_out_other_devices(client):
-    other = client.post("/api/auth/login", json={"login": "me", "password": PASSWORD}).json()["token"]
+    other = client.post("/api/auth/login", json={"login": "mee", "password": PASSWORD}).json()["token"]
     assert client.post("/api/auth/password", json={"old": "wrong one!!", "new": "another long one"}).status_code == 401
     assert client.post("/api/auth/password", json={"old": PASSWORD, "new": "another long one"}).status_code == 200
     assert client.get("/api/auth/me").status_code == 200
@@ -256,7 +256,7 @@ def test_without_database_the_api_explains_what_is_missing(monkeypatch):
     from fastapi.testclient import TestClient
     from server.main import app
     with TestClient(app) as c:
-        res = c.post("/api/auth/login", json={"login": "me", "password": PASSWORD})
+        res = c.post("/api/auth/login", json={"login": "mee", "password": PASSWORD})
         assert res.status_code == 503 and "DATABASE_URL" in res.json()["detail"]
         assert c.get("/health/db").status_code == 503
         assert c.get("/health").json() == {"ok": True}  # пинг сервиса в базу не ходит

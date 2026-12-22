@@ -113,7 +113,7 @@ class FakeConn:
 @pytest.fixture()
 def api(monkeypatch):
     monkeypatch.delenv("DATABASE_URL", raising=False)
-    m.app.dependency_overrides[m.require_user] = lambda: {"id": 7, "login": "me"}
+    m.app.dependency_overrides[m.require_user] = lambda: {"id": 7, "login": "me", "legacy": True}
     try:
         with TestClient(m.app) as c:
             yield c
