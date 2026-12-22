@@ -113,6 +113,28 @@ class ProfileOut(BaseModel):
     created_at: str
 
 
+class InviteCreated(BaseModel):
+    id: int
+    code: str
+    path: str
+    expires_at: str
+
+
+class InviteRow(BaseModel):
+    id: int
+    note: str
+    created_at: str
+    expires_at: str
+    used_at: str | None
+    revoked_at: str | None
+    used_by: str | None
+    status: Literal["active", "used", "revoked", "expired"]
+
+
+class InvitesOut(BaseModel):
+    invites: list[InviteRow]
+
+
 def iso(value: datetime | None) -> str | None:
     return value.isoformat() if value else None
 
@@ -217,7 +239,7 @@ def make_accounts_router(db: Callable, require_user: Callable) -> APIRouter:
             take_invite(conn, body.code, user["id"])
             return profile(conn, user["id"])
 
-    @router.post("/admin/invites")
+    @router.post("/admin/invites", response_model=InviteCreated)
     def create_invite(body: InviteCreate, admin: dict = Depends(require_admin)):
         code = secrets.token_urlsafe(24)
         with db() as conn, conn.transaction():
@@ -229,7 +251,7 @@ def make_accounts_router(db: Callable, require_user: Callable) -> APIRouter:
             audit(conn, admin["id"], "invite.create", "invite", row[0])
         return {"id": row[0], "code": code, "path": f"/invite/{code}", "expires_at": iso(row[1])}
 
-    @router.get("/admin/invites")
+    @router.get("/admin/invites", response_model=InvitesOut)
     def list_invites(admin: dict = Depends(require_admin)):
         with db() as conn:
             rows = conn.execute(
@@ -241,7 +263,7 @@ def make_accounts_router(db: Callable, require_user: Callable) -> APIRouter:
         return {"invites": [{"id": r[0], "note": r[1], "created_at": iso(r[2]), "expires_at": iso(r[3]), "used_at": iso(r[4]),
                              "revoked_at": iso(r[5]), "used_by": r[6], "status": r[7]} for r in rows]}
 
-    @router.delete("/admin/invites/{invite_id}")
+    @router.delete("/admin/invites/{invite_id}", response_model=auth.Ok)
     def revoke_invite(invite_id: int, admin: dict = Depends(require_admin)):
         with db() as conn, conn.transaction():
             row = conn.execute(

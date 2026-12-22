@@ -24,6 +24,7 @@
     INVITE_CODE   код приглашения для регистрации на прежнем сайте; без него она закрыта.
     OPEN_REGISTRATION  1 — открытая регистрация учеников платформы (server/accounts.py); по умолчанию закрыта.
     ИИ-проверка заданий (POST /api/ai/check): ANTHROPIC_API_KEY, AI_CHECK_KEY, AI_DAILY_LIMIT — см. server/ai_check.py.
+    FILES_QUOTA_MB  место под картинки и файлы курсов одного преподавателя (по умолчанию 100 МБ) — см. server/files.py.
     LIBRARY_QUOTA_MB  место под библиотеку одного аккаунта (по умолчанию 300 МБ) — см. server/library.py.
 """
 import math
@@ -34,6 +35,7 @@ from datetime import datetime
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse, Response
@@ -44,6 +46,7 @@ from pydantic import BaseModel, Field
 from server.accounts import make_accounts_router
 from server.ai_check import make_router
 from server.auth import SCHEMA as AUTH_SCHEMA, make_auth
+from server.courses import make_courses_router
 from server.english import PgStore, make_english_router
 from server.focus import FOCUS_SCHEMA, make_focus_router
 from server.library import LIBRARY_SCHEMA, make_library_router
@@ -135,16 +138,16 @@ def db():
 
 
 class GZipExceptMedia(GZipMiddleware):
-    """Сжатие ответов, кроме файлов библиотеки: аудио и книги уже сжаты, а сжатый ответ ломает Range и Content-Length."""
+    """Сжатие ответов, кроме файлов библиотеки и курсов: аудио, картинки и книги уже сжаты, а сжатый ответ ломает Range и Content-Length."""
 
     async def __call__(self, scope, receive, send):
-        if scope["type"] == "http" and scope["path"].startswith("/api/library/media/"):
+        if scope["type"] == "http" and scope["path"].startswith(("/api/library/media/", "/api/v1/files/")):
             await self.app(scope, receive, send)
             return
         await super().__call__(scope, receive, send)
 
 
-app = FastAPI(title="Apollo API", lifespan=lifespan)
+app = FastAPI(title="Apollo API", lifespan=lifespan, separate_input_output_schemas=False)
 # Cookie не используются (сессия — токен в заголовке Authorization), поэтому любой origin безопасен:
 # без токена закрытые маршруты всё равно отвечают 401.
 app.add_middleware(GZipExceptMedia, minimum_size=1024)
@@ -155,6 +158,12 @@ app.add_middleware(
     allow_headers=["Authorization", "Content-Type", "X-AI-Key"],
     max_age=86400,
 )
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid_request(request: Request, error: RequestValidationError):
+    """Что не так с запросом — без самих присланных данных: среди них бывают пароли, коды и целые уроки."""
+    return JSONResponse({"detail": [{"loc": e["loc"], "msg": e["msg"], "type": e["type"]} for e in error.errors()]}, status_code=422)
 
 
 def reserve_ai_check(limit: int) -> int:
@@ -172,6 +181,7 @@ def reserve_ai_check(limit: int) -> int:
 auth_router, require_user, require_legacy = make_auth(db)
 app.include_router(auth_router)
 app.include_router(make_accounts_router(lambda: db(), require_user))  # платформа: регистрация, роли, приглашения
+app.include_router(make_courses_router(lambda: db(), require_user))  # платформа: конструктор курсов
 # Всё ниже — прежний сайт: только аккаунтам с legacy_access, ученикам платформы отвечает 403.
 app.include_router(make_router(reserve_ai_check, require_legacy))
 app.include_router(make_english_router(PgStore(db), require_legacy))  # свои таблицы — при первом обращении
