@@ -1,0 +1,33 @@
+# Отдельный адрес нового сайта (папка web/). Прежний сайт и API здесь не описаны, Render их не трогает.
+services:
+  - type: web
+    runtime: static
+    name: apollo-next
+    branch: main
+    rootDir: web
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    pullRequestPreviewsEnabled: false
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+    routes: # адреса страниц живут в браузере: на любой отдаём index.html
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: Content-Security-Policy
+        value: frame-ancestors 'none'
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: same-origin
+      - path: /*
+        name: X-Robots-Tag # пока это проверочный адрес, поисковикам он не нужен
+        value: noindex
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable

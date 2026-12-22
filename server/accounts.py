@@ -93,12 +93,36 @@ class UserPatch(BaseModel):
     status: Status | None = None
 
 
+class RegistrationOut(BaseModel):
+    open: bool
+    challenge: str
+    bits: int
+
+
+class RegisterOut(auth.RecoverOut):
+    role: Role
+
+
+class ProfileOut(BaseModel):
+    id: int
+    login: str
+    name: str
+    role: Role
+    timezone: str
+    legacy: bool  # открыты ли прежние курсы на прежнем сайте
+    created_at: str
+
+
 def iso(value: datetime | None) -> str | None:
     return value.isoformat() if value else None
 
 
+def known_timezone(conn, name: str) -> bool:
+    return conn.execute("select 1 from pg_timezone_names where name = %s", (name,)).fetchone() is not None
+
+
 def check_timezone(conn, name: str) -> None:
-    if not conn.execute("select 1 from pg_timezone_names where name = %s", (name,)).fetchone():
+    if not known_timezone(conn, name):
         raise HTTPException(422, "Неизвестный часовой пояс.")
 
 
@@ -126,11 +150,11 @@ def make_accounts_router(db: Callable, require_user: Callable) -> APIRouter:
         return user
 
     # ---- регистрация ----
-    @router.get("/auth/registration")
+    @router.get("/auth/registration", response_model=RegistrationOut)
     def registration():
         return {"open": registration_open(), "challenge": puzzle.issue(), "bits": puzzle.bits}
 
-    @router.post("/auth/register")
+    @router.post("/auth/register", response_model=RegisterOut)
     def register(body: RegisterRequest, request: Request):
         invited = bool(body.invite.strip())
         if not invited and not registration_open():
@@ -145,11 +169,12 @@ def make_accounts_router(db: Callable, require_user: Callable) -> APIRouter:
         recovery = auth.new_recovery()
         password_hash, recovery_hash = auth.hash_secret(body.password), auth.hash_secret(recovery)
         with db() as conn, conn.transaction():
-            check_timezone(conn, body.timezone)
+            # пояс берёт браузер, а не человек: незнакомый базе не мешает завести аккаунт
+            timezone = body.timezone if known_timezone(conn, body.timezone) else DEFAULT_TIMEZONE
             row = conn.execute(
                 "insert into users (login, password_hash, recovery_hash, display_name, timezone) values (%s, %s, %s, %s, %s)"
                 " on conflict (login) do nothing returning id",
-                (login, password_hash, recovery_hash, body.name, body.timezone),
+                (login, password_hash, recovery_hash, body.name, timezone),
             ).fetchone()
             if not row:
                 raise HTTPException(409, "Такой логин уже занят.")
@@ -165,12 +190,12 @@ def make_accounts_router(db: Callable, require_user: Callable) -> APIRouter:
         ).fetchone()
         return {"id": r[0], "login": r[1], "name": r[2], "role": r[3], "timezone": r[4], "legacy": r[5], "created_at": iso(r[6])}
 
-    @router.get("/me")
+    @router.get("/me", response_model=ProfileOut)
     def me(user: dict = Depends(require_user)):
         with db() as conn:
             return profile(conn, user["id"])
 
-    @router.patch("/me")
+    @router.patch("/me", response_model=ProfileOut)
     def edit_me(body: ProfilePatch, user: dict = Depends(require_user)):
         with db() as conn, conn.transaction():
             if body.timezone is not None:
@@ -182,7 +207,7 @@ def make_accounts_router(db: Callable, require_user: Callable) -> APIRouter:
             return profile(conn, user["id"])
 
     # ---- приглашения преподавателей ----
-    @router.post("/invites/accept")
+    @router.post("/invites/accept", response_model=ProfileOut)
     def accept_invite(body: InviteAccept, user: dict = Depends(require_user)):
         with db() as conn, conn.transaction():
             conn.execute("select pg_advisory_xact_lock(%s::int)", (ACCOUNTS_LOCK_ID,))

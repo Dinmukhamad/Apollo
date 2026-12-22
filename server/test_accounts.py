@@ -189,9 +189,10 @@ def test_registration_makes_a_student(site):
     assert site.register("aigerim").status_code == 409
     assert site.register("x").status_code == 422
     assert site.register("someone", password="short").status_code == 422
-    assert site.register("someone", timezone="Mars/Base").status_code == 422
     assert site.register("someone", answer="нет").status_code == 400
     assert site.sql("select count(*) from users") == [(1,)]
+    assert site.register("martian", timezone="Mars/Base").status_code == 200  # незнакомый пояс не мешает завести аккаунт
+    assert site.sql("select timezone from users where login = 'martian'") == [("Asia/Qyzylorda",)]
     # общий вход прежнего сайта работает и для нового аккаунта
     assert site.c.post("/api/auth/login", json={"login": "aigerim", "password": PASSWORD}).status_code == 200
 

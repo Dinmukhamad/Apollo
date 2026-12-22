@@ -148,6 +148,20 @@ class PasswordRequest(BaseModel):
     new: str = Field(max_length=PASSWORD_MAX)
 
 
+# ---- ответы: по ним собираются типы нового сайта (tools/openapi.py) ----
+class SessionOut(BaseModel):
+    token: str
+    login: str
+
+
+class RecoverOut(SessionOut):
+    recovery: str  # новый код: показывается один раз
+
+
+class Ok(BaseModel):
+    ok: bool = True
+
+
 def check_password(password: str) -> None:
     if len(password) < PASSWORD_MIN:
         raise HTTPException(422, f"Пароль — не короче {PASSWORD_MIN} символов.")
@@ -301,7 +315,7 @@ def make_auth(db: Callable) -> tuple[APIRouter, Callable, Callable]:
         return {"token": token, "login": login, "recovery": recovery, "claimed": claimed}
 
     # Во всех трёх запросах «and …_hash = %s» — защита от гонки: пока считался хеш, пароль или код мог смениться.
-    @router.post("/api/auth/login")
+    @router.post("/api/auth/login", response_model=SessionOut)
     def login(body: LoginRequest, request: Request):
         name, wrong = norm_login(body.login), "Неверный логин или пароль."
         user_id, stored = verified_from(request, name, body.password, "password_hash", wrong)
@@ -312,7 +326,7 @@ def make_auth(db: Callable) -> tuple[APIRouter, Callable, Callable]:
             token = open_session(conn, user_id)
         return {"token": token, "login": name}
 
-    @router.post("/api/auth/recover")
+    @router.post("/api/auth/recover", response_model=RecoverOut)
     def recover(body: RecoverRequest, request: Request):
         name, wrong = norm_login(body.login), "Неверный логин или код восстановления."
         check_password(body.password)
@@ -329,7 +343,7 @@ def make_auth(db: Callable) -> tuple[APIRouter, Callable, Callable]:
             token = open_session(conn, user_id)
         return {"token": token, "login": name, "recovery": recovery}
 
-    @router.post("/api/auth/password")
+    @router.post("/api/auth/password", response_model=Ok)
     def change_password(body: PasswordRequest, user: dict = Depends(require_user)):
         check_password(body.new)
         wrong = "Текущий пароль неверный."
@@ -343,7 +357,7 @@ def make_auth(db: Callable) -> tuple[APIRouter, Callable, Callable]:
             conn.execute("delete from sessions where user_id = %s and token_hash <> %s", (user_id, token_hash(user["token"])))
         return {"ok": True}
 
-    @router.post("/api/auth/logout")
+    @router.post("/api/auth/logout", response_model=Ok)
     def logout(user: dict = Depends(require_user)):
         with db() as conn:
             conn.execute("delete from sessions where token_hash = %s", (token_hash(user["token"]),))
