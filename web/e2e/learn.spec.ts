@@ -39,6 +39,7 @@ test('гость находит курс, записывается и прохо
   await expect(page.getByText('По этому запросу курсов нет.')).toBeVisible();
   await check(page, 'каталог-пусто');
   await page.getByLabel('Тема').selectOption('Программирование');
+  await expect(page.getByText('Найдено: 1 курс')).toBeVisible();
   await page.reload(); // фильтры живут в адресе
   await expect(page.getByLabel('Тема')).toHaveValue('programming');
   await expect(page.getByLabel('Поиск')).toHaveValue(`${title.toUpperCase()} марат`);

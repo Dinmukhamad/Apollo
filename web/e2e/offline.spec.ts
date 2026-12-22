@@ -1,7 +1,7 @@
 import { createServer, request as send } from 'node:http';
 import { connect, type AddressInfo } from 'node:net';
 import type { Page } from '@playwright/test';
-import { expect, name, oldAccount, signIn, test as base } from './helpers';
+import { breaksConnection, expect, name, oldAccount, signIn, test as base } from './helpers';
 import { Teacher, png } from './teacher';
 
 /* Браузер ходит через этот прокси. Пока он закрыт, связи нет ни у страницы, ни у sw.js, как в метро.
@@ -67,6 +67,7 @@ test('открытые уроки читаются без сети, прогре
   await kept(page, first);
 
   expect(net.seen).toBeGreaterThan(10); // связь действительно идёт через прокси
+  breaksConnection(page);
   net.cut();
   await page.reload();
   await heading(page, 'Переменные');

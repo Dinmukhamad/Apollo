@@ -18,6 +18,8 @@ const FROM_SHOT = /^Refused to apply a stylesheet because its hash/;
     Safari пишет об оборванном запросе как об ошибке страницы: пропускаем только это сообщение и только на время обрыва. */
 const cut = new WeakSet<Page>();
 const FROM_CUT = /due to access control checks\.$/;
+/** Связь в этом тесте рвётся не через cutOff: с этого места сообщения Safari об оборванных запросах — не ошибка. */
+export const breaksConnection = (page: Page) => { cut.add(page); };
 export async function cutOff(page: Page, url: string) {
   cut.add(page);
   await page.route(url, (route) => route.abort());
@@ -31,7 +33,10 @@ export const test = base.extend<{ ip: string; errors: string[] }>({
   errors: [async ({ page, ip }, use) => {
     await page.route(`${API}/**`, (route) => route.continue({ headers: { ...route.request().headers(), 'x-forwarded-for': ip } }));
     const errors: string[] = [];
-    page.on('pageerror', (e) => { if (!(cut.has(page) && FROM_CUT.test(e.message))) errors.push(e.message); });
+    let leaving = false; // переход обрывает незаконченные запросы прежней страницы, Safari и это записывает в ошибки
+    page.on('request', (r) => { if (r.isNavigationRequest() && r.frame() === page.mainFrame()) leaving = true; });
+    page.on('domcontentloaded', () => { leaving = false; });
+    page.on('pageerror', (e) => { if (!((cut.has(page) || leaving) && FROM_CUT.test(e.message))) errors.push(e.message); });
     page.on('console', (m) => {
       if (shooting.has(page) && FROM_SHOT.test(m.text())) return;
       if (m.type() === 'error' && /Content Security|Warning:|React/i.test(m.text())) errors.push(m.text());
