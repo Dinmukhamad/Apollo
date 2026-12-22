@@ -72,3 +72,6 @@ jobs:
           name: screenshots
           path: web/e2e/shots
           retention-days: 7
+      - name: Что было на экране при падении
+        if: failure()
+        run: find test-results -name error-context.md -exec cat {} +

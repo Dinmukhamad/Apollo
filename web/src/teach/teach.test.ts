@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { parseVideo } from '../lesson/video';
-import { Autosave, flushAll, forgetDrafts, same, type SaveResult } from './autosave';
+import { Autosave, flushAll, forgetDrafts, same, track, working, type SaveResult } from './autosave';
 import { goodLink, toDoc, toLink } from './document';
 import { moveLesson, moveModule } from './order';
 
@@ -56,6 +56,23 @@ test('правка во время отправки уходит следом с
   await first; await flushAll();
   expect(sent).toEqual([{ title: 'б', revision: 1 }, { title: 'в', revision: 2 }]);
   expect(server.value.title).toBe('в');
+});
+
+test('публикация и выход дожидаются правок структуры и узнают о неудаче', async () => {
+  let finish: (ok: boolean) => void = () => {};
+  const start = () => track(new Promise<boolean>((resolve) => { finish = resolve; }));
+  start();
+  let done: boolean | null = null;
+  void flushAll().then((ok) => { done = ok; });
+  await vi.advanceTimersByTimeAsync(1000);
+  expect([done, working()]).toEqual([null, true]);
+  finish(true);
+  await vi.advanceTimersByTimeAsync(0);
+  expect([done, working()]).toEqual([true, false]);
+  start();
+  const failed = flushAll();
+  finish(false);
+  expect(await failed).toBe(false);
 });
 
 test('нет связи: текст остаётся в браузере и уходит позже', async () => {

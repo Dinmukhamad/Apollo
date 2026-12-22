@@ -3,6 +3,7 @@ import { NavLink, useMatch, useNavigate } from 'react-router';
 import { api, call, type Course, type Result } from '../api/client';
 import { Icon } from '../ui/icons';
 import { Button, IconButton } from '../ui/kit';
+import { track } from './autosave';
 import type { Teach } from './context';
 import { moveLesson, moveModule } from './order';
 
@@ -15,20 +16,23 @@ export function Outline({ course, setCourse, notify }: Teach) {
   const opened = useMatch('/teach/:course/lessons/:lesson')?.params.lesson;
   const [form, setForm] = useState<string | null>(null); // какое поле открыто: 'module', 'lesson:<id>', 'rename:<id>'
   const [menu, setMenu] = useState<string | null>(null);
-  const queue = useRef(Promise.resolve()); // правки структуры уходят по порядку: иначе быстрые нажатия обгонят друг друга
+  const queue = useRef<Promise<unknown>>(Promise.resolve()); // правки структуры уходят по порядку: иначе быстрые нажатия обгонят друг друга
 
   const reload = async () => {
     const r = await call(api.GET('/api/v1/teach/courses/{course_id}', at(course.id)));
     if (r.data) setCourse(r.data);
   };
   function send(request: () => Promise<Result<unknown>>) {
-    queue.current = queue.current.then(async () => {
+    const work = queue.current.then(async () => {
       const r = await request();
-      if (r.error === undefined) return;
+      if (r.error === undefined) return true;
       notify(r.error);
       await reload();
+      return false;
     });
-    return queue.current;
+    queue.current = work;
+    track(work);
+    return work;
   }
   const edit = (modules: Course['modules']) => setCourse((c) => ({ ...c, modules, changed: c.published_at !== null }));
   function reorder(modules: Course['modules']) {

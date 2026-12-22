@@ -14,6 +14,16 @@ export const name = (prefix: string) => `${prefix}-${randomBytes(5).toString('he
 const shooting = new WeakSet<Page>();
 const FROM_SHOT = /^Refused to apply a stylesheet because its hash/;
 
+/** Обрыв связи: запросы к адресу не доходят, пока не вызвать возвращённую функцию.
+    Safari пишет об оборванном запросе как об ошибке страницы: пропускаем только это сообщение и только на время обрыва. */
+const cut = new WeakSet<Page>();
+const FROM_CUT = /due to access control checks\.$/;
+export async function cutOff(page: Page, url: string) {
+  cut.add(page);
+  await page.route(url, (route) => route.abort());
+  return async () => { await page.unroute(url); cut.delete(page); };
+}
+
 /* У каждого теста свой адрес: иначе сработает ограничение регистраций с одного адреса. Ошибки страницы — провал теста. */
 export const test = base.extend<{ ip: string; errors: string[] }>({
   // eslint-disable-next-line no-empty-pattern
@@ -21,7 +31,7 @@ export const test = base.extend<{ ip: string; errors: string[] }>({
   errors: [async ({ page, ip }, use) => {
     await page.route(`${API}/**`, (route) => route.continue({ headers: { ...route.request().headers(), 'x-forwarded-for': ip } }));
     const errors: string[] = [];
-    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('pageerror', (e) => { if (!(cut.has(page) && FROM_CUT.test(e.message))) errors.push(e.message); });
     page.on('console', (m) => {
       if (shooting.has(page) && FROM_SHOT.test(m.text())) return;
       if (m.type() === 'error' && /Content Security|Warning:|React/i.test(m.text())) errors.push(m.text());

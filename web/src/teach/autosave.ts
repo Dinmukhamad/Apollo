@@ -19,10 +19,18 @@ const PREFIX = 'apollo_draft_';
 const DELAY = 800, RETRY = 5000;
 const open = new Map<string, { flush: () => Promise<boolean> }>(); // у кого есть несохранённое
 
+const works = new Set<Promise<boolean>>(); // правки без черновика: порядок уроков, удаление и возврат
+
 /** Досылает всё несохранённое. false — что-то сохранить не удалось. */
 export async function flushAll(): Promise<boolean> {
-  return (await Promise.all([...open.values()].map((s) => s.flush()))).every(Boolean);
+  return (await Promise.all([...works, ...[...open.values()].map((s) => s.flush())])).every(Boolean);
 }
+/** Правка уже отправляется: публикация, выход и открытие страниц её дождутся. */
+export function track(work: Promise<boolean>) {
+  works.add(work);
+  void work.finally(() => works.delete(work));
+}
+export const working = () => works.size > 0;
 /** При выходе из аккаунта на устройстве не остаётся чужих черновиков. */
 export function forgetDrafts() {
   open.clear();

@@ -1,9 +1,9 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, Outlet, useMatch, useParams } from 'react-router';
 import { api, call, type Course } from '../api/client';
 import { Icon } from '../ui/icons';
 import { IconButton, Loading, useLoad } from '../ui/kit';
-import { flushAll } from './autosave';
+import { flushAll, working } from './autosave';
 import type { Teach } from './context';
 import { Outline } from './outline';
 
@@ -22,6 +22,11 @@ function Constructor({ loaded }: { loaded: Course }) {
   const notify = useCallback((text: string, undo?: () => void) => setToast({ text, undo }), []);
   const teach = useMemo<Teach>(() => ({ course, setCourse, notify }), [course, notify]);
   const overview = useMatch('/teach/:course') !== null; // на телефоне содержание курса — на его первой странице
+  useEffect(() => {
+    const leaving = (e: BeforeUnloadEvent) => { if (working()) e.preventDefault(); };
+    addEventListener('beforeunload', leaving);
+    return () => removeEventListener('beforeunload', leaving);
+  }, []);
   return (
     <div className={overview ? 'maker maker-overview' : 'maker'}>
       <div className="maker-side">

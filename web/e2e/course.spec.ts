@@ -1,6 +1,6 @@
 import { crc32, deflateSync } from 'node:zlib';
 import { type APIRequestContext, type Page } from '@playwright/test';
-import { admin, API, check, expect, name, PASSWORD, signIn, test } from './helpers';
+import { API, PASSWORD, admin, check, cutOff, expect, name, signIn, test } from './helpers';
 
 /** Картинка нужного размера одним цветом. */
 function png(width: number, height: number) {
@@ -120,9 +120,11 @@ test('курс создаётся в браузере, а правки не ви
   await expect(page.locator('.lesson .hljs-string')).toHaveText('"Дина"');
   await check(page, 'урок-ученик');
   // плеер появляется только по нажатию, правила безопасности страницы его пропускают
+  const player = page.waitForRequest('https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?*');
   await page.route('https://www.youtube-nocookie.com/**', (route) => route.fulfill({ contentType: 'text/html; charset=utf-8', body: '<p>плеер</p>' }));
   await expect(page.locator('iframe')).toHaveCount(0);
   await page.getByRole('button', { name: /Смотреть на YouTube/ }).click();
+  await player;
   await expect(page.frameLocator('iframe[title="Разбор примера"]').getByText('плеер')).toBeVisible();
   const download = page.waitForEvent('download');
   await page.getByRole('link', { name: /пример\.py/ }).click();
@@ -182,8 +184,11 @@ test('структура: порядок, копия, удаление с воз
   await page.keyboard.press('Enter');
   await expect.poll(order).toEqual(['А', 'Два', 'Один', 'Б']);
   await expect(down).toBeFocused(); // дальше можно нажимать, не ища кнопку заново
+  const stored = page.waitForResponse((r) => r.url().endsWith('/order') && r.request().method() === 'PUT'
+    && (r.request().postDataJSON() as { modules: { lessons: string[] }[] }).modules[1]?.lessons.length === 1);
   await page.keyboard.press('Enter');
   await expect.poll(order).toEqual(['А', 'Два', 'Б', 'Один']);
+  await (await stored).finished();
   await page.reload();
   await expect.poll(order).toEqual(['А', 'Два', 'Б', 'Один']);
 
@@ -204,6 +209,41 @@ test('структура: порядок, копия, удаление с воз
   await expect(page.getByRole('heading', { name: 'Создай первый курс' })).toBeVisible();
 });
 
+test('публикация ждёт правок структуры, даже если сервер отвечает медленно', async ({ page, request, ip }) => {
+  await teacher(page, request, ip);
+  await newCourse(page, 'Порядок');
+  await newLesson(page, 'А', 'Один');
+  await editor(page).fill('Текст');
+  await saved(page);
+  await toCourse(page, 'Порядок');
+  const outline = page.getByRole('navigation', { name: 'Курс' });
+  await outline.getByRole('button', { name: 'Урок в модуль «А»' }).click();
+  await outline.getByLabel('Название урока').fill('Два');
+  await outline.getByRole('button', { name: 'Добавить' }).click();
+  await expect(page.getByLabel('Название урока')).toHaveValue('Два');
+  await editor(page).fill('Текст');
+  await saved(page);
+  await toCourse(page, 'Порядок');
+  await outline.getByRole('link', { name: 'О курсе' }).click();
+  await page.getByLabel('Коротко о курсе').fill('Два урока.');
+  await saved(page);
+  await toCourse(page, 'Порядок');
+  const publish = page.getByRole('button', { name: 'Опубликовать', exact: true });
+  await expect(publish).toBeVisible();
+
+  await page.route(`${API}/api/v1/teach/courses/*/order`, async (route) => {
+    await new Promise((done) => setTimeout(done, 1500));
+    await route.fallback();
+  });
+  await outline.getByRole('button', { name: 'Действия: Урок 1.1: Один' }).click();
+  await outline.getByRole('button', { name: 'Ниже' }).click();
+  await publish.click();
+  await expect(page.getByText('Опубликована версия 1.')).toBeVisible();
+  await page.getByRole('link', { name: 'Версия 1' }).click();
+  await expect(page.getByRole('heading', { name: 'Программа' })).toBeVisible();
+  await expect(page.locator('main').getByRole('link', { name: /^(Один|Два)$/ })).toHaveText(['Два', 'Один']);
+});
+
 test('обрыв связи и вторая вкладка не теряют текст', async ({ page, request, ip, context }) => {
   test.setTimeout(60_000);
   await teacher(page, request, ip);
@@ -212,14 +252,14 @@ test('обрыв связи и вторая вкладка не теряют т�
   await editor(page).fill('Первый текст');
   await saved(page);
 
-  await page.route(`${API}/api/v1/teach/lessons/**`, (route) => route.abort());
+  const restore = await cutOff(page, `${API}/api/v1/teach/lessons/**`);
   await editor(page).fill('Набрано без сети');
   await expect(page.getByRole('alert').filter({ hasText: 'Нет связи с сервером' })).toBeVisible();
   // вкладку закрыли, не дождавшись связи: текст остался в браузере и дослался потом
   page.on('dialog', (d) => d.accept());
   const url = page.url();
   await page.goto('about:blank');
-  await page.unroute(`${API}/api/v1/teach/lessons/**`);
+  await restore();
   await page.goto(url);
   await expect(editor(page)).toHaveText('Набрано без сети');
   await saved(page);

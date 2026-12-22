@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { api, call } from '../api/client';
 import { plural, when } from '../lesson/labels';
@@ -15,9 +15,12 @@ export default function PublishPage() {
   const { id } = course;
   useTitle(course.title);
 
+  const current = useRef(course);
+  useEffect(() => { current.current = course; });
   const { data, error, reload } = useLoad(useCallback(async () => {
     const path = { params: { path: { course_id: id } } };
     await flushAll();
+    const before = current.current;
     const [fresh, check, versions] = await Promise.all([
       call(api.GET('/api/v1/teach/courses/{course_id}', path)), call(api.GET('/api/v1/teach/courses/{course_id}/check', path)),
       call(api.GET('/api/v1/teach/courses/{course_id}/versions', path)),
@@ -25,7 +28,7 @@ export default function PublishPage() {
     if (!fresh.data) return fresh;
     if (!check.data) return check;
     if (!versions.data) return versions;
-    setCourse(fresh.data);
+    setCourse((c) => (c === before ? fresh.data : c)); // пока шёл ответ, структуру могли поменять: старая её не затрёт
     return { data: { problems: check.data.problems, versions: versions.data.versions } };
   }, [id, setCourse]));
 
