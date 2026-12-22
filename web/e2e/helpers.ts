@@ -59,7 +59,8 @@ export async function register(page: Page, login: string) {
   await page.getByLabel('Пароль', { exact: true }).fill(PASSWORD);
   await page.getByLabel('Пароль ещё раз', { exact: true }).fill(PASSWORD);
   await page.getByRole('button', { name: 'Создать аккаунт' }).click();
-  await expect(page.getByRole('heading', { name: 'Сохрани код восстановления' })).toBeVisible();
+  // задача против ботов решается случайное время: обычно секунду-две, изредка дольше пяти
+  await expect(page.getByRole('heading', { name: 'Сохрани код восстановления' })).toBeVisible({ timeout: 20_000 });
   return page.locator('.code output').innerText();
 }
 export async function confirmCode(page: Page) {
