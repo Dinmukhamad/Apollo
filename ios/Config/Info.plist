@@ -8,6 +8,11 @@
 	<string>Микрофон нужен, чтобы надиктовать ответ по-английски и записать себя в заданиях курса English.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Распознавание речи превращает сказанное по-английски в текст ответа — как микрофон на сайте.</string>
+	<!-- audiobooks of the library play on with the screen locked; the player is on the lock screen -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<!-- a local server for development (http://127.0.0.1:8000, ios/README.md); the real API is https -->

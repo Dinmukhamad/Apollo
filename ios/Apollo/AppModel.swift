@@ -62,6 +62,8 @@ final class AppModel {
     @ObservationIgnored var enLastEdit: Task<Void, Never>?
     @ObservationIgnored var enPending = 0
     let speech = Speech()
+    /// the library: books and audiobooks of the account, the reader and the player
+    let library = LibraryModel()
 
     /// the AI mentor: checks under way, their messages, the journals the AI writes, the exam, the tutor chat
     var aiBusy: Set<String> = []
@@ -118,7 +120,7 @@ final class AppModel {
 
     // MARK: accounts
 
-    private static func folder(for login: String) -> URL {
+    static func folder(for login: String) -> URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         return base.appendingPathComponent("Apollo/accounts/\(login)", isDirectory: true)
     }
@@ -134,6 +136,7 @@ final class AppModel {
         focus.model = self
         focus.open(folder: Self.folder(for: login), api: api)
         tutor.model = self
+        library.open(model: self, folder: Self.folder(for: login).appendingPathComponent("library", isDirectory: true))
         startClock()
         Task { await recount() }
     }
@@ -169,6 +172,7 @@ final class AppModel {
     /// Signs out on this phone. Changes not yet saved are sent first; the copies on the phone are removed, as on the site.
     func signOut() async {
         for s in syncers.values { try? await s.push() }
+        await library.flush()
         try? await api.logout()
         forget()
     }
@@ -201,6 +205,7 @@ final class AppModel {
         python = nil; english = nil; account = nil
         clearCourse()
         focus.close()
+        library.close(erase: false)
         phase = .signedOut
         notice = "Сессия закончилась: войди ещё раз."
     }
@@ -210,6 +215,7 @@ final class AppModel {
         if let content { Task { await content.eraseAll() } }
         clearCourse()
         focus.close()
+        library.close(erase: true)
         Keychain.delete()
         api.token = nil
         syncers = [:]
@@ -243,6 +249,7 @@ final class AppModel {
             retryDelay = 15
             await loadPrefs()
             await focus.pull()
+            await library.load()
             if account == nil { account = try? await api.me() }
             aiJournals()
         } catch APIError.unauthorized {
@@ -305,6 +312,7 @@ final class AppModel {
         focus.open(folder: nil, api: nil)
         tutor.model = self
         tutor.demo()
+        library.demo(model: self)
         Task { await recount(); await loadEnglish() }
     }
     #endif
@@ -352,6 +360,7 @@ final class AppModel {
     private func loadPrefs() async {
         guard let prefs = try? await api.prefs() else { return }
         if let t = prefs["theme"]?.string, let choice = ThemeChoice(rawValue: t) { apply(choice) }
+        library.readPrefs(prefs["read"])
     }
 
     private func apply(_ choice: ThemeChoice) {

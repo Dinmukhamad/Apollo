@@ -129,23 +129,6 @@ struct ChangePasswordView: View {
     }
 }
 
-struct LibraryView: View {
-    var body: some View {
-        NavigationStack {
-            VStack(spacing: 14) {
-                Image(systemName: "books.vertical").font(.largeTitle).foregroundStyle(Palette.muted)
-                Text("Библиотека появится в приложении позже").font(.title3.weight(.semibold))
-                Text("Книги и аудиокниги, читалка и плеер — на этапе 7. Пока они на сайте.")
-                    .foregroundStyle(Palette.muted).multilineTextAlignment(.center)
-            }
-            .padding(24)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Palette.bg)
-            .navigationTitle("Библиотека")
-        }
-    }
-}
-
 /// Reminders on this phone: local notifications, no network and no paid Apple account needed.
 struct RemindersSection: View {
     @Environment(AppModel.self) private var model

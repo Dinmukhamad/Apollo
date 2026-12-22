@@ -60,21 +60,41 @@ struct RootView: View {
 
 struct MainTabs: View {
     @Environment(AppModel.self) private var model
+    @State private var tab = MainTabs.startTab
+
+    /// Debug: -ApolloDemoTab library|account opens that tab (simulator screenshots)
+    static var startTab: String {
+        #if DEBUG
+        let a = ProcessInfo.processInfo.arguments
+        if let k = a.firstIndex(of: "-ApolloDemoTab"), k + 1 < a.count { return a[k + 1] }
+        #endif
+        return "courses"
+    }
 
     var body: some View {
-        TabView {
+        TabView(selection: $tab) {
             CoursesView()
                 .tabItem { Label("Мои курсы", systemImage: "graduationcap") }
+                .tag("courses")
             LibraryView()
                 .tabItem { Label("Библиотека", systemImage: "books.vertical") }
+                .tag("library")
             AccountView()
                 .tabItem { Label("Аккаунт", systemImage: "person.crop.circle") }
+                .tag("account")
         }
         .background(alignment: .topLeading) {
             PythonHost(runner: model.runner).frame(width: 1, height: 1).allowsHitTesting(false).accessibilityHidden(true)
         }
+        // the audiobook plays on every tab: the mini player above the tab bar, left of the focus circle (as on the site)
+        .overlay(alignment: .bottom) {
+            MiniPlayer().padding(.trailing, 64).padding(.bottom, 54)
+        }
+        .sheet(isPresented: Binding(get: { model.library.player.showFull }, set: { model.library.player.showFull = $0 })) {
+            PlayerSheet().presentationDragIndicator(.visible)
+        }
         #if DEBUG
-        .task { await model.pythonSelfTest() }
+        .task { await model.pythonSelfTest(); await model.library.readerSelfTest() }
         #endif
     }
 }

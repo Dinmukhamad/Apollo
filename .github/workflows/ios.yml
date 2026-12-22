@@ -160,6 +160,21 @@ jobs:
           cp "$DATA/Documents/pyselftest.json" pyselftest.json || echo '{}' > pyselftest.json
           echo "Python self-test:"; cat pyselftest.json; echo
           WAIT=20 shot task-checked-light light $DEMO -ApolloDemoRoute step:7:1:10 -ApolloDemoCheck
+          # the library: the list, the reader (the site's book code in WebKit), the player; then the reader self-test
+          xcrun simctl ui "$UDID" appearance light
+          WAIT=10 shot library-light light $DEMO -ApolloDemoTab library
+          WAIT=10 shot library-dark dark $DEMO -ApolloDemoTab library
+          WAIT=14 shot reader-light light $DEMO -ApolloDemoTab library -ApolloDemoLibrary reader
+          WAIT=14 shot reader-dark dark $DEMO -ApolloDemoTab library -ApolloDemoLibrary reader
+          WAIT=12 shot player-light light $DEMO -ApolloDemoTab library -ApolloDemoLibrary player
+          WAIT=10 shot add-light light $DEMO -ApolloDemoTab library -ApolloDemoLibrary add
+          python3 ios/tools/make_test_books.py "$DATA/Documents/readertest"
+          xcrun simctl terminate "$UDID" kz.dinmukhamad.apollo || true
+          rm -f "$DATA/Documents/readerselftest.json"
+          xcrun simctl launch "$UDID" kz.dinmukhamad.apollo $DEMO -ApolloReaderSelfTest
+          for k in $(seq 1 60); do [ -f "$DATA/Documents/readerselftest.json" ] && break; sleep 2; done
+          cp "$DATA/Documents/readerselftest.json" readerselftest.json || echo '{}' > readerselftest.json
+          echo "Reader self-test:"; cat readerselftest.json; echo
           xcrun simctl spawn "$UDID" log show --last 3m --predicate 'process == "Apollo" and messageType >= error' --style compact | tail -n 30 || true
       - name: Python in the simulator gives the site's verdicts
         run: |
@@ -169,6 +184,19 @@ jobs:
           tasks = {k: v for k, v in r.items() if k.split(' ')[0] in ('io', 'fn', 'sql')}
           ok = len(tasks) == 3 and all(v.get('all') is True for v in tasks.values()) and r.get('timeout') is True and r.get('after timeout') == 'ollopA\n'
           print(json.dumps(r, ensure_ascii=False, indent=1))
+          raise SystemExit(0 if ok else 1)
+          PY
+      - name: The site's book code opens EPUB, FB2 and TXT in the simulator
+        run: |
+          python3 - <<'PY'
+          import json
+          r = json.load(open('readerselftest.json'))
+          print(json.dumps(r, ensure_ascii=False, indent=1))
+          e, f, t = r.get('test.epub', {}), r.get('test.fb2', {}), r.get('test.txt', {})
+          ok = (e.get('chapters') == 2 and e.get('toc') == ['First chapter', 'Second chapter'] and e.get('at') == 1 and e.get('meta') == ['Test EPUB', 'Apollo Tester']
+                and f.get('chapters') == 3 and f.get('toc') == ['Глава 1', 'Глава 2', 'Глава 3'] and f.get('meta') == ['Тестовая книга', 'Иван Тестов']
+                and t.get('chapters') == 2 and t.get('toc') == ['Глава 1', 'Глава 2']
+                and all(x.get('error') is None and x.get('pages', 0) >= 2 and x.get('next') == x.get('pages', 0) // 2 + 1 for x in (e, f, t)))
           raise SystemExit(0 if ok else 1)
           PY
       - name: Screenshots in the log (small JPEG, base64)
