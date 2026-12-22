@@ -547,12 +547,6 @@ extension PythonCourse {
                 "lesson": .string(lesson.joined(separator: "\n")), "facts": .string(lessonFacts(n, i, lessons: lessons)), "notes": .string(notes)]
     }
 
-    /// minutesFor(day): the active minutes counted for this day, else the plan of today, as text ('' — none)
-    func minutesFor(_ id: String) -> String {
-        let t = Self.zero(note("time", id)), p = Self.zero(state["plan"]?[today]) * 60
-        return t > 0 ? JSONValue.format(min(1440, t)) : p != 0 ? JSONValue.format(p) : ""
-    }
-
     /// the AI wrote the journal of a day recorded by itself: the record keeps it at once (aj)
     public mutating func applyAutoJournal(_ key: String, _ data: JSONValue) {
         guard var prev = day(key), JS.truthy(prev["completed"]) else { return }

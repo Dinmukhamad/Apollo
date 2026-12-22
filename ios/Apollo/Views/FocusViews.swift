@@ -28,65 +28,40 @@ struct FocusButton: View {
                         Text(b != nil ? "фокус" : "отдых").font(.system(size: 8.5, weight: .bold)).textCase(.uppercase).foregroundStyle(tint)
                     }
                 } else {
-                    Image(systemName: "timer").font(.title2)
+                    Image(systemName: "sparkles").font(.title2)
                 }
             }
             .frame(width: 64, height: 64)
             .shadow(color: .black.opacity(0.16), radius: 12, y: 6)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(b != nil ? "Фокус-блок: осталось \(FocusEngine.mmss(f.left))" : rest > 0 ? "Отдых: осталось \(FocusEngine.mmss(rest))" : "Фокус-блок")
-        .accessibilityHint("Открывает панель фокус-блока")
+        .accessibilityLabel(b != nil ? "Фокус-блок: осталось \(FocusEngine.mmss(f.left))" : rest > 0 ? "Отдых: осталось \(FocusEngine.mmss(rest))" : "ИИ-наставник и фокус-блок")
+        .accessibilityHint("Открывает окно наставника и фокус-блока")
         .sheet(isPresented: Binding(get: { f.panel }, set: { f.panel = $0 })) {
-            FocusPanel().environment(model).presentationDetents([.medium, .large])
+            FocusPanel().environment(model).presentationDetents([.large, .medium])
         }
     }
 }
 
+/// The circle's window: the AI mentor's chat with the focus block on top (the site's focus.js with tutor.js).
 struct FocusPanel: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        let f = model.focus, today = StudyDate.today()
-        let b = f.running, rest = f.restLeft
-        let done = f.engine.done(today).count, broken = f.engine.broken(today)
+        let place = model.tutorContext().place
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    if let b {
-                        Label("Фокус-блок идёт", systemImage: "circle.fill").font(.headline).foregroundStyle(Palette.now)
-                        Text(FocusEngine.mmss(f.left)).font(.system(size: 56, weight: .bold).monospacedDigit())
-                        Meter(value: 1 - f.left / Double(b.m * 60), tint: Palette.now)
-                        Text("Уход из приложения больше чем на минуту сорвёт блок; короткий уход только сдвигает конец.")
-                            .font(.subheadline).foregroundStyle(Palette.muted)
-                        Button(role: .destructive) { f.stop() } label: { Label("Остановить", systemImage: "stop.fill") }
-                            .buttonStyle(PillButtonStyle())
-                    } else {
-                        if rest > 0 {
-                            Label("Отдых", systemImage: "cup.and.saucer").font(.headline).foregroundStyle(Palette.ok)
-                            Text(FocusEngine.mmss(rest)).font(.system(size: 44, weight: .bold).monospacedDigit())
-                        } else {
-                            Label("Фокус-блок", systemImage: "timer").font(.headline)
+            TutorChat()
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .principal) {
+                        VStack(spacing: 0) {
+                            Text("ИИ-наставник").font(.headline)
+                            Text(place.isEmpty ? "Спроси, что непонятно" : "Видит: \(place)").font(.caption2).foregroundStyle(Palette.muted).lineLimit(1)
                         }
-                        Text("\(FocusEngine.minutes) минут учёбы, потом \(FocusEngine.rest) минут отдыха. Пока блок идёт, его минуты — это время учёбы: они идут в журнал курса, как на сайте. Блок общий с сайтом.")
-                            .font(.subheadline).foregroundStyle(Palette.muted)
-                        Button { f.start() } label: { Label("Начать", systemImage: "play.fill") }
-                            .buttonStyle(PillButtonStyle(primary: true))
                     }
-                    Divider()
-                    Text(done > 0 || broken > 0
-                         ? "Сегодня \(done) \(plural(done, "блок", "блока", "блоков"))" + (done > 0 ? " · \(hm(f.engine.doneMinutes(today)))" : "") + (broken > 0 ? " · сорвано \(broken)" : "")
-                         : "Сегодня блоков ещё не было.")
-                        .font(.subheadline)
-                    Text("Если уйти из приложения во время блока, телефон напомнит вернуться. Напоминания включаются в «Аккаунте».")
-                        .font(.caption).foregroundStyle(Palette.muted)
+                    ToolbarItem(placement: .confirmationAction) { Button("Готово") { dismiss() } }
                 }
-                .padding(16)
-            }
-            .navigationTitle("Фокус")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Готово") { dismiss() } } }
         }
     }
 }

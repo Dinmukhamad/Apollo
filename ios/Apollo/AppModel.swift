@@ -53,6 +53,18 @@ final class AppModel {
     @ObservationIgnored private var toastTask: Task<Void, Never>?
     /// topics of «Повторение дня» whose material was looked for (RV.tried)
     var reviewTried: Set<String> = []
+    /// the AI mentor: checks under way, their messages, the journals the AI writes, the exam, the tutor chat
+    var aiBusy: Set<String> = []
+    var aiMessages: [String: String] = [:]
+    @ObservationIgnored var journalBusy = false
+    @ObservationIgnored var journalFailed: Set<String> = []
+    var examBusy = false
+    var examSay: [Int: String] = [:]
+    let tutor = TutorModel()
+    /// where the learner is now, for the tutor: the screen sets it when it opens or changes its step
+    @ObservationIgnored var screen = TutorContext()
+    /// what the learner typed on the screen now (code, an answer), read when a question goes to the tutor
+    @ObservationIgnored var screenWork: () -> String = { "" }
     /// the app is on the screen, and when it was last touched (the site counts minutes only with input in 3 minutes)
     @ObservationIgnored var appActive = true
     @ObservationIgnored var lastTouch = Date()
@@ -111,6 +123,7 @@ final class AppModel {
         phase = .signedIn
         focus.model = self
         focus.open(folder: Self.folder(for: login), api: api)
+        tutor.model = self
         startClock()
         Task { await recount() }
     }
@@ -152,6 +165,24 @@ final class AppModel {
 
     /// The session ended on the server (password changed elsewhere, 180 days passed): back to the sign-in screen.
     /// Unsent changes stay on the phone and go with the next sign-in to the same account.
+    /// the session ended while the AI answered
+    func sessionEnded() { sessionLost() }
+
+    /// tutorContext(full): the place, the text of the screen and what was typed there
+    func tutorContext() -> TutorContext {
+        var c = screen
+        if c.place.isEmpty {
+            switch place {
+            case .courses: c.place = "Мои курсы"
+            case .review: c.place = "Повторение · неделя \(pythonRules.activeWeek)"
+            default: c.place = "Python Backend · неделя \(pythonRules.activeWeek)"
+            }
+        }
+        let w = screenWork()
+        if !w.isEmpty { c.work = w.jsPrefix(8000) }
+        return c
+    }
+
     private func sessionLost() {
         Keychain.delete()
         api.token = nil
@@ -202,6 +233,7 @@ final class AppModel {
             await loadPrefs()
             await focus.pull()
             if account == nil { account = try? await api.me() }
+            aiJournals()
         } catch APIError.unauthorized {
             sessionLost()
         } catch APIError.offline {
@@ -259,6 +291,8 @@ final class AppModel {
         phase = .signedIn
         focus.model = self
         focus.open(folder: nil, api: nil)
+        tutor.model = self
+        tutor.demo()
         Task { await recount() }
     }
     #endif
@@ -331,6 +365,10 @@ extension AppModel {
     var pythonRules: PythonRules { PythonRules(state: pythonState ?? Site.initialPython, today: StudyDate.today()) }
 
     fileprivate func clearCourse() {
+        tutor.reset()
+        journalFailed = []
+        aiMessages = [:]
+        examSay = [:]
         pythonState = nil
         weeks = [:]
         lessonsIndex = nil
@@ -392,6 +430,7 @@ extension AppModel {
     private func settleCourse() {
         guard pythonState != nil else { return }
         editPython { _ in }
+        aiJournals()
     }
 
     /// A change of the Python records, written as the site writes it. The screens see it at once; the records on
@@ -424,7 +463,9 @@ extension AppModel {
         }
         if !settled.done.isEmpty {
             let names = settled.done.map { $0.replacingOccurrences(of: #"^w(\d+)d(\d)$"#, with: "$1.$2", options: .regularExpression) }
-            recorded = names.count == 1 ? "Занятие \(names[0]) засчитано." : "Засчитаны занятия: \(names.joined(separator: ", "))."
+            recorded = (names.count == 1 ? "Занятие \(names[0]) засчитано." : "Засчитаны занятия: \(names.joined(separator: ", ")).")
+                + (aiOn ? " ИИ пишет журнал." : "")
+            aiJournals()
         }
         for n in settled.needWeeks where weeks[n] == nil { Task { await loadWeek(n) } }
         return result
