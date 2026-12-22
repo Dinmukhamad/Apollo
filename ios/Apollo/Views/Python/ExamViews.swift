@@ -57,13 +57,9 @@ struct ExamView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     let n: Int
-    @State private var code = ""
-    @State private var fix = ""
-    @State private var why = ""
-    @State private var q = ["", "", ""]
-    @State private var taskOut: String?
-    @State private var bugOut: String?
-    @State private var loaded = false
+    /// what was typed on this screen; a field not typed in shows what the exam keeps
+    @State private var typed: [String: String] = [:]
+    @State private var out: [String: String] = [:]
     @State private var debounce = Debounce()
 
     var body: some View {
@@ -74,23 +70,22 @@ struct ExamView: View {
                     Text("Экзамен недели · составлен \(fmtDay(JS.text(ex["made"]))) · без подсказок").font(.caption.weight(.semibold)).foregroundStyle(Palette.muted)
                     part("1. Задача: \(JS.text(ex["task"]?["title"]))") {
                         Paras(text: JS.text(ex["task"]?["text"]))
-                        CodeEditor(text: $code).frame(minHeight: 200).onChange(of: code) { _, v in save("code", v) }
-                        runRow("task", out: taskOut, total: ex["task"]?["tests"]?.array?.count ?? 0)
+                        CodeEditor(text: field("code", ex)).frame(minHeight: 200)
+                        runRow("task", ex)
                     }
                     part("2. Найди и исправь ошибку") {
                         Paras(text: JS.text(ex["bug"]?["text"]))
-                        CodeEditor(text: $fix).frame(minHeight: 180).onChange(of: fix) { _, v in save("fix", v) }
-                        runRow("bug", out: bugOut, total: ex["bug"]?["tests"]?.array?.count ?? 0)
+                        CodeEditor(text: field("fix", ex)).frame(minHeight: 180)
+                        runRow("bug", ex)
                         Text("В чём была ошибка и как ты её нашёл").font(.subheadline.weight(.semibold))
-                        TextField("Что было не так, почему, как проверил исправление", text: $why, axis: .vertical)
-                            .lineLimit(3...8).textFieldStyle(.roundedBorder).onChange(of: why) { _, v in save("why", v) }
+                        TextField("Что было не так, почему, как проверил исправление", text: field("why", ex), axis: .vertical)
+                            .lineLimit(3...8).textFieldStyle(.roundedBorder)
                     }
                     part("3. Объясни своими словами") {
-                        ForEach(Array((ex["questions"]?.array ?? []).enumerated()), id: \.offset) { k, x in
+                        ForEach(Array((ex["questions"]?.array ?? []).prefix(3).enumerated()), id: \.offset) { k, x in
                             MDText(text: "\(k + 1). \(JS.text(x))", font: .subheadline.weight(.semibold))
-                            TextField("Своими словами, с маленьким примером", text: $q[min(k, 2)], axis: .vertical)
+                            TextField("Своими словами, с маленьким примером", text: field("q\(k)", ex), axis: .vertical)
                                 .lineLimit(3...8).textFieldStyle(.roundedBorder)
-                                .onChange(of: q[min(k, 2)]) { _, v in save("q\(k)", v) }
                         }
                     }
                     Text("Подсказок на экзамене нет. Когда всё готово — «Сдать экзамен»: приложение прогонит тесты, ИИ-наставник поставит баллы и запишет проверку недели.")
@@ -115,22 +110,29 @@ struct ExamView: View {
         .background(Palette.bg)
         .navigationTitle("Экзамен недели \(n)")
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear { load() }
-        .task { load() }
         .onDisappear { flush() }
     }
 
-    /// the answers kept with the exam, into the fields (once per opening of the screen)
-    func load() {
-        let ex = model.pythonCourse.exam(n)
-        guard !loaded, let a = ex?["ans"] else { return }
-            code = JS.text(a["code"]); fix = JS.text(a["fix"]); why = JS.text(a["why"])
-            let qs = a["q"]?.array ?? []
-            q = (0..<3).map { $0 < qs.count ? JS.text(qs[$0]) : "" }
-            let res = ex?["res"]
-            if JS.number(res?["task"]) >= 0 { taskOut = "тесты: \(Int(JS.number(res?["task"]))) из \(ex?["task"]?["tests"]?.array?.count ?? 0)" }
-            if JS.number(res?["bug"]) >= 0 { bugOut = "тесты: \(Int(JS.number(res?["bug"]))) из \(ex?["bug"]?["tests"]?.array?.count ?? 0)" }
-            loaded = true
+    /// what the exam keeps for a field: code, fix, why, q0…q2
+    static func kept(_ f: String, _ ex: JSONValue?) -> String {
+        let a = ex?["ans"]
+        if f.hasPrefix("q"), let k = Int(f.dropFirst()) { let q = a?["q"]?.array ?? []; return k < q.count ? JS.text(q[k]) : "" }
+        return JS.text(a?[f])
+    }
+
+    func field(_ f: String, _ ex: JSONValue?) -> Binding<String> {
+        Binding(get: { typed[f] ?? Self.kept(f, ex) }, set: { v in
+            typed[f] = v
+            let week = n
+            debounce.run { model.editPython { $0.examAnswer(week, f, v) } }
+        })
+    }
+
+    /// what is typed goes to the records before the tests and the grade read it
+    func flush() {
+        let (week, t) = (n, typed)
+        guard !t.isEmpty else { return }
+        model.editPython { e in for (f, v) in t { e.examAnswer(week, f, v) } }
     }
 
     func part<C: View>(_ title: String, @ViewBuilder _ c: () -> C) -> some View {
@@ -142,36 +144,21 @@ struct ExamView: View {
         .background(Palette.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 
-    func runRow(_ part: String, out: String?, total: Int) -> some View {
-        HStack(spacing: 10) {
+    func runRow(_ part: String, _ ex: JSONValue) -> some View {
+        let total = ex[part]?["tests"]?.array?.count ?? 0, kept = JS.number(ex["res"]?[part])
+        let shown = out[part] ?? (kept >= 0 ? "тесты: \(Int(kept)) из \(total)" : nil)
+        return HStack(spacing: 10) {
             Button {
                 flush()
                 Task {
-                    if part == "task" { taskOut = "Проверяю…" } else { bugOut = "Проверяю…" }
+                    out[part] = "Проверяю…"
                     let r = await model.examRun(n, part)
-                    let text = r?.note ?? "Python не загрузился. Проверь интернет и попробуй ещё раз."
-                    if part == "task" { taskOut = text } else { bugOut = text }
+                    out[part] = r?.note ?? "Python не загрузился. Проверь интернет и попробуй ещё раз."
                 }
             } label: { Label("Проверить тестами", systemImage: "play") }
             .buttonStyle(.bordered)
             .disabled(model.runner.busy || model.examBusy)
-            if let out { Text(out).font(.subheadline.monospacedDigit()) }
-        }
-    }
-
-    func save(_ field: String, _ text: String) {
-        guard loaded else { return }
-        let week = n
-        debounce.run { model.editPython { $0.examAnswer(week, field, text) } }
-    }
-
-    /// what is typed goes to the records before the tests and the grade read it
-    func flush() {
-        guard loaded else { return }
-        let (week, c, f, w, qs) = (n, code, fix, why, q)
-        model.editPython { e in
-            e.examAnswer(week, "code", c); e.examAnswer(week, "fix", f); e.examAnswer(week, "why", w)
-            for k in 0..<3 { e.examAnswer(week, "q\(k)", qs[k]) }
+            if let shown { Text(shown).font(.subheadline.monospacedDigit()) }
         }
     }
 }
