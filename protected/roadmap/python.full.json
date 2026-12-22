@@ -3,7 +3,7 @@
  "generated": "2026-12-02",
  "roadmapUpdated": "2026-11-20T17:20:51.158Z",
  "source": "https://github.com/nilbuild/developer-roadmap",
- "notice": "Содержимое roadmap.sh защищено авторским правом (Kamran Ahmed); лицензия разрешает только личное использование. Файл лежит в приватном репозитории и на личном сайте: не делай их публичными с этим файлом.",
+ "notice": "Содержимое roadmap.sh защищено авторским правом (Kamran Ahmed); используется с разрешения автора.",
  "items": {
   "learn-the-basics": {
    "title": "Python",

@@ -344,7 +344,7 @@ python tools/lessons/build_lessons.py     # сборка public/lessons/*.json �
 
 Перевод описаний и названий ссылок правится в `tools/roadmap/python_full_ru.json` (`{тема: {"text": [абзацы], "links": [названия]}}`), затем `python tools/roadmap/build_roadmap.py --full --offline`. Если на roadmap.sh у темы поменялось число абзацев или ссылок, сборка назовёт её, а сайт покажет для неё оригинал, пока перевод не обновят.
 
-**Лицензия.** Тексты и картинки roadmap.sh защищены авторским правом (Kamran Ahmed, файл [license](https://github.com/nilbuild/developer-roadmap/blob/master/license)): разрешено только личное использование, публиковать их нельзя без согласия автора. Решение владельца (01.12.2026): сайт личный, ссылкой на него владелец не делится, поисковики его не индексируют (`noindex`), репозиторий приватный — поэтому `python.full.json` лежит в git и на Render. **Если репозиторий или сайт станут публичными, этот файл нужно убрать** (вернуть в `.gitignore` и удалить из git) или получить согласие автора. Картинку и схему roadmap.sh сайт не копирует: дерево построено своей раскладкой.
+**Лицензия.** Тексты и картинки roadmap.sh защищены авторским правом (Kamran Ahmed, файл [license](https://github.com/nilbuild/developer-roadmap/blob/master/license)): публиковать их можно только с согласия автора. Автор разрешил использовать материалы на этом сайте (сообщил владелец, 22.12.2026), поэтому `python.full.json` лежит в git и на Render. Указание автора и ссылку на roadmap.sh сохраняем. Картинку и схему roadmap.sh сайт не копирует: дерево построено своей раскладкой.
 
 Как обновить и поправить:
 
@@ -462,7 +462,7 @@ python tools/lessons/build_lessons.py     # сборка public/lessons/*.json �
 | `public/content/` | Учебный материал: конспекты, тесты, задачи и проект, по файлу на неделю |
 | `public/icons/`, `public/screenshots/` | Иконки и скриншоты для окна установки |
 | `public/roadmap/python.json` | Темы roadmap Python: названия, пояснения, привязка к неделям |
-| `public/roadmap/python.full.json` | Описания и ссылки на материалы roadmap.sh для окна темы (только личное использование, см. «Roadmap Python») |
+| `public/roadmap/python.full.json` | Описания и ссылки на материалы roadmap.sh для окна темы (с разрешения автора, см. «Roadmap Python») |
 | `public/lessons/`, `tools/lessons/` | Уроки курса (оглавление на «Сегодня») и их сборка с проверкой (`build_lessons.py`) |
 | `tools/stepik/` | Перенос курса Stepik: скачивание (`fetch.py`), сборка уроков (`stepik_lessons.py`), эталоны и тесты (`solutions/`), ответы (`answers/`) |
 | `tools/roadmap/` | Данные темы (`python_roadmap_ru.py`), сборка (`build_roadmap.py`) и проверка (`validate_roadmap.py`) |

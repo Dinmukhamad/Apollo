@@ -2378,7 +2378,7 @@ function mapBody(){
     ${RM.err?`<div class="note warn">Темы roadmap не загрузились (${esc(RM.err)}). <button class="btn btn-sm" data-action="rmRetry">Повторить</button></div>`:''}
     <div class="rt mt" id="rtTree" aria-label="Карта маршрута"><svg class="rt-lines" aria-hidden="true"><path class="sp"/><path class="br"/></svg><div class="rt-title"><b>Python Backend</b><small>44 недели · 9 миров${RM.data?` · ${RM.idx.size} тем roadmap.sh`:''}</small></div>
     ${PH.map(p=>mtWorld(p,topics)).join('')}${mtExtra()}</div>
-    <div class="note">Описания и ссылки на материалы тем — с <a href="${RM_SITE}" target="_blank" rel="noopener noreferrer">roadmap.sh</a> (© Kamran Ahmed), их лицензия разрешает только личное использование: сайт личный, ссылкой на него не делись.</div></div>`;
+    <div class="note">Описания и ссылки на материалы тем — с <a href="${RM_SITE}" target="_blank" rel="noopener noreferrer">roadmap.sh</a> (© Kamran Ahmed), используются с разрешения автора.</div></div>`;
 }
 function curve(pts){if(pts.length<2)return'';let d=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;for(let k=1;k<pts.length;k++){const[x0,y0]=pts[k-1],[x1,y1]=pts[k],my=(y1-y0)/2;d+=`C${x0.toFixed(1)} ${(y0+my).toFixed(1)} ${x1.toFixed(1)} ${(y1-my).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`}return d}
 let trailRaf=0;const redraw=()=>{cancelAnimationFrame(trailRaf);trailRaf=requestAnimationFrame(()=>{if(view==='map')rmDraw()})};
@@ -2805,8 +2805,8 @@ function lsClick(t){
 
 /* ---------- view: roadmap (Python topics from roadmap.sh, tied to the weeks of the course) ---------- */
 /* roadmap/python.json: titles, own short summaries and the weeks of the course. roadmap/python.full.json: the descriptions and
-   links of roadmap.sh for the topic window. The licence of roadmap.sh allows personal use only: the site is personal and its
-   address is not shared (see README «Roadmap Python»). */
+   links of roadmap.sh for the topic window. Used with the author's permission
+   (see README «Roadmap Python»). */
 const RM={data:null,idx:new Map(),full:null,fullBusy:false,err:'',busy:false,cur:null};
 const RM_SITE='https://roadmap.sh/python';
 const RM_KIND={official:'Документация',article:'Статья',video:'Видео',opensource:'Open source',roadmap:'roadmap.sh'};
