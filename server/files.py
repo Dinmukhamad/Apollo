@@ -208,6 +208,8 @@ class Files:
         if expires < time.time() or not row:
             raise HTTPException(404, "Ссылка на файл не действует. Обнови страницу.")
         name, mime, size, kind = row
+        if kind != "image":
+            mime = "application/octet-stream"  # текст Safari открыл бы вместо урока, несмотря на attachment
         headers = {
             "Content-Length": str(size),
             "Cache-Control": f"private, max-age={expires - int(time.time())}, immutable",

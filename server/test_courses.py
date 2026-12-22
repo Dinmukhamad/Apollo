@@ -383,7 +383,7 @@ def test_files(site, monkeypatch):  # noqa: F811
     # документ — только на скачивание
     page = t.upload(course, "заметка.txt", b"<script>alert(1)</script>", kind="file")
     got = site.c.get(page["url"])
-    assert got.headers["content-disposition"].startswith("attachment") and got.headers["content-type"].startswith("text/plain")
+    assert got.headers["content-disposition"].startswith("attachment") and got.headers["content-type"] == "application/octet-stream"
     # подпись: чужая, просроченная, никакая
     base, _, sign = image["url"].rpartition("&s=")
     for url in (base, base + "&s=" + "0" * 40, base + "&s=я", re.sub(r"e=\d+", "e=1", image["url"]), image["url"].replace(image["id"], page["id"])):
