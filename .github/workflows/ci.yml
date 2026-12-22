@@ -32,7 +32,7 @@ jobs:
       - run: python tools/openapi.py --check
 
   web:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # как в образе ниже (noble): Python берётся с этой машины и без той же версии системы остаётся без SSL
     timeout-minutes: 15
     # Образ с готовыми Chromium и WebKit: установка их зависимостей из зеркала Ubuntu занимала до 13 минут.
     # Номер — тот же, что у @playwright/test в web/package.json.
