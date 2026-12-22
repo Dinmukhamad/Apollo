@@ -119,13 +119,13 @@ test('курс создаётся в браузере, а правки не ви
   await expect(page.getByRole('img', { name: 'Стрелка от имени к значению' })).toHaveJSProperty('naturalWidth', 640);
   await expect(page.locator('.lesson .hljs-string')).toHaveText('"Дина"');
   await check(page, 'урок-ученик');
-  // плеер появляется только по нажатию, правила безопасности страницы его пропускают
+  // плеер появляется только по нажатию, правила безопасности страницы его пропускают; текст латиницей: Safari не узнаёт кодировку подставного ответа
   const player = page.waitForRequest('https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?*');
-  await page.route('https://www.youtube-nocookie.com/**', (route) => route.fulfill({ contentType: 'text/html; charset=utf-8', body: '<p>плеер</p>' }));
+  await page.route('https://www.youtube-nocookie.com/**', (route) => route.fulfill({ contentType: 'text/html', body: '<p>player</p>' }));
   await expect(page.locator('iframe')).toHaveCount(0);
   await page.getByRole('button', { name: /Смотреть на YouTube/ }).click();
   await player;
-  await expect(page.frameLocator('iframe[title="Разбор примера"]').getByText('плеер')).toBeVisible();
+  await expect(page.frameLocator('iframe[title="Разбор примера"]').getByText('player')).toBeVisible();
   const download = page.waitForEvent('download');
   await page.getByRole('link', { name: /пример\.py/ }).click();
   expect((await download).suggestedFilename()).toBe('пример.py');
