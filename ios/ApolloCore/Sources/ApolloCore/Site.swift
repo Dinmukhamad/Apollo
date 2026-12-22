@@ -144,6 +144,10 @@ public enum Site {
         String(decoding: try resource("py_runner.js"), as: UTF8.self)
     }
 
+    /// the site's own code that unpacks EPUB, FB2 and TXT books into chapters (public/library.js), and its reader styles
+    public static func readerBook() throws -> String { String(decoding: try resource("reader_book.js"), as: UTF8.self) }
+    public static func readerStyles() throws -> String { String(decoding: try resource("reader_book.css"), as: UTF8.self) }
+
     public static func pythonHarness() throws -> String {
         String(decoding: try resource("py_harness.py"), as: UTF8.self)
     }

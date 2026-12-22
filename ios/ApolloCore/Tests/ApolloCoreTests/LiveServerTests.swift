@@ -213,4 +213,47 @@ final class LiveServerTests: XCTestCase {
         XCTAssertNil(firstDifference(back["state"], c.state))
         Fixture.dump("encourse-live", c.state)
     }
+
+    /// The library through the server's own code: a book of three parts sent in parts and read back by its signed link
+    /// with Range, the place of reading kept by its time, the title changed, the book removed.
+    func testLibraryOnARealServer() async throws {
+        let api = try await newAccount()
+        let size = Library.chunk * 2 + 12345
+        var bytes = Data(count: size)
+        for i in 0..<size { bytes[i] = UInt8((i * 31 + 7) % 251) }
+        let made = try await api.libraryCreate(kind: "book", title: "Тест", author: "", course: "english",
+                                               files: [("test.txt", "text/plain", size, 0)])
+        let file = try XCTUnwrap(made.item.files.first)
+        XCTAssertEqual(file.chunks, 3)
+        let missing0 = try await api.libraryMissing(file.id)
+        XCTAssertEqual(missing0, [0, 1, 2])
+        for n in [2, 0] { _ = try await api.libraryPutChunk(file.id, n, bytes.subdata(in: Library.chunkRange(size, n, chunk: made.chunk))) }
+        let missing1 = try await api.libraryMissing(file.id)
+        XCTAssertEqual(missing1, [1])
+        let last = try await api.libraryPutChunk(file.id, 1, bytes.subdata(in: Library.chunkRange(size, 1, chunk: made.chunk)))
+        XCTAssertTrue(last.complete)
+        let link = try await api.libraryLink(file.id)
+        let part = try await api.send("GET", link.url.absoluteString, headers: ["Range": "bytes=\(Library.chunk - 10)-\(Library.chunk + 9)"])
+        XCTAssertEqual(part.status, 206)
+        XCTAssertEqual(part.body, bytes.subdata(in: (Library.chunk - 10)..<(Library.chunk + 10)))
+        // the place of reading: a newer place wins, an older one gets the newer back
+        let now = Date().timeIntervalSince1970 * 1000
+        let s1 = Library.patched(.emptyObject, ["ch": .number(2), "f": .number(0.25), "chs": .number(5), "pct": .number(0.45)], at: now)
+        let r1 = try await api.librarySaveState(made.item.id, s1)
+        XCTAssertTrue(r1.saved)
+        let r2 = try await api.librarySaveState(made.item.id, Library.patched(.emptyObject, ["ch": .number(0)], at: now - 1000))
+        XCTAssertFalse(r2.saved)
+        XCTAssertEqual(r2.state["ch"]?.number, 2)
+        let list = try await api.library()
+        let it = try XCTUnwrap(list.items.first { $0.id == made.item.id })
+        XCTAssertEqual(Library.whereText(it), "глава 3 из 5")
+        XCTAssertEqual(Library.progress(it), 0.45, accuracy: 1e-9)
+        XCTAssertEqual(it.course, "english")
+        let edited = try await api.libraryEdit(it.id, title: "Тест 2", course: "")
+        XCTAssertEqual(edited.title, "Тест 2")
+        XCTAssertNil(edited.course)
+        _ = try await api.libraryDelete(it.id)
+        let after = try await api.library()
+        XCTAssertFalse(after.items.contains { $0.id == it.id })
+    }
 }

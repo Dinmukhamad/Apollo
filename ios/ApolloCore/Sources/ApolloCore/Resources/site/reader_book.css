@@ -1,0 +1,34 @@
+/* Generated from public/library.js by ios/tools/extract_reader.mjs — the site's own code; do not edit by hand. */
+.lb-text{--lb-ff:"PT Serif",Georgia,"Times New Roman",serif;max-width:38em;margin:0 auto;padding:28px max(22px,env(safe-area-inset-left,0px)) 24px;font-family:var(--lb-ff);font-size:var(--lb-fs,19px);line-height:1.62;color:var(--ink);overflow-wrap:break-word;hyphens:auto}
+.lb-sans .lb-text{--lb-ff:var(--font-body)}
+.lb-text :is(h1,h2,h3,h4,h5,h6){font-family:var(--lb-ff);font-weight:700;letter-spacing:0;line-height:1.25;margin:1.4em 0 .7em;text-align:center;text-wrap:balance}
+.lb-text h1{font-size:1.5em}.lb-text h2{font-size:1.32em}.lb-text h3{font-size:1.16em}.lb-text :is(h4,h5,h6){font-size:1.04em}
+.lb-text p{margin:0 0 .35em;text-indent:1.4em}
+.lb-text :is(h1,h2,h3,h4,h5,h6,hr,blockquote,.fb-subtitle)+p,.lb-text :is(li,td,th,blockquote,figure) p{text-indent:0}
+.lb-text blockquote{margin:1em 0 1em 1.5em;padding:0;font-style:italic;color:var(--ink-2)}
+.lb-text .fb-epigraph{margin-left:30%;font-size:.92em}
+.lb-text .fb-author{text-align:right;font-style:normal;font-weight:600;text-indent:0}
+.lb-text .fb-subtitle{text-align:center;font-weight:700;text-indent:0;margin:1em 0}
+.lb-text .fb-poem{margin:1em 0 1em 2em}
+.lb-text .fb-stanza{margin-bottom:.8em}
+.lb-text .fb-v{text-indent:0;margin:0}
+.lb-text img{display:block;max-width:100%;height:auto;margin:1em auto;border-radius:4px}
+.lb-text .fb-cover{max-height:70vh}
+.lb-text a{color:inherit}
+.lb-text a[data-lib]{text-decoration:none;color:var(--now)}
+.lb-text sup{line-height:0}
+.lb-text table{border-collapse:collapse;margin:1em 0;font-size:.9em;max-width:100%;display:block;overflow-x:auto}
+.lb-text :is(td,th){border:1px solid var(--line);padding:4px 8px}
+.lb-text pre{white-space:pre-wrap;font-size:.85em;font-family:var(--font-mono)}
+.lb-text hr{border:0;border-top:1px solid var(--line);margin:1.5em 20%}
+.pv-flow{position:absolute;left:0;top:0;max-width:none;margin:0;padding:0;width:var(--pv-w);height:var(--pv-h);column-width:var(--pv-w);column-gap:var(--pv-gap);column-fill:auto;
+.pv-flow p{margin:0}
+.pv-flow :is(h1,h2,h3,h4,h5,h6){break-after:avoid;-webkit-hyphens:manual;hyphens:manual}
+.pv-flow>:is(h1,h2,h3):first-child,.pv-flow>:is(section,div):first-child>:is(h1,h2,h3):first-child{margin-top:calc(var(--pv-h) * .1)}
+.pv-flow :is(img,.fb-cover){max-height:calc(var(--pv-h) - 16px);object-fit:contain;break-inside:avoid}
+.pv-flow table{display:table;width:100%;table-layout:fixed;overflow:visible}
+.pv-flow :is(td,th,pre,code){overflow-wrap:anywhere}
+.pv-flow pre{text-align:left}
+.pv-flow :is(.fb-v,.fb-author,.fb-subtitle,h1,h2,h3,h4,h5,h6){text-align:inherit}
+.pv-flow :is(h1,h2,h3,h4,h5,h6,.fb-subtitle){text-align:center}
+.pv-flow .fb-v{text-align:left}.pv-flow .fb-author{text-align:right}

@@ -122,6 +122,19 @@ public final class APIClient: @unchecked Sendable {
         return reply
     }
 
+    /// A request with raw bytes as its body (a part of a library file)
+    public func callRaw(_ method: String, _ path: String, body: Data, timeout: TimeInterval = 180) async throws -> JSONValue {
+        guard let url = URL(string: path, relativeTo: baseURL)?.absoluteURL else { throw APIError.badAnswer("адрес \(path)") }
+        var headers = ["Accept": "application/json", "Content-Type": "application/octet-stream"]
+        if let token { headers["Authorization"] = "Bearer " + token }
+        let reply: HTTPReply
+        do { reply = try await transport.send(HTTPExchange(method: method, url: url, headers: headers, body: body, timeout: timeout)) }
+        catch { throw APIError.offline }
+        let v = reply.body.isEmpty ? nil : try? JSONValue(parsing: reply.body)
+        if (200..<300).contains(reply.status), let v { return v }
+        throw Self.error(status: reply.status, body: v)
+    }
+
     /// A request whose successful answer is JSON. Errors become APIError with the server's own message.
     public func call(_ method: String, _ path: String, json: JSONValue? = nil,
                      timeout: TimeInterval = APIClient.defaultTimeout) async throws -> JSONValue {
