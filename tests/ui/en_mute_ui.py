@@ -24,7 +24,7 @@ with sync_playwright() as p:
         c.add_init_script(SPY)
         for pat in ("**://*.onrender.com/**", "**://fonts.googleapis.com/**", "**://fonts.gstatic.com/**"): c.route(pat, lambda r: r.abort())
         pg = c.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
-        pg.goto(SITE + '#m1d1'); pg.wait_for_selector('[data-act="say"]'); pg.wait_for_timeout(300)
+        pg.goto(SITE + '#a0-1'); pg.wait_for_selector('[data-act="say"]'); pg.wait_for_timeout(300)
         check(f"{E}: до первой фразы режим звука не трогается", kind(pg) == 'auto' and not [x for x in log(pg) if not x.startswith('speak:')], log(pg))
         pg.evaluate("__log.length=0")
         pg.locator('[data-act="say"]').first.dispatch_event('click'); pg.wait_for_timeout(100)

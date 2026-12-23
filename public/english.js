@@ -1,10 +1,11 @@
-/* Apollo · курс английского: месяцы по 20 уроков из документа владельца (english/months/mNN.md → protected/english/mNN.json).
-   Урок — фразы дня и задания T1–T4 (вспомни, сцена, скажи, грамматика) и бонус-разговор; пятый день недели — босс.
-   Каждое задание проверяет Claude Haiku по критериям урока (/api/en/check): балл 0–10, зачёт от 7, XP задания.
-   Не сдал — повтор на следующий день за половину XP. Вход — общий с главной страницей, записи — свои (/api/en/state).
-   localStorage — только кэш, чтобы страница открывалась сразу. Голос: озвучка и распознавание браузера, на iPhone —
-   микрофон клавиатуры; модели Claude звук не принимают, поэтому устные ответы сдаются надиктованным текстом. */
+/* Apollo · курс английского: уровни A0–A2 по экспресс-курсу Александра Бебриса (english/aN.md → protected/english/course.json).
+   Урок — видео, правило, слова и фразы: переведи вслух и письменно. Ответ, совпавший с образцом, засчитывается сразу;
+   другой проверяет Claude Haiku (/api/en/check) и объясняет ошибку. Подсказки H1–H4 — та же лестница, что и в Python
+   (/api/ai/hint). Пройденный урок отдаёт слова и трудные фразы в карточки. Вход — общий с главной страницей, записи —
+   свои (/api/en/state). localStorage — только кэш, чтобы страница открывалась сразу. Голос: озвучка и распознавание
+   браузера, на iPhone — микрофон клавиатуры. */
 'use strict';
+
 
 /* ---------- окружение ---------- */
 const API = (window.PBQ_API_URL ?? 'https://python-backend-quest-api.onrender.com').replace(/\/+$/, '');
@@ -49,17 +50,6 @@ function toast(text) {
   byId('toasts').append(t);
   setTimeout(() => t.remove(), 4500);
 }
-/* разделы документа (памятки месяца): абзацы, списки, таблицы, блоки кода */
-function blocksHtml(blocks) {
-  return (blocks || []).map(b => b.type === 'p' ? `<p>${md(b.text)}</p>`
-    : b.type === 'list' ? `<${b.ordered ? 'ol' : 'ul'} class="doc-list">${b.items.map(x => `<li>${md(x)}</li>`).join('')}</${b.ordered ? 'ol' : 'ul'}>`
-    : b.type === 'table' ? tableHtml(b.head, b.rows)
-    : b.type === 'code' ? `<pre class="code">${esc(b.text)}</pre>`
-    : b.type === 'h' ? `<h3>${md(b.text)}</h3>` : '').join('');
-}
-const tableHtml = (head, rows, sayCol = -1) => `<div class="tbl"><table><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
-  <tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === sayCol ? `<span class="say-cell">${sayBtn(c)}${md(c)}</span>` : md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-
 /* ---------- записи ---------- */
 const initial = () => ({ version: 1, start: today(), steps: {}, cards: {}, errors: {}, time: {}, days: {}, settings: { rate: 0.9, goal: 30, upd: 0 } });
 /* поля прежнего курса (игра «Слова», голосовые, счётчики слушания) больше не нужны: из записей убираются */
@@ -137,28 +127,24 @@ async function pull() {
   if (r.ok && r.data && r.data.revision !== box.rev) {
     const before = JSON.stringify(state);
     adopt(r.data.state, r.data.revision);
-    const busy = listening || Object.keys(sending).length || Object.keys(checking).length || /TEXTAREA|INPUT/.test(document.activeElement?.tagName);
+    const busy = listening || player || Object.keys(checking).length || /TEXTAREA|INPUT/.test(document.activeElement?.tagName); // плеер не перерисовывается
     if (JSON.stringify(state) !== before && !busy) render();
   }
   if (box.dirty) push();
 }
 
 /* ---------- материалы ---------- */
-const files = {};
-function content(name) {
-  return files[name] ||= fetch(REMOTE ? `${API}/api/content/english/${name}.json` : `protected/english/${name}.json`,
+/* курс: уровни A0–A2 и уроки (tools/english/build.py); отдаётся только после входа */
+let course = null, coursePromise = null;
+function getCourse() {
+  return coursePromise ||= fetch(REMOTE ? `${API}/api/content/english/course.json` : 'protected/english/course.json',
     { cache: 'no-cache', headers: REMOTE ? { Authorization: 'Bearer ' + AUTH.token } : {} })
     .then(r => { if (r.status === 401) toLogin(); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .catch(e => { delete files[name]; throw e; });
+    .then(data => (course = data))
+    .catch(e => { coursePromise = null; throw e; });
 }
-/* месяцы курса: список собранных (months.json) и каждый месяц целиком — их немного, грузятся все */
-let course = null; // [{ n, data }] по порядку
-async function getCourse() {
-  if (course) return course;
-  const list = await content('months');
-  course = await Promise.all(list.months.map(async m => ({ n: m.n, data: await content(m.file) })));
-  return course;
-}
+const levelName = level => level.id.toUpperCase();
+const allLessons = c => c.levels.flatMap(level => level.lessons.map(l => ({ level, l })));
 
 /* ---------- озвучка ---------- */
 const synth = window.speechSynthesis;
@@ -286,24 +272,18 @@ function dictate(field, button) {
   try { r.start(); } catch (e) { listening = null; button.classList.remove('rec'); toast(KEYBOARD); }
 }
 const micHtml = fieldId => canListen() ? `<button class="btn" type="button" data-act="mic" data-field="${esc(fieldId)}">${icon('mic')} Сказать</button>` : '';
-const micHint = () => `<p class="small muted">${canListen() ? 'Нажми «Сказать» и говори короткими фразами. На телефоне можно и микрофоном клавиатуры (English). Текст руками не исправляй: не то слово — подсказка про произношение.' : KEYBOARD}</p>`;
+const micHint = () => `<p class="small muted">${canListen() ? 'Скажи фразу вслух, надиктуй её («Сказать») или напиши и нажми «Проверить».' : 'Скажи фразу вслух, потом напиши или надиктуй её и нажми «Проверить». ' + KEYBOARD}</p>`;
 
-/* ---------- карточки и банк ошибок ---------- */
+/* ---------- карточки ---------- */
 const INTERVALS = [1, 3, 7, 14, 30, 60];
 function addCard(en, ru, from) {
   const id = 'c' + hash(String(en).toLowerCase().trim());
-  if (!en || !ru || state.cards[id]) return false;
+  if (!en || !ru || (state.cards[id] && myCard(state.cards[id]))) return false; // карточка прежнего курса заменяется
   state.cards[id] = { en, ru, from, step: 0, due: addDays(today(), 1), upd: Date.now() };
   save();
   return true;
 }
-function addError(m, from) {
-  if (!m?.said || !m?.better || m.said === m.better) return;
-  state.errors['e' + hash(m.said + '>' + m.better)] = { said: m.said, better: m.better, why: m.why || '', from, at: today(), upd: Date.now() };
-  addCard(m.better, 'Исправь: ' + m.said, from);
-  save();
-}
-const dueCards = () => Object.entries(state.cards).filter(([, c]) => c.due <= today()).sort((a, b) => a[1].due.localeCompare(b[1].due));
+const dueCards = () => Object.entries(state.cards).filter(([, c]) => myCard(c) && c.due <= today()).sort((a, b) => a[1].due.localeCompare(b[1].due));
 function answerCard(id, knew) {
   const c = state.cards[id];
   if (!c) return;
@@ -337,7 +317,7 @@ let lastInput = Date.now();
 ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(ev => addEventListener(ev, () => { lastInput = Date.now(); }, { passive: true }));
 setInterval(() => {
   if (window.StepFocus?.running()) return; // идёт фокус-блок: минуты считает он (focusCredit), без двойного счёта
-  if (document.visibilityState !== 'visible' || (!listening && Date.now() - lastInput > 180000)) return;
+  if (document.visibilityState !== 'visible' || (!listening && !videoPlaying() && Date.now() - lastInput > 180000)) return; // идёт видео урока — это занятие
   const d = today();
   state.time[d] = (state.time[d] || 0) + 1;
   box.dirty = true; persist();
@@ -357,27 +337,21 @@ function focusCredit(n, d) {
   checkDayGoal();
   paintStreak();
 }
-/* ИИ-наставник в кружке (public/tutor.js) видит, где ты: месяц, день и задание, до которого прокручен экран, или раздел;
-   с full — ещё текст этого задания и то, что ты ввёл. */
+/* ИИ-наставник в кружке (public/tutor.js) видит, где ты: урок и часть или фраза, до которой прокручен экран, или раздел;
+   с full — ещё текст урока и то, что ты ввёл. */
 function tutorContext(full) {
   const txt = (el, n) => (el ? el.innerText.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim().slice(0, n) : '');
-  const typed = root => {
-    if (!root) return '';
-    const out = [];
-    $$('textarea', root).forEach(t => { if (t.value.trim()) out.push('Мой ответ:\n' + t.value); });
-    $$('input[type=text], input:not([type])', root).forEach(x => { if (x.value.trim()) out.push('Мой ответ: ' + x.value); });
-    return out.join('\n\n').slice(0, 8000);
-  };
-  const route = location.hash.slice(1) || 'today', main = byId('main'), day = route.match(/^m(\d+)d(\d+)$/);
-  if (day && ctx?.day) {
-    const parts = $$('section.step', main), mid = innerHeight * 0.4;
-    const cur = parts.filter(x => x.getBoundingClientRect().top < mid).pop() || parts[0];
-    const part = cur?.querySelector('h2')?.textContent.trim() || '';
-    const where = `Месяц ${day[1]} · день ${day[2]} «${ctx.day.title}»`;
-    return { course: 'en', kind: 'step', lang: 'ru', place: `${where}${part ? ` · ${part}` : ''}`,
-      ...(full ? { page: `Курс английского, ${where}${ctx.day.grammar ? `, грамматика дня: ${ctx.day.grammar}` : ''}. Часть: ${part}\n\n${txt(cur || main, 7000)}`, work: typed(cur) } : {}) };
+  const typed = root => (root ? $$('input[type=text], textarea', root).filter(x => x.value.trim()).map(x => 'Мой ответ: ' + x.value.trim()).join('\n').slice(0, 8000) : '');
+  const route = location.hash.slice(1) || 'today', main = byId('main'), l = ctx?.lesson;
+  if (LESSON_ROUTE.test(route) && l) {
+    const mid = innerHeight * 0.4, above = sel => $$(sel, main).filter(x => x.getBoundingClientRect().top < mid).pop();
+    const cur = above('li.phrase'), section = above('section.step') || $('section.step', main);
+    const where = `${levelName(ctx.level)} · урок ${l.n} «${l.title}»`;
+    const part = cur ? `фраза «${cur.querySelector('.phrase-ru')?.textContent}»` : section?.querySelector('h2')?.textContent.trim() || '';
+    return { course: 'en', kind: 'step', lang: 'ru', place: `${where}${part ? ` · ${part}` : ''}`.slice(0, 200),
+      ...(full ? { page: `Курс английского, ${where}. Правило урока: ${l.rules.join(' ')}${part ? ` Сейчас на экране: ${part}.` : ''}\n\n${txt(main, 6000)}`, work: typed(cur || main) } : {}) };
   }
-  const names = { today: 'Сегодня', month: 'Месяц', cards: 'Карточки', progress: 'Прогресс' };
+  const names = { today: 'Сегодня', course: 'Курс', cards: 'Карточки', progress: 'Прогресс' };
   return { course: 'en', kind: 'page', lang: 'ru', place: `Английский · ${names[route] || 'Курс'}`, ...(full ? { page: txt(main, 3000), work: typed(main) } : {}) };
 }
 /* сайты из материалов курса: отлучка на них по ссылке страницы (до 10 минут) — учёба, а не уход */
@@ -463,11 +437,10 @@ function paintStreak() {
 }
 
 /* ---------- опыт и звания ----------
-   XP — только за сданные задания, сколько написано у задания в документе (T1 10, T2 20, T3 30, T4 10, бонус 30, боссы 50–300);
-   сдано с повтора — половина. Звания — лестница продаж: за полный месяц (около 2 500 XP) — «Старший оператор»
-   и почти полпути до «Супервайзера». Уровень в шапке — номер звания, полоска — путь до следующего. */
-const RANKS = [[0, 'Стажёр'], [700, 'Оператор'], [1800, 'Старший оператор'], [3200, 'Супервайзер'], [5000, 'Руководитель группы'],
-  [7500, 'Менеджер отдела'], [10500, 'Директор по продажам']];
+   XP: посмотренное видео — 10; фраза с первой попытки без подсказок — 3, после ошибки или подсказки — 2, после открытого
+   ответа — 1. Уровень в шапке — номер звания, полоска — путь до следующего. Весь курс — около 5 000 XP. */
+const RANKS = [[0, 'Новичок'], [200, 'Ученик'], [600, 'Знаток фраз'], [1200, 'Собеседник'], [2200, 'Рассказчик'],
+  [3400, 'Путешественник'], [4800, 'Свободный разговор']];
 function rankInfo(xp) {
   let i = 0;
   while (i + 1 < RANKS.length && RANKS[i + 1][0] <= xp) i++;
@@ -475,76 +448,95 @@ function rankInfo(xp) {
   return { L: i + 1, name, floor, next: next ? { xp: next[0], name: next[1] } : null,
     into: xp - floor, need: next ? next[0] - floor : 0, pct: next ? (xp - floor) / (next[0] - floor) : 1 };
 }
-const isTaskKey = k => /^m\d+:W\d+D\d+-/.test(k);
-const xpTotal = () => Object.entries(state.steps).reduce((a, [k, v]) => a + (isTaskKey(k) ? v.xp || 0 : 0), 0);
+const XP_VIDEO = 10;
+const XP_KEY = /^a[012]-\d+#(v|\d+)$/; // записи прежних курсов в опыт не входят
+const xpTotal = () => Object.entries(state.steps).reduce((a, [k, v]) => a + (XP_KEY.test(k) ? v.xp || 0 : 0), 0);
 
-/* ---------- курс: задания и дни ---------- */
-const TYPE = {
-  recall: { name: 'Вспомни', min: '5 мин', hint: 'Закрой фразы дня и переведи на английский по памяти.' },
-  scene: { name: 'Сцена дня', min: '10 мин' },
-  speak: { name: 'Скажи', min: '10 мин' },
-  grammar: { name: 'Грамматика', min: '5 мин', hint: 'Впиши ответ к каждому пункту: пропущенное слово, исправленную фразу, вопрос или перевод.' },
-  bonus: { name: 'Бонус', min: '10–30 мин' },
-  boss_talk: { name: 'Монолог', min: '' },
-  roleplay: { name: 'Ролевая игра', min: '' },
-  test: { name: 'Тест', min: '', hint: 'Переведи на английский.' }
-};
-const ITEMIZED = new Set(['recall', 'grammar', 'test']);
-const VOICE = new Set(['speak', 'boss_talk']);
-const PASS = 7;
-const tkey = (m, t) => `m${m}:${t.id}`;
-const isT = t => /^T\d$/.test(t.slot); // задания урока T1–T4
-const required = d => d.tasks.filter(t => t.type !== 'bonus'); // бонус — по желанию
-/* состояние задания: попытки, зачёт, когда можно повторить (на следующий день после неудачной попытки) */
-function tstate(m, t) {
-  const r = rec(tkey(m, t)), tries = r.tries || [], last = tries.at(-1);
-  const retryOn = last && !r.passed ? addDays(last.at, 1) : null;
-  return { r, tries, passed: !!r.passed, tried: tries.length > 0, failed: tries.length > 0 && !r.passed, retryOn,
-    open: !r.passed && (!retryOn || retryOn <= today()), xpNext: tries.length ? Math.round(t.xp / 2) : t.xp };
+/* ---------- уроки: что сделано ----------
+   Записи урока: «a0-1#v» — видео (где остановился, посмотрено), «a0-1#3» — фраза, «a0-1:complete» — урок пройден.
+   Урок пройден, когда видео посмотрено и по каждой фразе есть верный перевод или открытый ответ. */
+const pkey = (l, i) => `${l.id}#${i}`;
+const vkey = l => `${l.id}#v`;
+const video = l => rec(vkey(l));
+function pstate(l, i) {
+  const r = rec(pkey(l, i));
+  return { r, hints: r.hints || [], ok: !!r.ok, shown: !!r.shown, done: !!(r.ok || r.shown), tries: r.tries || 0 };
 }
-const dayDone = (m, d) => required(d).every(t => tstate(m, t).tried); // урок сделан: каждое задание сдано на проверку
-const dayPassed = (m, d) => required(d).every(t => tstate(m, t).passed);
-const dayXp = (m, d) => d.tasks.reduce((a, t) => a + (rec(tkey(m, t)).xp || 0), 0);
-const dayMax = d => d.tasks.reduce((a, t) => a + t.xp, 0);
-const KIND = d => d.kind !== 'boss' ? 'Урок' : /месяц/i.test(d.title) ? 'Босс месяца' : 'Босс недели';
-const dayMinutes = d => d.kind !== 'boss' ? '30 минут, с бонусом до 60' : /месяц/i.test(d.title) ? 'около 45 минут' : '30–40 минут';
-const allDays = c => c.flatMap(({ n, data }) => data.days.map(d => ({ m: n, month: data, d })));
-/* где я: первый день, где не все задания сданы на проверку; повторы — задания, которые не сданы и уже можно переделать */
+const phrasesDone = l => l.phrases.filter((_, i) => pstate(l, i).done).length;
+const lessonDone = l => !!rec(l.id + ':complete').done;
+const lessonReady = l => (!l.video || !!video(l).done) && phrasesDone(l) === l.phrases.length;
+const lessonStarted = l => !!(video(l).t || video(l).done) || l.phrases.some((_, i) => { const s = pstate(l, i); return s.done || s.tries || s.hints.length || s.r.ans; });
+const lessonShare = l => (phrasesDone(l) + (video(l).done ? 1 : 0)) / (l.phrases.length + (l.video ? 1 : 0));
+const nPhrases = n => `${n} ${plural(n, 'фраза', 'фразы', 'фраз')}`;
+const lessonMeta = l => [l.video ? `видео ${l.video.min} мин` : 'добавка без видео', nPhrases(l.phrases.length),
+  `${l.words.length} ${plural(l.words.length, 'слово', 'слова', 'слов')}`].join(' · ');
+/* где я: первый по порядку урок, который ещё не пройден */
 function whereAmI(c) {
-  const list = allDays(c), at = list.find(x => !dayDone(x.m, x.d)) || null;
-  const debts = [], later = [];
-  for (const x of list) for (const t of x.d.tasks) {
-    const s = tstate(x.m, t);
-    if (s.failed) (s.open ? debts : later).push({ ...x, t, s });
-  }
-  return { at, debts, later, done: list.filter(x => dayDone(x.m, x.d)).length, total: list.length, last: list.at(-1) };
+  const list = allLessons(c), at = list.find(x => !lessonDone(x.l)) || null;
+  return { at, done: list.filter(x => lessonDone(x.l)).length, total: list.length };
 }
-const weekOf = (month, d) => month.weeks.find(w => w.n === d.week);
 /* сводка для главной страницы: она не грузит материалы английского и берёт «где я» отсюда */
 function summary() {
   const xp = xpTotal(), r = rankInfo(xp), where = course ? whereAmI(course) : null, at = where?.at;
-  return { at: today(), xp, rank: r.name, level: r.L, done: where?.done ?? state.summary?.done ?? 0, total: where?.total ?? state.summary?.total ?? 20,
-    debts: where?.debts.length || 0,
-    next: at ? { month: at.m, week: at.d.week, day: at.d.n, title: at.d.title, kind: KIND(at.d) } : where ? null : state.summary?.next || null };
+  return { at: today(), xp, rank: r.name, level: r.L, done: where?.done ?? state.summary?.done ?? 0, total: where?.total ?? state.summary?.total ?? 155,
+    next: at ? { id: at.l.id, level: levelName(at.level), n: at.l.n, title: at.l.title } : where ? null : state.summary?.next || null };
 }
-/* урок сделан: огонёк дня, фразы — в карточки; босс сдан целиком — награда */
-function settleDay(m, d, month) {
-  const k = d.id + ':complete';
-  if (dayDone(m, d) && !rec(k).done) {
-    setRec(k, { done: true, at: today() });
-    d.phrases.forEach(p => addCard(p.en, p.ru, d.id));
-    toast(d.kind === 'boss' ? 'Все задания босса сданы на проверку.' : `Урок сделан!${d.phrases.length ? ' Фразы дня — в карточках.' : ''}`);
-    checkDayGoal();
-    paintStreak();
-  }
-  if (d.kind === 'boss' && dayPassed(m, d) && !rec(d.id + ':reward').done) {
-    setRec(d.id + ':reward', { done: true, at: today() });
-    const reward = d.n === month.days.at(-1).n && month.reward ? month.reward : d.reward;
-    if (reward) toast('Награда: ' + reward);
-  }
+/* урок пройден: огонёк дня, слова и фразы, давшиеся с трудом, — в карточки */
+function settle(l) {
+  const k = l.id + ':complete';
+  if (!lessonReady(l) || rec(k).done) return;
+  setRec(k, { done: true, at: today() });
+  let added = 0;
+  for (const [en, ru] of l.words) added += addCard(en, ru, l.id) ? 1 : 0;
+  l.phrases.forEach((p, i) => { const s = pstate(l, i); if (s.tries || s.shown || s.hints.length) added += addCard(p.en[0], p.ru, l.id) ? 1 : 0; });
+  toast(added ? 'Урок пройден! Слова и трудные фразы — в карточках.' : 'Урок пройден!');
+  checkDayGoal();
+  paintStreak();
 }
 
-/* ---------- шапка, серия, тема ---------- */
+/* ---------- сравнение с образцом без ИИ ----------
+   Регистр, знаки, дефисы и сокращения не важны (I'm = I am, don't = do not), числа словами и цифрами равны.
+   's и 'd читаются по следующему слову: He's a doctor — только is (He has a doctor — ошибка), He's got — только has,
+   It's made — is или has; 'd — would, перед причастием ещё и had. */
+const NUMBERS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+const PARTICIPLE = /^(?:\w+ed|been|got|had|become|gone|done|seen|made|taken|given|found|left|lost|broken|begun|bought|brought|built|written|known|put|read|told|thought|sold|paid|spent|sent|said|shown|run|come|grown|forgotten|eaten|driven|ridden|flown|slept|kept|felt|met|won|cut|set|hit|held|heard|understood|drunk|stolen|chosen|spoken|fallen)$/;
+const ADJECTIVE_ED = /^(?:tired|interested|married|bored|surprised|excited|scared|worried|closed|red)$/;
+const ADVERB = /^(?:just|already|always|never|not|ever|really|also|still)$/;
+function spread(text) {
+  const words = text.split(' ');
+  let out = [[]];
+  words.forEach((word, i) => {
+    const m = word.match(/^(it|he|she|that|what|who|where|how|there|here|i|you|we|they)'(s|d)$/);
+    if (!m) { out.forEach(o => o.push(word)); return; }
+    let j = i + 1;
+    while (ADVERB.test(words[j] || '')) j++;
+    const next = words[j] || '', perfect = PARTICIPLE.test(next) && !ADJECTIVE_ED.test(next);
+    const forms = m[2] === 's' ? (/^(?:been|got|had|become)$/.test(next) ? ['has'] : perfect ? ['is', 'has'] : ['is'])
+      : /^(?:been|got)$/.test(next) ? ['had'] : perfect ? ['would', 'had'] : ['would'];
+    out = out.flatMap(o => forms.map(f => [...o, m[1], f])).slice(0, 16);
+  });
+  return out.map(o => o.join(' '));
+}
+function readings(text) {
+  const t = String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/[’‘ʼ´`]/g, "'")
+    .replace(/\b(?:[a-z]\.){2,}/g, m => m.replace(/\./g, '')) // U.S. → us
+    .replace(/(\d),(?=\d{3}\b)/g, '$1')
+    .replace(/\bwon't\b/g, 'will not').replace(/\bcan't\b|\bcannot\b/g, 'can not').replace(/n't\b/g, ' not')
+    .replace(/'m\b/g, ' am').replace(/'re\b/g, ' are').replace(/'ve\b/g, ' have').replace(/'ll\b/g, ' will')
+    .replace(/\blet's\b/g, 'let us')
+    .replace(/[^a-z0-9' ]+/g, ' ')
+    .replace(new RegExp(`\\b(${NUMBERS.join('|')})\\b`, 'g'), w => String(NUMBERS.indexOf(w)))
+    .replace(/\b(\d+) hundred\b/g, (_, n) => String(n * 100)).replace(/\b(\d+) thousand\b/g, (_, n) => String(n * 1000))
+    .replace(/\s+/g, ' ').trim();
+  return spread(t).map(x => x.replace(/'/g, ''));
+}
+/* какой из образцов совпал с ответом */
+function sameAs(answer, list) {
+  const mine = new Set(readings(answer));
+  return list.find(x => readings(x).some(r => mine.has(r)));
+}
+
 const isDark = () => { const t = document.documentElement.getAttribute('data-theme'); return t ? t === 'dark' : !!window.matchMedia?.('(prefers-color-scheme: dark)').matches; };
 function paintHud() {
   const el = byId('hudStats');
@@ -630,276 +622,289 @@ async function prefsSync() {
   }
 }
 
-/* ---------- задание: поля ответа, проверка, разбор ---------- */
-let ctx = null; // открытый день: { m, month, day }
-const checking = {}; // задания, которые сейчас у ИИ
-const fixHtml = x => `<div class="fix"><span><s>${esc(x.wrong)}</s> → <b>${esc(x.right)}</b></span>${x.why_ru ? `<span class="small muted">${md(x.why_ru)}</span>` : ''}</div>`;
-function verdictHtml(t, s) {
-  const res = s.r.result;
-  if (!res) return '';
-  const counts = [`слов: ${res.words ?? countWords(s.r.answer)}`, ...Object.entries(res.counts || {}).filter(([k]) => k !== 'words').map(([k, v]) => `${esc(k)}: ${v}`)];
-  return `<div class="verdict ${res.passed ? 'ok' : 'bad'}">
-    <div class="verdict-top"><span class="score num"><b>${res.score}</b>/10</span><span class="verdict-say">${res.passed ? `Зачёт${s.r.xp ? ` · +${s.r.xp} XP` : ''}` : `Не сдано: нужно ${PASS} из 10`}</span></div>
-    ${res.criteria?.length ? `<ul class="crit">${res.criteria.map(c => `<li class="${c.met ? 'met' : 'miss'}">${icon(c.met ? 'check' : 'x')}<span>${esc(c.name)}</span></li>`).join('')}</ul>` : ''}
-    <p class="small muted">${counts.join(' · ')}</p>
-    ${res.mistakes?.length ? `<div class="stack"><b class="small">Ошибки — исправленные фразы ушли в карточки</b>${res.mistakes.map(fixHtml).join('')}</div>` : ''}
-    ${res.pronunciation?.length ? `<p class="small"><b>Произношение:</b> ${res.pronunciation.map(esc).join(' · ')}</p>` : ''}
-    ${res.good_ru ? `<p class="small"><b>Получилось:</b> ${md(res.good_ru)}</p>` : ''}
-    ${res.tip_ru ? `<p class="small"><b>Совет:</b> ${md(res.tip_ru)}</p>` : ''}
-  </div>`;
+/* ---------- урок: фразы и подсказки ---------- */
+let ctx = null; // открытый урок: { level, lesson, next }
+const checking = {}; // фразы, которые сейчас у ИИ
+const HINT_UI = {}; // по фразе: открыт ли блок подсказки, вопросы наставника и переписка; сами подсказки — в записях
+const hui = key => HINT_UI[key] ||= { open: false, busy: false, ask: '', reply: '', questions: [], dialog: [], understood: '' };
+const hintHtml = t => String(t).replace(/```[a-z]*\n?|```/g, '').split('\n').filter(x => x.trim()).map(x => md(x).replace(/`([^`]+)`/g, '<code>$1</code>')).join('<br>');
+function hintsHtml(l, i) {
+  const s = pstate(l, i), h = hui(pkey(l, i)), level = s.hints.length + 1;
+  const list = s.hints.map((t, k) => `<div class="note ai-hint"><b>H${k + 1}.</b> ${hintHtml(t)}</div>`).join('');
+  if (!REMOTE || level > 4) return list;
+  if (!h.open) return `${list}<div class="row"><button class="btn btn-sm" type="button" data-act="hintOpen" data-i="${i}">${icon('bolt')} Подсказка H${level}</button></div>`;
+  const off = h.busy ? ' disabled' : '';
+  if (h.questions.length) return `${list}<div class="hint-box"><p><b>Наставник уточняет перед H${level}.</b>${h.understood ? ` <span class="small muted">${esc(h.understood)}</span>` : ''}</p>
+      <ul>${h.questions.map(q => `<li>${esc(q)}</li>`).join('')}</ul>
+      <textarea id="hr-${i}" data-input="hintReply" data-i="${i}" rows="2" maxlength="2000" aria-label="Ответ наставнику" placeholder="Ответь своими словами — тогда будет подсказка H${level}">${esc(h.reply)}</textarea>
+      <div class="row"><button class="btn btn-sm btn-main" type="button" data-act="hintReply" data-i="${i}"${off}>${h.busy ? 'Думаю…' : 'Ответить'}</button><button class="btn btn-sm" type="button" data-act="hintReset" data-i="${i}"${off}>Без уточнений</button></div></div>`;
+  return `${list}<div class="hint-box"><textarea id="ha-${i}" data-input="hintAsk" data-i="${i}" rows="2" maxlength="2000" aria-label="Что непонятно" placeholder="Что непонятно? Можно не писать">${esc(h.ask)}</textarea>
+      <div class="row"><button class="btn btn-sm btn-main" type="button" data-act="hint" data-i="${i}"${off}>${h.busy ? 'Думаю…' : `Получить H${level}`}</button></div></div>`;
 }
-const triesHtml = s => s.tries.length ? `<p class="small muted">Попытки: ${s.tries.map(x => `${fmtDay(x.at)} — ${x.score}/10${x.xp ? ` (+${x.xp} XP)` : ''}`).join(' · ')}</p>` : '';
-/* что сдаётся: пункты 1) 2)… — строками, разговор — твои реплики, остальное — текст из поля */
-function answerOf(m, t) {
-  const r = rec(tkey(m, t));
-  if (ITEMIZED.has(t.type) && t.items) return t.items.map((_, i) => `${i + 1}) ${String(r.items?.[i] || '').trim() || '—'}`).join('\n');
-  if (t.type === 'roleplay' && !String(r.draft || '').trim()) return myLines(r.log).join('\n');
-  return String(r.draft || '').trim();
-}
-const myLines = log => (log || []).filter(x => x.who === 'me').map(x => x.text.trim()).filter(Boolean);
-function fieldsHtml(m, t, s) {
-  const key = tkey(m, t), r = s.r, off = s.open ? '' : ' readonly';
-  if (ITEMIZED.has(t.type) && t.items) {
-    const lead = t.lead || TYPE[t.type]?.hint || '';
-    return `${lead ? `<p>${md(cap(lead))}</p>` : ''}<ol class="items">${t.items.map((x, i) => `<li><label class="item"><span>${md(x)}</span>
-      <input type="text" id="it-${esc(key)}-${i}" data-input="item" data-key="${esc(key)}" data-i="${i}" lang="en" autocomplete="off" autocapitalize="sentences" spellcheck="false" maxlength="300"${off} value="${esc(r.items?.[i] || '')}"></label></li>`).join('')}</ol>`;
+const modelHtml = (text, note) => `<div class="phrase-en">${sayBtn(text)}<span class="stack"><b lang="en">${esc(text)}</b>${note ? `<span class="small muted">${note}</span>` : ''}</span></div>`;
+function phraseHtml(l, i) {
+  const p = l.phrases[i], s = pstate(l, i), busy = !!checking[pkey(l, i)];
+  const badge = s.ok ? `<span class="badge ok">${icon('check')} ${s.r.xp} XP</span>` : s.shown ? '<span class="badge">ответ открыт</span>' : '';
+  let body = `<div class="phrase-top"><span class="step-num">${s.ok ? icon('check') : i + 1}</span><p class="phrase-ru">${esc(p.ru)}</p>${badge}</div>`;
+  if (s.ok) {
+    const model = readings(p.en[0]), same = readings(s.r.ans).some(x => model.includes(x));
+    body += modelHtml(p.en[0], same ? '' : `Твой вариант тоже верный: <span lang="en">${esc(s.r.ans)}</span>`);
+  } else {
+    if (s.shown) body += modelHtml(p.en[0], 'Прослушай, повтори вслух и напиши сам — так запомнится.');
+    body += `<input type="text" id="ph-${i}" data-input="ans" data-i="${i}" data-enter="check" lang="en" maxlength="300" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="Скажи по-английски" aria-label="Перевод фразы ${i + 1}" value="${esc(s.r.ans || '')}">
+      <div class="row">${micHtml('ph-' + i)}<button class="btn btn-main" type="button" data-act="check" data-i="${i}"${busy ? ' disabled' : ''}>${busy ? 'Проверяю…' : 'Проверить'}</button><span class="spacer"></span>
+        ${!s.shown && (s.tries >= 2 || s.hints.length >= 4) ? `<button class="btn btn-link" type="button" data-act="reveal" data-i="${i}">Показать ответ</button>` : ''}</div>`;
+    if (s.r.note) body += `<div class="note warn" role="status">${md(s.r.note)}</div>`;
+    body += hintsHtml(l, i);
   }
-  const label = t.type === 'roleplay' ? 'Мои реплики — по одной в строке' : t.type === 'bonus' && t.chat ? '3 исправления, которые получил, и 3 новые фразы' : 'Ответ по-английски';
-  const ph = t.type === 'roleplay' ? 'Возьми свои реплики из разговора выше или вставь их из приложения Claude.'
-    : t.type === 'bonus' && t.chat ? 'Corrections:\n1) …\n2) …\n3) …\nNew phrases:\n1) …\n2) …\n3) …' : '';
-  return `<label class="field">${label}<textarea id="ans-${esc(key)}" data-input="draft" data-key="${esc(key)}" lang="en" maxlength="6000" rows="${VOICE.has(t.type) ? 6 : 5}" spellcheck="false" placeholder="${esc(ph)}"${off}>${esc(r.draft || '')}</textarea></label>
-    <div class="row"><span class="small muted" id="wc-${esc(key)}">${countWords(r.draft)} ${plural(countWords(r.draft), 'слово', 'слова', 'слов')}</span><span class="spacer"></span>
-      ${t.type === 'roleplay' && s.open ? `<button class="btn btn-sm" type="button" data-act="takeLines" data-key="${esc(key)}">Взять мои реплики из разговора</button>` : ''}
-      ${s.open && (VOICE.has(t.type) || t.type === 'scene') ? micHtml('ans-' + key) : ''}</div>
-    ${s.open && VOICE.has(t.type) ? micHint() : ''}`;
+  return `<li class="phrase${s.ok ? ' done' : ''}" id="p-${i}">${body}</li>`;
 }
-/* задание целиком: заголовок, текст, сцена, разговор, поля, кнопка и разбор */
-const chats = {}, sending = {};
-function taskHtml(m, d, t, k) {
-  const key = tkey(m, t), s = tstate(m, t), type = TYPE[t.type] || { name: t.type, min: '' }, busy = !!checking[key];
-  const badge = s.passed ? `<span class="badge ok">${icon('check')} ${s.r.xp} XP</span>` : s.failed ? `<span class="badge bad">повтор${s.open ? '' : ' завтра'}</span>` : `<span class="badge">${t.xp} XP</span>`;
-  const optional = t.type === 'bonus' ? ' · по желанию' : '';
-  let body = `<p class="task-id small muted">${esc(t.id)} · ${esc(t.type)} · ${t.xp} XP${type.min ? ` · ${type.min}` : ''}${optional}</p>`;
-  if (t.scene) body += `<div class="scene"><p><b>Сцена:</b> ${md(t.scene)}</p>
-      ${t.search ? `<a class="btn btn-sm" href="https://www.youtube.com/results?search_query=${encodeURIComponent(t.search)}" target="_blank" rel="noopener">${icon('play')} Найти на YouTube</a>` : ''}
-      <p class="xs muted">Или на платформе, где у тебя есть фильм. Смотри с английскими субтитрами.</p></div>`;
-  if (!(ITEMIZED.has(t.type) && t.items)) body += `<p>${md(cap(t.task))}</p>`;
-  if (t.criteria) body += `<details class="crit-list"><summary>Критерии проверки</summary><p class="small">${md(t.criteria)}</p></details>`;
-  if (t.slot === 'REVIEW') body += reviewHtml(m, d, t);
-  if (t.chat) { chats[key] = { m, t }; body += `<div class="stack chatbox" id="chatbox-${esc(key)}">${chatHtml(key)}</div>`; }
-  body += fieldsHtml(m, t, s);
-  if (s.open) {
-    body += `${s.failed ? `<div class="note warn">Повтор: за зачёт теперь половина XP (+${s.xpNext}).</div>` : ''}
-      <div class="row"><button class="btn btn-main" type="button" data-act="submit" data-key="${esc(key)}"${busy ? ' disabled' : ''}>${busy ? 'Проверяю…' : 'Сдать на проверку'}</button>
-      <span class="small muted">Проверяет Claude Haiku по критериям урока. Зачёт — от ${PASS} из 10.</span></div>`;
-  } else if (s.failed) {
-    body += `<div class="note warn">Повтор — ${s.retryOn === addDays(today(), 1) ? 'завтра' : fmtDay(s.retryOn)}, перед новым уроком: так правило курса. За зачёт с повтора — половина XP (+${s.xpNext}).</div>`;
-  }
-  body += verdictHtml(t, s) + triesHtml(s);
-  if (s.tried && t.key) body += `<details><summary>Ключ</summary><p class="small">${md(t.key)}</p><p class="xs muted">Подходит любой ответ с тем же смыслом и верной грамматикой.</p></details>`;
-  return `<section class="tile step task${s.passed ? ' done' : s.failed ? ' failed' : ''}" id="t-${esc(t.id)}"><div class="step-head"><span class="step-num">${s.passed ? icon('check') : k}</span>
-      <h2>${isT(t) ? `${esc(t.slot)} · ` : ''}${esc(type.name)}</h2><span class="spacer"></span>${badge}</div>
-    <div class="stack">${body}</div></section>`;
-}
-/* итог месяца: ответы, которые нужно сравнить (W1D1-T3 и сегодняшний монолог) */
-function reviewHtml(m, d, t) {
-  const ids = [...new Set([...(t.task.match(/W\d+D\d+-[A-Z]+\d*/g) || []), ...d.tasks.filter(x => x.type === 'boss_talk').map(x => x.id)])].filter(id => id !== t.id);
-  const found = ids.map(id => ({ id, r: rec(`m${m}:${id}`) })).filter(x => x.r.answer || x.r.draft);
-  return found.length ? `<div class="stack">${found.map(x => `<details class="was"><summary>Твой ответ ${esc(x.id)}${x.r.tries?.[0] ? ` · ${fmtDay(x.r.tries[0].at)}` : ''}</summary><p class="quote">${esc(x.r.answer || x.r.draft)}</p></details>`).join('')}</div>`
-    : '<p class="small muted">Здесь появятся твои ответы для сравнения, когда они будут сданы.</p>';
-}
-function paintTask(key) {
-  const c = taskOf(key);
-  const el = c && byId('t-' + c.t.id);
+function paintPhrase(l, i) {
+  const el = ctx?.lesson === l && byId('p-' + i);
   if (!el) return;
   const focus = document.activeElement?.id;
-  el.outerHTML = taskHtml(c.m, c.d, c.t, c.d.tasks.indexOf(c.t) + 1);
-  if (focus && byId(focus) && !byId(focus).readOnly) byId(focus).focus();
-  paintBar();
+  el.outerHTML = phraseHtml(l, i);
+  if (focus && el.id && byId(focus) && !byId(focus).disabled) byId(focus).focus({ preventScroll: true });
 }
-const taskOf = key => {
-  if (!ctx?.day) return null;
-  const t = ctx.day.tasks.find(x => tkey(ctx.m, x) === key);
-  return t ? { m: ctx.m, d: ctx.day, t } : null;
-};
-async function submit(key, button) {
-  const c = taskOf(key);
-  if (!c || checking[key]) return;
-  const { m, d, t } = c, s = tstate(m, t);
-  if (!s.open) return;
+/* после шага урока: полоска, счётчик фраз, «урок пройден» */
+function afterStep(l) {
+  settle(l);
+  if (ctx?.lesson !== l) return;
+  const bar = byId('bar'), count = byId('phrase-count'), done = byId('lesson-done');
+  if (bar) bar.innerHTML = barHtml(l);
+  if (count) count.textContent = `${phrasesDone(l)} из ${l.phrases.length}`;
+  if (done) done.innerHTML = doneHtml(l, ctx.next);
+}
+async function checkPhrase(i, button) {
+  const l = ctx?.lesson;
+  if (!l || checking[pkey(l, i)]) return;
+  const key = pkey(l, i), p = l.phrases[i], field = byId('ph-' + i), answer = field?.value.trim() || '';
+  if (pstate(l, i).ok) return;
+  if (!/[a-z]/i.test(answer)) { toast('Сначала скажи или напиши по-английски.'); field?.focus(); return; }
   if (listening) { listening.stop = true; listening.r.stop(); }
-  const answer = answerOf(m, t);
-  if (!countWords(answer.replace(/^\d+\)\s*—?$/gm, ''))) { toast(t.type === 'roleplay' ? 'Сначала поговори с Claude или вставь свои реплики.' : 'Сначала напиши или надиктуй ответ.'); return; }
-  if (ITEMIZED.has(t.type) && t.items && /—$/m.test(answer) && !confirm('Не все пункты заполнены — пустые засчитаются как ошибка. Сдать так?')) return;
-  checking[key] = true;
-  const data = await ai('check', { month: m, task_id: t.id, answer }, button);
-  delete checking[key];
-  if (!data) { paintTask(key); return; }
-  const now = tstate(m, t); // за время проверки запись могла прийти с другого устройства
-  if (now.passed) { paintTask(key); return; }
-  const xp = data.passed ? (now.tried ? Math.round(t.xp / 2) : t.xp) : 0;
-  const tries = [...now.tries, { at: today(), score: data.score, passed: data.passed, xp }];
-  const { model, ...result } = data;
-  setRec(key, { tries, result, answer, ...(data.passed ? { passed: true, xp, at: today() } : {}) });
-  (data.mistakes || []).forEach(x => addError({ said: x.wrong, better: x.right, why: x.why_ru }, key));
-  toast(data.passed ? `Зачёт: ${data.score}/10 · +${xp} XP` : `${data.score}/10 — не сдано. Повтор завтра, за повтор — половина XP.`);
-  paintTask(key);
-  settleDay(m, d, ctx.month);
-  const prize = byId('reward');
-  if (prize && ctx?.day === d) prize.innerHTML = rewardHtml(m, ctx.month, d);
+  const hit = sameAs(answer, p.en);
+  let note = '';
+  if (!hit) {
+    if (REMOTE) {
+      checking[key] = true;
+      const data = await ai('check', { lesson: l.id, index: i, answer }, button);
+      delete checking[key];
+      if (!data) { paintPhrase(l, i); return; }
+      if (!data.correct) note = data.note_ru || 'Пока не так. Посмотри на правило урока и попробуй ещё раз.';
+    } else note = 'Не совпало с образцом. Проверь порядок слов по правилу урока.';
+  }
+  const s = pstate(l, i); // за время проверки запись могла прийти с другого устройства
+  if (s.ok) { paintPhrase(l, i); return; }
+  if (note) setRec(key, { ans: answer, tries: s.tries + 1, note });
+  else {
+    setRec(key, { ans: answer, ok: true, xp: s.shown ? 1 : !s.tries && !s.hints.length ? 3 : 2, note: '', at: today() });
+    delete HINT_UI[key];
+    if (ctx?.lesson === l) say(hit || p.en[0]);
+  }
+  paintPhrase(l, i);
+  if (!note) afterStep(l);
+}
+function reveal(i) {
+  const l = ctx?.lesson;
+  if (!l || pstate(l, i).done) return;
+  setRec(pkey(l, i), { shown: true, note: '', at: today() });
+  say(l.phrases[i].en[0]);
+  paintPhrase(l, i);
+  afterStep(l);
+}
+/* подсказка следующей ступени: если из ответа и слов ученика неясно, что непонятно, наставник сначала спросит */
+async function getHint(i, replying) {
+  const l = ctx?.lesson, level = ctx?.level;
+  if (!l) return;
+  const key = pkey(l, i), h = hui(key), s = pstate(l, i), step = s.hints.length + 1, p = l.phrases[i];
+  if (h.busy || step > 4) return;
+  if (replying) {
+    const a = h.reply.trim();
+    if (!a) { toast('Ответь на вопросы наставника — хотя бы коротко.'); return; }
+    h.dialog = [...h.dialog, { who: 'me', text: a.slice(0, 2000) }];
+  }
+  h.busy = true;
+  paintPhrase(l, i);
+  const r = await api('/api/ai/hint', { method: 'POST', body: {
+    level: step, place: 'english', lesson: `Курс английского, ${levelName(level)}, урок ${l.n} «${l.title}»`.slice(0, 600),
+    task: `Переведи на английский, сказать и написать: «${p.ru}»\nПравило урока:\n${l.rules.join('\n')}\nСлова урока: ${l.words.map(w => w.join(' — ')).join('; ')}`,
+    code: (byId('ph-' + i)?.value || s.r.ans || '').trim(), reference: p.en.join('\n'), previous: s.hints.slice(0, step - 1),
+    ask: h.ask.trim().slice(0, 2000), dialog: h.dialog.slice(-4) } });
+  h.busy = false;
+  if (!r.ok) { toast(errorText(r)); if (replying) h.dialog = h.dialog.slice(0, -1); }
+  else if (r.data.questions?.length) {
+    h.understood = String(r.data.understood || '');
+    h.questions = r.data.questions.map(String);
+    h.reply = '';
+    h.dialog = [...h.dialog, { who: 'ai', text: h.questions.join('\n').slice(0, 2000) }].slice(-4);
+  } else {
+    setRec(key, { hints: [...pstate(l, i).hints.slice(0, step - 1), String(r.data.hint || '').slice(0, 1500)] });
+    delete HINT_UI[key];
+  }
+  paintPhrase(l, i);
 }
 
-/* ---------- разговор с Claude: бонус урока и ролевая игра босса ---------- */
-function chatHtml(key) {
-  const c = chats[key], log = rec(key).log || [], pending = sending[key], s = tstate(c.m, c.t), mine = myLines(log).length;
-  const bubbles = log.map((x, i) => x.who === 'me' ? `<div class="bubble me">${esc(x.text)}</div>`
-    : `<div class="bubble"><span>${esc(x.text)}</span><span class="tools">${sayBtn(x.text)}${x.ru ? `<button class="btn btn-link small" type="button" data-act="ru" data-i="${i}">перевод</button>` : ''}</span>${x.ru ? `<span class="ru" hidden>${esc(x.ru)}</span>` : ''}</div>`).join('')
-    + (pending !== undefined ? `<div class="bubble me">${esc(pending)}</div><div class="bubble"><span class="muted">…</span></div>` : '');
-  return `<details class="prompt"><summary>Начало разговора для Claude</summary>
-      <pre class="code">${esc(c.t.chat)}</pre>
-      <p class="xs muted">Сайт передаёт его Claude сам — просто начни разговор ниже. Можно и в приложении Claude: скопируй текст, поговори там голосом и вставь результат в поле ответа.</p>
-      <div class="row"><button class="btn btn-sm" type="button" data-act="copy" data-text="${esc(c.t.chat)}">Скопировать</button></div></details>
-    <div class="chat" id="chat-${esc(key)}">${bubbles || `<p class="small muted">Claude ждёт первую реплику. Поздоровайся — например: <i>Hi! Nice to meet you.</i></p>`}</div>
-    ${s.open ? `<div class="compose"><textarea id="say-${esc(key)}" rows="2" maxlength="800" data-enter="send" data-key="${esc(key)}" lang="en" aria-label="Реплика для Claude" placeholder="Скажи или напиши по-английски"></textarea>
-      <div class="row">${micHtml('say-' + key)}<button class="btn btn-main" type="button" data-act="send" data-key="${esc(key)}">Отправить</button><span class="spacer"></span>
-        <span class="small muted">Твоих реплик: ${mine}</span>${log.length ? `<button class="btn btn-link" type="button" data-act="restartChat" data-key="${esc(key)}">Начать заново</button>` : ''}</div>
-      ${canListen() ? '' : `<p class="small muted">${KEYBOARD}</p>`}</div>` : `<p class="small muted">Твоих реплик: ${mine}</p>`}`;
+/* ---------- урок: видео ----------
+   Плеер YouTube без лишних cookie; он сам присылает время и состояние: страница помнит, где остановился, считает минуты,
+   пока видео идёт, и засчитывает его на 90 %. */
+const YT = 'https://www.youtube-nocookie.com';
+let player = null; // { lesson, frame, playing, t, saved, dur, ad }
+const videoPlaying = () => !!player?.playing;
+const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+function videoHtml(l) {
+  const v = video(l), min = l.video.min, at = !v.done && v.t > 5 ? v.t : 0;
+  return `<section class="tile step${v.done ? ' done' : ''}" id="step-video"><div class="step-head"><span class="step-num" id="video-num">${v.done ? icon('check') : icon('play')}</span><h2>Видео</h2><span class="spacer"></span>
+      <span class="badge${v.done ? ' ok' : ''}" id="video-badge">${v.done ? `${icon('check')} ${v.xp} XP` : `${min} мин`}</span></div>
+    <div class="video" id="video"><button class="video-play" type="button" data-act="play" aria-label="Смотреть видео урока">
+      <img src="https://i.ytimg.com/vi/${l.video.id}/hqdefault.jpg" alt=""><span class="video-btn">${icon('play')}</span></button></div>
+    <p class="small muted">${at ? `Остановился на ${clock(at)} — продолжит с этого места.` : min > 40 ? 'Видео длинное: можно разделить на два дня, место запомнится.' : 'Смотри и повторяй за преподавателем вслух.'}</p>
+    <div class="row">${v.done ? '' : `<button class="btn" type="button" data-act="watched" id="watched">${icon('check')} Посмотрел</button>`}
+      <a class="btn btn-link" href="https://www.youtube.com/watch?v=${l.video.id}${at ? `&t=${Math.floor(at)}s` : ''}" target="_blank" rel="noopener">Открыть на YouTube</a></div></section>`;
 }
-function paintChat(key, follow = false) {
-  const el = byId('chatbox-' + key);
-  if (!el || !chats[key]) return;
-  const typed = byId('say-' + key)?.value || '';
-  el.innerHTML = chatHtml(key);
-  const field = byId('say-' + key);
-  if (field && typed) field.value = typed;
-  if (follow) byId('chat-' + key)?.lastElementChild?.scrollIntoView?.({ block: 'nearest' });
+function play() {
+  const l = ctx?.lesson, box = byId('video');
+  if (!l?.video || !box) return;
+  const v = video(l), start = v.done ? 0 : Math.max(0, Math.floor((v.t || 0) - 3));
+  const f = document.createElement('iframe');
+  f.title = `Видео урока «${l.title}»`;
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen = true;
+  f.referrerPolicy = 'strict-origin-when-cross-origin'; // без адреса сайта YouTube отвечает «ошибка 153»
+  f.dataset.study = '1'; // фокус-блок: нажатие в плеер — учёба, а не уход
+  f.addEventListener('load', () => f.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), YT));
+  f.src = `${YT}/embed/${l.video.id}?autoplay=1&enablejsapi=1&rel=0&playsinline=1&start=${start}&origin=${encodeURIComponent(location.origin)}`;
+  player = { lesson: l, frame: f, playing: false, t: v.done ? 0 : v.t || 0, saved: v.t || 0, dur: l.video.min * 60 };
+  box.replaceChildren(f);
 }
-async function send(key) {
-  const c = chats[key], field = byId('say-' + key), text = field?.value.trim();
-  if (!c || !text || sending[key] !== undefined) return;
-  if (listening) { listening.stop = true; listening.r.abort(); }
-  const history = [...(rec(key).log || []), { who: 'me', text }];
-  sending[key] = text;
-  field.value = '';
-  paintChat(key, true);
-  const data = await ai('talk', { level: 'A2', scenario: c.t.chat.slice(0, 2000), history: history.slice(-40).map(({ who, text }) => ({ who, text: text.slice(0, 800) })) }, null);
-  delete sending[key];
-  if (!data) { paintChat(key); const input = byId('say-' + key); if (input && !input.value) input.value = text; return; }
-  setRec(key, { log: [...history, { who: 'ai', text: data.reply, ru: data.reply_ru }] });
-  if (!byId('chatbox-' + key)) return; // пока ждали ответ, ушли со страницы: реплика сохранена, вслух не читаем
-  paintChat(key, true);
-  say(data.reply);
+function savePosition() {
+  if (!player || video(player.lesson).done || !(player.t > 5) || Math.abs(player.t - player.saved) < 3) return;
+  player.saved = player.t;
+  setRec(vkey(player.lesson), { t: Math.floor(player.t) });
+}
+function markWatched(l) {
+  if (video(l).done) return;
+  setRec(vkey(l), { done: true, xp: XP_VIDEO, at: today() });
+  toast(`Видео засчитано: +${XP_VIDEO} XP.`);
+  if (ctx?.lesson === l) { // плеер не перерисовывается: видео продолжает играть
+    byId('step-video')?.classList.add('done');
+    const num = byId('video-num'), badge = byId('video-badge');
+    if (num) num.innerHTML = icon('check');
+    if (badge) { badge.className = 'badge ok'; badge.innerHTML = `${icon('check')} ${XP_VIDEO} XP`; }
+    byId('watched')?.remove();
+  }
+  afterStep(l);
+}
+function onPlayerMessage(e) {
+  if (!player || e.origin !== YT || e.source !== player.frame.contentWindow) return;
+  let d;
+  try { d = JSON.parse(e.data); } catch (err) { return; }
+  const info = d?.info, now = d?.event === 'onStateChange' ? info : info?.playerState;
+  if (info && typeof info === 'object') {
+    // короткая длительность — это реклама, а не урок: её время не становится местом в видео и не засчитывает его
+    if (info.duration > 0) { player.ad = info.duration < player.lesson.video.min * 30; if (!player.ad) player.dur = info.duration; }
+    if (typeof info.currentTime === 'number' && !player.ad) player.t = info.currentTime;
+  }
+  if (typeof now === 'number') {
+    const was = player.playing;
+    player.playing = now === 1;
+    if (was && now !== 1) savePosition(); // пауза или конец
+  }
+  if (player.playing && Math.abs(player.t - player.saved) >= 30) savePosition();
+  if (!player.ad && player.t >= player.dur * 0.9) markWatched(player.lesson);
 }
 
 /* ---------- страницы ---------- */
-const TABS = [['today', 'Сегодня', 'tent'], ['month', 'Месяц', 'map'], ['cards', 'Карточки', 'recall'], ['progress', 'Прогресс', 'chart']];
+const TABS = [['today', 'Сегодня', 'tent'], ['course', 'Курс', 'map'], ['cards', 'Карточки', 'recall'], ['progress', 'Прогресс', 'chart']];
+const LESSON_ROUTE = /^a[012]-\d+$/;
 function drawTabs(route) {
-  const r = /^m\d+d\d+$/.test(route) ? 'month' : route;
+  const r = LESSON_ROUTE.test(route) ? 'course' : route;
   const current = TABS.some(t => t[0] === r) ? r : 'today';
   const html = TABS.map(([id, name, ic]) => `<a class="tab" href="#${id}"${current === id ? ' aria-current="page"' : ''} aria-label="${name}">${icon(ic)}<span>${name}</span></a>`).join('');
   byId('tabs').innerHTML = html;
   byId('dock').innerHTML = html;
 }
 const crumbs = (href, text) => `<div class="crumbs"><a href="${href}">${icon('left')} ${text}</a></div>`;
-/* полоска заданий дня: зелёное — сдано, красное — не сдано, серое — ещё не сдавал */
-const barHtml = (m, d) => d.tasks.map(t => { const s = tstate(m, t); return `<a href="#t-${esc(t.id)}" data-act="jump" data-id="${esc(t.id)}" class="${s.passed ? 'done' : s.failed ? 'fail' : ''}${t.type === 'bonus' ? ' opt' : ''}" aria-label="${esc(t.id)}"></a>`; }).join('');
-function paintBar() { const el = byId('bar'); if (el && ctx?.day) el.innerHTML = barHtml(ctx.m, ctx.day); }
-const dayHref = x => `#m${x.m}d${x.d.n}`;
-const taskChips = (m, d) => `<p class="small muted">${d.tasks.map(t => { const s = tstate(m, t); return `${s.passed ? '✓ ' : s.failed ? '✗ ' : ''}${isT(t) ? t.slot + ' ' : ''}${TYPE[t.type]?.name || t.type}`; }).join(' · ')}</p>`;
+/* полоска урока: видео и фразы; зелёное — верно, серое с рамкой — ответ открыт, красное — пока не получилось */
+const barHtml = l => (l.video ? `<a href="#step-video" data-act="jump" data-id="step-video" class="wide${video(l).done ? ' done' : ''}" aria-label="Видео"></a>` : '')
+  + l.phrases.map((_, i) => { const s = pstate(l, i); return `<a href="#p-${i}" data-act="jump" data-id="p-${i}" class="${s.ok ? 'done' : s.shown ? 'seen' : s.tries ? 'fail' : ''}" aria-label="Фраза ${i + 1}"></a>`; }).join('');
+const meter = share => `<div class="meter"><span style="width:${Math.round(share * 100)}%"></span></div>`;
 
 async function viewToday(main, token) {
   const c = await getCourse();
   if (token !== view) return;
   const w = whereAmI(c), at = w.at, due = dueCards().length, minutes = state.time[today()] || 0;
   const xp = xpTotal(), lv = rankInfo(xp);
-  // темп: новый урок — один в календарный день; следующий можно открыть, но «Сегодня» советует отдохнуть
-  const rested = at && !at.d.tasks.some(t => tstate(at.m, t).tried) && lessonOn(today());
-  const debtsHtml = w.debts.length ? `<section class="tile debts"><span class="eyebrow now">${icon('recall')} Сначала — повтор</span>
-      <h2>${w.debts.length} ${plural(w.debts.length, 'задание', 'задания', 'заданий')} переделать</h2>
-      <p class="small muted">Не сдано с первого раза: переделай перед новым уроком. За зачёт с повтора — половина XP.</p>
-      <div class="stack">${w.debts.map(x => `<a class="day-row" href="${dayHref(x)}" data-act="goTask" data-href="${dayHref(x)}" data-id="${esc(x.t.id)}"><span class="day-n">${esc(isT(x.t) ? x.t.slot : '!')}</span>
-        <span class="day-t"><b>${esc(x.t.id)} · ${esc(TYPE[x.t.type]?.name || x.t.type)}</b><span class="small muted">День ${x.d.n} «${esc(x.d.title)}» · было ${x.s.tries.at(-1).score}/10</span></span><span class="badge">+${x.s.xpNext} XP</span></a>`).join('')}</div></section>` : '';
-  const nextHtml = !at ? `<section class="tile"><span class="eyebrow">Месяц ${w.last?.m || 1} пройден</span><h2>Все уроки сданы</h2>
-      <p>${w.last?.month.reward ? `<b>Награда месяца:</b> ${md(w.last.month.reward)}` : 'Следующий месяц появится, когда будет готов его документ.'}</p>
-      <p class="small muted">Пока — карточки и повторы. Следующий месяц появится на сайте, когда будет готов.</p></section>`
-    : rested ? `<section class="tile"><span class="eyebrow">Урок дня сделан</span><h2>Завтра: день ${at.d.n} · ${esc(at.d.title)}</h2>
-      <p class="muted">Новое лучше ложится после сна. Сегодня — карточки и бонус-разговор, если он не сделан.</p>
-      <div class="row"><a class="btn btn-main" href="#cards">${icon('recall')} Карточки</a><a class="btn btn-link" href="${dayHref(at)}">Всё равно открыть день ${at.d.n}</a></div></section>`
-    : `<section class="tile"><span class="eyebrow now">Месяц ${at.m} · неделя ${at.d.week} · день ${at.d.n} из ${at.month.days.length} · ${KIND(at.d)}</span><h2>${esc(at.d.title)}</h2>
-      ${at.d.grammar ? `<p class="muted">Грамматика дня: ${md(at.d.grammar)}</p>` : `<p class="muted">${md(weekOf(at.month, at.d)?.goal || '')}</p>`}
-      <div class="steps-bar">${barHtml(at.m, at.d)}</div>${taskChips(at.m, at.d)}
-      <div class="row"><a class="btn btn-main" href="${dayHref(at)}">${at.d.tasks.some(t => tstate(at.m, t).tried) ? 'Продолжить' : 'Начать'} · ${dayMinutes(at.d)}</a><a class="btn" href="#month">Весь месяц</a></div></section>`;
+  // темп: урок в день; следующий открыть можно, но «Сегодня» советует остановиться
+  const rested = at && !lessonStarted(at.l) && lessonOn(today());
+  const started = at && lessonStarted(at.l);
+  const nextHtml = !at ? `<section class="tile"><span class="eyebrow">Курс пройден</span><h2>Все уроки A0–A2 сделаны</h2>
+      <p class="muted">Повторяй карточки и пересматривай уроки, где было трудно.</p></section>`
+    : rested ? `<section class="tile"><span class="eyebrow">Урок дня сделан</span><h2>Завтра: ${esc(at.l.title)}</h2>
+      <p class="muted">Новое лучше ложится после сна. Сегодня можно повторить карточки.</p>
+      <div class="row"><a class="btn btn-main" href="#cards">${icon('recall')} Карточки</a><a class="btn btn-link" href="#${at.l.id}">Всё равно открыть урок ${at.l.n}</a></div></section>`
+    : `<section class="tile next-lesson"><span class="eyebrow now">${esc(at.level.title)} · урок ${at.l.n} из ${at.level.lessons.length}</span><h2>${esc(at.l.title)}</h2>
+      <p class="muted">${lessonMeta(at.l)}.${at.l.video?.min > 40 && !started ? ' Длинное видео можно разделить на два дня.' : ''}</p>
+      ${started ? meter(lessonShare(at.l)) : ''}
+      <div class="row"><a class="btn btn-main" href="#${at.l.id}">${started ? 'Продолжить' : 'Начать урок'}</a><a class="btn" href="#course">Весь курс</a></div></section>`;
   main.innerHTML = `<div class="head">${crumbs('./#courses', 'Мои курсы')}<h1>English</h1>
-      <p class="lead">Сегодня <b class="clock" id="clock">${minutes}</b>&nbsp;мин. Урок — 30 минут: фразы дня и четыре задания с проверкой Claude.</p></div>
-    ${debtsHtml}
+      <p class="lead">Сегодня <b class="clock" id="clock">${minutes}</b>&nbsp;мин. Урок: видео, правило, слова и фразы вслух.</p></div>
     <div class="grid-2">${nextHtml}<section class="tile streak-tile" id="streak-tile">${streakTileHtml(streakState())}</section></div>
-    ${w.later.length ? `<div class="note">${icon('recall')} Повтор завтра: ${w.later.map(x => esc(x.t.id)).join(', ')}.</div>` : ''}
     <div class="grid-2"><section class="tile"><div class="row"><h2>${esc(lv.name)}</h2><span class="spacer"></span><span class="badge">${xp} XP</span></div>
       <div class="meter gold"><span style="width:${(lv.pct * 100).toFixed(1)}%"></span></div>
-      <p class="small muted">${lv.next ? `До звания «${esc(lv.next.name)}» — ${lv.next.xp - xp} XP.` : 'Высшее звание курса.'} XP дают только сданные задания.</p>
-      <div class="row"><a class="btn" href="#progress">${icon('chart')} Таблица XP</a></div></section>
+      <p class="small muted">${lv.next ? `До звания «${esc(lv.next.name)}» — ${lv.next.xp - xp} XP.` : 'Высшее звание курса.'} Пройдено уроков: ${w.done} из ${w.total}.</p>
+      <div class="row"><a class="btn" href="#progress">${icon('chart')} Прогресс</a></div></section>
     <section class="tile"><div class="row"><h2>Карточки</h2><span class="spacer"></span><span class="badge ${due ? 'now' : 'ok'}">${due ? `${due} на сегодня` : 'всё повторено'}</span></div>
-      <p class="small muted">Фразы сделанных уроков и твои ошибки из проверки возвращаются через 1, 3, 7, 14 и 30 дней.</p>
+      <p class="small muted">Слова пройденных уроков и фразы, давшиеся с трудом, возвращаются через 1, 3, 7, 14 и 30 дней.</p>
       <div class="row"><a class="btn" href="#cards">${icon('recall')} Повторить</a></div></section></div>`;
 }
 
-async function viewMonth(main, token) {
+function lessonRow(l, now) {
+  const done = lessonDone(l);
+  return `<a class="day-row${done ? ' done' : ''}${now ? ' now' : ''}" href="#${l.id}"><span class="day-n">${done ? icon('check') : l.n}</span>
+    <span class="day-t"><b>${esc(l.title)}</b><span class="small muted">${l.video ? `видео ${l.video.min} мин` : 'добавка без видео'}</span></span>
+    <span class="small muted nowrap">${!done && lessonStarted(l) ? `${phrasesDone(l)}/${l.phrases.length}` : ''}</span></a>`;
+}
+async function viewCourse(main, token) {
   const c = await getCourse();
   if (token !== view) return;
-  const w = whereAmI(c);
-  main.innerHTML = c.map(({ n: m, data: month }) => {
-    const got = month.days.reduce((a, d) => a + dayXp(m, d), 0), max = month.days.reduce((a, d) => a + dayMax(d), 0), done = month.days.filter(d => dayDone(m, d)).length;
-    return `<div class="head">${crumbs('#today', 'Сегодня')}<span class="eyebrow">Месяц ${m} · ${month.days.length} уроков · ${month.weeks.length} недели</span><h1>${esc(month.title)}</h1>
-        ${month.intro.map(p => `<p class="lead">${md(p)}</p>`).join('')}</div>
-      <section class="tile"><div class="row"><h2>Прогресс месяца</h2><span class="spacer"></span><span class="badge">${got} из ${max} XP</span></div>
-        <div class="meter"><span style="width:${max ? Math.round(got / max * 100) : 0}%"></span></div>
-        <p class="small muted">Сделано уроков: ${done} из ${month.days.length}. Задание сдаётся кнопкой «Сдать на проверку» — промпт и критерии сайт подставляет сам, XP записывается в «Прогресс».</p>
-        ${month.guide.map(g => `<details class="guide"><summary>${esc(g.title)}</summary><div class="stack doc">${blocksHtml(g.blocks)}</div></details>`).join('')}</section>
-      ${month.weeks.map(wk => {
-        const days = month.days.filter(d => d.week === wk.n);
-        return `<section class="tile"><span class="eyebrow">Неделя ${wk.n}</span><h2>${esc(wk.title)}</h2>${wk.goal ? `<p class="muted">${md(wk.goal)}</p>` : ''}
-          <div class="stack">${days.map(d => {
-            const done = dayDone(m, d), passed = dayPassed(m, d), now = w.at?.d === d, tried = d.tasks.some(t => tstate(m, t).tried);
-            return `<a class="day-row${passed ? ' done' : ''}${now ? ' now' : ''}" href="#m${m}d${d.n}"><span class="day-n">${passed ? icon('check') : d.n}</span>
-              <span class="day-t"><b>${d.kind === 'boss' ? `${icon('swords')} ` : ''}${esc(d.title)}</b><span class="small muted">${d.kind === 'boss' ? d.tasks.map(t => TYPE[t.type]?.name || t.type).join(' · ') : d.grammar ? md(d.grammar) : ''}</span></span>
-              <span class="small muted nowrap">${tried ? `${dayXp(m, d)}/${dayMax(d)} XP` : `${dayMax(d)} XP`}${done && !passed ? ' · есть повтор' : ''}</span></a>`;
-          }).join('')}</div>
-          ${wk.reward ? `<p class="small"><b>Награда за босса:</b> ${md(wk.reward)}</p>` : ''}</section>`;
-      }).join('')}
-      ${month.reward ? `<section class="tile"><span class="eyebrow">${icon('crown')} Награда месяца</span><p>${md(month.reward)}</p></section>` : ''}`;
-  }).join('');
+  const w = whereAmI(c), openId = w.at?.level.id || c.levels[0].id;
+  main.innerHTML = `<div class="head">${crumbs('#today', 'Сегодня')}<h1>Курс</h1><p class="lead">Три уровня по порядку: A0, A1, A2. Урок в день.</p>
+      <p class="small muted">Видео: <a href="${esc(c.source.url)}" target="_blank" rel="noopener">${esc(c.source.name)}</a>. Слова и фразы к урокам составлены для этого сайта по темам роликов. Пять уроков «добавка» в конце A0 — без видео.</p></div>
+    ${c.levels.map(level => {
+      const done = level.lessons.filter(lessonDone).length;
+      return `<section class="tile"><details class="level" id="level-${level.id}"${level.id === openId ? ' open' : ''}><summary><h2>${esc(level.title)}</h2><span class="spacer"></span><span class="badge${done === level.lessons.length ? ' ok' : ''}">${done} из ${level.lessons.length}</span></summary>
+        <div class="stack"><p class="small muted">${esc(level.about)}</p>${level.lessons.map(l => lessonRow(l, w.at?.l === l)).join('')}</div></details></section>`;
+    }).join('')}`;
 }
 
-async function viewDay(main, token, m, n) {
+const doneHtml = (l, next) => lessonDone(l) ? `<section class="tile reward"><span class="eyebrow">${icon('crown')} Урок пройден</span>
+  <p>Слова и трудные фразы — в карточках. На сегодня этого хватит.</p>
+  <div class="row"><a class="btn btn-main" href="#cards">${icon('recall')} Карточки</a>${next ? `<a class="btn" href="#${next.l.id}">Следующий урок ${icon('right')}</a>` : ''}</div></section>` : '';
+async function viewLesson(main, token, id) {
   const c = await getCourse();
   if (token !== view) return;
-  const month = c.find(x => x.n === m)?.data, d = month?.days.find(x => x.n === n);
-  if (!d) { location.hash = 'month'; return; }
-  ctx = { m, month, day: d };
-  const i = month.days.indexOf(d), prev = month.days[i - 1], next = month.days[i + 1], wk = weekOf(month, d);
-  main.innerHTML = `<div class="head">${crumbs('#month', 'Месяц ' + m)}<span class="eyebrow">Неделя ${d.week}${wk ? ` «${esc(wk.title)}»` : ''} · день ${d.n} из ${month.days.length} · ${KIND(d)} · ${dayMinutes(d)}</span><h1>${esc(d.title)}</h1>
-      ${d.grammar ? `<p class="lead">Грамматика дня: ${md(d.grammar)}</p>` : d.kind === 'boss' && wk?.goal ? `<p class="lead">${md(wk.goal)}</p>` : ''}
-      <div class="steps-bar" id="bar">${barHtml(m, d)}</div></div>
-    ${prev && !dayDone(m, prev) ? `<div class="note warn">Сначала закончи <a href="#m${m}d${prev.n}">день ${prev.n}</a>: пропустил день — не перескакивай, а сдвинь урок.</div>` : ''}
-    ${d.phrases.length || d.tables.length ? `<section class="tile step"><details class="phrases" open><summary class="step-head"><span class="step-num">${icon('sound')}</span><h2>Фразы дня</h2></summary>
-      <div class="stack">${d.phrases.length ? `<p class="small muted">Прочитай каждую вслух 2 раза, потом закрой их (нажми на заголовок) и делай задания по порядку.</p>
-        ${tableHtml(['Фраза', 'Перевод'], d.phrases.map(p => [p.en, p.ru]), 0)}
-        <div class="row"><button class="btn btn-sm" type="button" data-act="sayAll">${icon('sound')} Прослушать все</button></div>` : ''}
-        ${d.tables.map(t => tableHtml(t.head, t.rows, 0)).join('')}
-        ${d.notes.map(x => `<p>${md(x)}</p>`).join('')}</div></details></section>` : ''}
-    ${d.tasks.map((t, k) => taskHtml(m, d, t, k + 1)).join('')}
-    <div id="reward" style="display:contents">${rewardHtml(m, month, d)}</div>
-    <div class="row">${prev ? `<a class="btn" href="#m${m}d${prev.n}">${icon('left')} День ${prev.n}</a>` : `<a class="btn" href="#month">Весь месяц</a>`}<span class="spacer"></span>${next ? `<a class="btn btn-main" href="#m${m}d${next.n}">День ${next.n} ${icon('right')}</a>` : ''}</div>`;
+  const list = allLessons(c), k = list.findIndex(x => x.l.id === id);
+  if (k < 0) { location.hash = 'course'; return; }
+  const { level, l } = list[k], prev = list[k - 1], next = list[k + 1];
+  ctx = { level, lesson: l, next };
+  main.innerHTML = `<div class="head">${crumbs('#course', 'Курс')}<span class="eyebrow">${esc(level.title)} · урок ${l.n} из ${level.lessons.length}</span><h1>${esc(l.title)}</h1>
+      <p class="small muted">${lessonMeta(l)}</p><div class="steps-bar" id="bar">${barHtml(l)}</div></div>
+    ${l.video ? videoHtml(l) : ''}
+    <section class="tile step" id="step-rule"><div class="step-head"><span class="step-num">${icon('bolt')}</span><h2>Правило</h2></div>
+      <div class="stack">${l.rules.map(r => `<p class="rule">${md(r)}</p>`).join('')}<p class="small muted">Непонятно — спроси наставника в кружке в углу: он видит этот урок.</p></div></section>
+    <section class="tile step" id="step-words"><div class="step-head"><span class="step-num">${icon('book')}</span><h2>Слова</h2><span class="spacer"></span><button class="btn btn-sm" type="button" data-act="sayWords">${icon('sound')} Все</button></div>
+      <ul class="words">${l.words.map(([en, ru]) => `<li>${sayBtn(en)}<span><b lang="en">${esc(en)}</b><span class="muted"> — ${esc(ru)}</span></span></li>`).join('')}</ul></section>
+    <section class="tile step" id="step-phrases"><div class="step-head"><span class="step-num">${icon('mic')}</span><h2>Фразы</h2><span class="spacer"></span><span class="badge" id="phrase-count">${phrasesDone(l)} из ${l.phrases.length}</span></div>
+      ${micHint()}
+      <ol class="phrases-list">${l.phrases.map((_, i) => phraseHtml(l, i)).join('')}</ol></section>
+    <div id="lesson-done" style="display:contents">${doneHtml(l, next)}</div>
+    <div class="row">${prev ? `<a class="btn" href="#${prev.l.id}">${icon('left')} Предыдущий</a>` : `<a class="btn" href="#course">Весь курс</a>`}<span class="spacer"></span>${next ? `<a class="btn" href="#${next.l.id}">Следующий ${icon('right')}</a>` : ''}</div>`;
 }
 
-/* награда босса (у последнего дня — награда месяца): видна заранее, «заслужена» — когда все задания босса сданы */
-function rewardHtml(m, month, d) {
-  const last = d === month.days.at(-1) && !!month.reward, reward = last ? month.reward : d.reward, passed = d.kind === 'boss' && dayPassed(m, d);
-  return reward ? `<section class="tile${passed ? ' reward' : ''}"><span class="eyebrow">${icon('crown')} ${last ? 'Награда месяца' : 'Награда'}</span>
-    <p>${md(reward)}</p>${passed ? '<span class="badge ok">заслужена</span>' : '<p class="small muted">Откроется, когда все задания босса сданы.</p>'}</section>` : '';
-}
+/* карточки этого курса и свои фразы; карточки прежних курсов в базе остаются, но не показываются */
+const myCard = c => c.from === 'own' || LESSON_ROUTE.test(c.from || '');
 function viewCards(main) {
-  const all = Object.values(state.cards);
+  const all = Object.values(state.cards).filter(myCard);
   main.innerHTML = `<div class="head">${crumbs('#today', 'Сегодня')}<h1>Карточки</h1><p class="lead">Сначала скажи вслух по-английски, потом проверь себя.</p></div>
     <section class="tile"><div id="flash"></div></section>
     <section class="tile"><h2>Своя фраза</h2><p class="small muted">То, что захотелось сказать по-английски, но не получилось.</p>
@@ -907,36 +912,33 @@ function viewCards(main) {
       <label class="field">По-русски<input type="text" id="own-ru" maxlength="200" data-enter="ownCard"></label>
       <div class="row"><button class="btn btn-sm" type="button" data-act="ownCard">Добавить</button></div></section>
     <section class="tile"><h2>Все карточки · ${all.length}</h2>${all.length ? all.sort((a, b) => a.due.localeCompare(b.due)).slice(0, 100).map(c =>
-      `<div class="line">${sayBtn(c.en)}<span class="spacer">${esc(c.en)} <span class="muted">— ${esc(c.ru)}</span></span><span class="small muted">${fmtDay(c.due)}</span></div>`).join('') : '<p class="muted">Карточки появятся после первого урока: фразы дня и ошибки из проверки.</p>'}</section>`;
+      `<div class="line">${sayBtn(c.en)}<span class="spacer">${esc(c.en)} <span class="muted">— ${esc(c.ru)}</span></span><span class="small muted">${fmtDay(c.due)}</span></div>`).join('') : '<p class="muted">Карточки появятся после первого пройденного урока.</p>'}</section>`;
   startFlash('flash', dueCards().slice(0, 30).map(([id]) => id));
 }
 
 async function viewProgress(main, token) {
-  const c = await getCourse().catch(() => []);
+  const c = await getCourse().catch(() => null);
   if (token !== view) return;
-  const xp = xpTotal(), lv = rankInfo(xp), s = streakState();
-  const rows = Object.entries(state.steps).filter(([k, v]) => isTaskKey(k) && v.tries?.length)
-    .flatMap(([k, v]) => v.tries.map(x => ({ ...x, id: k.split(':')[1] }))).sort((a, b) => b.at.localeCompare(a.at) || b.id.localeCompare(a.id));
-  const errors = Object.values(state.errors).sort((a, b) => (b.at || '').localeCompare(a.at || '')).slice(0, 30);
+  const xp = xpTotal(), lv = rankInfo(xp), s = streakState(), lessons = c ? allLessons(c) : [];
+  const hard = lessons.flatMap(({ l }) => l.phrases.map((p, i) => ({ p, s: pstate(l, i) })))
+    .filter(x => x.s.done && (x.s.tries || x.s.shown || x.s.hints.length)).sort((a, b) => (b.s.r.upd || 0) - (a.s.r.upd || 0)).slice(0, 30);
+  const rows = (c?.levels || []).map(level => {
+    const phrases = level.lessons.reduce((a, l) => a + l.phrases.length, 0);
+    return `<tr><td>${esc(level.title)}</td><td class="num">${level.lessons.filter(lessonDone).length} из ${level.lessons.length}</td><td class="num">${level.lessons.reduce((a, l) => a + phrasesDone(l), 0)} из ${phrases}</td></tr>`;
+  }).join('');
   main.innerHTML = `<div class="head">${crumbs('#today', 'Сегодня')}<h1>Прогресс</h1></div>
     <div class="grid-2"><section class="tile"><span class="eyebrow">${icon('crown')} Звание</span><h2>${esc(lv.name)}</h2>
       <p class="lead num">${xp} XP</p><div class="meter gold"><span style="width:${(lv.pct * 100).toFixed(1)}%"></span></div>
-      <p class="small muted">${lv.next ? `До «${esc(lv.next.name)}» — ${lv.next.xp - xp} XP.` : 'Высшее звание.'} Сдано с первого раза — XP задания, с повтора — половина.</p>
+      <p class="small muted">${lv.next ? `До «${esc(lv.next.name)}» — ${lv.next.xp - xp} XP.` : 'Высшее звание.'} Видео — ${XP_VIDEO} XP, фраза с первого раза — 3, после ошибки или подсказки — 2, после открытого ответа — 1.</p>
       <ol class="ranks">${RANKS.map(([at, name], i) => `<li class="${i + 1 === lv.L ? 'now' : i + 1 < lv.L ? 'done' : ''}"><span>${esc(name)}</span><span class="num muted">${at} XP</span></li>`).join('')}</ol></section>
     <section class="tile"><span class="eyebrow">${icon('flame')} Серия</span><h2>${s.cur} ${plural(s.cur, 'день', 'дня', 'дней')} подряд</h2>${streakCalendar(s)}
       <p class="small muted">Рекорд — ${s.best}. Дней с огоньком — ${s.total}.</p>
-      <div class="row"><span class="small">Вне сайта (смотрел сцену, говорил с Claude в приложении):</span>${[10, 20, 30].map(n => `<button class="btn btn-sm" type="button" data-act="addMinutes" data-n="${n}">+${n} мин</button>`).join('')}</div></section></div>
-    ${c.map(({ n: m, data: month }) => `<section class="tile"><h2>Месяц ${m} по неделям</h2><div class="tbl"><table><thead><tr><th>Неделя</th><th>Сделано уроков</th><th>XP</th></tr></thead><tbody>
-      ${month.weeks.map(wk => { const days = month.days.filter(d => d.week === wk.n); return `<tr><td>${wk.n} · ${esc(wk.title)}</td><td class="num">${days.filter(d => dayDone(m, d)).length} из ${days.length}</td><td class="num">${days.reduce((a, d) => a + dayXp(m, d), 0)} из ${days.reduce((a, d) => a + dayMax(d), 0)}</td></tr>`; }).join('')}
-      </tbody></table></div></section>`).join('')}
-    <section class="tile"><h2>Таблица XP</h2><p class="small muted">Каждая сдача: дата, задание, балл и XP.</p>
-      ${rows.length ? `<div class="tbl"><table class="xp-table"><thead><tr><th>Дата</th><th>Задание</th><th>Балл</th><th>XP</th></tr></thead><tbody>
-        ${rows.slice(0, 300).map(x => `<tr class="${x.passed ? '' : 'miss'}"><td class="num">${fmtDay(x.at)}</td><td>${esc(x.id)}</td><td class="num">${x.score}/10</td><td class="num">${x.xp ? '+' + x.xp : '0'}</td></tr>`).join('')}</tbody></table></div>`
-      : '<p class="muted">Пока пусто: сдай первое задание урока.</p>'}</section>
-    <section class="tile"><h2>Банк ошибок</h2>${errors.length ? errors.map(e => fixHtml({ wrong: e.said, right: e.better, why_ru: e.why })).join('') : '<p class="muted">Ошибки из проверок появятся здесь и в карточках.</p>'}</section>
+      <div class="row"><span class="small">Занимался вне сайта:</span>${[10, 20, 30].map(n => `<button class="btn btn-sm" type="button" data-act="addMinutes" data-n="${n}">+${n} мин</button>`).join('')}</div></section></div>
+    <section class="tile"><h2>По уровням</h2><div class="tbl"><table><thead><tr><th>Уровень</th><th>Уроки</th><th>Фразы</th></tr></thead><tbody>${rows}</tbody></table></div></section>
+    <section class="tile"><h2>Где было трудно</h2>${hard.length ? hard.map(x => `<div class="line">${sayBtn(x.p.en[0])}<span class="spacer">${esc(x.p.en[0])} <span class="muted">— ${esc(x.p.ru)}</span></span></div>`).join('') : '<p class="muted">Здесь появятся фразы, с которыми пришлось повозиться.</p>'}</section>
     <section class="tile"><h2>Озвучка</h2><label class="field">Скорость голоса: <span id="rate-value">${state.settings.rate || 0.9}</span>
       <input type="range" min="0.6" max="1.2" step="0.05" value="${state.settings.rate || 0.9}" data-input="rate"></label>
-      <div class="row">${sayBtn('Is it a good time to talk?')}<span class="small muted">Is it a good time to talk?</span></div></section>
+      <div class="row">${sayBtn('I want to speak English.')}<span class="small muted">I want to speak English.</span></div></section>
     <section class="tile" id="old-audio" hidden></section>`;
   if (REMOTE) {
     const r = await api('/api/en/audio');
@@ -944,7 +946,7 @@ async function viewProgress(main, token) {
     if (token === view && el && r.ok && r.data?.items?.length) {
       const mb = (r.data.used / 1048576).toFixed(1).replace('.', ',');
       el.hidden = false;
-      el.innerHTML = `<h2>Голосовые прежнего курса</h2><p class="small muted">Остались записи голоса из прежнего курса: ${r.data.items.length}, ${mb} МБ. В новом курсе они не нужны — их можно удалить и освободить место.</p>
+      el.innerHTML = `<h2>Голосовые прежнего курса</h2><p class="small muted">Остались записи голоса: ${r.data.items.length}, ${mb} МБ. Курсу они не нужны — можно удалить и освободить место.</p>
         <div class="row"><button class="btn btn-sm" type="button" data-act="dropAudio">Удалить записи</button></div>`;
     }
   }
@@ -956,6 +958,8 @@ function stopAll() {
   sayRun++;
   synth?.cancel(); quiet();
   if (listening) { listening.stop = true; listening.r.abort(); }
+  savePosition();
+  player = null;
 }
 async function render() {
   const token = ++view, route = location.hash.slice(1) || 'today', main = byId('main');
@@ -963,11 +967,10 @@ async function render() {
   drawTabs(route);
   ctx = null;
   // уроки и карточки — колонкой для чтения, как разбор дня у Python-курса; обзорные страницы — во всю ширину
-  main.classList.toggle('reading', /^(m\d+d\d+|cards)$/.test(route));
-  const day = route.match(/^m(\d+)d(\d+)$/);
+  main.classList.toggle('reading', LESSON_ROUTE.test(route) || route === 'cards');
   try {
-    if (day) await viewDay(main, token, +day[1], +day[2]);
-    else if (route === 'month') await viewMonth(main, token);
+    if (LESSON_ROUTE.test(route)) await viewLesson(main, token, route);
+    else if (route === 'course') await viewCourse(main, token);
     else if (route === 'cards') viewCards(main);
     else if (route === 'progress') await viewProgress(main, token);
     else await viewToday(main, token);
@@ -983,21 +986,17 @@ async function render() {
 /* ---------- действия ---------- */
 const ACTS = {
   say: el => say(el.dataset.text, { slow: !!el.dataset.slow }),
-  sayAll: () => sayAll((ctx?.day?.phrases || []).map(p => p.en)),
-  jump: el => byId('t-' + el.dataset.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
-  goTask: el => { const id = el.dataset.id; location.hash = el.dataset.href.slice(1); setTimeout(() => byId('t-' + id)?.scrollIntoView({ block: 'start' }), 400); },
+  sayWords: () => sayAll((ctx?.lesson?.words || []).map(w => w[0])),
+  jump: el => byId(el.dataset.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
   mic: el => { const f = byId(el.dataset.field); if (f) dictate(f, el); },
-  submit: el => submit(el.dataset.key, el),
-  send: el => send(el.dataset.key),
-  ru: el => { const ru = el.closest('.bubble').querySelector('.ru'); ru.hidden = !ru.hidden; },
-  restartChat: el => { const k = el.dataset.key; if (sending[k] !== undefined || !confirm('Начать разговор заново? Реплики этого разговора сотрутся.')) return; setRec(k, { log: [] }); paintChat(k); },
-  takeLines: el => {
-    const k = el.dataset.key, lines = myLines(rec(k).log), field = byId('ans-' + k);
-    if (!lines.length) { toast('В разговоре выше пока нет твоих реплик.'); return; }
-    field.value = lines.join('\n');
-    field.dispatchEvent(new Event('input', { bubbles: true }));
-  },
-  copy: async el => { try { await navigator.clipboard.writeText(el.dataset.text); toast('Скопировано.'); } catch (e) { toast('Не получилось скопировать — выдели текст вручную.'); } },
+  check: el => checkPhrase(Number(el.dataset.i), el.tagName === 'BUTTON' ? el : null),
+  reveal: el => reveal(Number(el.dataset.i)),
+  hintOpen: el => { const l = ctx?.lesson, i = Number(el.dataset.i); if (!l) return; hui(pkey(l, i)).open = true; paintPhrase(l, i); },
+  hint: el => getHint(Number(el.dataset.i), false),
+  hintReply: el => getHint(Number(el.dataset.i), true),
+  hintReset: el => { const l = ctx?.lesson, i = Number(el.dataset.i); if (!l) return; Object.assign(hui(pkey(l, i)), { ask: '', reply: '', questions: [], dialog: [], understood: '' }); paintPhrase(l, i); },
+  play: () => play(),
+  watched: () => { if (ctx?.lesson) markWatched(ctx.lesson); },
   flashShow: el => { flashes[el.dataset.flash].shown = true; paintFlash(el.dataset.flash); const c = state.cards[flashes[el.dataset.flash].queue[0]]; if (c) say(c.en); },
   flashYes: el => answerFlash(el.dataset.flash, true),
   flashNo: el => answerFlash(el.dataset.flash, false),
@@ -1053,18 +1052,10 @@ function boot() {
   document.addEventListener('input', e => {
     const el = e.target.closest('[data-input]');
     if (!el) return;
-    const k = el.dataset.key;
-    if (el.dataset.input === 'draft') {
-      setRec(k, { draft: el.value });
-      const wc = byId('wc-' + k), n = countWords(el.value);
-      if (wc) wc.textContent = `${n} ${plural(n, 'слово', 'слова', 'слов')}`;
-    }
-    if (el.dataset.input === 'item') {
-      const items = [...(rec(k).items || [])];
-      items[Number(el.dataset.i)] = el.value;
-      setRec(k, { items });
-    }
-    if (el.dataset.input === 'rate') {
+    const kind = el.dataset.input, l = ctx?.lesson, i = Number(el.dataset.i);
+    if (kind === 'ans' && l) setRec(pkey(l, i), { ans: el.value });
+    if ((kind === 'hintAsk' || kind === 'hintReply') && l) hui(pkey(l, i))[kind === 'hintAsk' ? 'ask' : 'reply'] = el.value;
+    if (kind === 'rate') {
       state.settings = { ...state.settings, rate: Number(el.value), upd: Date.now() };
       byId('rate-value').textContent = el.value;
       save();
@@ -1073,14 +1064,15 @@ function boot() {
   document.addEventListener('keydown', e => {
     const el = e.target.closest('[data-enter]');
     if (!el || e.key !== 'Enter' || e.shiftKey || e.isComposing) return;
-    if (el.tagName === 'TEXTAREA' && !window.matchMedia('(pointer: fine)').matches) return; // на телефоне Enter — новая строка
     e.preventDefault();
-    if (el.dataset.enter === 'send') send(el.dataset.key);
-    else ACTS[el.dataset.enter]?.(el);
+    ACTS[el.dataset.enter]?.(el);
   });
-  addEventListener('hashchange', () => { if (/^#t-/.test(location.hash)) return; render(); window.scrollTo(0, 0); });
+  addEventListener('message', onPlayerMessage);
+  addEventListener('hashchange', () => { if (/^#(p-|step-)/.test(location.hash)) return; render(); window.scrollTo(0, 0); });
   addEventListener('online', () => { push(); prefsSync(); });
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { pull(); prefsSync(); } else push(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') { pull(); prefsSync(); } else { savePosition(); push(); }
+  });
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   render();
   window.StepFocus?.init({ course: 'en', today, user: () => LOGIN, online: () => REMOTE && !!AUTH?.token,

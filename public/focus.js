@@ -41,6 +41,8 @@
   const hm = m => (m < 60 ? `${m} мин` : m % 60 ? `${Math.floor(m / 60)} ч ${m % 60} мин` : `${m / 60} ч`);
   const visible = () => document.visibilityState === 'visible';
   const present = () => visible() && document.hasFocus();  // ученик на этой странице: она видна и её окно в фокусе
+  /* видео урока (iframe с data-study) забирает фокус окна себе — это учёба на странице, а не уход */
+  const inStudyFrame = () => !!document.activeElement?.matches?.('iframe[data-study]') && present();
   const today = () => cfg.today();
 
   /* ---------- записи: объединение двух копий ---------- */
@@ -648,7 +650,11 @@ html.focus-open:not(.focus-up) .toasts{bottom:calc(var(--focus-top,140px) + 10px
       if (!cfg?.active()) return;
       if (visible()) { if (document.hasFocus()) back(); pull(); syncPos(); } else leave();
     });
-    window.addEventListener('blur', () => { if (cfg?.active()) leave(); });
+    window.addEventListener('blur', () => {
+      if (!cfg?.active()) return;
+      if (!document.querySelector('iframe[data-study]')) return leave();
+      setTimeout(() => { if (!inStudyFrame()) leave(); }, 0); // куда ушёл фокус, видно только после события
+    });
     window.addEventListener('focus', () => { if (cfg?.active() && visible()) back(); });
     window.addEventListener('pagehide', () => { if (cfg?.active()) leave(); });
     window.addEventListener('online', () => { push(); syncPos(); });

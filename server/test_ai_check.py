@@ -313,6 +313,25 @@ def test_h1_and_h2_are_words_only_h3_may_show_a_line(setup):
     assert "```" in client.post("/api/ai/hint", json={**HINT, "level": 3}, headers=AUTH).json()["hint"]
 
 
+def test_english_hint_never_says_the_whole_translation(setup):
+    """Курс английского: образец — одно предложение, поэтому подсказка с ним целиком не отдаётся ни на какой ступени."""
+    client, fake, _ = setup
+    body = {"level": 4, "place": "english", "task": "Переведи: «Он живёт в этом районе.»", "reference": "He lives in this area."}
+    fake.hint_text = "Подлежащее he, глагол с -s, потом предлог и место."
+    assert client.post("/api/ai/hint", json=body, headers=AUTH).status_code == 200
+    msg = fake.calls[-1]["messages"][0]["content"]
+    assert "<place>курс английского" in msg and "<code>\nученик ещё ничего не написал\n</code>" in msg
+    for text in ("Собери так: He lives in this area.", "Получится «he lives in this area» — проверь."):
+        fake.hint_text = text
+        assert client.post("/api/ai/hint", json=body, headers=AUTH).status_code == 502, text
+
+
+def test_a_translation_is_recognised_at_any_punctuation():
+    assert ai_check.gives_away("Скажи: i don’t know, how to use it!", ["I don't know how to use it."])
+    assert not ai_check.gives_away("Начни с I don't know, потом how to.", ["I don't know how to use it."])
+    assert not ai_check.gives_away("Слово yes тут лишнее.", ["Yes."])
+
+
 def test_hint_that_retells_the_whole_reference_is_refused(setup):
     client, fake, _ = setup
     ref = "n = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\nprint(total)"

@@ -158,7 +158,8 @@ CRITERIA = {"theory": 20, "practice": 25, "independent": 25, "debug": 15, "expla
 
 HINT_ROUNDS = 2  # сколько раз ИИ может уточнить, прежде чем обязан дать подсказку
 HINT_PLACES = {"lesson": "задача урока курса «Поколение Python»", "task": "задача занятия плана на 44 недели",
-               "journal": "журнал занятия: ученик пишет, где застрял; задачу определи сам"}
+               "journal": "журнал занятия: ученик пишет, где застрял; задачу определи сам",
+               "english": "курс английского: перевод фразы с русского на английский"}
 
 
 class HintTurn(BaseModel):
@@ -168,7 +169,7 @@ class HintTurn(BaseModel):
 
 class HintRequest(BaseModel):
     level: Literal[1, 2, 3, 4]
-    place: Literal["lesson", "task", "journal"] = "lesson"
+    place: Literal["lesson", "task", "journal", "english"] = "lesson"
     lesson: str = Field("", max_length=600)
     task: str = Field(..., min_length=1, max_length=12000)
     code: str = Field("", max_length=12000)
@@ -189,7 +190,7 @@ def build_hint_message(req: HintRequest) -> str:
     asked = sum(t.who == "ai" for t in req.dialog)
     parts = ["<role>hint</role>", f"<level>H{req.level}</level>", f"<place>{HINT_PLACES[req.place]}</place>",
              f"<lesson>\n{req.lesson}\n</lesson>", f"<task>\n{req.task}\n</task>",
-             f"<code>\n{req.code.strip() or 'ученик ещё не написал код'}\n</code>"]
+             f"<code>\n{req.code.strip() or ('ученик ещё ничего не написал' if req.place == 'english' else 'ученик ещё не написал код')}\n</code>"]
     if req.tests:
         parts.append(f"<tests>\n{req.tests}\n</tests>")
     for k, text in enumerate(req.previous[: req.level - 1], 1):
@@ -217,6 +218,17 @@ def repeats_reference(hint_text: str, reference: str) -> bool:
     return found >= 3 and found * 5 >= len(lines) * 3
 
 
+def plain(text: str) -> str:
+    """Только буквы и цифры строчными: чтобы фразу узнать в тексте при любых знаках и пробелах."""
+    return " ".join(re.findall(r"[a-z0-9]+", text.lower().replace("’", "").replace("'", "")))
+
+
+def gives_away(text: str, answers: list[str]) -> bool:
+    """Подсказка или замечание называет готовый перевод: один из образцов стоит в тексте целиком."""
+    flat = f" {plain(text)} "
+    return any(len(plain(a).split()) >= 2 and f" {plain(a)} " in flat for a in answers)
+
+
 def hint(req: HintRequest) -> dict:
     out, model, usage = ask(MENTOR, build_hint_message(req), Hint)
     base = {"level": req.level, "understood": " ".join(out.understood.split())[:300], "model": model, "usage": usage}
@@ -227,7 +239,7 @@ def hint(req: HintRequest) -> dict:
     text = out.hint.strip()
     if req.level < 3:
         text = FENCE.sub("", text).strip()  # H1 и H2 — только слова: блок кода, если модель его всё же дала, убирается
-    if not text or repeats_reference(text, req.reference):
+    if not text or repeats_reference(text, req.reference) or (req.place == "english" and gives_away(text, req.reference.splitlines())):
         raise HTTPException(502, "ИИ не смог дать подсказку без готового решения. Попробуй ещё раз.")
     return {**base, "questions": [], "hint": text[:3000]}
 

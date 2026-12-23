@@ -24,7 +24,7 @@ def start_block(pg):
 
 # what can be clicked and lies under the circle (the end of a page scrolled to the bottom)
 UNDER = """(()=>{const r=document.querySelector('#focusFab .focus-btn').getBoundingClientRect(),out=[];
-  for(const el of document.querySelectorAll('a[href],button,input,textarea,select,summary')){if(el.closest('#focusFab,dialog:not([open])'))continue;
+  for(const el of document.querySelectorAll('a[href],button,input,textarea,select,summary')){if(el.closest('#focusFab,dialog:not([open])')||(el.tagName!=='SUMMARY'&&el.closest('details:not([open])')))continue; // свёрнутое не нажать
     const q=el.getBoundingClientRect();if(!q.width||!q.height||getComputedStyle(el).visibility==='hidden')continue;
     if(q.right>r.left-4&&q.left<r.right+4&&q.bottom>r.top-4&&q.top<r.bottom+4)out.push((el.innerText||el.getAttribute('aria-label')||el.tagName).trim().slice(0,30))}
   return out})()"""
@@ -137,14 +137,14 @@ with sync_playwright() as p:
         covered = []
         for w, h in ((1280, 900), (390, 844)):
             pg.set_viewport_size({'width': w, 'height': h})
-            for url, ready in (('http://127.0.0.1:8765/#today', "openDay(4,0)"), ('http://127.0.0.1:8765/english.html#m1d1', None), ('http://127.0.0.1:8765/english.html#month', None)):
+            for url, ready in (('http://127.0.0.1:8765/#today', "openDay(4,0)"), ('http://127.0.0.1:8765/english.html#a0-1', None), ('http://127.0.0.1:8765/english.html#course', None)):
                 pg.goto(url); pg.wait_for_selector('#focusFab:not([hidden])', timeout=10000)
                 if ready: pg.evaluate(ready)
                 pg.wait_for_timeout(600)
                 for _ in range(2): pg.evaluate("window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})"); pg.wait_for_timeout(300)
                 covered += [f"{w} {url.rsplit('/', 1)[1]}: {x}" for x in pg.evaluate(UNDER)]
         pg.set_viewport_size({'width': 1280, 'height': 900})
-        check(f"{E}: в конце страниц кружок не закрывает кнопки (день занятия, урок и месяц английского)", not covered, covered[:3])
+        check(f"{E}: в конце страниц кружок не закрывает кнопки (день занятия, урок и список уроков английского)", not covered, covered[:3])
         # the same merge on the page and on the server
         cases = [([{'s': 1, 'm': 25, 'f': 900, 'a': 0, 'n': 0, 'r': 'run', 't': 999, 'w': 0, 'ok': 0}], [{'s': 1, 'm': 25, 'f': 600, 'a': 5, 'n': 1, 'r': 'stop', 't': 700, 'w': 0, 'ok': 0, 'c': {'en': 600}}]),
                  ([{'s': 2, 'm': 25, 'f': 10, 'a': 0, 'n': 0, 'r': 'run', 't': 50, 'w': 50, 'ok': 0, 'c': {'py': 10}, 'k': {'py': 0}}], [{'s': 2, 'm': 25, 'f': 12, 'a': 3, 'n': 1, 'r': 'run', 't': 60, 'w': 0, 'ok': 0, 'c': {'py': 12}}, {'s': 1, 'm': 25, 'f': 1500, 'a': 0, 'n': 0, 'r': 'done', 't': 9, 'w': 0, 'ok': 0}])]

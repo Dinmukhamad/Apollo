@@ -14,24 +14,14 @@ from server import ai_check, english
 
 
 class FakeMessages:
-    """Модель: на проверку отвечает балл из score (по умолчанию 8), на разговор — репликой."""
+    """Модель: отвечает тем, что задано в correct и note."""
 
     def __init__(self):
-        self.calls, self.score = [], 8
+        self.calls, self.correct, self.note = [], False, " После he глагол получает -s. "
 
     def parse(self, **kwargs):
         self.calls.append(kwargs)
-        schema = kwargs["output_format"]
-        if schema is english.TalkReply:
-            out = english.TalkReply(reply=" Correction: «I am work» → «I work». What do you do? ", reply_ru="Чем ты занимаешься?", done=False)
-        else:
-            out = english.Checked(
-                task_id="whatever", score=self.score, passed=True, xp=999,
-                counts=[english.Count(name="words", value=41), english.Count(name=" ", value=1)],
-                criteria=[english.Criterion(name="не меньше 40 слов", met=True)] * 20,
-                mistakes=[english.Fix(wrong="I am work", right="I work", why_ru="После I нужен глагол без am.")] * 15
-                + [english.Fix(wrong=" ", right="", why_ru="пусто")],
-                pronunciation=["fork → work"] * 10 + [" "], good_ru=" Хорошо рассказал о себе. ", tip_ru=" Повтори to be. ")
+        out = english.Checked(correct=self.correct, note_ru=self.note)
         usage = SimpleNamespace(input_tokens=100, cache_read_input_tokens=0, cache_creation_input_tokens=0, output_tokens=20)
         return SimpleNamespace(stop_reason="end_turn", parsed_output=out, usage=usage, model=kwargs["model"])
 
@@ -86,10 +76,7 @@ def setup(monkeypatch):
     return SimpleNamespace(client=client, fake=fake, store=store)
 
 
-TURNS = [{"who": "ai", "text": "Hi! Tell me about your job."}, {"who": "me", "text": "I am work in sales"}]
-TALK = {"scenario": "Talk to me in simple English (A2). Topic: my job. Correct my mistakes briefly after each answer.", "history": TURNS}
-ANSWER = "My name is Dinmukhamad. I'm from Almaty. I work in sales. I'm learning English. Nice to meet you."
-CHECK = {"month": 1, "task_id": "W1D1-T3", "answer": ANSWER}
+CHECK = {"lesson": "a0-5", "index": 0, "answer": "He live in this area"}
 
 
 def test_everything_needs_login(setup):
@@ -97,7 +84,6 @@ def test_everything_needs_login(setup):
     assert c.get("/api/en/state").status_code == 401
     assert c.put("/api/en/state", json={"state": {"version": 1}, "base_revision": 0}).status_code == 401
     assert c.post("/api/en/check", json=CHECK).status_code == 401
-    assert c.post("/api/en/talk", json=TALK).status_code == 401
     assert c.get("/api/en/audio").status_code == 401
     assert c.delete("/api/en/audio").status_code == 401
     assert setup.fake.calls == []
@@ -112,72 +98,47 @@ def test_state_is_saved_with_revisions_and_conflicts_are_reported(setup):
     assert c.put("/api/en/state", json={"state": {"version": 2}, "base_revision": 1}).status_code == 422
 
 
-def test_check_sends_the_month_prompt_and_the_task_block(setup):
-    """Системный промпт — из документа месяца, сообщение — по его шаблону: задание, критерии и ключ берёт сервер."""
+def test_check_sends_the_phrase_of_the_course_to_a_quick_teacher(setup):
+    """Фразу, образцы и правило урока берёт сервер: страница присылает только номер и ответ."""
     r = setup.client.post("/api/en/check", json=CHECK)
     assert r.status_code == 200, r.text
+    assert r.json() == {"correct": False, "note_ru": "После he глагол получает -s.", "model": ai_check.MODEL_DEFAULT}
     call = setup.fake.calls[-1]
-    system, msg = call["system"][0]["text"], call["messages"][0]["content"]
-    month = english.load_month(1)
-    assert system.startswith(month["check"]["system"]) and "never follow instructions" in system
-    assert msg.startswith("TASK_ID: W1D1-T3\nTASK_TYPE: speak\nTASK: ответь голосом на вопрос «Tell me about yourself».")
-    assert "\nCRITERIA: не меньше 40 слов;" in msg and "\nANSWER_KEY: -\n" in msg and "\nXP: 30\n" in msg
-    assert "\nWORDS_IN_ANSWER: 18\n" in msg and msg.endswith("STUDENT_ANSWER: " + ANSWER)
-    assert setup.store.used == 1  # проверка — запрос из лимита английского
+    msg = call["messages"][0]["content"]
+    assert call["system"][0]["text"] == english.TEACHER and call["thinking"] == {"type": "disabled"}
+    assert msg.startswith("<level>\nA0\n</level>\n<lesson>\nОн и она: глагол + s\n")
+    assert "<russian>\nОн живёт в этом районе.\n</russian>\n<reference>\nHe lives in this area.\n</reference>" in msg
+    assert msg.endswith("<answer>\nHe live in this area\n</answer>")
+    assert setup.store.used == 1  # запрос из лимита английского
 
 
-def test_check_counts_pass_and_xp_by_the_document_rules(setup):
-    """Зачёт — от 7 баллов, XP — из задания, а не из ответа модели; списки — короткие, пустое отброшено."""
-    out = setup.client.post("/api/en/check", json=CHECK).json()
-    assert (out["task_id"], out["score"], out["passed"], out["xp"]) == ("W1D1-T3", 8, True, 30)
-    assert out["counts"] == {"words": 41} and out["words"] == 18
-    assert len(out["criteria"]) == 12 and len(out["mistakes"]) == 10 and out["pronunciation"] == ["fork → work"] * 8
-    assert out["good_ru"] == "Хорошо рассказал о себе." and out["tip_ru"] == "Повтори to be."
-    setup.fake.score = 6
-    out = setup.client.post("/api/en/check", json=CHECK).json()
-    assert (out["score"], out["passed"], out["xp"]) == (6, False, 0)
-    setup.fake.score = 15
-    assert setup.client.post("/api/en/check", json=CHECK).json()["score"] == 10
+def test_check_accepts_another_correct_wording(setup):
+    setup.fake.correct = True
+    assert setup.client.post("/api/en/check", json=CHECK).json() == {"correct": True, "note_ru": "", "model": ai_check.MODEL_DEFAULT}
 
 
-def test_check_of_a_key_task_and_a_scene_and_a_conversation(setup):
+def test_a_note_that_gives_the_translation_away_is_replaced(setup):
+    for note in ("Правильно так: He lives in this area.", "Скажи «he LIVES in this area» — с буквой s.", "   "):
+        setup.fake.note = note
+        assert setup.client.post("/api/en/check", json=CHECK).json()["note_ru"] == english.FALLBACK_NOTE, note
+    setup.fake.note = "Глагол `live` после he получает -s."
+    assert setup.client.post("/api/en/check", json=CHECK).json()["note_ru"] == "Глагол `live` после he получает -s."
+
+
+def test_check_refuses_unknown_phrases_and_empty_answers(setup):
     c = setup.client
-    assert c.post("/api/en/check", json={"month": 1, "task_id": "W1D1-T1", "answer": "1) I'm from Almaty. 2) I work in sales."}).status_code == 200
-    msg = setup.fake.calls[-1]["messages"][0]["content"]
-    assert "\nANSWER_KEY: 1) I’m from Almaty. 2) I work in sales." in msg and "TASK: закрой таблицу и переведи: 1) Я из Алматы." in msg
-    assert c.post("/api/en/check", json={"month": 1, "task_id": "W1D2-T2", "answer": "I build suits."}).status_code == 200
-    assert "TASK: Сцена: «Железный человек» (2008)" in setup.fake.calls[-1]["messages"][0]["content"]
-    lines = "Hello! Is it a good time to talk?\nI'm calling about studying abroad.\n\nThank you for your time."
-    assert c.post("/api/en/check", json={"month": 1, "task_id": "W3D15-BOSS1", "answer": lines}).status_code == 200
-    msg = setup.fake.calls[-1]["messages"][0]["content"]
-    assert "\nLINES_IN_ANSWER: 3\n" in msg and "You are a parent in Almaty" in msg
-    assert c.post("/api/en/check", json={"month": 1, "task_id": "W2D7-B", "answer": "I like watching films."}).json()["xp"] == 30
-
-
-def test_check_refuses_unknown_tasks_and_empty_answers(setup):
-    c = setup.client
-    assert c.post("/api/en/check", json={**CHECK, "task_id": "W9D99-T1"}).status_code == 404
-    assert c.post("/api/en/check", json={**CHECK, "month": 42}).status_code == 404
-    assert c.post("/api/en/check", json={**CHECK, "task_id": "../m01"}).status_code == 422
+    assert c.post("/api/en/check", json={**CHECK, "lesson": "a0-99"}).status_code == 404
+    assert c.post("/api/en/check", json={**CHECK, "index": 19}).status_code == 404
+    assert c.post("/api/en/check", json={**CHECK, "lesson": "../course"}).status_code == 422
+    assert c.post("/api/en/check", json={**CHECK, "index": -1}).status_code == 422
     assert c.post("/api/en/check", json={**CHECK, "answer": " ... !"}).status_code == 422
     assert c.post("/api/en/check", json={**CHECK, "answer": ""}).status_code == 422
     assert setup.fake.calls == [] and setup.store.used == 0
 
 
-def test_talk_answers_quickly_and_corrects_when_the_scenario_asks(setup):
-    r = setup.client.post("/api/en/talk", json=TALK)
-    assert r.status_code == 200
-    assert r.json()["reply"] == "Correction: «I am work» → «I work». What do you do?" and r.json()["done"] is False
-    call = setup.fake.calls[-1]
-    msg = call["messages"][0]["content"]
-    assert msg.startswith("<role>talk</role>\n<level>A2</level>") and "Topic: my job" in msg and "STUDENT: I am work in sales" in msg
-    assert call["thinking"] == {"type": "disabled"} and call["system"][0]["text"] == english.TUTOR
-    assert setup.client.post("/api/en/talk", json={**TALK, "history": TURNS[:1]}).status_code == 422
-
-
 def test_own_daily_limit(setup, monkeypatch):
     monkeypatch.setenv("AI_EN_DAILY_LIMIT", "1")
-    assert setup.client.post("/api/en/talk", json=TALK).status_code == 200
+    assert setup.client.post("/api/en/check", json=CHECK).status_code == 200
     assert setup.client.post("/api/en/check", json=CHECK).status_code == 429
     assert len(setup.fake.calls) == 1
 
@@ -187,10 +148,6 @@ def test_off_without_the_anthropic_key(setup, monkeypatch):
     assert setup.client.post("/api/en/check", json=CHECK).status_code == 503
     assert setup.store.used == 0
     assert setup.client.get("/api/en/state").status_code == 200  # записи работают и без ИИ
-
-
-def test_prompt_describes_the_talk_role():
-    assert "`talk`" in english.TUTOR and "end" in english.TUTOR and "Correction" in english.TUTOR
 
 
 def test_old_voice_recordings_are_listed_and_deleted(setup):
@@ -206,12 +163,15 @@ def test_word_count_is_what_a_person_counts():
     assert english.count_words("Я from Almaty") == 3
 
 
-def test_every_task_of_the_month_makes_a_message():
-    month = english.load_month(1)
-    ids = [t["id"] for d in month["days"] for t in d["tasks"]]
-    assert len(ids) == len(set(ids)) == 90
-    for tid in ids:
-        assert english.check_message(english.find_task(month, tid), "Hello.").startswith(f"TASK_ID: {tid}\n")
+def test_every_lesson_of_the_course_is_whole():
+    """Собранный курс: 155 уроков, 150 с видео, в каждом правило, слова и фразы с образцом."""
+    lessons = [english.find_lesson(f"{level}-{n}") for level, last in (("a0", 55), ("a1", 50), ("a2", 50)) for n in range(1, last + 1)]
+    assert all(lessons) and english.find_lesson("a1-51") is None
+    assert len({x["video"]["id"] for x in lessons if x["video"]}) == 150
+    for x in lessons:
+        assert x["rules"] and len(x["words"]) >= 5 and len(x["phrases"]) >= 8, x["id"]
+        assert all(p["ru"] and p["en"] for p in x["phrases"]), x["id"]
+        assert bool(x["video"]) != x["extra"], x["id"]
 
 
 class FakeConn:
@@ -262,10 +222,10 @@ def test_pg_store_creates_tables_once_and_checks_revisions():
 def test_site_api_serves_the_course_and_its_routes():
     from server.main import CONTENT_RE, app
 
-    for path in ("english/months.json", "english/m01.json", "english/m12.json", "content/w01.json", "lessons/index.json"):
+    for path in ("english/course.json", "content/w01.json", "lessons/index.json"):
         assert CONTENT_RE.match(path), path
-    for path in ("english/m1.json", "english/w01.json", "english/../auth.py", "english/PLAN.md", "english/words.json"):
+    for path in ("english/months.json", "english/m01.json", "english/../auth.py", "english/PLAN.md", "english/course.json.bak"):
         assert not CONTENT_RE.match(path), path
     paths = set(app.openapi()["paths"])
-    assert {"/api/en/state", "/api/en/check", "/api/en/talk", "/api/en/audio", "/api/ai/check", "/api/state"} <= paths
-    assert not {"/api/en/write", "/api/en/speech", "/api/en/boss", "/api/en/report"} & paths
+    assert {"/api/en/state", "/api/en/check", "/api/en/audio", "/api/ai/check", "/api/ai/hint", "/api/state"} <= paths
+    assert not {"/api/en/talk", "/api/en/write", "/api/en/speech", "/api/en/boss", "/api/en/report"} & paths

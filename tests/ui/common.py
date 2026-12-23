@@ -26,7 +26,7 @@ def fake_fab(v):
 class FakeAPI:
     """server/main.py + server/auth.py in memory, with /api/prefs, /api/focus (server/focus.py) and the English records (/api/en/state)"""
     TUTOR = "Смотри: `format` подставляет значения **по порядку**.\n\n```python\nprint('{} и {}'.format(1, 2))\n```\n\n- первый `{}` — первое значение\n- второй — второе"
-    def __init__(s): s.sessions = {}; s.states = {}; s.prefs = {}; s.focus = {}; s.en = {}; s.log = []; s.tutor = {}; s.tutor_fail = None; s.tutor_used = 0; s.lib = FakeLibrary(); s.en_scores = []; s.en_audio = []
+    def __init__(s): s.sessions = {}; s.states = {}; s.prefs = {}; s.focus = {}; s.en = {}; s.log = []; s.tutor = {}; s.tutor_fail = None; s.tutor_used = 0; s.lib = FakeLibrary(); s.en_checks = []; s.en_hints = []; s.en_audio = []
     def handle(s, route):
         rq = route.request; path = urlparse(rq.url).path; m = rq.method
         cors = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization,content-type', 'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,OPTIONS'}
@@ -67,17 +67,16 @@ class FakeAPI:
         if path == '/api/en/audio':  # голосовые прежнего курса: список и «удалить все»
             if m == 'DELETE': n = len(s.en_audio); s.en_audio = []; return out(200, {'deleted': n})
             return out(200, {'items': s.en_audio, 'used': sum(x['size'] for x in s.en_audio)})
-        if path == '/api/en/check':  # проверка задания месяца (server/english.py): балл — из en_scores по очереди, иначе 8
-            task = next((t for d in json.loads((PROT / 'english' / f"m{body['month']:02d}.json").read_text(encoding='utf-8'))['days']
-                         for t in d['tasks'] if t['id'] == body['task_id']), None)
-            if not task: return out(404, {'detail': 'Такого задания в курсе нет.'})
-            score = s.en_scores.pop(0) if s.en_scores else 8
-            return out(200, {'task_id': task['id'], 'score': score, 'passed': score >= 7, 'xp': task['xp'] if score >= 7 else 0,
-                             'words': len(body['answer'].split()), 'counts': {'фраз дня': 4}, 'criteria': [{'name': 'не меньше 40 слов', 'met': score >= 7}],
-                             'mistakes': [{'wrong': 'I am work in sales', 'right': 'I work in sales', 'why_ru': 'После I — глагол без am.'}],
-                             'pronunciation': ['fork → work'], 'good_ru': 'Хорошо.', 'tip_ru': 'Повтори to be.', 'model': 'fake'})
-        if path == '/api/en/talk':  # реплика собеседника: бонус и ролевая игра
-            return out(200, {'reply': 'Correction: «I am work» → «I work». What do you do every day?', 'reply_ru': 'Что ты делаешь каждый день?', 'done': False, 'model': 'fake'})
+        if path == '/api/en/check':  # перевод фразы, не совпавший с образцом (server/english.py): ответы — из en_checks по очереди
+            lessons = [x for lv in json.loads((PROT / 'english' / 'course.json').read_text(encoding='utf-8'))['levels'] for x in lv['lessons']]
+            lesson = next((x for x in lessons if x['id'] == body['lesson']), None)
+            if not lesson or not 0 <= body['index'] < len(lesson['phrases']): return out(404, {'detail': 'Такой фразы в курсе нет.'})
+            correct, note = s.en_checks.pop(0) if s.en_checks else (False, 'После he глагол получает -s.')
+            return out(200, {'correct': correct, 'note_ru': '' if correct else note, 'model': 'fake'})
+        if path == '/api/ai/hint' and body.get('place') == 'english':  # подсказка H1–H4 к фразе: ответы — из en_hints по очереди
+            questions, hint = s.en_hints.pop(0) if s.en_hints else ([], f"Подсказка ступени H{body['level']}: кто делает действие?")
+            return out(200, {'level': body['level'], 'understood': 'Нужно перевести фразу.', 'questions': questions, 'hint': hint,
+                             'today': {'used': 1, 'limit': 150}})
         if path == '/api/tutor':  # the AI mentor's chat (server/tutor.py); the answer is scripted, a failure — tutor_fail = (status, detail)
             cur = s.tutor.setdefault(user, [])
             if m == 'GET': return out(200, {'messages': cur[-120:]})
