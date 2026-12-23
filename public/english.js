@@ -1,4 +1,4 @@
-/* Apollo · курс английского: уровни A0–A2 по экспресс-курсу Александра Бебриса (english/aN.md → protected/english/course.json).
+/* Apollo · курс английского: уровни A0–A2 по «Практическому курсу» Александра Бебриса (english/aN.md → protected/english/course.json).
    Урок — видео, правило, слова и фразы: переведи вслух и письменно. Ответ, совпавший с образцом, засчитывается сразу;
    другой проверяет Claude Haiku (/api/en/check) и объясняет ошибку. Подсказки H1–H4 — та же лестница, что и в Python
    (/api/ai/hint). Пройденный урок отдаёт слова и трудные фразы в карточки. Вход — общий с главной страницей, записи —
@@ -278,7 +278,7 @@ const micHint = () => `<p class="small muted">${canListen() ? 'Скажи фра
 const INTERVALS = [1, 3, 7, 14, 30, 60];
 function addCard(en, ru, from) {
   const id = 'c' + hash(String(en).toLowerCase().trim());
-  if (!en || !ru || (state.cards[id] && myCard(state.cards[id]))) return false; // карточка прежнего курса заменяется
+  if (!en || !ru || (state.cards[id] && myCard(state.cards[id]))) return false; // карточка давнего курса заменяется
   state.cards[id] = { en, ru, from, step: 0, due: addDays(today(), 1), upd: Date.now() };
   save();
   return true;
@@ -449,11 +449,11 @@ function rankInfo(xp) {
     into: xp - floor, need: next ? next[0] - floor : 0, pct: next ? (xp - floor) / (next[0] - floor) : 1 };
 }
 const XP_VIDEO = 10;
-const XP_KEY = /^a[012]-\d+#(v|\d+)$/; // записи прежних курсов в опыт не входят
+const XP_KEY = /^a[012][-.]\d+#(v|\d+)$/; // «a0-1» — уроки прежнего видеокурса: пройденными не считаются, но заработанный XP остаётся
 const xpTotal = () => Object.entries(state.steps).reduce((a, [k, v]) => a + (XP_KEY.test(k) ? v.xp || 0 : 0), 0);
 
 /* ---------- уроки: что сделано ----------
-   Записи урока: «a0-1#v» — видео (где остановился, посмотрено), «a0-1#3» — фраза, «a0-1:complete» — урок пройден.
+   Записи урока: «a0.1#v» — видео (где остановился, посмотрено), «a0.1#3» — фраза, «a0.1:complete» — урок пройден.
    Урок пройден, когда видео посмотрено и по каждой фразе есть верный перевод или открытый ответ. */
 const pkey = (l, i) => `${l.id}#${i}`;
 const vkey = l => `${l.id}#v`;
@@ -815,7 +815,7 @@ function onPlayerMessage(e) {
 
 /* ---------- страницы ---------- */
 const TABS = [['today', 'Сегодня', 'tent'], ['course', 'Курс', 'map'], ['cards', 'Карточки', 'recall'], ['progress', 'Прогресс', 'chart']];
-const LESSON_ROUTE = /^a[012]-\d+$/;
+const LESSON_ROUTE = /^a[012]\.\d+$/;
 function drawTabs(route) {
   const r = LESSON_ROUTE.test(route) ? 'course' : route;
   const current = TABS.some(t => t[0] === r) ? r : 'today';
@@ -869,7 +869,7 @@ async function viewCourse(main, token) {
   if (token !== view) return;
   const w = whereAmI(c), openId = w.at?.level.id || c.levels[0].id;
   main.innerHTML = `<div class="head">${crumbs('#today', 'Сегодня')}<h1>Курс</h1><p class="lead">Три уровня по порядку: A0, A1, A2. Урок в день.</p>
-      <p class="small muted">Видео: <a href="${esc(c.source.url)}" target="_blank" rel="noopener">${esc(c.source.name)}</a>. Слова и фразы к урокам составлены для этого сайта по темам роликов. Пять уроков «добавка» в конце A0 — без видео.</p></div>
+      <p class="small muted">Видео: <a href="${esc(c.source.url)}" target="_blank" rel="noopener">${esc(c.source.name)}</a>. Правила, слова и фразы к урокам подобраны для этого сайта по темам и слайдам роликов. Пять уроков «добавка» в конце A0 — без видео.</p></div>
     ${c.levels.map(level => {
       const done = level.lessons.filter(lessonDone).length;
       return `<section class="tile"><details class="level" id="level-${level.id}"${level.id === openId ? ' open' : ''}><summary><h2>${esc(level.title)}</h2><span class="spacer"></span><span class="badge${done === level.lessons.length ? ' ok' : ''}">${done} из ${level.lessons.length}</span></summary>
@@ -901,8 +901,8 @@ async function viewLesson(main, token, id) {
     <div class="row">${prev ? `<a class="btn" href="#${prev.l.id}">${icon('left')} Предыдущий</a>` : `<a class="btn" href="#course">Весь курс</a>`}<span class="spacer"></span>${next ? `<a class="btn" href="#${next.l.id}">Следующий ${icon('right')}</a>` : ''}</div>`;
 }
 
-/* карточки этого курса и свои фразы; карточки прежних курсов в базе остаются, но не показываются */
-const myCard = c => c.from === 'own' || LESSON_ROUTE.test(c.from || '');
+/* карточки уроков (и прежнего видеокурса, «a0-1») и свои фразы; карточки давних курсов в базе остаются, но не показываются */
+const myCard = c => c.from === 'own' || /^a[012][-.]\d+$/.test(c.from || '');
 function viewCards(main) {
   const all = Object.values(state.cards).filter(myCard);
   main.innerHTML = `<div class="head">${crumbs('#today', 'Сегодня')}<h1>Карточки</h1><p class="lead">Сначала скажи вслух по-английски, потом проверь себя.</p></div>

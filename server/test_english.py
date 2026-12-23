@@ -76,7 +76,7 @@ def setup(monkeypatch):
     return SimpleNamespace(client=client, fake=fake, store=store)
 
 
-CHECK = {"lesson": "a0-5", "index": 0, "answer": "He live in this area"}
+CHECK = {"lesson": "a0.2", "index": 0, "answer": "She work in this city"}
 
 
 def test_everything_needs_login(setup):
@@ -107,8 +107,8 @@ def test_check_sends_the_phrase_of_the_course_to_a_quick_teacher(setup):
     msg = call["messages"][0]["content"]
     assert call["system"][0]["text"] == english.TEACHER and call["thinking"] == {"type": "disabled"}
     assert msg.startswith("<level>\nA0\n</level>\n<lesson>\nОн и она: глагол + s\n")
-    assert "<russian>\nОн живёт в этом районе.\n</russian>\n<reference>\nHe lives in this area.\n</reference>" in msg
-    assert msg.endswith("<answer>\nHe live in this area\n</answer>")
+    assert "<russian>\nОна работает в этом городе.\n</russian>\n<reference>\nShe works in this city.\nShe works in this town.\n</reference>" in msg
+    assert msg.endswith("<answer>\nShe work in this city\n</answer>")
     assert setup.store.used == 1  # запрос из лимита английского
 
 
@@ -118,7 +118,7 @@ def test_check_accepts_another_correct_wording(setup):
 
 
 def test_a_note_that_gives_the_translation_away_is_replaced(setup):
-    for note in ("Правильно так: He lives in this area.", "Скажи «he LIVES in this area» — с буквой s.", "   "):
+    for note in ("Правильно так: She works in this city.", "Скажи «she WORKS in this city» — с буквой s.", "   "):
         setup.fake.note = note
         assert setup.client.post("/api/en/check", json=CHECK).json()["note_ru"] == english.FALLBACK_NOTE, note
     setup.fake.note = "Глагол `live` после he получает -s."
@@ -127,8 +127,9 @@ def test_a_note_that_gives_the_translation_away_is_replaced(setup):
 
 def test_check_refuses_unknown_phrases_and_empty_answers(setup):
     c = setup.client
-    assert c.post("/api/en/check", json={**CHECK, "lesson": "a0-99"}).status_code == 404
+    assert c.post("/api/en/check", json={**CHECK, "lesson": "a0.99"}).status_code == 404
     assert c.post("/api/en/check", json={**CHECK, "index": 19}).status_code == 404
+    assert c.post("/api/en/check", json={**CHECK, "lesson": "a0-2"}).status_code == 422  # урок прежнего видеокурса
     assert c.post("/api/en/check", json={**CHECK, "lesson": "../course"}).status_code == 422
     assert c.post("/api/en/check", json={**CHECK, "index": -1}).status_code == 422
     assert c.post("/api/en/check", json={**CHECK, "answer": " ... !"}).status_code == 422
@@ -165,8 +166,8 @@ def test_word_count_is_what_a_person_counts():
 
 def test_every_lesson_of_the_course_is_whole():
     """Собранный курс: 155 уроков, 150 с видео, в каждом правило, слова и фразы с образцом."""
-    lessons = [english.find_lesson(f"{level}-{n}") for level, last in (("a0", 55), ("a1", 50), ("a2", 50)) for n in range(1, last + 1)]
-    assert all(lessons) and english.find_lesson("a1-51") is None
+    lessons = [english.find_lesson(f"{level}.{n}") for level, last in (("a0", 55), ("a1", 50), ("a2", 50)) for n in range(1, last + 1)]
+    assert all(lessons) and english.find_lesson("a1.51") is None
     assert len({x["video"]["id"] for x in lessons if x["video"]}) == 150
     for x in lessons:
         assert x["rules"] and len(x["words"]) >= 5 and len(x["phrases"]) >= 8, x["id"]

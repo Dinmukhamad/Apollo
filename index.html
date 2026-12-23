@@ -2196,14 +2196,15 @@ function paintAccount(){
 /* English keeps its records on its own page: the newer of this device's copy and the database's (asked once per visit).
    Its rank, XP and next lesson come from the summary english.js saves with the records (this page does not load
    the English course file); the streak and the cards due depend on today, so they are counted here by the English rules.
-   Records of the earlier English courses (other keys) are not counted. */
+   Records of the earlier English courses (other keys) are not counted; the previous video course («a0-1», now «a0.1»)
+   gives only its XP and cards. */
 function enProgress(){
   if(!enAsked&&srvOn()&&auth){enAsked=true;api('/api/en/state').then(r=>{if(r.status===200&&r.data?.state){enRemote={rev:r.data.revision,state:r.data.state};if(view==='courses')render();if($('#accountDialog')?.open)paintAccount()}})}
   let s=null;try{s=JSON.parse(localStorage.getItem('apollo_en_v1:'+(auth?.login||'local'))||'null')}catch(e){}
   const st=(enRemote&&enRemote.rev>(s?.rev||0)?enRemote.state:s?.state)||{},steps=st.steps||{},sum=st.summary||{},t=today();
-  const done=Object.keys(steps).filter(k=>/^a[012]-\d+:complete$/.test(k)&&steps[k]?.done).length;
-  const due=Object.values(st.cards||{}).filter(c=>c?.due&&c.due<=t&&(c.from==='own'||/^a[012]-\d+$/.test(c.from||''))).length;
-  const started=Object.keys(steps).some(k=>/^a[012]-/.test(k)),next=sum.next?.id?sum.next:null,mine=next||sum.total===155?sum:{};
+  const done=Object.keys(steps).filter(k=>/^a[012]\.\d+:complete$/.test(k)&&steps[k]?.done).length;
+  const due=Object.values(st.cards||{}).filter(c=>c?.due&&c.due<=t&&(c.from==='own'||/^a[012][-.]\d+$/.test(c.from||''))).length;
+  const started=Object.keys(steps).some(k=>/^a[012]\./.test(k)),next=/^a[012]\.\d+$/.test(sum.next?.id||'')?sum.next:null,mine=/^a[012][-.]/.test(sum.next?.id||'')||sum.total===155?sum:{};
   return{started,done,total:mine.total||155,xp:mine.xp||0,rank:mine.rank||'Новичок',level:mine.level||1,next,streak:enStreak(st),due};
 }
 /* the English streak (english.js, streakState): a day with a flame — st.days, or a lesson finished that day;
@@ -2222,7 +2223,7 @@ function enStreak(st){
   return{cur,today:days.has(t)}}
 function englishCard(){
   const en=enProgress(),pct=Math.round(en.done/en.total*100),n=en.next,sk=en.streak;
-  const now=n?`Урок ${n.n} · ${esc(n.title)}`:en.done>=en.total?'Все уроки пройдены':'Урок 1 · У меня есть, хочу, нравится';
+  const now=n?`Урок ${n.n} · ${esc(n.title)}`:en.done>=en.total?'Все уроки пройдены':'Урок 1 · Я работаю, мы учимся: I, we, you, they + глагол';
   return`<article class="course-card" aria-labelledby="course-english">
       <div class="course-top"><span class="course-mark"><svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" style="fill:var(--accent)"/><text x="28" y="36" text-anchor="middle" style="fill:var(--on-accent);font:600 22px var(--font-display)">En</text></svg></span>
         <div class="stack" style="gap:4px"><span class="eyebrow">Курс 2 · A0 → A2 по видеоурокам</span><h2 id="course-english">English</h2><p class="small muted">Урок: видео Александра Бебриса, правило, слова и фразы вслух. Перевод проверяет Claude, застрял — подсказки H1–H4.</p></div></div>
@@ -3841,7 +3842,11 @@ async function srvPull(){
   if(!ui.srv.dirty){srvAdopt(remote);return}
   return srvMerge(remote);
 }
-function srvInit(){if(SRV_AUTO&&!ui.srv){ui.srv={url:API_DEFAULT,rev:0,dirty:false};saveUI()}if(srvOn()&&(!authNeeded()||auth))srvPull({initial:true})}
+function srvInit(){
+  /* the very first visit: the page was drawn before the address of the API was known, and «Мои курсы» asks for the English progress while drawing */
+  if(SRV_AUTO&&!ui.srv){ui.srv={url:API_DEFAULT,rev:0,dirty:false};saveUI();if(auth&&view==='courses')render()}
+  if(srvOn()&&(!authNeeded()||auth))srvPull({initial:true});
+}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&srvOn()&&auth&&Date.now()-srv.lastPull>20000)srvPull()});
 window.addEventListener('online',()=>{if(srvOn()&&auth)srvPull()});
 /* records of this device belong to the account that signed in here: another account (or a sign-out) starts from a clean copy */

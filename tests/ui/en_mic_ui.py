@@ -27,7 +27,7 @@ with sync_playwright() as p:
         c.add_init_script(FAKE % home)
         for pat in ("**://*.onrender.com/**", "**://fonts.googleapis.com/**", "**://fonts.gstatic.com/**"): c.route(pat, lambda r: r.abort())
         pg = c.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
-        pg.goto(SITE + '#a0-1'); pg.wait_for_selector(MIC); pg.wait_for_timeout(300)
+        pg.goto(SITE + '#a0.1'); pg.wait_for_selector(MIC); pg.wait_for_timeout(300)
         if E == 'iphone-app':
             check(f"{E}: страница видит iPhone и приложение с экрана «Домой»", pg.evaluate("IOS&&navigator.standalone===true") and pg.evaluate("canListen()"))
         pg.fill(FIELD, 'My name is Din.')
@@ -39,7 +39,7 @@ with sync_playwright() as p:
 
         say_once()
         check(f"{E}: надиктованное дописано в поле ответа", pg.input_value(FIELD) == 'My name is Din. I work in sales' and 'start' in pg.evaluate("__mic"), pg.input_value(FIELD))
-        check(f"{E}: черновик фразы сохранён", pg.evaluate("rec('a0-1#0').ans") == 'My name is Din. I work in sales', pg.evaluate("rec('a0-1#0').ans"))
+        check(f"{E}: черновик фразы сохранён", pg.evaluate("rec('a0.1#0').ans") == 'My name is Din. I work in sales', pg.evaluate("rec('a0.1#0').ans"))
         if E == 'iphone-app':
             # служба распознавания отказала: понятное сообщение, отказ запоминается, дальше — микрофон клавиатуры
             pg.evaluate("__srMode='refuse';__mic.length=0"); say_once()

@@ -38,7 +38,7 @@ FALLBACK_NOTE = "Пока не так. Проверь порядок слов и
 
 # ---- запросы и ответы ----
 class CheckRequest(BaseModel):
-    lesson: str = Field(..., pattern=r"^a[012]-\d{1,2}$")
+    lesson: str = Field(..., pattern=r"^a[012]\.\d{1,2}$")
     index: int = Field(..., ge=0, le=19)
     answer: str = Field(..., min_length=1, max_length=300)
 

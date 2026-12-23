@@ -60,7 +60,7 @@ HISTORY_KEEP = 200  # сколько последних версий храни�
 NOTES_KEY = "notes"
 WRITE_LOCK_ID = 4401  # pg_advisory_xact_lock(WRITE_LOCK_ID, user_id): сохранения аккаунта выполняются строго по одному
 PROTECTED = Path(__file__).resolve().parents[1] / "protected"
-# какие файлы отдаёт /api/content: уроки курса, недели плана, темы roadmap, месяцы курса английского
+# какие файлы отдаёт /api/content: уроки курса, недели плана, темы roadmap, курс английского
 CONTENT_RE = re.compile(r"^(lessons/(index|\d{1,2}-\d{1,2})\.json|content/w\d\d\.json|roadmap/python(\.full)?\.json"
                         r"|english/course\.json)$")
 

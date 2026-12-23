@@ -1,7 +1,8 @@
 """Курс английского: тексты уроков english/a0.md, a1.md, a2.md → protected/english/course.json.
 
-План курса — экспресс-курс «за 50 уроков» Александра Бебриса («Английский язык по плейлистам»): уровни A0, A1, A2,
-видео перечислены в english/videos.txt. Фразы и слова к урокам написаны для этого сайта по темам роликов.
+План курса — «Практический курс по приложению English Galaxy» Александра Бебриса («Английский язык по плейлистам»):
+уровни A0, A1, A2, видео перечислены в english/videos.txt. Правила, слова и фразы написаны для этого сайта по темам
+со слайдов каждого ролика.
 Пять уроков «extra» в конце A0 — добавка без видео: то, чего нет в начале курса, а по British Council есть на A1.
 
 python3 tools/english/build.py           собрать и проверить
@@ -25,8 +26,9 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "english"
 OUT = ROOT / "protected" / "english" / "course.json"
 LEVELS = ("a0", "a1", "a2")
-SOURCE = {"name": "Александр Бебрис, «Английский язык по плейлистам» — экспресс-курс «за 50 уроков»",
-          "url": "https://www.youtube.com/playlist?list=PLD6SPjEPomatGovrtQFb84p3LJtoeUEoS"}
+SOURCE = {"name": "Александр Бебрис, «Английский язык по плейлистам» — «Практический курс по приложению English Galaxy»",
+          "url": "https://www.youtube.com/playlist?list=PLD6SPjEPomasZzNh-nAGbOK7Jr3h_d-_w"}
+# Урок в сборке — «a0.1»: через дефис («a0-1») назывались уроки прежнего видеокурса, их записи остались в базе.
 MIN_PHRASES, MAX_PHRASES, MIN_WORDS = 8, 12, 5
 HEAD = re.compile(r"^## (\d+) \| (.+?)(?: \| (extra))?$")
 VIDEO = re.compile(r"^(a[012])-(\d+) ([\w-]{11}) (\d+)$")
@@ -43,7 +45,7 @@ def read_videos(errors: list[str]) -> dict:
         if not m:
             errors.append(f"videos.txt:{n}: не разобрать строку «{line}»")
             continue
-        key, video = f"{m[1]}-{int(m[2])}", m[3]
+        key, video = f"{m[1]}.{int(m[2])}", m[3]
         if video in seen:
             errors.append(f"videos.txt:{n}: видео {video} уже стоит у урока {seen[video]}")
         seen[video] = key
@@ -67,7 +69,7 @@ def parse_level(level: str, text: str, videos: dict, errors: list[str]) -> dict:
             if not m:
                 errors.append(f"{where}: заголовок урока — «## номер | название», а не «{line}»")
                 continue
-            num, key = int(m[1]), f"{level}-{int(m[1])}"
+            num, key = int(m[1]), f"{level}.{int(m[1])}"
             if num != len(lessons) + 1:
                 errors.append(f"{where}: урок {num} стоит на месте урока {len(lessons) + 1}")
             lesson = {"id": key, "n": num, "title": m[2].strip(), "extra": bool(m[3]),

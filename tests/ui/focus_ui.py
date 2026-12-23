@@ -137,7 +137,7 @@ with sync_playwright() as p:
         covered = []
         for w, h in ((1280, 900), (390, 844)):
             pg.set_viewport_size({'width': w, 'height': h})
-            for url, ready in (('http://127.0.0.1:8765/#today', "openDay(4,0)"), ('http://127.0.0.1:8765/english.html#a0-1', None), ('http://127.0.0.1:8765/english.html#course', None)):
+            for url, ready in (('http://127.0.0.1:8765/#today', "openDay(4,0)"), ('http://127.0.0.1:8765/english.html#a0.1', None), ('http://127.0.0.1:8765/english.html#course', None)):
                 pg.goto(url); pg.wait_for_selector('#focusFab:not([hidden])', timeout=10000)
                 if ready: pg.evaluate(ready)
                 pg.wait_for_timeout(600)
