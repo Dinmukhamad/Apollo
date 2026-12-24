@@ -239,7 +239,7 @@ def test_history_keeps_every_saved_version(client):
 
 
 def test_cors_allows_the_site_to_call_the_api(anon):
-    res = anon.options("/api/state", headers={"Origin": "https://python-backend-quest-zycn.onrender.com",
+    res = anon.options("/api/state", headers={"Origin": "https://apollo-vp9g.onrender.com",
                                                "Access-Control-Request-Method": "PUT",
                                                "Access-Control-Request-Headers": "authorization,content-type"})
     assert res.status_code == 200

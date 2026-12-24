@@ -3766,7 +3766,7 @@ async function cloudInit(){
 
 /* ---------- sync with the roadmap database: FastAPI + PostgreSQL on Render (not inside claude.ai) ---------- */
 /* on the website every device connects by itself; a page opened from a file keeps its records in this browser */
-const API_DEFAULT=window.PBQ_API_URL??'https://python-backend-quest-api.onrender.com';
+const API_DEFAULT=window.PBQ_API_URL??'https://apo1lo.onrender.com';
 const SRV_AUTO=!IN_CLAUDE&&/^https?:$/.test(location.protocol)&&!!API_DEFAULT;
 const srv={busy:false,timer:0,lastPull:0,edits:0};
 /* ---------- login (server/auth.py): on the site with an API nothing opens without a session — records, AI and course materials.
@@ -4322,7 +4322,7 @@ const CONTENT_WEEKS=new Set(Array.from({length:44},(_,i)=>i+1));
 const hasContent=n=>CONTENT_WEEKS.has(n);
 const PYODIDE_URL=window.PBQ_PYODIDE_URL||'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
 const PY_OK=!IN_CLAUDE&&typeof Worker!=='undefined'&&typeof WebAssembly!=='undefined'&&location.protocol!=='file:';
-const SITE_URL='https://python-backend-quest-zycn.onrender.com';
+const SITE_URL='https://apollo-vp9g.onrender.com';
 const contentCache={},contentData={};
 function loadContent(n){
   if(location.protocol==='file:')return Promise.reject(Error('file'));

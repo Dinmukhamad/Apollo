@@ -10,7 +10,7 @@ test('нынешний аккаунт входит и видит ссылку н
   await signIn(page, login, 'wrong password');
   await expect(page.getByRole('alert')).toHaveText('Неверный логин или пароль.');
   await signIn(page, login);
-  await expect(page.getByRole('link', { name: 'Открыть прежний сайт' })).toHaveAttribute('href', /python-backend-quest/);
+  await expect(page.getByRole('link', { name: 'Открыть прежний сайт' })).toHaveAttribute('href', /apollo-vp9g/);
   await check(page, 'главная-вошёл');
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Python Backend и English' })).toBeVisible();

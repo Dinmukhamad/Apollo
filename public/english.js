@@ -8,7 +8,7 @@
 
 
 /* ---------- окружение ---------- */
-const API = (window.PBQ_API_URL ?? 'https://python-backend-quest-api.onrender.com').replace(/\/+$/, '');
+const API = (window.PBQ_API_URL ?? 'https://apo1lo.onrender.com').replace(/\/+$/, '');
 const REMOTE = /^https?:$/.test(location.protocol) && !!API;
 const MAIN = 'dinmukhamad_python_roadmap_44_v1';
 const readJson = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
